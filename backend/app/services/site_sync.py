@@ -20,7 +20,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import sys
 import uuid
+from pathlib import Path
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -363,3 +365,109 @@ def revert(db: Session, history_id: uuid.UUID, actor: str) -> dict:
          "babs": row["after_absent"], "aabs": row["before_absent"], "actor": actor})
     db.commit()
     return {"status": "reverted"}
+
+
+# ── สั่งดึงข้อมูลจากเว็บคณะ ──────────────────────────────────────────────
+#
+# ทำไมถึงเรียกโมดูลของ pipeline แทนที่จะเขียนตัวแยก HTML ใหม่
+# -----------------------------------------------------------
+# ตัวอ่านหน้าเว็บกับตัวเทียบค่าถูกเขียนและทดสอบไว้แล้วที่ pipeline/ (ขั้น A–B)
+# การเขียนชุดที่สองสำหรับ backend แปลว่าโครงหน้าเว็บเปลี่ยนทีต้องแก้สองที่ และจะมีวัน
+# ที่สองชุดตีความ HTML ไม่ตรงกันโดยไม่มีใครรู้ · Dockerfile จึงคัดเฉพาะไฟล์ที่ต้องใช้
+# เข้ามาในอิมเมจ (ไม่เอาโค้ดนำเข้าเอกสาร/สร้างเวกเตอร์เข้ามาด้วย)
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+
+def _courses_by_id(db: Session) -> dict[str, dict]:
+    """หลักสูตรทั้งหมดในรูปแบบที่ changes_for ของ pipeline ใช้เทียบค่าได้"""
+    rows = db.execute(text("""select id, title, description, careers, detail
+                              from web.site_courses""")).mappings().all()
+    return {str(r["id"]): dict(r) for r in rows}
+
+
+def _stage_one(db: Session, ch, course_id) -> bool:
+    """
+    ใส่รายการรอตรวจหนึ่งแถว · คืน True ถ้าเพิ่มจริง
+
+    ข้ามเมื่อการเปลี่ยนแปลงอันเดียวกันเคยถูกตัดสินไปแล้วไม่ว่าสถานะใด —
+    คนกดปฏิเสธไปแล้วต้องไม่เห็นมันกลับเข้าคิวทุกรอบที่ระบบดึงข้อมูล
+    """
+    seen = db.execute(text("""
+        select 1 from web.site_course_staging
+        where source_program_id = :s and field_key = :f and change_hash = :h
+        limit 1"""),
+        {"s": ch.source_program_id, "f": ch.field_key, "h": ch.change_hash}).first()
+    if seen is not None:
+        return False
+    db.execute(text("""
+        insert into web.site_course_staging
+            (source_program_id, site_course_id, field_key, new_status, new_value,
+             old_value, old_absent, old_value_hash, change_hash, source_url,
+             fetched_at, parsed_at, evidence)
+        values (:src, :cid, :fk, :st, cast(:nv as jsonb), cast(:ov as jsonb), :abs,
+                :oh, :ch, :url, :fetched, :parsed, cast(:ev as jsonb))
+        on conflict do nothing"""),
+        {"src": ch.source_program_id, "cid": course_id, "fk": ch.field_key,
+         "st": ch.new_status, "nv": canon(ch.new_value), "ov": canon(ch.old_value),
+         "abs": ch.old_absent, "oh": ch.old_value_hash, "ch": ch.change_hash,
+         "url": ch.source_url, "fetched": ch.fetched_at, "parsed": ch.parsed_at,
+         "ev": json.dumps(ch.evidence, ensure_ascii=False)})
+    return True
+
+
+def run_sync(db: Session, actor: str, *, delay: float = 1.5) -> dict:
+    """
+    ดึงข้อมูลจากเว็บคณะหนึ่งรอบ แล้วใส่คิวรอตรวจ — ไม่แตะข้อมูลที่เผยแพร่เลย
+
+    กฎที่ยึดเมื่อดึงไม่สำเร็จ (ข้อ 7 ของโจทย์ · กฎเดียวกับงานดึงข่าว)
+    --------------------------------------------------------------
+    * ดึงหน้ารายการไม่ได้ หรือได้มาแต่ไม่พบสาขาเลย = หยุด ไม่เขียนอะไรทั้งสิ้น
+      เพราะแยกไม่ออกระหว่าง "คณะปิดหลักสูตรหมด" กับ "เว็บล่มหรือโครงหน้าเปลี่ยน"
+    * หน้าไหนดึงไม่ได้ ข้ามหน้านั้น ไม่กระทบหน้าอื่น และไม่ถือว่าข้อมูลของสาขานั้นหายไป
+    * สาขาที่เคยผูกไว้แล้วหายจากหน้ารายการ **ไม่ลบอะไรของเรา** แค่รายงานให้คนดู
+    """
+    from pipeline.crawl.http import PoliteClient          # noqa: E402
+    from pipeline.crawl.programs import collect           # noqa: E402
+    from pipeline.web.site_sync import changes_for        # noqa: E402
+
+    with PoliteClient(delay=delay) as client:
+        result = collect(client)
+
+    if result.get("index_status") != "ok" or not result.get("programs"):
+        return {"ok": False, "reason": "ดึงหน้ารายการหลักสูตรไม่สำเร็จ หรือไม่พบสาขาเลย "
+                                       "— หยุดไว้ก่อนโดยไม่แก้ข้อมูลใด ๆ",
+                "notes": result.get("notes", []), "inserted": 0, "skipped": 0,
+                "pages_ok": 0, "pages_failed": 0, "missing_sources": []}
+
+    courses = _courses_by_id(db)
+    link_rows = db.execute(text("""select source_program_id, site_course_id
+                                   from web.site_course_links where unlinked_at is null""")).all()
+    links = {r[0]: str(r[1]) for r in link_rows}
+
+    seen_ids, inserted, skipped, failed = set(), 0, 0, []
+    for page in result["programs"]:
+        sid = page["source_program_id"]
+        seen_ids.add(sid)
+        if page.get("status") != "ok":
+            failed.append({"source_program_id": sid, "status": page.get("status"),
+                           "error": page.get("error")})
+            continue
+        course_id = links.get(sid)
+        course = courses.get(course_id) if course_id else None
+        for ch in changes_for(page, course):
+            if _stage_one(db, ch, course_id):
+                inserted += 1
+            else:
+                skipped += 1
+    db.commit()
+
+    # สาขาที่เคยผูกไว้แต่ไม่อยู่ในหน้ารายการแล้ว — รายงานอย่างเดียว ไม่ลบ
+    missing = [{"source_program_id": s, "site_course_id": c}
+               for s, c in links.items() if s not in seen_ids]
+
+    return {"ok": True, "mode": result.get("mode"), "ran_by": actor,
+            "pages_ok": len(seen_ids) - len(failed), "pages_failed": len(failed),
+            "failed": failed, "inserted": inserted, "skipped": skipped,
+            "missing_sources": missing, "notes": result.get("notes", [])}
