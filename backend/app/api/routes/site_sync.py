@@ -61,6 +61,17 @@ def pending(limit: int = 50, offset: int = 0, db: Session = Depends(get_db)) -> 
     return svc.pending(db, min(max(limit, 1), 200), max(offset, 0))
 
 
+@router.post("/run", dependencies=_decide)
+def run_now(db: Session = Depends(get_db), user: User = Depends(require_admin)) -> dict:
+    """
+    ปุ่ม "ตรวจข้อมูลล่าสุด" ของผู้ดูแล — ตรรกะเดียวกับงานตั้งเวลาทุกข้อ
+
+    ดึงข้อมูลแล้วใส่คิวรอตรวจเท่านั้น ไม่เผยแพร่อะไรเอง และถ้าเว็บคณะล่มจะหยุด
+    โดยไม่แก้ข้อมูลใด ๆ (กฎเดียวกับปุ่มดึงข่าวที่ใช้อยู่)
+    """
+    return svc.run_sync(db, user.email)
+
+
 @router.get("/proposals")
 def proposals(db: Session = Depends(get_db)) -> list[dict]:
     """ข้อเสนอการจับคู่ของหน้าที่ยังไม่ผูก — เป็นข้อเสนอเท่านั้น ไม่ได้ผูกให้"""

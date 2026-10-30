@@ -25,6 +25,15 @@ RUN pip install --no-cache-dir -r backend/requirements.txt
 COPY backend/ backend/
 COPY llm/ llm/
 
+# ตัวอ่านหน้าเว็บคณะกับตัวเทียบค่า — backend ใช้ซ้ำแทนที่จะเขียนตัวแยก HTML อีกชุด
+# (งานตั้งเวลาและปุ่ม "ตรวจข้อมูลล่าสุด" ของผู้ดูแลเรียกสองโมดูลนี้)
+#
+# ตั้งใจคัดมาเฉพาะไฟล์ที่ต้องใช้ ไม่ copy pipeline/ ทั้งก้อน เพราะในนั้นมีโค้ดนำเข้า
+# เอกสารและสร้างเวกเตอร์ ซึ่งไม่ควรอยู่ในอิมเมจของ API ตั้งแต่แรก
+COPY pipeline/__init__.py pipeline/__init__.py
+COPY pipeline/crawl/__init__.py pipeline/crawl/programs.py pipeline/crawl/http.py pipeline/crawl/
+COPY pipeline/web/__init__.py pipeline/web/site_sync.py pipeline/web/
+
 # รันด้วยผู้ใช้ที่ไม่ใช่ root — ถ้าแอปถูกเจาะจะจำกัดความเสียหายได้มากกว่า
 RUN useradd --create-home --uid 1000 appuser && chown -R appuser:appuser /app
 USER appuser
