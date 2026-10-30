@@ -1,0 +1,33 @@
+commit 5f0be35175a0012931642bc0f53794d234d6d571
+Author: popoza11874 <zxcvbngunzapan@gmail.com>
+Date:   Fri Oct 30 16:48:02 2026 +0700
+
+    fix(footer): เปลี่ยนอีเมลติดต่อเป็น scitecpnru@pnru.ac.th
+    
+    ไอคอนจดหมายใต้ "ติดตามเรา" ชี้ไป mailto:sci@psru.ac.th ซึ่งเป็นคนละโดเมน
+    (psru ไม่ใช่ pnru) เปลี่ยนให้ตรงกับอีเมลในช่องติดต่อด้วย
+    
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+diff --git a/src/components/Footer.jsx b/src/components/Footer.jsx
+index 2128755..3cca454 100644
+--- a/src/components/Footer.jsx
++++ b/src/components/Footer.jsx
+@@ -105,7 +105,7 @@ const Footer = () => {
+               </li>
+               <li className="flex items-center gap-2">
+                 <Mail className="w-4 h-4 flex-shrink-0" />
+-                <span>saraban@pnru.ac.th</span>
++                <span>scitecpnru@pnru.ac.th</span>
+               </li>
+             </ul>
+           </div>
+@@ -126,7 +126,7 @@ const Footer = () => {
+                 </svg>
+               </a>
+               <a
+-                href="mailto:sci@psru.ac.th"
++                href="mailto:scitecpnru@pnru.ac.th"
+                 className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pnru transition"
+                 aria-label="Email"
+               >
