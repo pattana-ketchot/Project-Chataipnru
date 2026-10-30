@@ -1,6 +1,7 @@
 {
-  "started_at": "2026-10-30T10:27:36+00:00",
-  "finished_at": "2026-10-30T10:27:36+00:00",
+  "mode": "replay",
+  "started_at": "2026-10-30T10:54:59+00:00",
+  "finished_at": "2026-10-30T10:54:59+00:00",
   "index_url": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\D--workspace-course-advisor-system--claude-worktrees-keen-haslett-a77a4b\\0ceec2e4-3ab5-4190-b3e8-8784e3f9274b\\scratchpad\\sci-html\\programs.html",
   "index_status": "ok",
   "program_count": 14,
@@ -9,8 +10,10 @@
     {
       "source_program_id": "27",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=27",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -137,8 +140,10 @@
     {
       "source_program_id": "26",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=26",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -260,8 +265,10 @@
     {
       "source_program_id": "25",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=25",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -378,8 +385,10 @@
     {
       "source_program_id": "24",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=24",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -507,8 +516,10 @@
     {
       "source_program_id": "2",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=2",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -651,8 +662,10 @@
     {
       "source_program_id": "8",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=8",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -774,8 +787,10 @@
     {
       "source_program_id": "10",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=10",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -897,8 +912,10 @@
     {
       "source_program_id": "11",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=11",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -1020,8 +1037,10 @@
     {
       "source_program_id": "12",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=12",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -1149,8 +1168,10 @@
     {
       "source_program_id": "14",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=14",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -1286,8 +1307,10 @@
     {
       "source_program_id": "15",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=15",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -1420,8 +1443,10 @@
     {
       "source_program_id": "17",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=17",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -1561,8 +1586,10 @@
     {
       "source_program_id": "19",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=19",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {
@@ -1679,8 +1706,10 @@
     {
       "source_program_id": "23",
       "source_url": "https://sci.pnru.ac.th/program_detail.php?id=23",
-      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "fetched_at": null,
       "status": "ok",
+      "parsed_at": "2026-10-30T10:54:59+00:00",
+      "source": "replay",
       "http_status": null,
       "error": null,
       "fields": {

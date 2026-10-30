@@ -1,0 +1,356 @@
+[
+  {
+    "source_program_id": "27",
+    "source_title": "(ปริญญาเอก) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+    "source_level": "ปริญญาเอก",
+    "candidates": [
+      {
+        "site_course_id": "7adce3a9-cc40-4955-b0f0-0408f4bb9d97",
+        "title": "(ปริญญาเอก) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+        "level": "ปริญญาเอก",
+        "score": 1.0
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "26",
+    "source_title": "(ปริญญาโท) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+    "source_level": "ปริญญาโท",
+    "candidates": [
+      {
+        "site_course_id": "868043f9-c1c1-4965-90a2-ac5c28ac1e50",
+        "title": "(ปริญญาโท) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+        "level": "ปริญญาโท",
+        "score": 1.0
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "25",
+    "source_title": "สาขาวิชาสาธารณสุขศาสตร์",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+        "title": "สาขาวิชาสาธารณสุขศาสตร์",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+        "title": "คณิตศาสตร์",
+        "level": "ปริญญาตรี",
+        "score": 0.56
+      },
+      {
+        "site_course_id": "3ba89209-e915-4271-be19-36837a292d39",
+        "title": "วิทยาศาสตร์เครื่องสำอาง",
+        "level": "ปริญญาตรี",
+        "score": 0.526
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "24",
+    "source_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+        "title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+        "title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+        "level": "ปริญญาตรี",
+        "score": 0.514
+      },
+      {
+        "site_course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+        "title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+        "level": "ปริญญาตรี",
+        "score": 0.5
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "2",
+    "source_title": "คณิตศาสตร์",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+        "title": "คณิตศาสตร์",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+        "title": "สาขาวิชาสาธารณสุขศาสตร์",
+        "level": "ปริญญาตรี",
+        "score": 0.56
+      },
+      {
+        "site_course_id": "3ba89209-e915-4271-be19-36837a292d39",
+        "title": "วิทยาศาสตร์เครื่องสำอาง",
+        "level": "ปริญญาตรี",
+        "score": 0.485
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "8",
+    "source_title": "เทคโนโลยีสารสนเทศ",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+        "title": "เทคโนโลยีสารสนเทศ",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+        "title": "เทคโนโลยีการเกษตรสมัยใหม่",
+        "level": "ปริญญาตรี",
+        "score": 0.619
+      },
+      {
+        "site_course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+        "title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+        "level": "ปริญญาตรี",
+        "score": 0.452
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "10",
+    "source_title": "วิทยาการคอมพิวเตอร์",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+        "title": "วิทยาการคอมพิวเตอร์",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "3ba89209-e915-4271-be19-36837a292d39",
+        "title": "วิทยาศาสตร์เครื่องสำอาง",
+        "level": "ปริญญาตรี",
+        "score": 0.667
+      },
+      {
+        "site_course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+        "title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+        "level": "ปริญญาตรี",
+        "score": 0.525
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "11",
+    "source_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+        "title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+        "title": "เทคโนโลยีการเกษตรสมัยใหม่",
+        "level": "ปริญญาตรี",
+        "score": 0.657
+      },
+      {
+        "site_course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+        "title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+        "level": "ปริญญาตรี",
+        "score": 0.552
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "12",
+    "source_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+        "title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+        "title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+        "level": "ปริญญาตรี",
+        "score": 0.593
+      },
+      {
+        "site_course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+        "title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+        "level": "ปริญญาตรี",
+        "score": 0.548
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "14",
+    "source_title": "วิทยาศาสตร์เครื่องสำอาง",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "3ba89209-e915-4271-be19-36837a292d39",
+        "title": "วิทยาศาสตร์เครื่องสำอาง",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+        "title": "วิทยาการคอมพิวเตอร์",
+        "level": "ปริญญาตรี",
+        "score": 0.667
+      },
+      {
+        "site_course_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+        "title": "สาขาวิชาสาธารณสุขศาสตร์",
+        "level": "ปริญญาตรี",
+        "score": 0.526
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "15",
+    "source_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+        "title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+        "title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+        "level": "ปริญญาตรี",
+        "score": 0.526
+      },
+      {
+        "site_course_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+        "title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+        "level": "ปริญญาตรี",
+        "score": 0.521
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "17",
+    "source_title": "การแพทย์แผนไทยประยุกต์",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+        "title": "การแพทย์แผนไทยประยุกต์",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+        "title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+        "level": "ปริญญาตรี",
+        "score": 0.469
+      },
+      {
+        "site_course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+        "title": "วิทยาการคอมพิวเตอร์",
+        "level": "ปริญญาตรี",
+        "score": 0.439
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "19",
+    "source_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+        "title": "เทคโนโลยีการเกษตรสมัยใหม่",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+        "title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+        "level": "ปริญญาตรี",
+        "score": 0.657
+      },
+      {
+        "site_course_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+        "title": "เทคโนโลยีสารสนเทศ",
+        "level": "ปริญญาตรี",
+        "score": 0.619
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  },
+  {
+    "source_program_id": "23",
+    "source_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "source_level": "ปริญญาตรี",
+    "candidates": [
+      {
+        "site_course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+        "title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+        "level": "ปริญญาตรี",
+        "score": 1.0
+      },
+      {
+        "site_course_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+        "title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+        "level": "ปริญญาตรี",
+        "score": 0.593
+      },
+      {
+        "site_course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+        "title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+        "level": "ปริญญาตรี",
+        "score": 0.552
+      }
+    ],
+    "reason": "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้",
+    "needs_confirmation": true
+  }
+]

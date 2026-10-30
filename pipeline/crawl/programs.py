@@ -151,11 +151,24 @@ class IndexEntry:
 
 @dataclass
 class ProgramPage:
-    """ผลอ่านหนึ่งหน้ารายละเอียด"""
+    """
+    ผลอ่านหนึ่งหน้ารายละเอียด
+
+    fetched_at กับ parsed_at ไม่ใช่สิ่งเดียวกัน
+    ----------------------------------------
+    fetched_at  เวลาที่โหลดหน้านั้นจากเว็บคณะจริง ๆ · เป็น None เมื่ออ่านซ้ำจากไฟล์ที่เก็บไว้
+                เพราะไฟล์ไม่ได้บันทึกเวลาโหลดเดิมมาด้วย การเติมเวลาปัจจุบันลงไปจะเป็นการ
+                อ้างว่าเพิ่งไปโหลดมา ทั้งที่ไม่ได้ออกไปไหนเลย
+    parsed_at   เวลาที่แปลง HTML เป็นข้อมูล · มีเสมอทั้งสองโหมด
+
+    http_status มีเฉพาะตอนโหลดจริง — ผลจากการอ่านไฟล์ซ้ำไม่ควรรายงานว่าเว็บตอบ 200
+    """
     source_program_id: str
     source_url: str
-    fetched_at: str
+    fetched_at: str | None
     status: str
+    parsed_at: str | None = None
+    source: str = "live"      # live = โหลดจากเว็บ · replay = อ่านไฟล์ที่เก็บไว้
     http_status: int | None = None
     error: str | None = None
     fields: dict = field(default_factory=dict)
@@ -273,7 +286,7 @@ def _documents(html: str, base_url: str) -> list[dict] | None:
 
 
 def parse_detail(html: str, source_url: str, source_program_id: str,
-                 fetched_at: str, level_hint: str | None = None) -> ProgramPage:
+                 fetched_at: str | None, level_hint: str | None = None) -> ProgramPage:
     """
     แปลงหน้ารายละเอียดหนึ่งหน้าเป็นโครงสร้างข้อมูล
 
@@ -392,6 +405,8 @@ def fetch_detail(client, entry: IndexEntry, save_dir: Path | None = None) -> Pro
         (save_dir / f"detail-{entry.source_program_id}.html").write_text(resp.text, encoding="utf-8")
     page = parse_detail(resp.text, entry.detail_url, entry.source_program_id,
                         fetched_at, entry.level_hint)
+    page.parsed_at = _now()
+    page.source = "live"
     page.http_status = resp.status_code
     return page
 
@@ -420,6 +435,7 @@ def collect(client, save_dir: Path | None = None) -> dict:
 
     pages = [fetch_detail(client, e, save_dir) for e in entries]
     return {
+        "mode": "live",
         "started_at": started,
         "finished_at": _now(),
         "index_url": INDEX_URL,
@@ -449,12 +465,18 @@ def collect_from_dir(folder: Path) -> dict:
     for e in entries:
         f = folder / f"detail-{e.source_program_id}.html"
         if not f.exists():
-            pages.append(ProgramPage(e.source_program_id, e.detail_url, _now(),
-                                     PAGE_FETCH_FAILED, error=f"ไม่พบไฟล์ {f.name}"))
+            pages.append(ProgramPage(e.source_program_id, e.detail_url, None,
+                                     PAGE_FETCH_FAILED, parsed_at=_now(), source="replay",
+                                     error=f"ไม่พบไฟล์ {f.name}"))
             continue
-        pages.append(parse_detail(f.read_text(encoding="utf-8", errors="ignore"),
-                                  e.detail_url, e.source_program_id, _now(), e.level_hint))
+        # fetched_at เป็น None โดยตั้งใจ — ไฟล์ที่เก็บไว้ไม่ได้บอกว่าโหลดมาเมื่อไร
+        page = parse_detail(f.read_text(encoding="utf-8", errors="ignore"),
+                            e.detail_url, e.source_program_id, None, e.level_hint)
+        page.parsed_at = _now()
+        page.source = "replay"
+        pages.append(page)
     return {
+        "mode": "replay",
         "started_at": started,
         "finished_at": _now(),
         "index_url": str(index_file),
@@ -467,7 +489,8 @@ def collect_from_dir(folder: Path) -> dict:
 
 def summarise(result: dict) -> str:
     """สรุปผลสั้น ๆ ให้คนอ่าน — ไม่ใช่ข้อมูลที่เอาไปใช้ต่อ"""
-    rows = [f"หน้ารายการ: {result['index_status']} · พบ {result.get('program_count', 0)} สาขา"]
+    mode = {"live": "โหลดจากเว็บ", "replay": "อ่านไฟล์ที่เก็บไว้"}.get(result.get("mode"), "?")
+    rows = [f"โหมด: {mode} · หน้ารายการ: {result['index_status']} · พบ {result.get('program_count', 0)} สาขา"]
     for p in result["programs"]:
         if p["status"] != PAGE_OK:
             rows.append(f"  id={p['source_program_id']:<3} {p['status']} — {p.get('error') or ''}")
@@ -482,7 +505,7 @@ def summarise(result: dict) -> str:
         doc_n = len(doc["value"]) if doc["status"] == FOUND else 0
         level = fields["level_th"]["value"] or fields["level_raw"]["value"] or "?"
         rows.append(f"  id={p['source_program_id']:<3} {title[:38]:<38} {level:<10} "
-                    f"อาจารย์ {lec_n:>2} · เอกสาร {doc_n} "
+                    f"รายการอาจารย์ {lec_n:>2} · เอกสาร {doc_n} "
                     + (f"· อ่านไม่เจอ: {','.join(miss)}" if miss else ""))
     return "\n".join(rows)
 
