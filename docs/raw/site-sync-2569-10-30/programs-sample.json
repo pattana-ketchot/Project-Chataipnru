@@ -1,0 +1,1879 @@
+{
+  "started_at": "2026-10-30T10:27:36+00:00",
+  "finished_at": "2026-10-30T10:27:36+00:00",
+  "index_url": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\D--workspace-course-advisor-system--claude-worktrees-keen-haslett-a77a4b\\0ceec2e4-3ab5-4190-b3e8-8784e3f9274b\\scratchpad\\sci-html\\programs.html",
+  "index_status": "ok",
+  "program_count": 14,
+  "notes": [],
+  "programs": [
+    {
+      "source_program_id": "27",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=27",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "(ปริญญาเอก) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "หลักสูตรปรัชญาดุษฎีบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน เป็นหลักสูตรที่พัฒนาขึ้นเพื่อสร้างนักวิจัยและผู้เชี่ยวชาญระดับสูงที่มีความสามารถในการบูรณาการองค์ความรู้ด้านวิทยาศาสตร์การเกษตร เทคโนโลยี นวัตกรรม การจัดการทรัพยากร และการพัฒนาชุมชน เพื่อตอบสนองต่อการเปลี่ยนแปลงของภาคเกษตรและสังคมโลก หลักสูตรมุ่งเน้นการวิจัยเชิงลึก การสร้างองค์ความรู้ใหม่ การพัฒนาเทคโนโลยีและนวัตกรรมทางการเกษตร การบริหารจัดการทรัพยากรธรรมชาติและชุมชน ตลอดจนการพัฒนาระบบเกษตรสมัยใหม่ที่สอดคล้องกับแนวทาง Thailand 4.0 เศรษฐกิจ BCG และเป้าหมายการพัฒนาที่ยั่งยืน (SDGs) ผู้สำเร็จการศึกษาจะสามารถเป็นผู้นำทางวิชาการ นักวิจัย นักพัฒนานโยบาย ผู้บริหารองค์กร และผู้สร้างนวัตกรรมที่มีบทบาทสำคัญในการพัฒนาภาคการเกษตร ชุมชน และประเทศในระดับชาติและนานาชาติได้อย่างมีประสิทธิภาพ",
+          "note": null
+        },
+        "philosophy": {
+          "status": "found",
+          "value": "มุ่งผลิตดุษฎีบัณฑิตที่มีความเชี่ยวชาญขั้นสูงด้านการจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน สามารถสร้างองค์ความรู้ใหม่ พัฒนานวัตกรรม และบูรณาการศาสตร์เพื่อแก้ไขปัญหาเชิงพื้นที่ พัฒนาชุมชน สังคม และประเทศบนพื้นฐานของคุณธรรม ความรับผิดชอบ และความยั่งยืน",
+          "note": null
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            " นักวิจัยด้านการจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+            " นักวิชาการเกษตร",
+            " นักวิชาการโรคพืช",
+            " นักกีฏวิทยา",
+            " นักวิชาการส่งเสริมการเกษตร",
+            " นักวิชาการสหกรณ์",
+            " นักวิชาการประมง",
+            " นักวางแผนและบริหารโครงการ",
+            " นักบริหารงานการเกษตรสมัยใหม่",
+            " ผู้เชี่ยวชาญด้านนวัตกรรมการเกษตร",
+            " อาจารย์และนักวิชาการในสถาบันอุดมศึกษา",
+            " ผู้บริหารหน่วยงานภาครัฐและเอกชนด้านเกษตรและชุมชน"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            " สำเร็จการศึกษาระดับปริญญาโทหรือเทียบเท่าจากสถาบันการศึกษาที่ได้รับการรับรอง",
+            " มีคุณสมบัติตามข้อบังคับมหาวิทยาลัยราชภัฏพระนครว่าด้วยการศึกษาระดับบัณฑิตศึกษา",
+            " ผ่านเกณฑ์การคัดเลือกและเงื่อนไขที่หลักสูตรกำหนด"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "doctor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "3 ปี แผน 1.1 และแผน 2.1",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "ภาคพิเศษ (เสาร์-อาทิตย์)",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาเอก",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/24d048df23fb5ffcb042453161c9e5c8.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "ประกายดาว ยิ่งสง่า",
+              "position": "ผู้ช่วยศาสาตราจารย์ ดร.",
+              "email": "prakaidao@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/34657e58ca4027e90444c50a5074abd3.png"
+            },
+            {
+              "name": "ธนภูมิ ศิริงาม",
+              "position": "รองศาสตราจารย์ ดร.",
+              "email": "thanapoom@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/f41b3d94212e733d18aef783bc0b9d40.png"
+            },
+            {
+              "name": "จักรพงษ์ หรั่งเจริญ",
+              "position": "ผู้ช่วยศาสาตราจารย์ ดร.",
+              "email": "chakrapong@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/8a9913e7fb074d938a23afbeb0675d62.png"
+            },
+            {
+              "name": "ยุทธพล สาเอี่ยม",
+              "position": "ผู้ช่วยศาสาตราจารย์ ดร.",
+              "email": "Yuthapol.s@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/702510c92200674b9fb13e811c6f26e4.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/dea716ccb1d67dd2db7e3b5d9846594a.jpg",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "found",
+          "value": "ปริญญาเอก",
+          "note": null
+        }
+      },
+      "notes": []
+    },
+    {
+      "source_program_id": "26",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=26",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "(ปริญญาโท) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "หลักสูตรวิทยาศาสตรมหาบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน เป็นหลักสูตรระดับบัณฑิตศึกษาที่มุ่งผลิตมหาบัณฑิตที่มีความรู้ ความสามารถ และทักษะขั้นสูงด้านการจัดการเทคโนโลยีการเกษตร การบริหารจัดการทรัพยากรชุมชน และการวิจัยเชิงประยุกต์ สามารถวิเคราะห์ วางแผน และพัฒนานวัตกรรมเพื่อแก้ไขปัญหาและยกระดับคุณภาพชีวิตของชุมชนและสังคมได้อย่างมีประสิทธิภาพ หลักสูตรให้ความสำคัญกับการพัฒนาองค์ความรู้ด้านเกษตรอัจฉริยะ เกษตรปลอดภัย เกษตรชีวภาพ การเพิ่มมูลค่าสินค้าเกษตร การบริหารจัดการทรัพยากรธรรมชาติและสิ่งแวดล้อม ตลอดจนการพัฒนาเศรษฐกิจฐานรากและชุมชนอย่างยั่งยืน ภายใต้บริบทของการเปลี่ยนแปลงทางเศรษฐกิจ สังคม เทคโนโลยี และนโยบายการพัฒนาประเทศในศตวรรษที่ 21 ผู้สำเร็จการศึกษาจะสามารถประยุกต์ใช้เทคโนโลยี นวัตกรรม และงานวิจัยในการพัฒนาภาคการเกษตรและชุมชน พร้อมเป็นผู้นำการเปลี่ยนแปลงในการพัฒนาท้องถิ่นตามแนวทางการพัฒนาที่ยั่งยืน (Sustainable Development Goals: SDGs) และเศรษฐกิจ BCG ของประเทศไทย",
+          "note": null
+        },
+        "philosophy": {
+          "status": "found",
+          "value": "มุ่งผลิตมหาบัณฑิตที่มีองค์ความรู้ด้านการจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน สามารถสร้างสรรค์งานวิจัย นวัตกรรม และประยุกต์ใช้เทคโนโลยีเพื่อแก้ไขปัญหา พัฒนาชุมชน และยกระดับคุณภาพชีวิตของประชาชนบนพื้นฐานของความยั่งยืน คุณธรรม และความรับผิดชอบต่อสังคมและสิ่งแวดล้อม",
+          "note": null
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "* นักวิชาการเกษตร",
+            "* นักวิชาชีพทางการเกษตร",
+            "* นักจัดการเทคโนโลยีการเกษตร",
+            "* นักวางแผนและพัฒนาชุมชน",
+            "* เจ้าหน้าที่ส่งเสริมการเกษตร",
+            "* ผู้ประกอบการด้านการเกษตรและธุรกิจเกษตร",
+            "* นักวิจัย",
+            "* อาจารย์ในสถาบันการศึกษา",
+            "* นักวิชาการหรือบุคลากรในหน่วยงานภาครัฐและเอกชนที่เกี่ยวข้องกับการเกษตรและการพัฒนาชุมชน"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "ผู้สมัครต้องสำเร็จการศึกษาระดับปริญญาตรีหรือเทียบเท่าจากสถาบันการศึกษาที่ได้รับการรับรองจากกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม หรือเป็นไปตามข้อบังคับมหาวิทยาลัยราชภัฏพระนครว่าด้วยการศึกษาระดับบัณฑิตศึกษา และเงื่อนไขที่หลักสูตรกำหนด"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "master",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "2 ปี (แผน 1 แบบวิชาการ)",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "ภาคพิเศษ (เสาร์-อาทิตย์) 24,000 บาทต่อภาคการศึกษา",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาโท",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/9cca29c04de025965ba82bf72700bfb5.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "ประกายดาว ยิ่งสง่า",
+              "position": "ผู้ช่วยศาสาตราจารย์ ดร.",
+              "email": "prakaidao@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/34657e58ca4027e90444c50a5074abd3.png"
+            },
+            {
+              "name": "ธนภูมิ ศิริงาม",
+              "position": "รองศาสตราจารย์ ดร.",
+              "email": "thanapoom@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/f41b3d94212e733d18aef783bc0b9d40.png"
+            },
+            {
+              "name": "จักรพงษ์ หรั่งเจริญ",
+              "position": "ผู้ช่วยศาสาตราจารย์ ดร.",
+              "email": "chakrapong@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/8a9913e7fb074d938a23afbeb0675d62.png"
+            },
+            {
+              "name": "ยุทธพล สาเอี่ยม",
+              "position": "ผู้ช่วยศาสาตราจารย์ ดร.",
+              "email": "Yuthapol.s@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/702510c92200674b9fb13e811c6f26e4.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/9a1cad35faa4ed58017364c7d43a2281.jpg",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "found",
+          "value": "ปริญญาโท",
+          "note": null
+        }
+      },
+      "notes": []
+    },
+    {
+      "source_program_id": "25",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=25",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "สาขาวิชาสาธารณสุขศาสตร์",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "หลักสูตรสาธารณสุขศาสตรบัณฑิต สาขาวิชาสาธารณสุขศาสตร์ เป็นหลักสูตรระดับปริญญาตรี 4 ปี จำนวน 129 หน่วยกิต จัดการเรียนการสอนโดยคณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพระนคร หลักสูตรมุ่งพัฒนาผู้เรียนให้มีความรู้ด้านสาธารณสุขศาสตร์ การส่งเสริมสุขภาพ การป้องกันและควบคุมโรค อนามัยชุมชน อาชีวอนามัย อนามัยสิ่งแวดล้อม การบริหารและกฎหมายสาธารณสุข รวมถึงการใช้เทคโนโลยีดิจิทัลในการปฏิบัติงานด้านสาธารณสุข ผู้สำเร็จการศึกษาสามารถปฏิบัติงานด้านสาธารณสุขชุมชน วิเคราะห์และแก้ไขปัญหาสุขภาพของประชาชน ตลอดจนทำงานร่วมกับชุมชนและหน่วยงานที่เกี่ยวข้องได้อย่างมีประสิทธิภาพ",
+          "note": null
+        },
+        "philosophy": {
+          "status": "found",
+          "value": "ผลิตบัณฑิตให้มีความรู้และทักษะวิชาชีพสาธารณสุขชุมชน มีเจตคติที่ดีต่อวิชาชีพ ยึดมั่นคุณธรรมจริยธรรมวิชาชีพ และประยุกต์ใช้ความรู้เพื่อพัฒนาสุขภาพชุมชนท้องถิ่นอย่างยั่งยืน",
+          "note": null
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "ผู้สำเร็จการศึกษาสามารถประกอบอาชีพได้ เช่น นักสาธารณสุข, นักวิชาการสาธารณสุข, นักวิชาการส่งเสริมสุขภาพ, นักวิชาการสุขาภิบาล, นักวิชาการสุขศึกษา, นักวิเคราะห์นโยบายและแผน และประกอบอาชีพอิสระด้านสุขภาพและสาธารณสุข"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "เป็นผู้สำเร็จการศึกษาระดับมัธยมศึกษาตอนปลายหรือเทียบเท่าตามหลักสูตรของกระทรวงศึกษาธิการ หรือเป็นไปตามข้อบังคับ ระเบียบ และประกาศของมหาวิทยาลัยราชภัฏพระนคร"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "ระยะเวลาศึกษา 4 ปี ระดับปริญญาตรี จำนวนหน่วยกิตรวมตลอดหลักสูตร 129 หน่วยกิต",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "ค่าใช้จ่ายต่อคนต่อปีประมาณ 30,000 บาท ตามหมายเหตุในงบประมาณตามแผนของหลักสูตร",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "missing",
+          "value": null,
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "ธนันญดา บัวเผื่อน",
+              "position": "ผศ. ดร.",
+              "email": "ananya1623@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/aa23a97ae6f1157b381a99ff6f11a78e.png"
+            },
+            {
+              "name": "โสภณา จิรวงศ์นุสรณ์",
+              "position": "รศ. ดร.",
+              "email": "sopana2010@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/73eb66a22978c783322537d329d26205.png"
+            },
+            {
+              "name": "อะเคื้อ กุลประสูติดิลก",
+              "position": "รศ. ดร.",
+              "email": "akuakaew@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/039f8ca198b6f44ee02f57676247fe0a.png"
+            },
+            {
+              "name": "ณฤดี พูลเกษม",
+              "position": "อาจารย์",
+              "email": null,
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/36024c94940e8d5eddea935d55699eb5.png"
+            },
+            {
+              "name": "ธณกร ปัญญาใสโสภณ",
+              "position": "ผศ. ดร.",
+              "email": "thanakorn.p@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/c44e966e7d75865354517f6d616a8ca9.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/62b046c5d4cacd4d8ce793dbc3223443.png",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": [
+        "ช่องที่อ่านไม่เจอ: documents"
+      ]
+    },
+    {
+      "source_program_id": "24",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=24",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "1. มีความรู้ความเข้าใจในศาสตร์ด้านการประกอบอาหารและการบริการอาหารทั้งในเชิงทฤษฎีและ ปฏิบัติ สามารถน าความรู้ไปประยุกต์ใช้ได้จริงในบริบทของอุตสาหกรรมอาหาร และเพื่อพัฒนาท้องถิ่นอย่าง สร้างสรรค์ 2. มีทักษะวิชาชีพด้านการประกอบอาหารและการบริการอาหาร อย่างมีคุณภาพ สอดคล้องกับ มาตรฐานและการเปลี่ยนแปลงด้านเศรษฐกิจ สังคม วัฒนธรรม และความก้าวหน้าทางวิทยาศาสตร์และ เทคโนโลยี 3. มีคุณธรรม จริยธรรม ซื่อสัตย์สุจริต ตระหนักในจรรยาบรรณของอาชีพ เคารพในกฎ ระเบียบ กติกาขององค์กรและสังคม 4. มีความรับผิดชอบ สื่อสารและท างานร่วมกับผู้อื่น มีความละเอียดรอบคอบ และสามารถปรับตัว ได้ตามสถานการณ์ น าไปสู่การปฏิบัติงานทางด้านการประกอบอาหารและบริการอาหารได้",
+          "note": null
+        },
+        "philosophy": {
+          "status": "found",
+          "value": "ผลิตบัณฑิตให้มีความรู้ และทักษะด้านการประกอบอาหารและการบริการอาหาร เน้นการเรียนรู้ ด้วยการปฏิบัติเพื่อพัฒนาตนเอง ครอบครัว สังคม อย่างมีคุณธรรม จริยธรรม ตอบสนองความต้องการของ ท้องถิ่นและตลาดแรงงาน",
+          "note": null
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "สายงานประกอบอาหารและครัวมืออาชีพ",
+            "สายงานบริการอาหารและเครื่องดื่ม",
+            "สายงานธุรกิจร้านอาหารและการจัดการอาหาร",
+            "สายงานเบเกอรี่ คาเฟ่ และเครื่องดื่ม",
+            "สายงานจัดเลี้ยงและอีเวนต์อาหาร",
+            "สายงานผู้ประกอบการ",
+            "สายงานอื่นที่เกี่ยวข้อง"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "สำเร็จการศึกษาระดับมัธยมศึกษาตอนปลาย หรือเทียบเท่า ทุกแผนการเรียน โดยมีคะแนนเฉลี่ยสะสมไม่ต่ำกว่า 2.00",
+            "ผู้สำเร็จการศึกษาระดับประกาศนียบัตรวิชาชีพชั้นสูง อนุปริญญา หรือปริญญาตรี สามารถสมัครเข้าศึกษาโดยการเทียบโอนได้ ตามระเบียบของมหาวิทยาลัย",
+            "ผู้สมัครต้องมีคุณสมบัติครบถ้วนตามเกณฑ์การรับสมัครและเงื่อนไขที่มหาวิทยาลัยราชภัฏพระนครกำหนด"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "4 years",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "12,000 บาท/ภาคการศึกษา(ตลอดหลักสูตร: ~ 96,000 บาท)",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/51f29a11f984d322eb5628062d1b93e8.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "ชุติมา สังคะหะ",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาคหกรรมศาสตร์)",
+              "email": "chutimasang@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/a7a09a956ea985226218ca657162e205.png"
+            },
+            {
+              "name": "ศรุดา นิติวรการ",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาคหกรรมศาสตร์)",
+              "email": "sarudamam@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/fbabb9b991efb5954d3ab9a45f12af0f.png"
+            },
+            {
+              "name": "อังคณา จารุพินทุโสภณ",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาคหกรรมศาสตร์)",
+              "email": "angkajaru@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/903e8dec7b5debf8587ee7cb9e0d7c4c.png"
+            },
+            {
+              "name": "โสรฌา เครือเมฆ",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาคหกรรมศาสตร์)",
+              "email": "soracha@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/0871c66bdc92be9272c0599c074dbe55.png"
+            },
+            {
+              "name": "อัยย์ญดา สิรินจุลพงศ์",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาคหกรรมศาสตร์)",
+              "email": "Karnnattha.noey@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/86ae1bed48247cc3e7e1c4396463e3ae.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/26077596da048385f64b42450e257545.png",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": []
+    },
+    {
+      "source_program_id": "2",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=2",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "คณิตศาสตร์",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "ศึกษาหลักสูตรพื้นฐานและขั้นสูงทางคณิตศาสตร์ สถิติ ประกันภัย เพื่อผลิตบุคลากรที่สามารถคิดวิเคราะห์อย่างมีเหตุผลเป็นระบบ แสวงหาความรู้ได้ด้วยตนเอง และนำไปประยุกต์ใช้ในงานได้อย่างเหมาะสม",
+          "note": null
+        },
+        "philosophy": {
+          "status": "found",
+          "value": "มุ่งผลิตบัณฑิตด้านคณิตศาสตร์ให้มีความรู้สมัยใหม่ มีเจตคติที่ดีต่อการเรียนรู้อย่างต่อเนื่องในโลกดิจิทัล มีความคิดที่เป็นระบบ สามารถต่อยอดความรู้และทำความเข้าใจนวัตกรรมใหม่ ๆ ได้ และมีคุณธรรม จริยธรรม",
+          "note": null
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "นักวิชาการทางด้านคณิตศาสตร์ ในหน่วยงานภาครัฐ และเอกชน",
+            "เจ้าหน้าที่วิเคราะห์ข้อมูลในหน่วยงานภาครัฐ และเอกชน",
+            "เจ้าหน้าที่ควบคุมคุณภาพ นักสถิติ",
+            "นักวิชาการชั่งตวงวัด",
+            "อาชีพในหน่วยงานภาครัฐและเอกชนที่ต้องใช้ความรู้ ความสามารถในด้านทักษะ/กระบวนการคณิตศาสตร์ สถิติ เช่น นักวิจัย นักวิชาการศึกษา นักวางแผนและวิเคราะห์ระบบงาน นักคณิตกร นักคณิตศาสตร์ประกันภัย พนักงานธนาคาร เป็นต้น"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "ม.6 หรือเทียบเท่าทุกแผนการเรียน",
+            "ใช้เกรดเฉลี่ยสะสม/หน่วยกิตสะสม อย่างน้อย 4 - 5 ภาคการศึกษา ในการสมัครเรียน"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "4 years",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "12,000 บาท/ภาคการศึกษา(ตลอดหลักสูตร: ~ 96,000 บาท)",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/5b30100f0b217d5427657ca432b26dba.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "ปกรชัย เมืองโคตร",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาวิชาศึกษาศาสตร์ อนุสาขาวิชาคณิตศาสตร์ศึกษา)",
+              "email": "tong2515.nicha@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/c909103f123c76e9eb4a08eb2757c116.png"
+            },
+            {
+              "name": "ปรีชา จั่นกล้า",
+              "position": "ผศ.(คณิตศาสตร์ศึกษา)",
+              "email": "sasaoscar@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/beff93372d4d829a7b374f7af01557f1.png"
+            },
+            {
+              "name": "พรสิน สุภวาลย์",
+              "position": "ผศ. ดร.",
+              "email": "pornsin.s@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/cd2c4711a5be5248415d9ef1cc5b99c0.png"
+            },
+            {
+              "name": "วีรยุทธ ด้วงใย",
+              "position": "รองศาสตราจารย์ (สาขาวิชาคณิตศาสตร์ศึกษา)",
+              "email": "Werayut1969@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/b583a995610af1ee51d22266fe2b9ff3.png"
+            },
+            {
+              "name": "อภิชาติ ลือสมัย",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาวิชาสถิติศาสตร์)",
+              "email": "apichart.l@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/84c9f654535a02479ff7c52f45d1deeb.png"
+            },
+            {
+              "name": "ปิณฑิรา ตั้งศุภธวัช",
+              "position": "รองศาสตราจารย์ (คณิตศาสตร์)",
+              "email": "pinthira@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/8abdf6568edf72afbeb7748d359f13e7.png"
+            },
+            {
+              "name": "ภัทรพร ตัสโต",
+              "position": "ผู้ช่วยศาสตราจารย์ (คณิตศาสตร์ประยุกต์)",
+              "email": "minktusto@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/0ce715b21fe4fc177837006282a5b53f.png"
+            },
+            {
+              "name": "กฤษณะ โสขุมา",
+              "position": "รศ. ดร.",
+              "email": "k_sokhuma@yahoo.co.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/1c6c5c2f3793b26cff1438fe1bf0abb7.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/f07ff120f118d10553f90309558f926a.jpg",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": []
+    },
+    {
+      "source_program_id": "8",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=8",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "เทคโนโลยีสารสนเทศ",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "ผลิตบุคลากรทางด้านเทคโนโลยีสารสนเทศ สามารถวิเคราะห์ ออกแบบและพัฒนาได้หลายด้าน เช่น นักพัฒนาเว็บไซต์ นักวิเคราะห์และออกแบบระบบงาน นักเขียนโปรแกรม ผู้พัฒนาซอฟต์แวร์ และผู้พัฒนาซอฟแวร์บนมือถือ ผู้ดูแลระบบเครือข่ายและเครื่องแม่ข่าย และสามารถประกอบอาชีพ ด้านบริการ ซึ่งรองรับการเข้าสู่ประชาคมอาเซียน",
+          "note": null
+        },
+        "philosophy": {
+          "status": "missing",
+          "value": null,
+          "note": "ไม่พบหัวข้อ \"ปรัชญา\""
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "ผลิตบุคลากรทางด้านเทคโนโลยีสารสนเทศ สามารถวิเคราะห์ ออกแบบและพัฒนาได้หลายด้าน เช่น นักพัฒนาเว็บไซต์ นักวิเคราะห์และออกแบบระบบงาน นักเขียนโปรแกรม ผู้พัฒนาซอฟต์แวร์ และผู้พัฒนาซอฟแวร์บนมือถือ ผู้ดูแลระบบเครือข่ายและเครื่องแม่ข่าย และสามารถประกอบอาชีพ ด้านบริการ ซึ่งรองรับการเข้าสู่ประชาคมอาเซียน"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "ม.6 หรือเทียบเท่าทุกแผน การเรียนและเกรดเฉลี่ยสะสม 2.00 ขึ้นไป ใช้เกรดเฉลี่ยสะสม/หน่วยกิตสะสม อย่างน้อย 4-5 ภาคการศึกษา ในการสมัครเรียน"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "4 years",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "12,000 บาท/ภาคการศึกษา(ตลอดหลักสูตร: ~ 96,000 บาท)",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/ef9c6ec259ea95e89ae1ac9a72d829ce.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "ชาญเวทย์ อิงคเวทย์",
+              "position": "ผศ. ดร.",
+              "email": "drchanvate@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/ad7b7c779ce11d1db870385b7853a6cf.png"
+            },
+            {
+              "name": "สุนันทา ศรีม่วง",
+              "position": "ผศ.",
+              "email": "srimuangs20@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/91fdd02a2d45aa05e345e653a93b648c.png"
+            },
+            {
+              "name": "อมฤตา ฤทธิภักดี",
+              "position": "ผศ. ดร.",
+              "email": "amarita@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/df9104bce265818a9f080dff4807a809.png"
+            },
+            {
+              "name": "มนัสวี สีดาจันทร์",
+              "position": "อาจารย์",
+              "email": "manatsawee.s@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/b9634a50b5628916799ccc123ffca4d8.png"
+            },
+            {
+              "name": "อาจารย์สิทธิพร พรอุดมทรัพย์",
+              "position": "อาจารย์ (Lecturer)",
+              "email": "sittiporn.p@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/aa2ba22944151161ac556e624a2c07d6.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/a511661f11dc5fc0b742dd92316dc1b9.jpg",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": [
+        "ช่องที่อ่านไม่เจอ: philosophy"
+      ]
+    },
+    {
+      "source_program_id": "10",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=10",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "วิทยาการคอมพิวเตอร์",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "จุดเน้นของหลักสูตร คือ เน้นศึกษาด้านการเขียนโปรแกรมคอมพิวเตอร์ การเขียนโปรแกรมบนมือถือ การพัฒนาเว็บไซต์ร่วมกับฐานข้อมูล การสร้างเกมคอมพิวเตอร์ การวิเคราะห์และออกแบบระบบสารสนเทศ การพัฒนาโปรแกรมประยุกต์ในด้านต่าง ๆ การทำเหมืองข้อมูล การประยุกต์ใช้งานปัญญาประดิษฐ์ การพัฒนานวัตกรรมด้วยเทคโนโลยีอินเทอร์เน็ตในทุกสรรพสิ่ง การวิเคราะห์ข้อมูล วิทยาศาสตร์ข้อมูล จัดการกับข้อมูลขนาดใหญ่ การเรียนรู้ของเครื่อง และคอมพิวเตอร์วิทัศน์ สำหรับอาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา เช่น โปรแกรมเมอร์ นักวิชาการด้านคอมพิวเตอร์ ผู้ดูแลระบบฐานข้อมูล นักออกแบบและพัฒนาเว็บไซต์ นักพัฒนาเกมคอมพิวเตอร์ นักวิทยาศาสตร์ข้อมูล ผู้ดูแลระบบเครือข่าย ผู้ประกอบการด้านคอมพิวเตอร์ เป็นต้น",
+          "note": null
+        },
+        "philosophy": {
+          "status": "missing",
+          "value": null,
+          "note": "ไม่พบหัวข้อ \"ปรัชญา\""
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "จุดเน้นของหลักสูตร คือ เน้นศึกษาด้านการเขียนโปรแกรมคอมพิวเตอร์ การเขียนโปรแกรมบนมือถือ การพัฒนาเว็บไซต์ร่วมกับฐานข้อมูล การสร้างเกมคอมพิวเตอร์ การวิเคราะห์และออกแบบระบบสารสนเทศ การพัฒนาโปรแกรมประยุกต์ในด้านต่าง ๆ การทำเหมืองข้อมูล การประยุกต์ใช้งานปัญญาประดิษฐ์ การพัฒนานวัตกรรมด้วยเทคโนโลยีอินเทอร์เน็ตในทุกสรรพสิ่ง การวิเคราะห์ข้อมูล วิทยาศาสตร์ข้อมูล จัดการกับข้อมูลขนาดใหญ่ การเรียนรู้ของเครื่อง และคอมพิวเตอร์วิทัศน์ สำหรับอาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา เช่น โปรแกรมเมอร์ นักวิชาการด้านคอมพิวเตอร์ ผู้ดูแลระบบฐานข้อมูล นักออกแบบและพัฒนาเว็บไซต์ นักพัฒนาเกมคอมพิวเตอร์ นักวิทยาศาสตร์ข้อมูล ผู้ดูแลระบบเครือข่าย ผู้ประกอบการด้านคอมพิวเตอร์ เป็นต้น"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "ม.6 หรือเทียบเท่าทุกแผนการเรียน เกรดเฉลี่ยสะสม 2.00 ขึ้นไป"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "4 years",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "12,000 บาท/ภาคการศึกษา(ตลอดหลักสูตร: ~ 96,000 บาท)",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/33691df6b880b3d5d500c94740c2ee95.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "นัฐพงศ์ ส่งเนียม",
+              "position": "ผศ. ดร.",
+              "email": "xnattapong@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/79c07f970ad076fa048fa0003f798e1a.png"
+            },
+            {
+              "name": "พวงผกา ภูยาดาว",
+              "position": "ผศ.",
+              "email": "paka9945@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/3c65690c958df1c1040fe6dc84a27659.png"
+            },
+            {
+              "name": "รณกร รัตนธรรมมา",
+              "position": "รศ.",
+              "email": "soconnet@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/e0efe30522cf99931e1c3f8e8049aa8a.png"
+            },
+            {
+              "name": "พัชรพงษ์ ตรีวิริยานุภาพ",
+              "position": "ผศ.",
+              "email": "patcharapong@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/71d07352f9a33b5ee30502c2b84d810f.png"
+            },
+            {
+              "name": "อติกานต์ ม่วงเงิน",
+              "position": "อาจารย์",
+              "email": "atk.pnru@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/6361de4bc320fe42584b7199529eff85.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/be85e34c76e410a5eb1cfd16d05c11b7.jpeg",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": [
+        "ช่องที่อ่านไม่เจอ: philosophy"
+      ]
+    },
+    {
+      "source_program_id": "11",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=11",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "เรียนรู้การใช้เทคโนโลยีแปรรูปอาหาร พัฒนาผลิตภัณฑ์อาหารรูปแบบใหม่ อาทิ อาหารผู้สูงอายุ อาหารเพื่อความงาม อาหารสำหรับผู้ควบคุมน้ำหนักและนักกีฬา ผลิตภัณฑ์เบเกอรีและเครื่องดื่ม สามารถประกอบอาชีพเป็นผู้ประกอบการธุรกิจอาหาร นักวิทยาศาสตร์ด้านเทคโนโลยีอาหารในโรงงานอุตสาหกรรม โภชนากรด้านอาหารในโรงพยาบาลและสถานประกอบการสุขภาพ นักวิจัยทางด้านอาหารในหน่วยงานภาครัฐและเอกชน เป็นต้น",
+          "note": null
+        },
+        "philosophy": {
+          "status": "missing",
+          "value": null,
+          "note": "ไม่พบหัวข้อ \"ปรัชญา\""
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "เรียนรู้การใช้เทคโนโลยีแปรรูปอาหาร พัฒนาผลิตภัณฑ์อาหารรูปแบบใหม่ อาทิ อาหารผู้สูงอายุ อาหารเพื่อความงาม อาหารสำหรับผู้ควบคุมน้ำหนักและนักกีฬา ผลิตภัณฑ์เบเกอรีและเครื่องดื่ม สามารถประกอบอาชีพเป็นผู้ประกอบการธุรกิจอาหาร นักวิทยาศาสตร์ด้านเทคโนโลยีอาหารในโรงงานอุตสาหกรรม โภชนากรด้านอาหารในโรงพยาบาลและสถานประกอบการสุขภาพ นักวิจัยทางด้านอาหารในหน่วยงานภาครัฐและเอกชน เป็นต้น"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "ม.6 หรือเทียบเท่า ทุกแผนการเรียน ใช้เกรดเฉลี่ยสะสม/หน่วยกิตสะสม อย่างน้อย 5-6 ภาคการศึกษา ในการสมัครเรียน"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "4 years",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "12,000 บาท/ภาคการศึกษา(ตลอดหลักสูตร: ~ 96,000 บาท)",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/b2d9f0c2a73bd03818337c075a7b41eb.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "ขนิษฐา อุ้มอารีย์",
+              "position": "ผู้ช่วยศาสตราจารย์ (วิทยาศาสตร์การอาหาร)",
+              "email": "k.oumaree@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/0b09ba7bf4ad25c2868a7430beac64d1.png"
+            },
+            {
+              "name": "วิสุทธนา สมุทรศรี",
+              "position": "รองศาสตราจารย์ (วิทยาศาสตร์การอาหาร) ดร.",
+              "email": "iwisut.s@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/1a1afed62ae05c515174dd9732e5fe50.png"
+            },
+            {
+              "name": "ศศิพร รัตนสุวรรณ์",
+              "position": "ผู้ช่วยศาสตราจารย์ (วิทยาศาสตร์การอาหาร)",
+              "email": "sasiporn@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/58c7b3214e8bd6dd83c00927bc8fd9e2.png"
+            },
+            {
+              "name": "สุชาดา ไม้สนธิ์",
+              "position": "รองศาสตราจารย์ (วิทยาศาสตร์การอาหาร) ดร.",
+              "email": "smaisont@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/841b82c01d2bb8a0430021618d2dbfa9.png"
+            },
+            {
+              "name": "สุทธิเดือน ชุณหกานต์",
+              "position": "ผู้ช่วยศาสตราจารย์ (เทคโนโลยีชีวภาพ) ดร.",
+              "email": "sutthiduean@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/e230d4590e583276ca2e0e5f642d2af8.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/8e84ba664b7ea8906098f68dddb9c996.png",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": [
+        "ช่องที่อ่านไม่เจอ: philosophy"
+      ]
+    },
+    {
+      "source_program_id": "12",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=12",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "ผลิตบัณฑิตที่มีความรู้และทักษะวิชาชีพควบคู่ไปกับคุณธรรมจริยธรรม เจตคติที่ดี ตระหนักในคุณค่าสิ่งแวดล้อม สามารถบริหารจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ ประเมินผลกระทบสิ่งแวดล้อมจากการดำเนินกิจกรรมหรือโครงการและเสนอมาตรการป้องกัน ควบคุม แก้ไขได้ ติดตามตรวจสอบคุณภาพสิ่งแวดล้อมภาคสนามได้ทั้งสภาพแวดล้อมภายในและภายนอกอาคาร สามารถปฏิบัติงานควบคุมมลพิษพื้นฐาน",
+          "note": null
+        },
+        "philosophy": {
+          "status": "missing",
+          "value": null,
+          "note": "ไม่พบหัวข้อ \"ปรัชญา\""
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "ผลิตบัณฑิตที่มีความรู้และทักษะวิชาชีพควบคู่ไปกับคุณธรรมจริยธรรม เจตคติที่ดี ตระหนักในคุณค่าสิ่งแวดล้อม สามารถบริหารจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ ประเมินผลกระทบสิ่งแวดล้อมจากการดำเนินกิจกรรมหรือโครงการและเสนอมาตรการป้องกัน ควบคุม แก้ไขได้ ติดตามตรวจสอบคุณภาพสิ่งแวดล้อมภาคสนามได้ทั้งสภาพแวดล้อมภายในและภายนอกอาคาร สามารถปฏิบัติงานควบคุมมลพิษพื้นฐาน"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "ม.6 หรือเทียบเท่าทุกแผนการเรียน ใช้เกรดเฉลี่ยสะสม/หน่วยกิตสะสม อย่างน้อย 5-6 ภาคการศึกษา ในการสมัครเรียน"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "4 years",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "12,000 บาท/ภาคการศึกษา(ตลอดหลักสูตร: ~ 96,000 บาท)",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/72ae7e74abdb01eb0a6034eccb5bca14.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "ธัชชา รัมมะศักดิ์",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาวิชาเทคโนโลยีสิ่งแวดล้อม) ดร.",
+              "email": "thoucha@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/73130917086eb40d41d6d55cc62ab944.png"
+            },
+            {
+              "name": "วฤชา ประจงศักดิ์",
+              "position": "ผศ.ดร.",
+              "email": "kanchanaaksorn@yahoo.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/8a7961c440dae8566b31a04de4e2032b.png"
+            },
+            {
+              "name": "หัทญา เนตยารักษ์",
+              "position": "ผศ. ดร.",
+              "email": "hattayanet@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/039f4923c64d0a07a5fa376920b5d5e7.png"
+            },
+            {
+              "name": "อภิรดี สุขมิลินท์",
+              "position": "ผศ. ดร.",
+              "email": "Apiradee@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/d3ddffccfc37f0f156ae13647a3a3332.png"
+            },
+            {
+              "name": "ลดา มัทธุรศ",
+              "position": "ผศ. ดร.",
+              "email": "l_mathurasa@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/4af966f1153008019e8026090ee3c8e7.png"
+            },
+            {
+              "name": "ธงชัย ขำมี",
+              "position": "รศ. ดร.",
+              "email": "thong_cin@yahoo.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/f53d04abca2d971c213b8ceb164de4a1.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/b552d8e6adf749409b65ca1a52f5f9df.png",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": [
+        "ช่องที่อ่านไม่เจอ: philosophy"
+      ]
+    },
+    {
+      "source_program_id": "14",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=14",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "วิทยาศาสตร์เครื่องสำอาง",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์เครื่องสำอาง เป็นหลักสูตรที่มุ่งผลิตบัณฑิตให้มีความรู้ ทักษะ และวิสัยทัศน์ที่ทันสมัยด้านวิทยาศาสตร์เครื่องสำอาง มีความสามารถในการประยุกต์ใช้ความรู้ด้านวิทยาศาสตร์ เทคโนโลยี และภูมิปัญญาของชุมชน เพื่อพัฒนาผลิตภัณฑ์และนวัตกรรมเครื่องสำอางจากท้องถิ่นสู่ระดับสากลอย่างยั่งยืน ผู้เรียนจะได้รับความรู้ทั้งด้านการตั้งตำรับเครื่องสำอาง การประเมินผลิตภัณฑ์เครื่องสำอาง วัตถุดิบธรรมชาติและสมุนไพรสำหรับเครื่องสำอาง กฎหมาย การจดแจ้งและมาตรฐานเกี่ยวกับเครื่องสำอาง เครื่องสำอางเกี่ยวกับผิวหนัง เครื่องสำอางเกี่ยวกับผมและเล็บ เทคโนโลยีความงาม การพัฒนาผลิตภัณฑ์เครื่องสำอางใหม่ การเป็นผู้ประกอบการ การตลาดอุตสาหกรรมเครื่องสำอาง การวิจัย ตลอดจนการฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา เพื่อเตรียมความพร้อมสู่การทำงานในอุตสาหกรรมเครื่องสำอางและธุรกิจความงาม",
+          "note": null
+        },
+        "philosophy": {
+          "status": "found",
+          "value": "มุ่งผลิตบัณฑิตที่มีความรู้สมัยใหม่ด้านวิทยาศาสตร์เครื่องสำอาง สามารถประยุกต์และบูรณาการองค์ความรู้ด้านวิทยาศาสตร์ เทคโนโลยี และภูมิปัญญาของชุมชน เพื่อสร้างสรรค์นวัตกรรมเครื่องสำอางจากท้องถิ่นสู่ระดับสากลอย่างยั่งยืน",
+          "note": null
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "ผู้สำเร็จการศึกษาสามารถประกอบอาชีพได้หลากหลาย เช่น",
+            "นักพัฒนาผลิตภัณฑ์เครื่องสำอาง",
+            "นักตั้งตำรับเครื่องสำอาง",
+            "เจ้าหน้าที่ควบคุมคุณภาพผลิตภัณฑ์เครื่องสำอาง",
+            "เจ้าหน้าที่ประเมินผลิตภัณฑ์เครื่องสำอาง",
+            "นักวิจัยและพัฒนาด้านเครื่องสำอาง",
+            "เจ้าหน้าที่ด้านกฎหมาย การจดแจ้ง และมาตรฐานเครื่องสำอาง",
+            "ผู้ประกอบการธุรกิจเครื่องสำอาง",
+            "เจ้าของธุรกิจความงามหรือศูนย์ความงาม",
+            "ที่ปรึกษาผลิตภัณฑ์เครื่องสำอางและสุขภาพ",
+            "บุคลากรในโรงงานผลิตเครื่องสำอาง ห้องปฏิบัติการเครื่องสำอาง บริษัทเครื่องสำอาง ศูนย์ความงาม หรือหน่วยงานที่เกี่ยวข้องกับอุตสาหกรรมสุขภาพและความงาม"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "ม.6 แผนการเรียนวิทย์ - คณิต ,ศิลป์ - คำนวณ ใช้เกรดเฉลี่ยสะสม/หน่วยกิตสะสม อย่างน้อย 4-5 ภาคการศึกษา ในการสมัครเรียน"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "4 years",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "12,000 บาท/ภาคการศึกษา(ตลอดหลักสูตร: ~ 96,000 บาท)",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/edfafa9567a5e5b4d4cf51af6d230a95.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "อธิยา รัตนพิทยาภรณ์",
+              "position": "ผศ. ดร.",
+              "email": "atiya_psu@yahoo.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/559ec5706e7574784b7048e33b086fdb.png"
+            },
+            {
+              "name": "อรพรรณ อนุรักษ์วรกุล",
+              "position": "รศ. ดร.",
+              "email": "oraphan@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/33689e862ebfbc2a0139beec94c34c49.png"
+            },
+            {
+              "name": "โองการ วณิชาชีวะ",
+              "position": "รศ. ดร.",
+              "email": "vanijajiva@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/514cea51e1d587dcb79fecd6561cae4d.jpg"
+            },
+            {
+              "name": "พนิดา แสนประกอบ พรอุดมทรัพย์",
+              "position": "ผศ.",
+              "email": "panida.saen@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/5ba2174068118da9ca0f00de2586517f.png"
+            },
+            {
+              "name": "ณรงค์ฤทธิ์ หล้าพันธ์",
+              "position": "ผศ.",
+              "email": "narongrit.l@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/d7e00c205510c3fe7323fd235e642144.png"
+            },
+            {
+              "name": "วิชชุดา สุขจ้อย",
+              "position": "ดร.",
+              "email": "witchuda.s@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/a78f79f10f35a63ad5b971f8bee1f370.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/c8c43de3076e5d67172165acca569523.jpg",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": []
+    },
+    {
+      "source_program_id": "15",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=15",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย เป็นหลักสูตรปรับปรุง พ.ศ. 2569 ที่ออกแบบเพื่อผลิตบัณฑิตให้มีความรอบรู้ที่ทันสมัย มีเจตคติที่ดีต่อการเรียนรู้และการพัฒนาวิชาชีพ สามารถประยุกต์ความรู้ด้านแอนิเมชัน เกม และมัลติมีเดียในการสร้างสรรค์สื่อดิจิทัล ตลอดจนมีความเชี่ยวชาญในการใช้เครื่องมือและเทคโนโลยีเฉพาะทาง หลักสูตรเน้นการเรียนรู้ทั้งภาคทฤษฎีและภาคปฏิบัติ การทำงานจริง การพัฒนาแฟ้มสะสมผลงาน และการสร้างผลงานที่สะท้อนความคิดสร้างสรรค์ เพื่อรองรับความต้องการของตลาดแรงงาน อุตสาหกรรมดิจิทัลคอนเทนต์ และเศรษฐกิจสร้างสรรค์ทั้งในประเทศและระดับสากล โดยยึดมั่นในคุณธรรม จริยธรรมวิชาชีพ ความรับผิดชอบต่อสังคม และการเคารพสิทธิในทรัพย์สินทางปัญญา",
+          "note": null
+        },
+        "philosophy": {
+          "status": "found",
+          "value": "มุ่งผลิตบัณฑิตสาขาคอมพิวเตอร์แอนิเมชันและมัลติมีเดียให้มีความรอบรู้ที่ทันสมัย มีเจตคติที่ดีต่อการเรียนรู้และพัฒนาความสามารถในวิชาชีพ และมีทักษะสามารถประยุกต์ความรู้ในการทำงาน โดยยึดมั่นในคุณธรรมและจริยธรรมวิชาชีพ",
+          "note": null
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "นักผลิตสื่อแอนิเมชันและมัลติมีเดีย",
+            "นักออกแบบและพัฒนาเว็บไซต์",
+            "นักออกแบบและพัฒนาเกม",
+            "นักออกแบบและพัฒนาสื่อการเรียนการสอน หรือสื่อการฝึกอบรมแบบมัลติมีเดียปฏิสัมพันธ์",
+            "นักผลิตงานด้านคอมพิวเตอร์กราฟิก",
+            "นักผลิตสื่อดิจิทัล",
+            "นักผลิตภาพยนตร์แอนิเมชัน",
+            "นักเขียนโปรแกรมด้านมัลติมีเดีย"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "เป็นผู้สำเร็จการศึกษาระดับมัธยมศึกษาตอนปลายหรือเทียบเท่า ตามหลักสูตรของกระทรวงศึกษาธิการหรือเทียบเท่า หรือเป็นไปตามข้อบังคับ ระเบียบ และประกาศของมหาวิทยาลัยราชภัฏพระนคร"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "4 years",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "24,000 บาท/ปี หรือประมาณ 12,000 บาท/ภาคการศึกษา",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/460afd3bc569750f0327ac9bd09dc6ce.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "เติมยศ เสนีวงศ์ ณ อยุธยา",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาเทคโนโลยีสารสนเทศ)",
+              "email": "tomeyot@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/61886f77500307247e145f664b4e386a.png"
+            },
+            {
+              "name": "นวิน ครุธวีร์",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาเทคโนโลยีสารสนเทศ)",
+              "email": "nawin2015@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/c78a5b02d4ed23869e7179eec1f820cc.png"
+            },
+            {
+              "name": "สิทธิพงศ์ พรอุดมทรัพย์",
+              "position": "รองศาสตราจารย์ (สาขาเทคโนโลยีสารสนเทศ)",
+              "email": "aucifer16@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/eb40d5fb25af3d7e8ff66da143d9de4d.png"
+            },
+            {
+              "name": "พรหมบัญชา พรหมมาหล้า",
+              "position": "อาจารย์",
+              "email": "bird001new@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/ebcb09d244216d1eef97b950bbf8af4b.png"
+            },
+            {
+              "name": "มนัสวี สีดาจันทร์",
+              "position": "อาจารย์",
+              "email": "manatsawee.s@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/b9634a50b5628916799ccc123ffca4d8.png"
+            },
+            {
+              "name": "สุมินตรา แก่นท่าตาล",
+              "position": "อาจารย์",
+              "email": "sumintar.kp@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/d9ebfe6b5ea31384830e811b6a282b0c.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/5466be0575eeb6cc6d81adb6f690d2da.png",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": []
+    },
+    {
+      "source_program_id": "17",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=17",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "การแพทย์แผนไทยประยุกต์",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "หลักสูตรมุ่งผลิตบัณฑิตที่มีความรู้ ด้วยศาสตร์การแพทย์แผนไทย ด้านเวชกรรมไทย เภสัชกรรมไทย หัตถเวชกรรม และผดุงครรภ์ ควบคู่กับวิทยาศาสตร์การแพทย์ ผู้เรียนสามารถสอบใบประกอบวิชาชีพการแพทย์แผนไทยประยุกต์ เพื่อนำไปประกอบอาชีพได้",
+          "note": null
+        },
+        "philosophy": {
+          "status": "missing",
+          "value": null,
+          "note": "ไม่พบหัวข้อ \"ปรัชญา\""
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "หลักสูตรมุ่งผลิตบัณฑิตที่มีความรู้ ด้วยศาสตร์การแพทย์แผนไทย ด้านเวชกรรมไทย เภสัชกรรมไทย หัตถเวชกรรม และผดุงครรภ์ ควบคู่กับวิทยาศาสตร์การแพทย์ ผู้เรียนสามารถสอบใบประกอบวิชาชีพการแพทย์แผนไทยประยุกต์ เพื่อนำไปประกอบอาชีพได้"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "มัธยมศึกษาตอนปลายแผนการเรียนวิทยาศาสตร์-คณิตศาสตร์เกรดเฉลี่ยไม่น้อยกว่า 2.50 ใช้เกรดเฉลี่ยสะสม/หน่วยกิตสะสม อย่างน้อย 4-5 ภาคการศึกษา ในการสมัครเรียน"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "4 years",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "30,000 บาท/ภาคการศึกษา(ตลอดหลักสูตร: ~ 240,000 บาท)",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/aa91fe541eba09523e459308bc50b07a.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "ศุภมาศ จารุจรณ",
+              "position": "ดร.",
+              "email": "supamas.ch@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/d73a946586f02337218a9e21d193abbb.png"
+            },
+            {
+              "name": "กุลนันทน์ จงนิมิตไพบูลย์",
+              "position": "อาจารย์",
+              "email": "kullanan@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/0024d96de167f4e186d2f68a9a42bf91.png"
+            },
+            {
+              "name": "นพวรรณ์ พรศิริ",
+              "position": "อาจารย์",
+              "email": "nopphawan@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/b009edec2349401ebcaea7e09788bfab.png"
+            },
+            {
+              "name": "นฤมล วิถีธรรมศักดิ์",
+              "position": "อาจารย์",
+              "email": "Naruemon.w@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/1869b5dd2367b3ee695b2972a93135e5.png"
+            },
+            {
+              "name": "กุลิสรา เผ่าพันธ์",
+              "position": "อาจารย์",
+              "email": "paopan_M25@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/65844dcc14b79a578c36f5cdbe0723ff.png"
+            },
+            {
+              "name": "ศรินรัตน์ โคตะพันธ์",
+              "position": "อาจารย์",
+              "email": "sarinrat@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/ef201cec1a4996362923b85cf388cfc8.png"
+            },
+            {
+              "name": "กุลภัสร โภชนกุล",
+              "position": "อาจารย์",
+              "email": "kullaphat.p@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/b37e7749950e5d6ca0b98944fa756f1e.png"
+            },
+            {
+              "name": "จิราพร สงศรี",
+              "position": "ดร.",
+              "email": "Jiraporn.s@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/e8661669b5de0265906e17d506e2953c.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/548bf7b1140ac8bec9d9534fd980433a.png",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": [
+        "ช่องที่อ่านไม่เจอ: philosophy"
+      ]
+    },
+    {
+      "source_program_id": "19",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=19",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "เทคโนโลยีการเกษตรสมัยใหม่",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "ศึกษาและปฏิบัติการด้านการจัดการเทคโนโลยีสมัยใหม่ครบวงจรทางด้านพืช สัตว์ ประมง และธุรกิจเกษตร เพื่อผลิตบัณฑิตให้พร้อมทั้งความรู้ ประสบการณ์ ผสมผสานกับองค์ปัญญาท้องถิ่น ตอบสนองความต้องการของตลาดแรงงาน และธุรกิจสู่การพัฒนาอย่างยั่งยืน",
+          "note": null
+        },
+        "philosophy": {
+          "status": "missing",
+          "value": null,
+          "note": "ไม่พบหัวข้อ \"ปรัชญา\""
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "ศึกษาและปฏิบัติการด้านการจัดการเทคโนโลยีสมัยใหม่ครบวงจรทางด้านพืช สัตว์ ประมง และธุรกิจเกษตร เพื่อผลิตบัณฑิตให้พร้อมทั้งความรู้ ประสบการณ์ ผสมผสานกับองค์ปัญญาท้องถิ่น ตอบสนองความต้องการของตลาดแรงงาน และธุรกิจสู่การพัฒนาอย่างยั่งยืน"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "ม.6 หรือเทียบเท่าทุกแผนการเรียน ใช้เกรดเฉลี่ยสะสม/หน่วยกิตสะสม อย่างน้อย 4-5 ภาคการศึกษา ในการสมัครเรียน"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "4 years",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "12,000 บาท/ภาคการศึกษา(ตลอดหลักสูตร: ~ 96,000 บาท)",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "missing",
+          "value": null,
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "ราเมศ จุ้ยจุลเจิม",
+              "position": "ผศ. ดร.",
+              "email": "ramet.pnru742@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/47cc4f2cb81fa6a2f37ee2aae40d5fea.jpeg"
+            },
+            {
+              "name": "นราศักดิ์ บุญมี",
+              "position": "ผศ.",
+              "email": "narasak_mai_@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/8210bbd6a383f4d25c59660e16936074.jpg"
+            },
+            {
+              "name": "โฆษิต ขวาของ",
+              "position": "ผศ.",
+              "email": "kosit25@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/f8f8d5df72aea2cd7fa0570099af1d5c.jpeg"
+            },
+            {
+              "name": "ศศิมา ฟักคง",
+              "position": "ผศ. ดร.",
+              "email": "sasima.f@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/7305c5bce907ff121f79c2f5c83f7807.jpeg"
+            },
+            {
+              "name": "น้ำทิพย์ จิรัฐิติกาลพันธุ์",
+              "position": "ผศ.",
+              "email": "namtip_min@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/e1bfaa438f4ad0cb7e6e186b37776bb1.jpeg"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/369cb6025482182104b3a1133f7f5f7f.png",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": [
+        "ช่องที่อ่านไม่เจอ: documents, philosophy"
+      ]
+    },
+    {
+      "source_program_id": "23",
+      "source_url": "https://sci.pnru.ac.th/program_detail.php?id=23",
+      "fetched_at": "2026-10-30T10:27:36+00:00",
+      "status": "ok",
+      "http_status": null,
+      "error": null,
+      "fields": {
+        "title": {
+          "status": "found",
+          "value": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+          "note": null
+        },
+        "description": {
+          "status": "found",
+          "value": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ\"เรียนรู้เทคโนโลยีชีวภาพ พลิกโอกาสสู่อนาคตธุรกิจ จบแล้วทำได้จริง ทั้งงานวิชาการ อุตสาหกรรม และธุรกิจส่วนตัว\"ศึกษาการผลิตและพัฒนาผลิตภัณฑ์ชีวภาพ เพื่อต่อยอดผลิตภัณฑ์ที่เกิดจากงานวิจัยของตนเอง ก้าวสู่การประกอบธุรกิจด้านผลิตภัณฑ์ชีวภาพ สามารถเลือกเรียนได้ 3 กลุ่มสาขาวิชา ได้แก่ วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ วิชาเอกผลิตภัณฑ์ธรรมชาติ และวิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์ ควบคู่กับการพัฒนาทักษะด้านธุรกิจเพื่อก้าวสู่การเป็น นักวิจัย นักพัฒนาผลิตภัณฑ์ หรือผู้ประกอบการด้านผลิตภัณฑ์ชีวภาพ",
+          "note": null
+        },
+        "philosophy": {
+          "status": "found",
+          "value": "ปรัชญา มุ่งเน้นการผลิตบัณฑิต เรียนรู้คู่การปฏิบัติ บูรณาการงานวิจัยกับการพัฒนาผลิตภัณฑ์ชีวภาพ ด้วยเทคโนโลยีและนวัตกรรม สู่การประกอบธุรกิจในโลกสมัยใหม่ มีความซื่อสัตย์ รับผิดชอบต่อตนเอง สังคม และสิ่งแวดล้อม",
+          "note": null
+        },
+        "careers": {
+          "status": "found",
+          "value": [
+            "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ\"เรียนรู้เทคโนโลยีชีวภาพ พลิกโอกาสสู่อนาคตธุรกิจ จบแล้วทำได้จริง ทั้งงานวิชาการ อุตสาหกรรม และธุรกิจส่วนตัว\"ศึกษาการผลิตและพัฒนาผลิตภัณฑ์ชีวภาพ เพื่อต่อยอดผลิตภัณฑ์ที่เกิดจากงานวิจัยของตนเอง ก้าวสู่การประกอบธุรกิจด้านผลิตภัณฑ์ชีวภาพ สามารถเลือกเรียนได้ 3 กลุ่มสาขาวิชา ได้แก่ วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ วิชาเอกผลิตภัณฑ์ธรรมชาติ และวิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์ ควบคู่กับการพัฒนาทักษะด้านธุรกิจเพื่อก้าวสู่การเป็น นักวิจัย นักพัฒนาผลิตภัณฑ์ หรือผู้ประกอบการด้านผลิตภัณฑ์ชีวภาพ"
+          ],
+          "note": null
+        },
+        "qualifications": {
+          "status": "found",
+          "value": [
+            "ม.6 หรือเทียบเท่า (ทุกแผนการเรียน) และ กศน. เกรดเฉลี่ยขั้นต่ำ 2.50 ใช้เกรดเฉลี่ยสะสม/หน่วยกิตสะสม อย่างน้อย 5-6 ภาคการศึกษา ในการสมัครเรียน"
+          ],
+          "note": null
+        },
+        "level_raw": {
+          "status": "found",
+          "value": "bachelor",
+          "note": null
+        },
+        "duration": {
+          "status": "found",
+          "value": "4 years",
+          "note": null
+        },
+        "tuition": {
+          "status": "found",
+          "value": "12,000 บาท/ภาคการศึกษา(ตลอดหลักสูตร: ~ 96,000 บาท)",
+          "note": null
+        },
+        "level_th": {
+          "status": "found",
+          "value": "ปริญญาตรี",
+          "note": null
+        },
+        "documents": {
+          "status": "found",
+          "value": [
+            {
+              "url": "https://sci.pnru.ac.th/uploads/programs/e47bec9dffb22866f236816fa96bb9f4.pdf",
+              "label": "ดาวน์โหลดหลักสูตร"
+            }
+          ],
+          "note": "เก็บลิงก์อย่างเดียว ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "lecturers": {
+          "status": "found",
+          "value": [
+            {
+              "name": "เปมิกา ขำวีระ",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาเทคโนโลยีชีวภาพ)",
+              "email": "pemika@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/2ba9be3cb096ab333c5be895a2c7d203.png"
+            },
+            {
+              "name": "พงศธร กล่อมสกุล",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาชีววิทยา)",
+              "email": "kpongsathorn_bot@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/0a9f644d4537d5d51e58687b6d4e9c97.png"
+            },
+            {
+              "name": "รัศมี แสงศิริมงคลยิ่ง",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาเคมีเชิงฟิสิกส์)",
+              "email": "sratsamee@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/efa47027e7ce76550e357ddfd52da617.png"
+            },
+            {
+              "name": "สืบตระกูล สุชาติ",
+              "position": "รองศาสตราจารย์ (สาขาฟิสิกส์)",
+              "email": "suebtarkul_s@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/b267d08ca171375433f95483e9d74313.png"
+            },
+            {
+              "name": "สื่อกัญญา จารุพินทุโสภณ",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาเคมีอินทรีย์)",
+              "email": "suekanya@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/258ae19a906c52f69d44b558bcba1fd7.png"
+            },
+            {
+              "name": "อัญชลี นิลสุวรรณ",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาชีววิทยา)",
+              "email": "unchalee.ninsuwan@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/5a8ecfe45c20de9d75b06f2b33b79e7c.png"
+            },
+            {
+              "name": "ชโนภาส ชนลักษณ์ดาว",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาฟิสิกส์)",
+              "email": "chanopat@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/cd40ebc655524b478caff6fe999ce956.png"
+            },
+            {
+              "name": "วุฒิชัย แพงาม",
+              "position": "รองศาสตราจารย์ (สาขาฟิสิกส์)",
+              "email": "wuttichai.phaengam@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/1587d2906d2abb1130304c418e027322.png"
+            },
+            {
+              "name": "พรชนก ชโลปกรณ์",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาชีวเคมี)",
+              "email": "pcn555@yahoo.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/79fa04681daf0cf55ae92b881cbdb38b.png"
+            },
+            {
+              "name": "เสาวลักษณ์ ชาญชัยฤกษ์",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาวิศวกรรมเคมี อนุสาขาเคมีวิศวกรรม)",
+              "email": "Saowaluck_bh@yahoo.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/02db910aa70836f15e11d95ca24ecc43.png"
+            },
+            {
+              "name": "เจษฎา ประทุมสิทธิ์",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาฟิสิกส์)",
+              "email": "Jedsada_19@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/df3c57d9f82a474fd32762a3c7826786.png"
+            },
+            {
+              "name": "อาทิตย์ สารสมบูรณ์",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาฟิสิกส์)",
+              "email": "tawanraul99@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/68fe0c832322f46b4a62f021321aa345.png"
+            },
+            {
+              "name": "วชิราภรณ์ ฟูนัน",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาชีววิทยา)",
+              "email": "wachiraporn_da@hotmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/571bd17298039674bf4839c545d12e93.png"
+            },
+            {
+              "name": "วันทนา ลีบ่อน้อย",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาชีววิทยา)",
+              "email": "wantana@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/e857a845311b8f58ee0d4b09f58cf855.png"
+            },
+            {
+              "name": "วรวดี สุชัยยะ",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาวัสดุศาสตร์)",
+              "email": "voravadee.su@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/0eb14b79af1c657eff8637d497d90ed6.png"
+            },
+            {
+              "name": "สุธาทิพย์ ทองเล่ม",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาวัสดุศาสตร์)",
+              "email": "sthonglem@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/b2702d4b1f0b5148d839df9cdbee64fc.png"
+            },
+            {
+              "name": "กนต์ธีร์ กิจเกียรติพงษ์",
+              "position": "รองศาสตราจารย์ (สาขาฟิสิกส์)",
+              "email": "ganatee.g@pnru.ac.th",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/c316f64cf7df0b690a1f65762fc3dd76.png"
+            },
+            {
+              "name": "เจริญพร โชคบริบาล",
+              "position": "ผู้ช่วยศาสตราจารย์ (สาขาวัสดุศาสตร์)",
+              "email": "Chokboribal.j@gmail.com",
+              "image_url": "https://sci.pnru.ac.th/uploads/lecturers/307f62dc00593fe38f184792f2a000bc.png"
+            }
+          ],
+          "note": "รูปเก็บเป็นลิงก์ ยังไม่โหลดไฟล์ในขั้นนี้"
+        },
+        "cover_image_url": {
+          "status": "found",
+          "value": "https://sci.pnru.ac.th/uploads/programs/27547687732d42b9a16a7426e2bdb89c.png",
+          "note": null
+        },
+        "curriculum_year": {
+          "status": "missing",
+          "value": null,
+          "note": "หน้าเว็บคณะไม่ระบุปีหลักสูตร ต้องยืนยันจากเนื้อ PDF ในขั้นถัดไป"
+        },
+        "level_hint_from_index": {
+          "status": "missing",
+          "value": null,
+          "note": "การ์ดในหน้ารายการไม่ได้ระบุระดับในวงเล็บ"
+        }
+      },
+      "notes": []
+    }
+  ]
+}
