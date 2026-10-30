@@ -112,6 +112,7 @@ class Change:
     new_status: str
     new_value: object
     old_value: object
+    old_absent: bool
     old_value_hash: str
     change_hash: str
     source_url: str
@@ -128,6 +129,21 @@ def published_value(course: dict, field_key: str):
     assert field_key.startswith("detail."), field_key
     detail = course.get("detail") or {}
     return detail.get(field_key.split(".", 1)[1])
+
+
+def published_absent(course: dict | None, field_key: str) -> bool:
+    """
+    ช่องนี้ "ไม่มีอยู่" ในข้อมูลที่เผยแพร่หรือเปล่า
+
+    ต่างจากการมีช่องแต่ค่าเป็น null — ทั้งสองอย่างอ่านค่าออกมาได้ None เหมือนกัน
+    แต่ตอนย้อนคืนต้องทำคนละอย่าง: ไม่มีช่อง = ลบคีย์ทิ้ง · มีช่องเป็น null = เขียน null กลับ
+    คอลัมน์บนสุดของตารางมีอยู่เสมอ จึงไม่มีวันเป็น absent
+    """
+    if course is None:
+        return True
+    if field_key in TOP_LEVEL:
+        return False
+    return field_key.split(".", 1)[1] not in (course.get("detail") or {})
 
 
 def snapshot(page: dict) -> dict:
@@ -176,6 +192,7 @@ def changes_for(page: dict, course: dict | None) -> list[Change]:
             new_status=status,
             new_value=new_value,
             old_value=old_value,
+            old_absent=published_absent(course, field_key),
             old_value_hash=value_hash(old_value),
             change_hash=change_hash(field_key, old_value, new_value, status),
             source_url=page["source_url"],
@@ -302,13 +319,13 @@ def stage_changes(conn, changes: list[Change], links: dict[str, str]) -> dict:
             cur.execute("""
                 insert into web.site_course_staging
                     (source_program_id, site_course_id, field_key, new_status, new_value,
-                     old_value, old_value_hash, change_hash, source_url, fetched_at,
-                     parsed_at, evidence)
-                values (%s, %s, %s, %s, %s::jsonb, %s::jsonb, %s, %s, %s, %s, %s, %s::jsonb)
+                     old_value, old_absent, old_value_hash, change_hash, source_url,
+                     fetched_at, parsed_at, evidence)
+                values (%s, %s, %s, %s, %s::jsonb, %s::jsonb, %s, %s, %s, %s, %s, %s, %s::jsonb)
                 on conflict do nothing
                 returning id
             """, (ch.source_program_id, links.get(ch.source_program_id), ch.field_key,
-                  ch.new_status, canon(ch.new_value), canon(ch.old_value),
+                  ch.new_status, canon(ch.new_value), canon(ch.old_value), ch.old_absent,
                   ch.old_value_hash, ch.change_hash, ch.source_url, ch.fetched_at,
                   ch.parsed_at, canon(ch.evidence)))
             if cur.fetchone():
@@ -319,7 +336,7 @@ def stage_changes(conn, changes: list[Change], links: dict[str, str]) -> dict:
     return {"inserted": inserted, "skipped": skipped}
 
 
-def _write_field(cur, course_id, field_key: str, value) -> None:
+def _write_field(cur, course_id, field_key: str, value, absent: bool = False) -> None:
     """
     เขียนค่าลงช่องเดียวของ web.site_courses
 
@@ -339,11 +356,19 @@ def _write_field(cur, course_id, field_key: str, value) -> None:
                         "updated_at = clock_timestamp() where id = %s", (value, course_id))
         return
     assert field_key.startswith("detail."), field_key
+    key = field_key.split(".", 1)[1]
+    if absent:
+        # เดิมไม่มีช่องนี้ ต้องลบคีย์ทิ้ง ไม่ใช่เขียน null ค้างไว้ให้หน้าเว็บเจอคีย์ว่าง
+        cur.execute("""update web.site_courses
+                       set detail = coalesce(detail, '{}'::jsonb) - %s,
+                           updated_at = clock_timestamp()
+                       where id = %s""", (key, course_id))
+        return
     cur.execute("""update web.site_courses
                    set detail = jsonb_set(coalesce(detail, '{}'::jsonb), %s, %s::jsonb, true),
                        updated_at = clock_timestamp()
                    where id = %s""",
-                ("{" + field_key.split(".", 1)[1] + "}", canon(value), course_id))
+                ("{" + key + "}", canon(value), course_id))
 
 
 def approve(conn, staging_id: str, actor: str) -> dict:
@@ -356,13 +381,14 @@ def approve(conn, staging_id: str, actor: str) -> dict:
     """
     with conn.cursor() as cur:
         cur.execute("""select source_program_id, site_course_id, field_key, new_status,
-                              new_value, old_value, old_value_hash, status
+                              new_value, old_value, old_value_hash, status, old_absent
                        from web.site_course_staging where id = %s for update""", (staging_id,))
         row = cur.fetchone()
         if row is None:
             conn.rollback()
             return {"ok": False, "reason": "ไม่พบรายการนี้"}
-        src, course_id, field_key, new_status, new_value, old_value, old_hash, status = row
+        (src, course_id, field_key, new_status, new_value, old_value, old_hash,
+         status, old_absent) = row
 
         if status != "pending":
             conn.rollback()
@@ -382,8 +408,11 @@ def approve(conn, staging_id: str, actor: str) -> dict:
             return {"ok": False, "reason": "หลักสูตรปลายทางถูกลบไปแล้ว"}
         course = {"title": c[0], "description": c[1], "careers": c[2], "detail": c[3]}
         current = published_value(course, field_key)
+        current_absent = published_absent(course, field_key)
 
-        if value_hash(current) != old_hash:
+        # ช่องที่เดิมไม่มี แล้วมีคนเพิ่มเข้ามาเป็น null ระหว่างรอตรวจ ถือว่าขัดแย้งเหมือนกัน
+        # ถึงค่าจะอ่านออกมาเป็น None เท่ากันก็ตาม
+        if value_hash(current) != old_hash or current_absent != old_absent:
             cur.execute("""update web.site_course_staging
                            set status = 'conflict' where id = %s""", (staging_id,))
             conn.commit()
@@ -395,10 +424,11 @@ def approve(conn, staging_id: str, actor: str) -> dict:
 
         cur.execute("""insert into web.site_course_history
                          (site_course_id, field_key, before_value, after_value,
-                          staging_id, action, actor)
-                       values (%s, %s, %s::jsonb, %s::jsonb, %s, 'approve', %s)
+                          before_absent, after_absent, staging_id, action, actor)
+                       values (%s, %s, %s::jsonb, %s::jsonb, %s, false, %s, 'approve', %s)
                        returning id""",
-                    (course_id, field_key, canon(current), canon(new_value), staging_id, actor))
+                    (course_id, field_key, canon(current), canon(new_value),
+                     current_absent, staging_id, actor))
         history_id = str(cur.fetchone()[0])
 
         cur.execute("""update web.site_course_staging
@@ -419,13 +449,15 @@ def revert(conn, history_id: str, actor: str) -> dict:
     with conn.cursor() as cur:
         # ไม่ใส่ for update เพราะแถวประวัติแก้ไม่ได้อยู่แล้ว (trigger กันไว้) และ role ที่ใช้จริง
         # ก็ไม่มีสิทธิ์ UPDATE บนตารางนี้ การล็อกที่จำเป็นคือล็อกแถวหลักสูตรด้านล่าง
-        cur.execute("""select site_course_id, field_key, before_value, after_value
+        cur.execute("""select site_course_id, field_key, before_value, after_value,
+                              before_absent, after_absent
                        from web.site_course_history where id = %s""", (history_id,))
         row = cur.fetchone()
         if row is None:
             conn.rollback()
             return {"ok": False, "reason": "ไม่พบประวัติรายการนี้"}
-        course_id, field_key, before_value, after_value = row
+        (course_id, field_key, before_value, after_value,
+         before_absent, after_absent) = row
 
         cur.execute("""select title, description, careers, detail
                        from web.site_courses where id = %s for update""", (course_id,))
@@ -433,20 +465,24 @@ def revert(conn, history_id: str, actor: str) -> dict:
         if c is None:
             conn.rollback()
             return {"ok": False, "reason": "หลักสูตรปลายทางถูกลบไปแล้ว"}
-        current = published_value(
-            {"title": c[0], "description": c[1], "careers": c[2], "detail": c[3]}, field_key)
-        if value_hash(current) != value_hash(after_value):
+        course_now = {"title": c[0], "description": c[1], "careers": c[2], "detail": c[3]}
+        current = published_value(course_now, field_key)
+        if (value_hash(current) != value_hash(after_value)
+                or published_absent(course_now, field_key) != after_absent):
             conn.rollback()
             return {"ok": False, "reason": "ค่าถูกแก้หลังการอนุมัติ ย้อนคืนทับไม่ได้",
                     "conflict": {"value_after_approve": after_value,
                                  "value_now": current, "value_to_restore": before_value}}
 
-        _write_field(cur, course_id, field_key, before_value)
+        # ธง before_absent เป็นตัวบอกว่าต้อง "ลบคีย์" หรือ "เขียนค่ากลับ"
+        _write_field(cur, course_id, field_key, before_value, absent=before_absent)
 
         cur.execute("""insert into web.site_course_history
-                         (site_course_id, field_key, before_value, after_value, action, actor)
-                       values (%s, %s, %s::jsonb, %s::jsonb, 'revert', %s)""",
-                    (course_id, field_key, canon(after_value), canon(before_value), actor))
+                         (site_course_id, field_key, before_value, after_value,
+                          before_absent, after_absent, action, actor)
+                       values (%s, %s, %s::jsonb, %s::jsonb, %s, %s, 'revert', %s)""",
+                    (course_id, field_key, canon(after_value), canon(before_value),
+                     after_absent, before_absent, actor))
     conn.commit()
     return {"ok": True}
 

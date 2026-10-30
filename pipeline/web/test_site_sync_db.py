@@ -130,6 +130,7 @@ def run(url: str) -> int:
             # ── 3. อ่านไม่เจอ ห้ามอนุมัติ ────────────────────────────────
             miss = Change(SRC_ID, "detail.philosophy", "missing", None,
                           (before_detail or {}).get("philosophy"),
+                          "philosophy" not in (before_detail or {}),
                           value_hash((before_detail or {}).get("philosophy")),
                           f"hash-missing-{RUN}", URL, None, "2026-10-30T10:00:00+00:00", {})
             stage_changes(conn, [miss], links)
@@ -173,7 +174,7 @@ def run(url: str) -> int:
             # ── 5. อนุมัติตามปกติ แล้วย้อนคืนได้ ─────────────────────────
             cur_val = "แอดมินพิมพ์เองระหว่างรอตรวจ"
             ok_change = Change(SRC_ID, "detail.philosophy", "found", "ปรัชญาที่อนุมัติ",
-                               cur_val, value_hash(cur_val), f"hash-approve-{RUN}",
+                               cur_val, False, value_hash(cur_val), f"hash-approve-{RUN}",
                                URL, None, "2026-10-30T10:00:00+00:00", {"mode": "replay"})
             stage_changes(conn, [ok_change], links)
             with conn.cursor() as cur:
@@ -206,7 +207,7 @@ def run(url: str) -> int:
 
             # ── 7. รายการที่ถูกปฏิเสธ ห้ามกลับเข้าคิวรอบหน้า ─────────────
             rej = Change(SRC_ID, "detail.philosophy", "found", "ค่าที่จะถูกปฏิเสธ",
-                         cur_val, value_hash(cur_val), f"hash-reject-{RUN}",
+                         cur_val, False, value_hash(cur_val), f"hash-reject-{RUN}",
                          URL, None, "2026-10-30T10:00:00+00:00", {"mode": "replay"})
             stage_changes(conn, [rej], links)
             with conn.cursor() as cur:
@@ -227,7 +228,8 @@ def run(url: str) -> int:
             # รายการที่เป็น conflict ก็เหมือนกัน (ข้อ 4 ตั้งสถานะไว้แล้ว)
             same_as_conflict = Change(SRC_ID, "detail.philosophy", "found",
                                       f"ปรัชญาใหม่จากเว็บคณะ {RUN}",
-                                      ch1[0].old_value, ch1[0].old_value_hash,
+                                      ch1[0].old_value, ch1[0].old_absent,
+                                      ch1[0].old_value_hash,
                                       ch1[0].change_hash, URL, None,
                                       "2026-10-30T10:00:00+00:00", {"mode": "replay"})
             again2 = stage_changes(conn, [same_as_conflict], links)
@@ -235,7 +237,7 @@ def run(url: str) -> int:
 
             # ── 8. ย้อนคืนต้องตรวจความขัดแย้งก่อน ────────────────────────
             ok2 = Change(SRC_ID, "detail.philosophy", "found", "ค่าที่อนุมัติรอบสอง",
-                         cur_val, value_hash(cur_val), f"hash-approve2-{RUN}",
+                         cur_val, False, value_hash(cur_val), f"hash-approve2-{RUN}",
                          URL, None, "2026-10-30T10:00:00+00:00", {"mode": "replay"})
             stage_changes(conn, [ok2], links)
             with conn.cursor() as cur:
@@ -293,7 +295,7 @@ def run(url: str) -> int:
                 careers_before = cur.fetchone()[0]
             new_careers = list(careers_before or []) + [f"อาชีพทดสอบ {RUN}"]
             cch = Change(SRC_ID, "careers", "found", new_careers, careers_before,
-                         value_hash(careers_before), f"hash-careers-{RUN}", URL, None,
+                         False, value_hash(careers_before), f"hash-careers-{RUN}", URL, None,
                          "2026-10-30T10:00:00+00:00", {"mode": "replay"})
             stage_changes(conn, [cch], links)
             with conn.cursor() as cur:
@@ -316,6 +318,71 @@ def run(url: str) -> int:
             with conn.cursor() as cur:
                 cur.execute("select careers from web.site_courses where id=%s", (course_id,))
                 check(10, "careers กลับเป็นค่าเดิม", cur.fetchone()[0] == careers_before)
+
+            # ── 11. ช่องที่ "เดิมไม่มี" ต้องย้อนคืนด้วยการลบคีย์ ไม่ใช่เขียน null ──
+            key = f"ชื่อช่องใหม่ {RUN}"
+            fk = f"detail.{key}"
+            with conn.cursor() as cur:   # ยืนยันว่าเดิมไม่มีคีย์นี้จริง
+                cur.execute("select detail ? %s from web.site_courses where id=%s",
+                            (key, course_id))
+                check(11, "ก่อนเริ่ม ช่องนี้ยังไม่มีในข้อมูล", cur.fetchone()[0] is False)
+            newfield = Change(SRC_ID, fk, "found", "ค่าของช่องใหม่", None, True,
+                              value_hash(None), f"hash-newfield-{RUN}", URL, None,
+                              "2026-10-30T10:00:00+00:00", {"mode": "replay"})
+            stage_changes(conn, [newfield], links)
+            with conn.cursor() as cur:
+                cur.execute("""select id, old_absent from web.site_course_staging
+                               where source_program_id=%s and change_hash=%s""",
+                            (SRC_ID, f"hash-newfield-{RUN}"))
+                nf_id, nf_absent = cur.fetchone()
+            check(11, "คิวจำไว้ว่าเดิมไม่มีช่องนี้", nf_absent is True, nf_absent)
+
+            rn = approve(conn, str(nf_id), ACTOR)
+            check(11, "อนุมัติช่องใหม่สำเร็จ", rn["ok"] is True, rn)
+            with conn.cursor() as cur:
+                cur.execute("select detail->>%s from web.site_courses where id=%s",
+                            (key, course_id))
+                check(11, "ช่องใหม่ถูกเขียนลงไป", cur.fetchone()[0] == "ค่าของช่องใหม่")
+                cur.execute("""select before_absent, after_absent
+                               from web.site_course_history where id=%s""", (rn["history_id"],))
+                check(11, "ประวัติจำไว้ว่าก่อนหน้าไม่มีช่องนี้", cur.fetchone() == (True, False))
+
+            rr = revert(conn, rn["history_id"], ACTOR)
+            check(11, "ย้อนคืนสำเร็จ", rr["ok"] is True, rr)
+            with conn.cursor() as cur:
+                cur.execute("select detail ? %s from web.site_courses where id=%s",
+                            (key, course_id))
+                check(11, "ย้อนคืนแล้ว **คีย์หายไปจริง** ไม่ได้เหลือ null ค้างไว้",
+                      cur.fetchone()[0] is False)
+
+            # ช่องที่ "มีอยู่แต่ค่าเป็น null" ต้องย้อนกลับไปเป็น null ไม่ใช่ลบคีย์
+            nkey = f"ช่องค่าว่าง {RUN}"
+            nfk = f"detail.{nkey}"
+            with conn.cursor() as cur:
+                cur.execute("""update web.site_courses
+                               set detail = jsonb_set(coalesce(detail,'{}'::jsonb), %s,
+                                   'null'::jsonb, true) where id=%s""",
+                            ("{" + nkey + "}", course_id))
+            conn.commit()
+            nullfield = Change(SRC_ID, nfk, "found", "ค่าที่เขียนทับ null", None, False,
+                               value_hash(None), f"hash-nullfield-{RUN}", URL, None,
+                               "2026-10-30T10:00:00+00:00", {"mode": "replay"})
+            stage_changes(conn, [nullfield], links)
+            with conn.cursor() as cur:
+                cur.execute("""select id from web.site_course_staging
+                               where source_program_id=%s and change_hash=%s""",
+                            (SRC_ID, f"hash-nullfield-{RUN}"))
+                nl_id = str(cur.fetchone()[0])
+            rl = approve(conn, nl_id, ACTOR)
+            check(11, "อนุมัติช่องที่เดิมเป็น null สำเร็จ", rl["ok"] is True, rl)
+            rl2 = revert(conn, rl["history_id"], ACTOR)
+            check(11, "ย้อนคืนสำเร็จ", rl2["ok"] is True, rl2)
+            with conn.cursor() as cur:
+                cur.execute("""select detail ? %s, detail->%s = 'null'::jsonb
+                               from web.site_courses where id=%s""", (nkey, nkey, course_id))
+                has_key, is_null = cur.fetchone()
+                check(11, "ช่องนี้ยังอยู่และกลับเป็น null ไม่ได้ถูกลบทิ้ง",
+                      has_key is True and is_null is True, (has_key, is_null))
 
         finally:
             restore(conn, course_id, before_detail)
