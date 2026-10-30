@@ -17,9 +17,12 @@ docs/raw/** text eol=lf
 #
 # เจอจริง 29 ต.ค. 2569: ภาพหน้าจอ .jpg ที่ commit ลงไปได้ hash ไม่ตรงกับไฟล์ต้นทาง
 # เพราะไบต์ที่บังเอิญเป็น CR LF ถูกยุบเหลือ LF ไฟล์ที่ checkout กลับมาจึงเปิดไม่ขึ้น
-docs/raw/*.jpg -text
-docs/raw/*.jpeg -text
-docs/raw/*.png -text
-docs/raw/*.webp -text
-docs/raw/*.gif -text
-docs/raw/*.pdf -text
+# รูปแบบ docs/raw/*.jpg จับได้แค่ชั้นเดียว ไฟล์ในโฟลเดอร์ย่อยจะหลุดไปโดน
+# docs/raw/** ข้างบนแทน · เจอจริง 30 ต.ค. 2569: ภาพในโฟลเดอร์ย่อยถูกยุบ CR LF
+# หายไปหนึ่งไบต์ ส่วนภาพอื่นในโฟลเดอร์เดียวกันรอดเพราะบังเอิญไม่มีไบต์คู่นั้น
+docs/raw/**/*.jpg -text
+docs/raw/**/*.jpeg -text
+docs/raw/**/*.png -text
+docs/raw/**/*.webp -text
+docs/raw/**/*.gif -text
+docs/raw/**/*.pdf -text
