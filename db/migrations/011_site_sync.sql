@@ -126,7 +126,7 @@ ALTER TABLE web.site_course_history ADD COLUMN IF NOT EXISTS after_absent BOOLEA
 CREATE OR REPLACE FUNCTION web.site_course_history_append_only()
 RETURNS TRIGGER LANGUAGE plpgsql AS $$
 BEGIN
-    RAISE EXCEPTION 'web.site_course_history แก้หรือลบไม่ได้ — เพิ่มแถวใหม่แทน';
+    RAISE EXCEPTION '%.% แก้หรือลบไม่ได้ — เพิ่มแถวใหม่แทน', TG_TABLE_SCHEMA, TG_TABLE_NAME;
 END $$;
 
 DROP TRIGGER IF EXISTS site_course_history_no_update ON web.site_course_history;

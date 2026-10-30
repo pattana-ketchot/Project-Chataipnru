@@ -19,13 +19,17 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import re
 import sys
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
+
+logger = logging.getLogger("app.services.site_sync")
 
 TOP_LEVEL = {"title", "description", "careers"}
 ARRAY_COLUMNS = {"careers"}
@@ -417,7 +421,52 @@ def _stage_one(db: Session, ch, course_id) -> bool:
     return True
 
 
-def run_sync(db: Session, actor: str, *, delay: float = 1.5) -> dict:
+# กุญแจของ advisory lock — เลขคงที่ตัวเดียวของทั้งระบบ
+#
+# ทำไมต้องมี: งานตั้งเวลา (cron) กับปุ่มของผู้ดูแลเป็นคนละโปรเซส และ flock ที่ใช้อยู่บน
+# เซิร์ฟเวอร์กันได้แค่ cron ชนกันเอง มองไม่เห็นคำขอที่มาจากหน้าเว็บ · ถ้าสองรอบทำงานพร้อมกัน
+# รอบหลังจะอ่านค่าที่เผยแพร่ชุดเดียวกัน แล้วแทรกคิวซ้ำชุดเดิมในจังหวะที่ unique index
+# ยังมองไม่เห็นแถวของรอบแรก (ยังไม่ commit) — ผู้ดูแลจะเห็นรายการเดียวกันสองใบ
+_RUN_LOCK_KEY = 8675309123
+
+
+def _record_run(db: Session, row: dict) -> None:
+    """บันทึกผลรอบนี้ไว้ให้เปิดดูย้อนหลังได้ · เขียนไม่สำเร็จก็ไม่ทำให้ทั้งรอบพัง"""
+    try:
+        db.execute(text("""
+            insert into web.site_sync_runs
+                (started_at, finished_at, ran_by, ok, reason,
+                 pages_ok, pages_failed, inserted, skipped, details)
+            values (:started, clock_timestamp(), :by, :ok, :reason,
+                    :pok, :pfail, :ins, :skip, cast(:details as jsonb))"""),
+            {"started": row["started_at"], "by": row["ran_by"], "ok": row["ok"],
+             "reason": row.get("reason"),
+             "pok": row.get("pages_ok", 0), "pfail": row.get("pages_failed", 0),
+             "ins": row.get("inserted", 0), "skip": row.get("skipped", 0),
+             "details": json.dumps({"mode": row.get("mode"),
+                                    "dry_run": row.get("dry_run", False),
+                                    "failed": row.get("failed", []),
+                                    "missing_sources": row.get("missing_sources", []),
+                                    "notes": row.get("notes", [])},
+                                   ensure_ascii=False, default=str)})
+        db.commit()
+    except Exception:                                    # pragma: no cover
+        db.rollback()
+        logger.exception("บันทึกผลรอบตรวจลงตารางไม่สำเร็จ — ตัวงานเองไม่ได้พัง")
+
+
+def runs(db: Session, limit: int = 20) -> list[dict]:
+    """ประวัติการตรวจย้อนหลัง — ที่ที่ผู้ดูแลเปิดดูคำเตือนของรอบก่อน ๆ ได้โดยไม่ต้องเปิด log"""
+    rows = db.execute(text("""
+        select id, started_at, finished_at, ran_by, ok, reason,
+               pages_ok, pages_failed, inserted, skipped, details
+        from web.site_sync_runs
+        order by started_at desc limit :n"""), {"n": limit}).mappings().all()
+    return [dict(r) for r in rows]
+
+
+def run_sync(db: Session, actor: str, *, delay: float = 1.5,
+             dry_run: bool = False) -> dict:
     """
     ดึงข้อมูลจากเว็บคณะหนึ่งรอบ แล้วใส่คิวรอตรวจ — ไม่แตะข้อมูลที่เผยแพร่เลย
 
@@ -427,47 +476,89 @@ def run_sync(db: Session, actor: str, *, delay: float = 1.5) -> dict:
       เพราะแยกไม่ออกระหว่าง "คณะปิดหลักสูตรหมด" กับ "เว็บล่มหรือโครงหน้าเปลี่ยน"
     * หน้าไหนดึงไม่ได้ ข้ามหน้านั้น ไม่กระทบหน้าอื่น และไม่ถือว่าข้อมูลของสาขานั้นหายไป
     * สาขาที่เคยผูกไว้แล้วหายจากหน้ารายการ **ไม่ลบอะไรของเรา** แค่รายงานให้คนดู
+    * มีอีกรอบทำงานอยู่ = ข้ามรอบนี้ไปเลย ไม่รอคิว (ดู _RUN_LOCK_KEY)
+
+    dry_run=True ดึงจริงและนับจริง แต่ย้อนธุรกรรมของคิวทิ้งตอนจบ
+    ต้องย้อนที่นี่ ไม่ใช่ที่ตัวเรียก เพราะฟังก์ชันนี้ commit ด้วยตัวเอง —
+    ตัวเรียกสั่ง rollback ทีหลังก็ไม่ทันแล้ว
     """
     from pipeline.crawl.http import PoliteClient          # noqa: E402
     from pipeline.crawl.programs import collect           # noqa: E402
     from pipeline.web.site_sync import changes_for        # noqa: E402
 
-    with PoliteClient(delay=delay) as client:
-        result = collect(client)
+    started_at = datetime.now(timezone.utc)
 
-    if result.get("index_status") != "ok" or not result.get("programs"):
-        return {"ok": False, "reason": "ดึงหน้ารายการหลักสูตรไม่สำเร็จ หรือไม่พบสาขาเลย "
-                                       "— หยุดไว้ก่อนโดยไม่แก้ข้อมูลใด ๆ",
-                "notes": result.get("notes", []), "inserted": 0, "skipped": 0,
-                "pages_ok": 0, "pages_failed": 0, "missing_sources": []}
+    # ถือล็อกบนคอนเนกชันแยก เพราะ Session หลักมี commit ระหว่างทาง ซึ่งจะคืนคอนเนกชัน
+    # เข้า pool และปล่อยล็อกไปโดยไม่ได้ตั้งใจ (advisory lock ผูกกับ session ของฐานข้อมูล)
+    lock_conn = db.get_bind().connect()
+    try:
+        got_lock = bool(lock_conn.exec_driver_sql(
+            "select pg_try_advisory_lock(%s)", (_RUN_LOCK_KEY,)).scalar())
+    except Exception:                                    # pragma: no cover
+        lock_conn.close()
+        raise
+    if not got_lock:
+        lock_conn.close()
+        out = {"ok": False, "started_at": started_at, "ran_by": actor,
+               "reason": "มีรอบตรวจกำลังทำงานอยู่ — ข้ามรอบนี้ ไม่แก้ข้อมูลใด ๆ",
+               "inserted": 0, "skipped": 0, "pages_ok": 0, "pages_failed": 0,
+               "failed": [], "missing_sources": [], "notes": []}
+        _record_run(db, out)
+        return out
 
-    courses = _courses_by_id(db)
-    link_rows = db.execute(text("""select source_program_id, site_course_id
-                                   from web.site_course_links where unlinked_at is null""")).all()
-    links = {r[0]: str(r[1]) for r in link_rows}
+    try:
+        with PoliteClient(delay=delay) as client:
+            result = collect(client)
 
-    seen_ids, inserted, skipped, failed = set(), 0, 0, []
-    for page in result["programs"]:
-        sid = page["source_program_id"]
-        seen_ids.add(sid)
-        if page.get("status") != "ok":
-            failed.append({"source_program_id": sid, "status": page.get("status"),
-                           "error": page.get("error")})
-            continue
-        course_id = links.get(sid)
-        course = courses.get(course_id) if course_id else None
-        for ch in changes_for(page, course):
-            if _stage_one(db, ch, course_id):
-                inserted += 1
-            else:
-                skipped += 1
-    db.commit()
+        if result.get("index_status") != "ok" or not result.get("programs"):
+            out = {"ok": False, "started_at": started_at, "ran_by": actor,
+                   "reason": "ดึงหน้ารายการหลักสูตรไม่สำเร็จ หรือไม่พบสาขาเลย "
+                             "— หยุดไว้ก่อนโดยไม่แก้ข้อมูลใด ๆ",
+                   "notes": result.get("notes", []), "inserted": 0, "skipped": 0,
+                   "pages_ok": 0, "pages_failed": 0, "failed": [],
+                   "missing_sources": []}
+            _record_run(db, out)
+            return out
 
-    # สาขาที่เคยผูกไว้แต่ไม่อยู่ในหน้ารายการแล้ว — รายงานอย่างเดียว ไม่ลบ
-    missing = [{"source_program_id": s, "site_course_id": c}
-               for s, c in links.items() if s not in seen_ids]
+        courses = _courses_by_id(db)
+        link_rows = db.execute(text("""select source_program_id, site_course_id
+                                       from web.site_course_links
+                                       where unlinked_at is null""")).all()
+        links = {r[0]: str(r[1]) for r in link_rows}
 
-    return {"ok": True, "mode": result.get("mode"), "ran_by": actor,
-            "pages_ok": len(seen_ids) - len(failed), "pages_failed": len(failed),
-            "failed": failed, "inserted": inserted, "skipped": skipped,
-            "missing_sources": missing, "notes": result.get("notes", [])}
+        seen_ids, inserted, skipped, failed = set(), 0, 0, []
+        for page in result["programs"]:
+            sid = page["source_program_id"]
+            seen_ids.add(sid)
+            if page.get("status") != "ok":
+                failed.append({"source_program_id": sid, "status": page.get("status"),
+                               "error": page.get("error")})
+                continue
+            course_id = links.get(sid)
+            course = courses.get(course_id) if course_id else None
+            for ch in changes_for(page, course):
+                if _stage_one(db, ch, course_id):
+                    inserted += 1
+                else:
+                    skipped += 1
+        if dry_run:
+            db.rollback()
+        else:
+            db.commit()
+
+        # สาขาที่เคยผูกไว้แต่ไม่อยู่ในหน้ารายการแล้ว — รายงานอย่างเดียว ไม่ลบ
+        missing = [{"source_program_id": k, "site_course_id": v}
+                   for k, v in links.items() if k not in seen_ids]
+
+        out = {"ok": True, "mode": result.get("mode"), "ran_by": actor,
+               "started_at": started_at, "dry_run": dry_run,
+               "pages_ok": len(seen_ids) - len(failed), "pages_failed": len(failed),
+               "failed": failed, "inserted": inserted, "skipped": skipped,
+               "missing_sources": missing, "notes": result.get("notes", [])}
+        _record_run(db, out)
+        return out
+    finally:
+        try:
+            lock_conn.exec_driver_sql("select pg_advisory_unlock(%s)", (_RUN_LOCK_KEY,))
+        finally:
+            lock_conn.close()

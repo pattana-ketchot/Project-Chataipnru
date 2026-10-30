@@ -6,9 +6,15 @@
 
 ตั้งเวลาด้วย cron ของเซิร์ฟเวอร์ ไม่ต้องมีบริการภายนอก (รูปแบบเดียวกับ sync_sci_news)
 
-    # ตรวจข้อมูลหลักสูตรทุกวันตีสาม
-    0 3 * * * cd /home/ubuntu/course-advisor-system && docker compose exec -T backend \
-        python -m app.jobs.sync_programs >> /home/ubuntu/logs/sync_programs.log 2>&1
+**cron ของเครื่องนี้เดินด้วยเวลา UTC** (timedatectl = Etc/UTC และคอนเทนเนอร์ไม่ได้ตั้ง TZ)
+ดังนั้น "ตีสามเวลาไทย" ต้องเขียนเป็น 20:00 UTC ของวันก่อนหน้า ไม่ใช่ 0 3 * * *
+ซึ่งจะกลายเป็นสิบโมงเช้าเวลาไทย
+
+    # ตรวจข้อมูลหลักสูตร 03:00 เวลาไทย = 20:00 UTC
+    0 20 * * * /bin/bash /home/ubuntu/sync-programs.sh
+
+สคริปต์ห่อตัวนั้นถือ flock กัน cron ชนกันเอง · ส่วนการชนกับปุ่มของผู้ดูแล (คนละโปรเซส
+flock มองไม่เห็น) กันด้วย advisory lock ในฐานข้อมูล ดู site_sync._RUN_LOCK_KEY
 
 สิ่งที่งานนี้ทำและไม่ทำ
 ----------------------
@@ -44,13 +50,10 @@ def main(argv: list[str] | None = None) -> int:
 
     db = SessionLocal()
     try:
-        if args.dry_run:
-            # ย้อนธุรกรรมทิ้งตอนจบ แถวที่ใส่ไปจึงไม่เหลืออยู่จริง
-            result = site_sync.run_sync(db, "cron(dry-run)", delay=args.delay)
-            db.rollback()
-            result["dry_run"] = True
-        else:
-            result = site_sync.run_sync(db, "cron", delay=args.delay)
+        # การย้อนธุรกรรมอยู่ใน run_sync เอง — มันมี commit ของตัวเอง สั่ง rollback
+        # จากตรงนี้ทีหลังจะไม่ทันแล้ว แถวในคิวจะถูกเขียนจริงทั้งที่สั่ง --dry-run
+        actor = "cron(dry-run)" if args.dry_run else "cron"
+        result = site_sync.run_sync(db, actor, delay=args.delay, dry_run=args.dry_run)
     finally:
         db.close()
 
