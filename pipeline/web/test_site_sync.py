@@ -51,9 +51,11 @@ BASE_FIELDS = {
 COURSE = {
     "id": "11111111-1111-1111-1111-111111111111",
     "title": "คณิตศาสตร์", "description": "คำโปรย", "careers": ["ก", "ข"],
+    # ค่าที่ "เผยแพร่อยู่" ต้องอยู่ในรูปแบบของหน้าเว็บ ไม่ใช่รูปแบบของตัวอ่าน
     "detail": {"level": "ปริญญาตรี", "qualifications": ["ม.6"],
-               "faculty": [{"name": "ก", "email": None, "position": None, "image_url": None}],
-               "source_documents": [{"url": "https://x/a.pdf", "label": "ดาวน์โหลด"}],
+               "faculty": [{"name": "ก", "email": None, "image": None,
+                            "image_path": None, "positionTh": None}],
+               "source_documents": [{"url": "https://x/a.pdf", "name": "ดาวน์โหลด"}],
                "philosophy": "ปรัชญา", "duration": "4 years",
                "tuition_source_text": "12,000 บาท",
                "tuition_per_semester": "12,000 บาท"},
@@ -165,11 +167,40 @@ def t9_field_map_targets():
     check(9, "canon เรียงคีย์คงที่", canon({"b": 1, "a": 2}) == '{"a":2,"b":1}')
 
 
+def t10_site_shape():
+    """แปลงให้ตรงรูปแบบที่หน้าเว็บใช้ ตั้งแต่ตอนเก็บเข้าคิว"""
+    reader_faculty = [{"name": "ก", "position": "ผศ.", "email": "a@x.com",
+                       "image_url": "https://sci.pnru.ac.th/uploads/lecturers/a.png"}]
+    f = dict(BASE_FIELDS, lecturers=F("found", reader_faculty))
+    s = snapshot(page(f))
+    got = s["detail.faculty"][1][0]
+    check(10, "คีย์คณาจารย์ตรงกับที่หน้าเว็บใช้",
+          set(got) == {"name", "email", "image", "image_path", "positionTh"}, got)
+    check(10, "ตำแหน่งย้ายไปคีย์ positionTh", got["positionTh"] == "ผศ.", got)
+    check(10, "รูปชี้ไปเว็บคณะ เพราะยังไม่ได้โหลดมาเก็บเอง",
+          got["image"].endswith("/a.png") and got["image_path"] is None, got)
+
+    docs = snapshot(page(dict(BASE_FIELDS,
+                              documents=F("found", [{"url": "u", "label": "ชื่อไฟล์"}]))))
+    check(10, "เอกสารใช้คีย์ url/name ตามหน้าเว็บ",
+          docs["detail.source_documents"][1] == [{"url": "u", "name": "ชื่อไฟล์"}],
+          docs["detail.source_documents"][1])
+
+    # ของที่รูปแบบตรงกันอยู่แล้วต้องไม่ถูกแปลงจนกลายเป็นว่าเปลี่ยน
+    course = {**COURSE, "detail": {**COURSE["detail"],
+                                   "faculty": [{"name": "ก", "email": "a@x.com",
+                                                "image": "https://sci.pnru.ac.th/uploads/lecturers/a.png",
+                                                "image_path": None, "positionTh": "ผศ."}]}}
+    check(10, "ข้อมูลเดิมรูปแบบเว็บ เทียบแล้วไม่ขึ้นว่าเปลี่ยน",
+          not [c for c in changes_for(page(f), course) if c.field_key == "detail.faculty"],
+          [c.field_key for c in changes_for(page(f), course)])
+
+
 def main() -> int:
     print("ทดสอบตรรกะคิวรอตรวจ")
     for fn in (t1_no_change, t2_changed, t3_missing_is_not_delete, t4_empty_is_a_real_change,
                t5_hash_stable, t6_bad_page_changes_nothing, t7_unlinked_course,
-               t8_proposals, t9_field_map_targets):
+               t8_proposals, t9_field_map_targets, t10_site_shape):
         print(f"\n[{fn.__name__}] {fn.__doc__ or ''}".rstrip())
         fn()
     print("\nผ่านทั้งหมด")

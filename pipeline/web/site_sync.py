@@ -57,6 +57,38 @@ FIELD_MAP = {
 
 TOP_LEVEL = {"title", "description", "careers"}
 
+# careers เป็นคอลัมน์ text[] ของ PostgreSQL ไม่ใช่ jsonb — ต้องส่งเป็นลิสต์ตรง ๆ ไม่ใช่สตริง JSON
+ARRAY_COLUMNS = {"careers"}
+
+
+def to_site_shape(field_key: str, value):
+    """
+    แปลงค่าที่อ่านจากเว็บคณะให้เป็น "รูปแบบเดียวกับที่หน้าเว็บใช้อยู่"
+
+    ทำไมต้องแปลงตรงนี้ ไม่ใช่ตอนอนุมัติ
+    -----------------------------------
+    ถ้าเก็บรูปแบบของต้นทางไว้ในคิว แล้วค่อยแปลงตอนเขียน คนที่กดตรวจจะเห็นคนละรูปแบบ
+    กับของที่เผยแพร่ เทียบเก่า–ใหม่ไม่ได้ และการเทียบว่า "เปลี่ยนไหม" จะเพี้ยน
+    เพราะเทียบคนละโครงสร้าง · แปลงตั้งแต่ตอนอ่านจึงทำให้สามอย่างตรงกันหมด
+    คือค่าที่เก็บ ค่าที่แสดงให้ตรวจ และค่าที่เขียนลงจริง
+
+    คณาจารย์ของหน้าเว็บใช้คีย์ name / email / image / image_path / positionTh
+    ส่วนตัวอ่านคืน name / position / email / image_url — ต้องย้ายชื่อคีย์ให้ตรง
+    image_path ปล่อยเป็น None เพราะรอบนี้ยังไม่โหลดรูปมาเก็บเอง รูปจึงชี้ไปเว็บคณะตรง ๆ
+    """
+    if value is None:
+        return None
+    if field_key == "detail.faculty":
+        return [{"name": p.get("name"),
+                 "email": p.get("email"),
+                 "image": p.get("image_url"),
+                 "image_path": None,          # ยังไม่ได้โหลดรูปมาเก็บเอง
+                 "positionTh": p.get("position")} for p in value]
+    if field_key == "detail.source_documents":
+        # เอกสารของหน้าเว็บใช้คีย์ url / name — ตัวอ่านคืน url / label
+        return [{"url": d.get("url"), "name": d.get("label")} for d in value]
+    return value
+
 
 def canon(value) -> str:
     """ลายนิ้วมือของค่าหนึ่งค่า — เรียงคีย์ให้คงที่ เพื่อให้ค่าเดิมได้ hash เดิมเสมอ"""
@@ -105,7 +137,7 @@ def snapshot(page: dict) -> dict:
         f = (page.get("fields") or {}).get(src_key)
         if f is None:
             continue
-        out[field_key] = (f["status"], f.get("value"))
+        out[field_key] = (f["status"], to_site_shape(field_key, f.get("value")))
     return out
 
 
@@ -233,7 +265,8 @@ def propose_links(pages: list[dict], courses: list[dict]) -> list[Proposal]:
 # ── ชั้นฐานข้อมูล ────────────────────────────────────────────────────────
 def load_courses(conn) -> list[dict]:
     with conn.cursor() as cur:
-        cur.execute("select id, title, description, careers, detail from web.site_courses")
+        cur.execute("select id, title, description, careers, detail "
+                    "from web.site_courses order by id")
         cols = [d.name for d in cur.description]
         return [dict(zip(cols, r)) for r in cur.fetchall()]
 
@@ -254,6 +287,18 @@ def stage_changes(conn, changes: list[Change], links: dict[str, str]) -> dict:
     inserted = skipped = 0
     with conn.cursor() as cur:
         for ch in changes:
+            # เคยตัดสินไปแล้วด้วยการเปลี่ยนแปลงอันเดียวกัน ห้ามเอากลับเข้าคิวอีก
+            # unique index คุมได้เฉพาะแถวที่ยัง pending ส่วนแถวที่ถูกปฏิเสธหรือขัดแย้ง
+            # จะหลุดเข้ามาใหม่ทุกครั้งที่รัน ถ้าไม่เช็คตรงนี้ คนกดปฏิเสธไปก็ต้องกดซ้ำไม่จบ
+            cur.execute("""select status from web.site_course_staging
+                           where source_program_id = %s and field_key = %s
+                             and change_hash = %s
+                           order by created_at desc limit 1""",
+                        (ch.source_program_id, ch.field_key, ch.change_hash))
+            seen = cur.fetchone()
+            if seen is not None:
+                skipped += 1
+                continue
             cur.execute("""
                 insert into web.site_course_staging
                     (source_program_id, site_course_id, field_key, new_status, new_value,
@@ -283,10 +328,12 @@ def _write_field(cur, course_id, field_key: str, value) -> None:
     """
     if field_key in TOP_LEVEL:
         assert field_key in ("title", "description", "careers"), field_key
-        if field_key == "careers":
-            cur.execute("update web.site_courses set careers = %s::jsonb, "
+        if field_key in ARRAY_COLUMNS:
+            # คอลัมน์นี้เป็น text[] ของ PostgreSQL ส่งลิสต์ให้ไดรเวอร์แปลงเอง
+            # ถ้าแคสต์เป็น jsonb จะได้ชนิดผิดและข้อมูลที่หน้าเว็บอ่านไม่ออก
+            cur.execute("update web.site_courses set careers = %s, "
                         "updated_at = clock_timestamp() where id = %s",
-                        (canon(value), course_id))
+                        (list(value or []), course_id))
         else:
             cur.execute(f"update web.site_courses set {field_key} = %s, "  # noqa: S608
                         "updated_at = clock_timestamp() where id = %s", (value, course_id))
@@ -362,8 +409,16 @@ def approve(conn, staging_id: str, actor: str) -> dict:
 
 
 def revert(conn, history_id: str, actor: str) -> dict:
-    """ย้อนคืนค่าที่เคยอนุมัติ — เขียนค่าก่อนหน้ากลับ แล้วบันทึกเป็นประวัติอีกแถว"""
+    """
+    ย้อนคืนค่าที่เคยอนุมัติ — เขียนค่าก่อนหน้ากลับ แล้วบันทึกเป็นประวัติอีกแถว
+
+    ตรวจความขัดแย้งก่อนเขียนเหมือนตอนอนุมัติ: ถ้าค่าที่เผยแพร่ตอนนี้ไม่เท่ากับค่าที่
+    การอนุมัติครั้งนั้นเขียนไว้ แปลว่ามีการแก้ทับไปแล้วหลังจากนั้น การย้อนคืนจะกลืน
+    งานที่แก้ทีหลังโดยไม่มีใครเห็น — จึงไม่เขียน แต่คืนสามค่าให้คนตัดสิน
+    """
     with conn.cursor() as cur:
+        # ไม่ใส่ for update เพราะแถวประวัติแก้ไม่ได้อยู่แล้ว (trigger กันไว้) และ role ที่ใช้จริง
+        # ก็ไม่มีสิทธิ์ UPDATE บนตารางนี้ การล็อกที่จำเป็นคือล็อกแถวหลักสูตรด้านล่าง
         cur.execute("""select site_course_id, field_key, before_value, after_value
                        from web.site_course_history where id = %s""", (history_id,))
         row = cur.fetchone()
@@ -371,6 +426,20 @@ def revert(conn, history_id: str, actor: str) -> dict:
             conn.rollback()
             return {"ok": False, "reason": "ไม่พบประวัติรายการนี้"}
         course_id, field_key, before_value, after_value = row
+
+        cur.execute("""select title, description, careers, detail
+                       from web.site_courses where id = %s for update""", (course_id,))
+        c = cur.fetchone()
+        if c is None:
+            conn.rollback()
+            return {"ok": False, "reason": "หลักสูตรปลายทางถูกลบไปแล้ว"}
+        current = published_value(
+            {"title": c[0], "description": c[1], "careers": c[2], "detail": c[3]}, field_key)
+        if value_hash(current) != value_hash(after_value):
+            conn.rollback()
+            return {"ok": False, "reason": "ค่าถูกแก้หลังการอนุมัติ ย้อนคืนทับไม่ได้",
+                    "conflict": {"value_after_approve": after_value,
+                                 "value_now": current, "value_to_restore": before_value}}
 
         _write_field(cur, course_id, field_key, before_value)
 
