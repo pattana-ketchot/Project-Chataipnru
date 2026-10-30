@@ -59,6 +59,10 @@ CREATE TABLE IF NOT EXISTS web.site_course_staging (
     new_value          JSONB,
     -- ค่าที่เผยแพร่อยู่ ณ ตอนสร้างรายการ — ใช้ทั้งแสดงเทียบและตรวจความขัดแย้ง
     old_value          JSONB,
+    -- "ไม่เคยมีช่องนี้" ไม่เท่ากับ "มีช่องแต่ค่าเป็น null"
+    -- ทั้งสองอย่างอ่านออกมาเป็น NULL เหมือนกัน ถ้าไม่เก็บธงนี้ไว้ ตอนย้อนคืนจะแยกไม่ออกว่า
+    -- ต้องลบคีย์ทิ้งหรือต้องเขียน null กลับไป แล้วจะเหลือคีย์ขยะไว้ในข้อมูลที่เผยแพร่
+    old_absent         BOOLEAN NOT NULL DEFAULT false,
     old_value_hash     TEXT NOT NULL,
     change_hash        TEXT NOT NULL,
 
@@ -100,6 +104,9 @@ CREATE TABLE IF NOT EXISTS web.site_course_history (
     field_key        TEXT NOT NULL,
     before_value     JSONB,
     after_value      JSONB,
+    -- ธงเดียวกับในคิว — ย้อนคืนต้องรู้ว่าเดิม "ไม่มีช่องนี้" หรือ "มีช่องแต่เป็น null"
+    before_absent    BOOLEAN NOT NULL DEFAULT false,
+    after_absent     BOOLEAN NOT NULL DEFAULT false,
     staging_id       UUID REFERENCES web.site_course_staging(id) ON DELETE SET NULL,
     action           TEXT NOT NULL CHECK (action IN ('approve', 'revert')),
     actor            TEXT NOT NULL CHECK (length(btrim(actor)) > 0),
@@ -108,6 +115,11 @@ CREATE TABLE IF NOT EXISTS web.site_course_history (
 
 CREATE INDEX IF NOT EXISTS site_course_history_course
     ON web.site_course_history (site_course_id, acted_at DESC);
+
+-- เพิ่มช่องธง "เดิมไม่มีช่องนี้" ให้ตารางที่สร้างไว้ก่อนหน้า (ไฟล์นี้รันซ้ำได้)
+ALTER TABLE web.site_course_staging ADD COLUMN IF NOT EXISTS old_absent BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE web.site_course_history ADD COLUMN IF NOT EXISTS before_absent BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE web.site_course_history ADD COLUMN IF NOT EXISTS after_absent BOOLEAN NOT NULL DEFAULT false;
 
 -- ประวัติต้องแก้ไม่ได้ ไม่งั้นมันไม่ใช่ประวัติ
 -- การย้อนคืนคือการ "เพิ่มแถวใหม่" ที่บอกว่าย้อนอะไร ไม่ใช่การไปแก้แถวเดิม

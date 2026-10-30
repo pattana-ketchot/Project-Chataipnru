@@ -7,8 +7,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from app.api.routes import (auth, chat, compare, courses, crawl_review, documents, extract,
-                            match, recommend, search, site, site_admin, uploads, users,
-                            web_compat)
+                            match, recommend, search, site, site_admin, site_sync, uploads,
+                            users, web_compat)
 from app.core.config import get_settings
 from app.db.session import engine
 from app.services import llm_usage
@@ -134,6 +134,9 @@ app.include_router(compare.router)
 app.include_router(documents.router)
 # คิวตรวจไฟล์หลักสูตรที่ crawler พบ — ผู้ดูแลเท่านั้น (ดู routes/crawl_review.py)
 app.include_router(crawl_review.router)
+
+# คิวรอตรวจข้อมูลหลักสูตรจากเว็บคณะ — ผู้ดูแลเท่านั้น (ดู routes/site_sync.py)
+app.include_router(site_sync.router)
 # เส้นทางในรูปแบบที่หน้าเว็บของทีมออกแบบเรียก — ดู routes/web_compat.py
 app.include_router(web_compat.router)
 # ข้อมูลหน้าเว็บจาก schema web — แทนที่การที่หน้าเว็บเรียก Supabase ตรง (Phase 4)

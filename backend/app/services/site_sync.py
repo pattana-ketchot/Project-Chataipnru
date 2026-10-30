@@ -1,0 +1,267 @@
+"""
+คิวรอตรวจข้อมูลหลักสูตรจากเว็บคณะ — ฝั่งที่ API เรียก
+
+ทำไมโค้ดชุดนี้ไม่ใช้ร่วมกับ pipeline/web/site_sync.py
+-----------------------------------------------------
+สองที่รันคนละคอนเทนเนอร์และคนละไดรเวอร์ · งาน batch ที่ดึงเว็บใช้ psycopg ตรง ๆ
+ส่วน backend ใช้ SQLAlchemy session เดียวกับเส้นทางอื่นทั้งระบบ · รูปแบบเดียวกับที่
+crawl_review ทำอยู่แล้ว (บริการใน backend กับ pipeline/crawl/approve.py คนละตัว)
+สิ่งที่ต้องตรงกันคือ "กติกา" ซึ่งถูกบังคับไว้ที่ฐานข้อมูลอีกชั้น ไม่ใช่แค่ในโค้ด
+
+กติกาที่ชั้นนี้ยึด
+-----------------
+* ไม่เขียนทับโดยไม่ตรวจ — ค่าที่เผยแพร่ต้องตรงกับค่าเดิมที่บันทึกไว้ตอนสร้างรายการ
+  ทั้ง "ค่า" และ "มีช่องนี้อยู่ไหม" ไม่งั้นถือว่าขัดแย้ง
+* "อ่านไม่เจอ" (missing) อนุมัติไม่ได้ · "ไม่มีช่อง" ต่างจาก "ช่องเป็น null"
+* ประวัติเพิ่มอย่างเดียว การย้อนคืนคือการเพิ่มแถวใหม่
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import uuid
+
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+TOP_LEVEL = {"title", "description", "careers"}
+ARRAY_COLUMNS = {"careers"}
+
+
+class SyncError(Exception):
+    def __init__(self, status_code: int, detail: str, extra: dict | None = None):
+        super().__init__(detail)
+        self.status_code = status_code
+        self.detail = detail
+        self.extra = extra or {}
+
+
+def canon(value) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def value_hash(value) -> str:
+    return hashlib.sha256(canon(value).encode("utf-8")).hexdigest()
+
+
+def _course_field(row, field_key: str):
+    """คืน (ค่า, ไม่มีช่องนี้) ของหลักสูตรหนึ่งแถว"""
+    if field_key in TOP_LEVEL:
+        return getattr(row, field_key), False
+    key = field_key.split(".", 1)[1]
+    detail = row.detail or {}
+    return detail.get(key), key not in detail
+
+
+def _write_field(db: Session, course_id, field_key: str, value, absent: bool) -> None:
+    if field_key in TOP_LEVEL:
+        assert field_key in ("title", "description", "careers"), field_key
+        if field_key in ARRAY_COLUMNS:
+            db.execute(text("update web.site_courses set careers = :v, "
+                            "updated_at = clock_timestamp() where id = :id"),
+                       {"v": list(value or []), "id": course_id})
+        else:
+            db.execute(text(f"update web.site_courses set {field_key} = :v, "  # noqa: S608
+                            "updated_at = clock_timestamp() where id = :id"),
+                       {"v": value, "id": course_id})
+        return
+    key = field_key.split(".", 1)[1]
+    if absent:
+        # เดิมไม่มีช่องนี้ ต้องลบคีย์ทิ้ง ไม่ใช่เขียน null ค้างไว้
+        db.execute(text("update web.site_courses set detail = coalesce(detail,'{}'::jsonb) - :k, "
+                        "updated_at = clock_timestamp() where id = :id"),
+                   {"k": key, "id": course_id})
+        return
+    db.execute(text("""update web.site_courses
+                       set detail = jsonb_set(coalesce(detail,'{}'::jsonb),
+                                              array[:k], cast(:v as jsonb), true),
+                           updated_at = clock_timestamp()
+                       where id = :id"""),
+               {"k": key, "v": canon(value), "id": course_id})
+
+
+# ── อ่าน ────────────────────────────────────────────────────────────────
+def pending(db: Session, limit: int = 50, offset: int = 0) -> dict:
+    total = db.execute(text("""select count(*) from web.site_course_staging
+                               where status in ('pending', 'conflict')""")).scalar_one()
+    rows = db.execute(text("""
+        select s.id, s.source_program_id, s.site_course_id, c.title as course_title,
+               s.field_key, s.new_status, s.new_value, s.old_value, s.old_absent,
+               s.source_url, s.fetched_at, s.parsed_at, s.evidence, s.status, s.created_at
+        from web.site_course_staging s
+        left join web.site_courses c on c.id = s.site_course_id
+        where s.status in ('pending', 'conflict')
+        order by s.created_at desc
+        limit :limit offset :offset"""), {"limit": limit, "offset": offset}).mappings().all()
+    return {"total": total, "items": [dict(r) for r in rows]}
+
+
+def detail(db: Session, staging_id: uuid.UUID) -> dict:
+    row = db.execute(text("""
+        select s.*, c.title as course_title
+        from web.site_course_staging s
+        left join web.site_courses c on c.id = s.site_course_id
+        where s.id = :id"""), {"id": staging_id}).mappings().first()
+    if row is None:
+        raise SyncError(404, "ไม่พบรายการนี้")
+    return dict(row)
+
+
+def links(db: Session) -> list[dict]:
+    rows = db.execute(text("""
+        select l.id, l.source_program_id, l.site_course_id, c.title as course_title,
+               l.level_th, l.confirmed_by, l.confirmed_at, l.note
+        from web.site_course_links l
+        join web.site_courses c on c.id = l.site_course_id
+        where l.unlinked_at is null
+        order by l.confirmed_at desc""")).mappings().all()
+    return [dict(r) for r in rows]
+
+
+def history(db: Session, course_id: uuid.UUID, limit: int = 50) -> list[dict]:
+    rows = db.execute(text("""
+        select id, site_course_id, field_key, before_value, after_value,
+               before_absent, after_absent, action, actor, acted_at
+        from web.site_course_history
+        where site_course_id = :id
+        order by acted_at desc limit :limit"""),
+        {"id": course_id, "limit": limit}).mappings().all()
+    return [dict(r) for r in rows]
+
+
+# ── ตัดสินใจ ────────────────────────────────────────────────────────────
+def confirm_link(db: Session, source_program_id: str, site_course_id: uuid.UUID,
+                 level_th: str | None, actor: str, note: str | None = None) -> dict:
+    """ยืนยันการผูกหน้าเว็บคณะกับหลักสูตรในระบบ — เป็นการตัดสินใจของคนเสมอ"""
+    exists = db.execute(text("select 1 from web.site_courses where id = :id"),
+                        {"id": site_course_id}).first()
+    if exists is None:
+        raise SyncError(404, "ไม่พบหลักสูตรปลายทาง")
+    row = db.execute(text("""
+        insert into web.site_course_links
+            (source_program_id, site_course_id, level_th, confirmed_by, note)
+        values (:src, :cid, :lvl, :actor, :note)
+        returning id, confirmed_at"""),
+        {"src": source_program_id, "cid": site_course_id, "lvl": level_th,
+         "actor": actor, "note": note}).mappings().first()
+    # รายการในคิวที่ยังไม่มีปลายทาง ให้ผูกตามไปด้วย จะได้กดอนุมัติได้
+    db.execute(text("""update web.site_course_staging set site_course_id = :cid
+                       where source_program_id = :src and site_course_id is null
+                         and status = 'pending'"""),
+               {"cid": site_course_id, "src": source_program_id})
+    db.commit()
+    return dict(row)
+
+
+def reject(db: Session, staging_id: uuid.UUID, actor: str, note: str | None = None) -> dict:
+    row = db.execute(text("""select status from web.site_course_staging
+                             where id = :id for update"""), {"id": staging_id}).first()
+    if row is None:
+        db.rollback()
+        raise SyncError(404, "ไม่พบรายการนี้")
+    if row[0] not in ("pending", "conflict"):
+        db.rollback()
+        raise SyncError(409, f"รายการนี้สถานะ {row[0]} ตัดสินไปแล้ว")
+    db.execute(text("""update web.site_course_staging
+                       set status = 'rejected', decided_by = :actor,
+                           decided_at = clock_timestamp(), decision_note = :note
+                       where id = :id"""),
+               {"id": staging_id, "actor": actor, "note": note})
+    db.commit()
+    return {"status": "rejected"}
+
+
+def approve(db: Session, staging_id: uuid.UUID, actor: str, note: str | None = None) -> dict:
+    row = db.execute(text("""
+        select site_course_id, field_key, new_status, new_value, old_value,
+               old_absent, old_value_hash, status
+        from web.site_course_staging where id = :id for update"""),
+        {"id": staging_id}).mappings().first()
+    if row is None:
+        db.rollback()
+        raise SyncError(404, "ไม่พบรายการนี้")
+    if row["status"] != "pending":
+        db.rollback()
+        raise SyncError(409, f"รายการนี้สถานะ {row['status']} ไม่ใช่ pending")
+    if row["new_status"] == "missing":
+        db.rollback()
+        raise SyncError(409, "อ่านไม่เจอ ไม่ใช่คำสั่งลบ — อนุมัติไม่ได้")
+    if row["site_course_id"] is None:
+        db.rollback()
+        raise SyncError(409, "ยังไม่ได้ยืนยันการผูกสาขา")
+
+    course = db.execute(text("""select title, description, careers, detail
+                                from web.site_courses where id = :id for update"""),
+                        {"id": row["site_course_id"]}).first()
+    if course is None:
+        db.rollback()
+        raise SyncError(404, "หลักสูตรปลายทางถูกลบไปแล้ว")
+
+    current, current_absent = _course_field(course, row["field_key"])
+    if value_hash(current) != row["old_value_hash"] or current_absent != row["old_absent"]:
+        db.execute(text("update web.site_course_staging set status='conflict' where id=:id"),
+                   {"id": staging_id})
+        db.commit()
+        raise SyncError(409, "ค่าเดิมถูกแก้ระหว่างรอตรวจ", {
+            "conflict": {"value_when_fetched": row["old_value"],
+                         "value_now": current,
+                         "value_proposed": row["new_value"]}})
+
+    _write_field(db, row["site_course_id"], row["field_key"], row["new_value"], False)
+    hist = db.execute(text("""
+        insert into web.site_course_history
+            (site_course_id, field_key, before_value, after_value,
+             before_absent, after_absent, staging_id, action, actor)
+        values (:cid, :fk, cast(:before as jsonb), cast(:after as jsonb),
+                :babs, false, :sid, 'approve', :actor)
+        returning id"""),
+        {"cid": row["site_course_id"], "fk": row["field_key"], "before": canon(current),
+         "after": canon(row["new_value"]), "babs": current_absent,
+         "sid": staging_id, "actor": actor}).scalar_one()
+    db.execute(text("""update web.site_course_staging
+                       set status='approved', decided_by=:actor,
+                           decided_at=clock_timestamp(), decision_note=:note
+                       where id=:id"""),
+               {"id": staging_id, "actor": actor, "note": note})
+    db.commit()
+    return {"status": "approved", "history_id": str(hist)}
+
+
+def revert(db: Session, history_id: uuid.UUID, actor: str) -> dict:
+    row = db.execute(text("""
+        select site_course_id, field_key, before_value, after_value,
+               before_absent, after_absent
+        from web.site_course_history where id = :id"""),
+        {"id": history_id}).mappings().first()
+    if row is None:
+        db.rollback()
+        raise SyncError(404, "ไม่พบประวัติรายการนี้")
+
+    course = db.execute(text("""select title, description, careers, detail
+                                from web.site_courses where id = :id for update"""),
+                        {"id": row["site_course_id"]}).first()
+    if course is None:
+        db.rollback()
+        raise SyncError(404, "หลักสูตรปลายทางถูกลบไปแล้ว")
+
+    current, current_absent = _course_field(course, row["field_key"])
+    if value_hash(current) != value_hash(row["after_value"]) or current_absent != row["after_absent"]:
+        db.rollback()
+        raise SyncError(409, "ค่าถูกแก้หลังการอนุมัติ ย้อนคืนทับไม่ได้", {
+            "conflict": {"value_after_approve": row["after_value"],
+                         "value_now": current,
+                         "value_to_restore": row["before_value"]}})
+
+    _write_field(db, row["site_course_id"], row["field_key"],
+                 row["before_value"], row["before_absent"])
+    db.execute(text("""
+        insert into web.site_course_history
+            (site_course_id, field_key, before_value, after_value,
+             before_absent, after_absent, action, actor)
+        values (:cid, :fk, cast(:before as jsonb), cast(:after as jsonb),
+                :babs, :aabs, 'revert', :actor)"""),
+        {"cid": row["site_course_id"], "fk": row["field_key"],
+         "before": canon(row["after_value"]), "after": canon(row["before_value"]),
+         "babs": row["after_absent"], "aabs": row["before_absent"], "actor": actor})
+    db.commit()
+    return {"status": "reverted"}
