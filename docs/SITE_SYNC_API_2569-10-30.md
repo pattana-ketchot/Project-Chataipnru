@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| commit | `REPLACE_COMMIT` |
+| commit | `508fa9a` |
 | ไฟล์ใหม่ | `backend/app/services/site_sync.py` · `backend/app/api/routes/site_sync.py` · `backend/tests/test_site_sync_api.py` |
 | ไฟล์ที่แก้ | `backend/app/main.py` (ลงทะเบียน router) · `db/migrations/011_site_sync.sql` · `pipeline/web/site_sync.py` · เทสต์สองไฟล์ |
 | ผลทดสอบ | HTTP **31 ข้อ** · ฐานข้อมูล **44 ข้อ** · ตรรกะ **31 ข้อ** ผ่านทั้งหมด |
