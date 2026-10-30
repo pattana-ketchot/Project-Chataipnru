@@ -61,6 +61,12 @@ def pending(limit: int = 50, offset: int = 0, db: Session = Depends(get_db)) -> 
     return svc.pending(db, min(max(limit, 1), 200), max(offset, 0))
 
 
+@router.get("/proposals")
+def proposals(db: Session = Depends(get_db)) -> list[dict]:
+    """ข้อเสนอการจับคู่ของหน้าที่ยังไม่ผูก — เป็นข้อเสนอเท่านั้น ไม่ได้ผูกให้"""
+    return svc.proposals(db)
+
+
 @router.get("/links")
 def links(db: Session = Depends(get_db)) -> list[dict]:
     return svc.links(db)

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import uuid
 
 from sqlalchemy import text
@@ -129,14 +130,111 @@ def history(db: Session, course_id: uuid.UUID, limit: int = 50) -> list[dict]:
     return [dict(r) for r in rows]
 
 
+# ── ข้อเสนอการจับคู่ ────────────────────────────────────────────────────
+_NOISE = re.compile(r"\(.*?\)|สาขาวิชา|หลักสูตร|ปริญญาตรี|ปริญญาโท|ปริญญาเอก|\s+")
+
+
+def _norm(s: str | None) -> str:
+    return _NOISE.sub("", s or "")
+
+
+def _similar(a: str, b: str) -> float:
+    if not a or not b:
+        return 0.0
+    if a == b:
+        return 1.0
+    short, long_ = (a, b) if len(a) <= len(b) else (b, a)
+    if short in long_:
+        return 0.9
+    common = sum(min(a.count(c), b.count(c)) for c in set(a))
+    return round(2 * common / (len(a) + len(b)), 3)
+
+
+def proposals(db: Session) -> list[dict]:
+    """
+    จัดอันดับหลักสูตรที่น่าจะคู่กับหน้าเว็บแต่ละหน้าที่ยังไม่ได้ผูก
+
+    อ่านชื่อและระดับจาก "ค่าที่รออยู่ในคิว" ไม่ได้ออกไปดึงเว็บเอง
+    และไม่เขียนอะไรลงฐานข้อมูล — เป็นแค่ข้อเสนอให้คนอ่าน
+    """
+    rows = db.execute(text("""
+        select source_program_id,
+               max(new_value #>> '{}') filter (where field_key = 'title')        as title,
+               max(new_value #>> '{}') filter (where field_key = 'detail.level')  as level
+        from web.site_course_staging
+        where status = 'pending' and site_course_id is null
+        group by source_program_id
+        order by source_program_id""")).mappings().all()
+    courses = db.execute(text("select id, title, detail from web.site_courses")).mappings().all()
+
+    out = []
+    for r in rows:
+        level = r["level"]
+        nt = _norm(r["title"])
+        cands = []
+        for c in courses:
+            c_level = (c["detail"] or {}).get("level")
+            # ระดับต้องไม่ขัดกัน — หน้าปริญญาโทไม่เสนอให้คู่กับหลักสูตรตรี
+            if level and c_level and level != c_level:
+                continue
+            score = _similar(nt, _norm(c["title"]))
+            if score <= 0:
+                continue
+            cands.append({"site_course_id": str(c["id"]), "title": c["title"],
+                          "level": c_level, "score": score})
+        cands.sort(key=lambda x: -x["score"])
+        top = cands[:3]
+        if not top:
+            reason = "ไม่มีหลักสูตรในระบบที่ระดับตรงกัน — ต้องให้คนตัดสิน"
+        elif len(top) > 1 and top[0]["score"] - top[1]["score"] < 0.08:
+            reason = "คะแนนอันดับ 1 กับ 2 ใกล้กัน ถือว่ากำกวม — ต้องให้คนตัดสิน"
+        else:
+            reason = "มีตัวเลือกที่คะแนนนำชัด แต่ยังต้องให้คนยืนยันก่อนใช้"
+        out.append({"source_program_id": r["source_program_id"],
+                    "source_title": r["title"], "source_level": level,
+                    "candidates": top, "reason": reason, "needs_confirmation": True})
+    return out
+
+
 # ── ตัดสินใจ ────────────────────────────────────────────────────────────
 def confirm_link(db: Session, source_program_id: str, site_course_id: uuid.UUID,
                  level_th: str | None, actor: str, note: str | None = None) -> dict:
-    """ยืนยันการผูกหน้าเว็บคณะกับหลักสูตรในระบบ — เป็นการตัดสินใจของคนเสมอ"""
-    exists = db.execute(text("select 1 from web.site_courses where id = :id"),
-                        {"id": site_course_id}).first()
-    if exists is None:
+    """
+    ยืนยันการผูกหน้าเว็บคณะกับหลักสูตรในระบบ — เป็นการตัดสินใจของคนเสมอ
+
+    ตรวจก่อนผูกสามอย่าง เพราะการผูกผิดจะพาข้อมูลของสาขาหนึ่งไปทับอีกสาขา
+    และกรณีโท–เอกเป็นสาขาชื่อเดียวกันคนละหลักสูตร
+    """
+    course = db.execute(text("select id, title, detail from web.site_courses where id = :id"),
+                        {"id": site_course_id}).mappings().first()
+    if course is None:
         raise SyncError(404, "ไม่พบหลักสูตรปลายทาง")
+
+    target_level = (course["detail"] or {}).get("level")
+    source_level = level_th or db.execute(text("""
+        select max(new_value #>> '{}') filter (where field_key = 'detail.level')
+        from web.site_course_staging
+        where source_program_id = :s and status = 'pending'"""),
+        {"s": source_program_id}).scalar()
+
+    if not source_level or not target_level:
+        missing = "หน้าเว็บคณะ" if not source_level else "หลักสูตรในระบบ"
+        raise SyncError(409, f"ข้อมูลระดับยังไม่พอให้ยืนยัน — {missing} ไม่ได้ระบุระดับ "
+                             "กรุณาตรวจเพิ่มก่อนผูก")
+    if source_level != target_level:
+        raise SyncError(409, f"ระดับไม่ตรงกัน — หน้าเว็บคณะเป็น {source_level} "
+                             f"แต่หลักสูตรที่เลือกเป็น {target_level}")
+
+    dup = db.execute(text("""
+        select source_program_id, site_course_id from web.site_course_links
+        where unlinked_at is null and (source_program_id = :s or site_course_id = :c)"""),
+        {"s": source_program_id, "c": site_course_id}).mappings().first()
+    if dup is not None:
+        if dup["source_program_id"] == source_program_id:
+            raise SyncError(409, f"หน้า id={source_program_id} ถูกผูกไว้แล้ว "
+                                 "ถ้าจะเปลี่ยนต้องยกเลิกการผูกเดิมก่อน")
+        raise SyncError(409, f"หลักสูตร {course['title']!r} ถูกผูกกับหน้า "
+                             f"id={dup['source_program_id']} อยู่แล้ว")
     row = db.execute(text("""
         insert into web.site_course_links
             (source_program_id, site_course_id, level_th, confirmed_by, note)
