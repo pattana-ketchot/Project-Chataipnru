@@ -1,33 +1,60 @@
-commit ea924ef5115620eef8dfdc6da4ffbeefbec26d03
-Author: popoza11874 <zxcvbngunzapan@gmail.com>
-Date:   Fri Oct 30 16:08:12 2026 +0700
-
-    fix(hero): ให้ภาพพื้นหลังล้นกรอบตอนเข้าหน้า จะได้ไม่เห็นแถบขาวที่ขอบ
-    
-    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
-
 diff --git a/src/index.css b/src/index.css
-index 29f3d40..c0a2fb2 100644
+index 29f3d40..1d7671c 100644
 --- a/src/index.css
 +++ b/src/index.css
-@@ -138,14 +138,18 @@ body.nav-open {
+@@ -138,14 +138,26 @@ body.nav-open {
    }
  }
  
+-@keyframes heroFadeScale {
 +/* ภาพพื้นหลังเข้าแบบจางขึ้นมา แล้วคลายซูมเข้าที่
-+   ย่อจาก 0.97 แบบเดิมทำให้ภาพเล็กกว่ากรอบระหว่างอนิเมชัน เห็นพื้นขาวที่ขอบบนถึง 21px
-+   อยู่ 0.65 วินาที (วัดจากหน้าจริง) จึงเริ่มที่ 1.02 แทน ภาพจะล้นกรอบเล็กน้อยตลอดทาง
-+   ไม่มีขอบโหว่ และไม่เลื่อนแนวตั้งด้วยเหตุผลเดียวกัน */
- @keyframes heroFadeScale {
++   แยกเป็นสองชั้น: กรอบรูปทำแค่จางขึ้นมา ส่วนตัวรูปข้างในเป็นคนคลายซูม
++   เพราะถ้าขยายทั้งกรอบ รูปจะล้นออกนอกจอและทำให้หน้าเลื่อนแนวนอนได้ 14px
++   ระหว่างอนิเมชัน (วัดจากหน้าจริงที่จอ 1440) · ย่อจาก 0.97 แบบเดิมก็ไม่ได้
++   เพราะรูปจะเล็กกว่ากรอบ เห็นพื้นขาวที่ขอบบนถึง 21px */
++@keyframes heroFadeIn {
    from {
      opacity: 0;
 -    transform: translateY(calc(var(--hero-anim-distance) / 2)) scale(0.97);
-+    transform: scale(1.02);
    }
    to {
      opacity: 1;
 -    transform: translateY(0) scale(1);
++  }
++}
++
++@keyframes heroZoomSettle {
++  from {
++    transform: scale(1.02);
++  }
++  to {
 +    transform: scale(1);
    }
  }
  
+@@ -171,7 +183,14 @@ body.nav-open {
+ }
+ 
+ .hero-section .hero-anim-image {
+-  animation: heroFadeScale 0.65s ease-out both;
++  animation: heroFadeIn 0.65s ease-out both;
++  animation-delay: 0.1s;
++  /* กันรูปที่ยังขยายอยู่ข้างในไม่ให้ดันความกว้างของหน้า */
++  overflow: hidden;
++}
++
++.hero-section .hero-anim-image img {
++  animation: heroZoomSettle 0.65s ease-out both;
+   animation-delay: 0.1s;
+ }
+ 
+@@ -222,7 +241,8 @@ body.nav-open {
+   .hero-section .hero-anim-heading,
+   .hero-section .hero-anim-description,
+   .hero-section .hero-anim-buttons,
+-  .hero-section .hero-anim-image {
++  .hero-section .hero-anim-image,
++  .hero-section .hero-anim-image img {
+     animation: none;
+     opacity: 1;
+     transform: none;
