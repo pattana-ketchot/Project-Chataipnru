@@ -109,6 +109,19 @@ CREATE TABLE IF NOT EXISTS web.site_course_history (
 CREATE INDEX IF NOT EXISTS site_course_history_course
     ON web.site_course_history (site_course_id, acted_at DESC);
 
+-- ประวัติต้องแก้ไม่ได้ ไม่งั้นมันไม่ใช่ประวัติ
+-- การย้อนคืนคือการ "เพิ่มแถวใหม่" ที่บอกว่าย้อนอะไร ไม่ใช่การไปแก้แถวเดิม
+CREATE OR REPLACE FUNCTION web.site_course_history_append_only()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION 'web.site_course_history แก้หรือลบไม่ได้ — เพิ่มแถวใหม่แทน';
+END $$;
+
+DROP TRIGGER IF EXISTS site_course_history_no_update ON web.site_course_history;
+CREATE TRIGGER site_course_history_no_update
+    BEFORE UPDATE OR DELETE ON web.site_course_history
+    FOR EACH ROW EXECUTE FUNCTION web.site_course_history_append_only();
+
 -- ── สิทธิ์ ───────────────────────────────────────────────────────────────
 -- advisor_api เป็น role ที่แก้ web.site_courses อยู่แล้ว (หน้าแอดมินเดิม) การอนุมัติ
 -- ก็คือการแก้ตารางเดียวกันพร้อมบันทึกประวัติ จึงอยู่ใต้ role เดิม ไม่ต้องมี role ใหม่
@@ -117,7 +130,10 @@ DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'advisor_api') THEN
         GRANT SELECT, INSERT, UPDATE ON web.site_course_links,
-              web.site_course_staging, web.site_course_history TO advisor_api;
+              web.site_course_staging TO advisor_api;
+        -- ประวัติเพิ่มได้อย่างเดียว ไม่ให้สิทธิ์ UPDATE ตั้งแต่แรก (มี trigger กันอีกชั้น)
+        GRANT SELECT, INSERT ON web.site_course_history TO advisor_api;
+        REVOKE UPDATE, DELETE ON web.site_course_history FROM advisor_api;
     END IF;
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'advisor_ingest') THEN
         -- worker อ่านได้อย่างเดียว ไม่มีสิทธิ์ตัดสินใจแทนคน

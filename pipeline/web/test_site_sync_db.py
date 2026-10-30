@@ -58,6 +58,7 @@ def restore(conn, course_id, before_detail):
     ไม่ลบแถวในคิวและประวัติ เพราะสองตารางนั้นออกแบบให้เพิ่มอย่างเดียว และ role ที่ใช้จริง
     ก็ไม่มีสิทธิ์ลบ — การทดสอบจึงต้องอยู่ในขอบเขตสิทธิ์เดียวกับของจริง
     """
+    conn.rollback()   # เผื่อถูกเรียกตอนธุรกรรมก่อนหน้าพัง จะได้คืนค่าได้จริง
     with conn.cursor() as cur:
         cur.execute("update web.site_courses set detail = %s::jsonb where id = %s",
                     (canon(before_detail), course_id))
@@ -93,7 +94,7 @@ def run(url: str) -> int:
 
             # ── 1. รันซ้ำด้วยข้อมูลเดิมต้องไม่เกิดคิวซ้ำ ──────────────────
             fresh = dict(before_detail)
-            page = page_for(SRC_ID, "ปรัชญาใหม่จากเว็บคณะ")
+            page = page_for(SRC_ID, f"ปรัชญาใหม่จากเว็บคณะ {RUN}")
             ch1 = changes_for(page, {**course, "detail": fresh})
             r1 = stage_changes(conn, ch1, links)
             r2 = stage_changes(conn, changes_for(page, {**course, "detail": fresh}), links)
@@ -112,7 +113,7 @@ def run(url: str) -> int:
             check(1, "มีรายการรอตรวจแถวเดียว", len(rows) == 1, len(rows))
             staging_id, old_v, new_v, fetched_at, parsed_at, evidence = rows[0]
             check(1, "เก็บค่าเดิมและค่าใหม่ไว้ทั้งคู่",
-                  new_v == "ปรัชญาใหม่จากเว็บคณะ", (old_v, new_v))
+                  new_v == f"ปรัชญาใหม่จากเว็บคณะ {RUN}", (old_v, new_v))
             check(1, "ผลจากการอ่านไฟล์ซ้ำ ไม่มีเวลาโหลดจริง",
                   fetched_at is None and parsed_at is not None, (fetched_at, parsed_at))
             check(1, "หลักฐานไม่อ้างว่าเว็บตอบ 200",
@@ -202,6 +203,119 @@ def run(url: str) -> int:
                 cur.execute("""select count(*) from web.site_course_history
                                where site_course_id=%s and action='revert'""", (course_id,))
                 check(6, "การย้อนคืนถูกบันทึกเป็นประวัติอีกแถว", cur.fetchone()[0] >= 1)
+
+            # ── 7. รายการที่ถูกปฏิเสธ ห้ามกลับเข้าคิวรอบหน้า ─────────────
+            rej = Change(SRC_ID, "detail.philosophy", "found", "ค่าที่จะถูกปฏิเสธ",
+                         cur_val, value_hash(cur_val), f"hash-reject-{RUN}",
+                         URL, None, "2026-10-30T10:00:00+00:00", {"mode": "replay"})
+            stage_changes(conn, [rej], links)
+            with conn.cursor() as cur:
+                cur.execute("""update web.site_course_staging
+                               set status='rejected', decided_by=%s, decided_at=clock_timestamp()
+                               where source_program_id=%s and change_hash=%s""",
+                            (ACTOR, SRC_ID, f"hash-reject-{RUN}"))
+            conn.commit()
+            again = stage_changes(conn, [rej], links)
+            check(7, "รันซ้ำแล้วรายการที่ปฏิเสธไปไม่กลับเข้าคิว",
+                  again["inserted"] == 0 and again["skipped"] == 1, again)
+            with conn.cursor() as cur:
+                cur.execute("""select count(*) from web.site_course_staging
+                               where source_program_id=%s and change_hash=%s""",
+                            (SRC_ID, f"hash-reject-{RUN}"))
+                check(7, "ยังมีแถวเดียวเหมือนเดิม", cur.fetchone()[0] == 1)
+
+            # รายการที่เป็น conflict ก็เหมือนกัน (ข้อ 4 ตั้งสถานะไว้แล้ว)
+            same_as_conflict = Change(SRC_ID, "detail.philosophy", "found",
+                                      f"ปรัชญาใหม่จากเว็บคณะ {RUN}",
+                                      ch1[0].old_value, ch1[0].old_value_hash,
+                                      ch1[0].change_hash, URL, None,
+                                      "2026-10-30T10:00:00+00:00", {"mode": "replay"})
+            again2 = stage_changes(conn, [same_as_conflict], links)
+            check(7, "รายการที่ขัดแย้งก็ไม่กลับเข้าคิวซ้ำ", again2["inserted"] == 0, again2)
+
+            # ── 8. ย้อนคืนต้องตรวจความขัดแย้งก่อน ────────────────────────
+            ok2 = Change(SRC_ID, "detail.philosophy", "found", "ค่าที่อนุมัติรอบสอง",
+                         cur_val, value_hash(cur_val), f"hash-approve2-{RUN}",
+                         URL, None, "2026-10-30T10:00:00+00:00", {"mode": "replay"})
+            stage_changes(conn, [ok2], links)
+            with conn.cursor() as cur:
+                cur.execute("""select id from web.site_course_staging
+                               where source_program_id=%s and change_hash=%s""",
+                            (SRC_ID, f"hash-approve2-{RUN}"))
+                ok2_id = str(cur.fetchone()[0])
+            res2 = approve(conn, ok2_id, ACTOR)
+            check(8, "อนุมัติรอบสองสำเร็จ", res2["ok"] is True, res2)
+
+            with conn.cursor() as cur:  # มีคนมาแก้ทับหลังอนุมัติ
+                cur.execute("""update web.site_courses
+                               set detail = jsonb_set(coalesce(detail,'{}'::jsonb),
+                                   '{philosophy}', %s::jsonb, true) where id = %s""",
+                            (canon("แอดมินแก้ทับหลังอนุมัติ"), course_id))
+            conn.commit()
+            bad = revert(conn, res2["history_id"], ACTOR)
+            check(8, "ย้อนคืนทับของใหม่ไม่ได้", bad["ok"] is False, bad)
+            check(8, "บอกครบสามค่าเหมือนตอนอนุมัติ", set(bad["conflict"]) ==
+                  {"value_after_approve", "value_now", "value_to_restore"}, bad.get("conflict"))
+            with conn.cursor() as cur:
+                cur.execute("select detail->>'philosophy' from web.site_courses where id=%s",
+                            (course_id,))
+                check(8, "ค่าที่แก้ทับยังอยู่ครบ",
+                      cur.fetchone()[0] == "แอดมินแก้ทับหลังอนุมัติ")
+
+            # ── 9. ประวัติแก้ไม่ได้ ──────────────────────────────────────
+            blocked_update = blocked_delete = False
+            try:
+                with conn.cursor() as cur:
+                    cur.execute("update web.site_course_history set actor='คนอื่น' where id=%s",
+                                (res2["history_id"],))
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                blocked_update = True
+            try:
+                with conn.cursor() as cur:
+                    cur.execute("delete from web.site_course_history where id=%s",
+                                (res2["history_id"],))
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                blocked_delete = True
+            check(9, "แก้แถวประวัติไม่ได้", blocked_update)
+            check(9, "ลบแถวประวัติไม่ได้", blocked_delete)
+            with conn.cursor() as cur:
+                cur.execute("select actor from web.site_course_history where id=%s",
+                            (res2["history_id"],))
+                check(9, "ชื่อผู้ทำในประวัติยังเป็นคนเดิม", cur.fetchone()[0] == ACTOR)
+
+            # ── 10. careers เป็น text[] ไม่ใช่ jsonb ─────────────────────
+            with conn.cursor() as cur:
+                cur.execute("select careers from web.site_courses where id=%s", (course_id,))
+                careers_before = cur.fetchone()[0]
+            new_careers = list(careers_before or []) + [f"อาชีพทดสอบ {RUN}"]
+            cch = Change(SRC_ID, "careers", "found", new_careers, careers_before,
+                         value_hash(careers_before), f"hash-careers-{RUN}", URL, None,
+                         "2026-10-30T10:00:00+00:00", {"mode": "replay"})
+            stage_changes(conn, [cch], links)
+            with conn.cursor() as cur:
+                cur.execute("""select id from web.site_course_staging
+                               where source_program_id=%s and change_hash=%s""",
+                            (SRC_ID, f"hash-careers-{RUN}"))
+                c_id = str(cur.fetchone()[0])
+            rc = approve(conn, c_id, ACTOR)
+            check(10, "อนุมัติช่อง careers สำเร็จ", rc["ok"] is True, rc)
+            with conn.cursor() as cur:
+                cur.execute("""select pg_typeof(careers)::text, careers
+                               from web.site_courses where id=%s""", (course_id,))
+                typ, val = cur.fetchone()
+                check(10, "ชนิดคอลัมน์ยังเป็น text[] ไม่ได้กลายเป็นข้อความ JSON",
+                      typ == "text[]", typ)
+                check(10, "ค่าที่เขียนเป็นลิสต์จริง อ่านกลับมาได้ครบ",
+                      val == new_careers, val)
+            rv = revert(conn, rc["history_id"], ACTOR)
+            check(10, "ย้อนคืน careers ได้", rv["ok"] is True, rv)
+            with conn.cursor() as cur:
+                cur.execute("select careers from web.site_courses where id=%s", (course_id,))
+                check(10, "careers กลับเป็นค่าเดิม", cur.fetchone()[0] == careers_before)
 
         finally:
             restore(conn, course_id, before_detail)
