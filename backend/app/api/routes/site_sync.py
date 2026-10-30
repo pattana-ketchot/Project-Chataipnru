@@ -72,6 +72,19 @@ def run_now(db: Session = Depends(get_db), user: User = Depends(require_admin)) 
     return svc.run_sync(db, user.email)
 
 
+# ต้องประกาศก่อน /{staging_id} — ไม่งั้นเส้นทางนั้นกินคำว่า "runs" ไปเป็น uuid แล้ว 422
+@router.get("/runs")
+def run_history(limit: int = 20, db: Session = Depends(get_db)) -> list[dict]:
+    """
+    ประวัติการตรวจย้อนหลัง — ทั้งรอบของ cron และรอบที่ผู้ดูแลกดปุ่ม
+
+    คำเตือนของงานตั้งเวลา (สาขาที่หายจากหน้ารายการ · หน้าที่อ่านไม่สำเร็จ) เดิมอยู่แค่
+    ใน log บนเครื่องเซิร์ฟเวอร์ ซึ่งคนที่ต้องตรวจข้อมูลเปิดดูไม่ได้ · เส้นทางนี้คือที่ที่
+    เปิดดูย้อนหลังได้จากหน้าแอดมิน
+    """
+    return svc.runs(db, min(max(limit, 1), 100))
+
+
 @router.get("/proposals")
 def proposals(db: Session = Depends(get_db)) -> list[dict]:
     """ข้อเสนอการจับคู่ของหน้าที่ยังไม่ผูก — เป็นข้อเสนอเท่านั้น ไม่ได้ผูกให้"""
