@@ -59,6 +59,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+    elif result.get("busy"):
+        logger.warning("ข้ามรอบนี้: %s", result["reason"])
     elif not result["ok"]:
         logger.error("หยุดโดยไม่แก้ข้อมูล: %s", result["reason"])
     else:
@@ -73,6 +75,12 @@ def main(argv: list[str] | None = None) -> int:
                            f["source_program_id"], f["status"])
 
     # ดึงไม่สำเร็จให้ออกด้วยรหัสไม่ศูนย์ เพื่อให้ cron แจ้งเตือนได้
+    #
+    # ยกเว้นกรณี "มีอีกรอบทำงานอยู่" — นั่นคือการข้ามตามปกติ ไม่ใช่ความผิดพลาด
+    # ถ้าออกด้วยรหัสไม่ศูนย์ด้วย cron จะส่งเมลเตือนทุกครั้งที่ผู้ดูแลเผอิญกดปุ่ม
+    # ตรวจข้อมูลคาบเกี่ยวกับรอบของ cron แล้วคนจะเลิกสนใจคำเตือนไปทั้งหมด
+    if result.get("busy"):
+        return 0
     return 0 if result["ok"] else 1
 
 

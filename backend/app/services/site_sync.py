@@ -499,7 +499,7 @@ def run_sync(db: Session, actor: str, *, delay: float = 1.5,
         raise
     if not got_lock:
         lock_conn.close()
-        out = {"ok": False, "started_at": started_at, "ran_by": actor,
+        out = {"ok": False, "busy": True, "started_at": started_at, "ran_by": actor,
                "reason": "มีรอบตรวจกำลังทำงานอยู่ — ข้ามรอบนี้ ไม่แก้ข้อมูลใด ๆ",
                "inserted": 0, "skipped": 0, "pages_ok": 0, "pages_failed": 0,
                "failed": [], "missing_sources": [], "notes": []}
