@@ -1,0 +1,33 @@
+commit ea924ef5115620eef8dfdc6da4ffbeefbec26d03
+Author: popoza11874 <zxcvbngunzapan@gmail.com>
+Date:   Fri Oct 30 16:08:12 2026 +0700
+
+    fix(hero): ให้ภาพพื้นหลังล้นกรอบตอนเข้าหน้า จะได้ไม่เห็นแถบขาวที่ขอบ
+    
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+diff --git a/src/index.css b/src/index.css
+index 29f3d40..c0a2fb2 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -138,14 +138,18 @@ body.nav-open {
+   }
+ }
+ 
++/* ภาพพื้นหลังเข้าแบบจางขึ้นมา แล้วคลายซูมเข้าที่
++   ย่อจาก 0.97 แบบเดิมทำให้ภาพเล็กกว่ากรอบระหว่างอนิเมชัน เห็นพื้นขาวที่ขอบบนถึง 21px
++   อยู่ 0.65 วินาที (วัดจากหน้าจริง) จึงเริ่มที่ 1.02 แทน ภาพจะล้นกรอบเล็กน้อยตลอดทาง
++   ไม่มีขอบโหว่ และไม่เลื่อนแนวตั้งด้วยเหตุผลเดียวกัน */
+ @keyframes heroFadeScale {
+   from {
+     opacity: 0;
+-    transform: translateY(calc(var(--hero-anim-distance) / 2)) scale(0.97);
++    transform: scale(1.02);
+   }
+   to {
+     opacity: 1;
+-    transform: translateY(0) scale(1);
++    transform: scale(1);
+   }
+ }
+ 
