@@ -1,0 +1,45 @@
+หลักฐานการตรวจ — คณาจารย์ของหลักสูตรเอก id=27 ไม่ขึ้นบนหน้าเว็บ (3 พ.ย. 2569)
+
+=== 1. แถวคิว detail.faculty ของ id=26/27 ===
+BEGIN
+ src |  status  |    decided_by    |       decided_at       | old_absent 
+-----+----------+------------------+------------------------+------------
+ 27  | pending  | (ยังไม่ตัดสิน)       |                        | t
+ 26  | approved | Tester@gmail.com | 2026-11-03 00:48:44+07 | t
+ 26  | pending  | (ยังไม่ตัดสิน)       |                        | f
+(3 rows)
+
+
+=== 2. การผูกสาขา กับช่อง faculty ของหลักสูตรปลายทาง ===
+BEGIN
+ src |   lvl    |            site_course_id            | faculty_count 
+-----+----------+--------------------------------------+---------------
+ 26  | ปริญญาโท  | 02147753-4aa6-4fc4-ad1b-337299f85f23 |             4
+ 27  | ปริญญาเอก | 396865a6-0a78-4c21-9fae-0c52dabe2303 |             0
+(2 rows)
+
+
+=== 3. ประวัติการอนุมัติทั้งหมด (web.site_course_history) ===
+BEGIN
+            site_course_id            |         field_key          | action  |      actor       |        acted_at        
+--------------------------------------+----------------------------+---------+------------------+------------------------
+ 02147753-4aa6-4fc4-ad1b-337299f85f23 | detail.tuition_source_text | approve | Tester@gmail.com | 2026-11-03 00:46:10+07
+ 02147753-4aa6-4fc4-ad1b-337299f85f23 | detail.faculty             | approve | Tester@gmail.com | 2026-11-03 00:48:44+07
+ 396865a6-0a78-4c21-9fae-0c52dabe2303 | detail.tuition_source_text | approve | Tester@gmail.com | 2026-11-03 06:23:51+07
+(3 rows)
+
+
+=== 4. คำขอ approve/reject ทั้งหมดใน log ของ backend (คอนเทนเนอร์เริ่ม 2026-11-03 01:39 น.) ===
+2026-11-02T23:23:50.620708233Z INFO:     172.18.0.6:54494 - "POST /site-sync/91d9d9ad-0226-4ac8-9186-8613013a0be4/approve HTTP/1.1" 200 OK
+
+=== 5. คำตอบ API ของหน้าหลักสูตร (/api/site/courses/{id}) ===
+- 396865a6-0a78-4c21-9fae-0c52dabe2303
+   title   : (ปริญญาเอก) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน
+   faculty : NoneType None
+   keys    : -
+   หัวข้อแคชที่พบ: 0
+- 02147753-4aa6-4fc4-ad1b-337299f85f23
+   title   : (ปริญญาโท) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน
+   faculty : list 4
+   keys    : ['email', 'image', 'name', 'positionTh']
+   หัวข้อแคชที่พบ: 0

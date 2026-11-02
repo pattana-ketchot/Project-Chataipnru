@@ -98,7 +98,11 @@ def pending(db: Session, limit: int = 50, offset: int = 0) -> dict:
         from web.site_course_staging s
         left join web.site_courses c on c.id = s.site_course_id
         where s.status in ('pending', 'conflict')
-        order by s.created_at desc
+        -- ลำดับต้องคงที่ · ช่องของสาขาเดียวกันถูกสร้างในรอบเดียวกัน created_at จึงเท่ากัน
+        -- ทุกแถว และ Postgres ไม่รับประกันลำดับของแถวที่เท่ากัน · ผลคือการ์ดในหน้าตรวจ
+        -- สลับตำแหน่งได้เองทุกครั้งที่โหลดใหม่ คนที่เล็งปุ่มไว้แล้วกดจะกดโดนช่องอื่น
+        -- และการแบ่งหน้าด้วย limit/offset ก็อาจหยิบแถวซ้ำหรือข้ามแถวไปเงียบ ๆ
+        order by s.created_at desc, s.source_program_id, s.field_key
         limit :limit offset :offset"""), {"limit": limit, "offset": offset}).mappings().all()
     return {"total": total, "items": [dict(r) for r in rows]}
 

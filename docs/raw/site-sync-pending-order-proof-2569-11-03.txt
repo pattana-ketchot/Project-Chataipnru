@@ -1,0 +1,14 @@
+แถวทดสอบ 8 แถว created_at เท่ากันทุกแถว
+
+เดิม ครั้งที่ 1 : ['title', 'detail.philosophy', 'careers', 'detail.faculty', 'description', 'detail.duration', 'detail.qualifications', 'detail.tuition_source_text']
+ใหม่ ครั้งที่ 1 : ['careers', 'description', 'detail.duration', 'detail.faculty', 'detail.philosophy', 'detail.qualifications', 'detail.tuition_source_text', 'title']
+
+หลัง update หนึ่งแถว
+เดิม ครั้งที่ 2 : ['title', 'detail.philosophy', 'detail.faculty', 'description', 'detail.duration', 'detail.qualifications', 'detail.tuition_source_text', 'careers']
+ใหม่ ครั้งที่ 2 : ['careers', 'description', 'detail.duration', 'detail.faculty', 'detail.philosophy', 'detail.qualifications', 'detail.tuition_source_text', 'title']
+
+ลำดับแบบเดิมเปลี่ยนไหม : เปลี่ยน
+ลำดับแบบใหม่เปลี่ยนไหม : ไม่เปลี่ยน
+ลำดับแบบใหม่เป็นไปตามกฎชื่อช่อง : True
+
+ลบแถวทดสอบแล้ว เหลือ 0 แถว
