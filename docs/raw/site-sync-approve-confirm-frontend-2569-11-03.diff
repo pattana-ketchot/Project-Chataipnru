@@ -1,0 +1,111 @@
+commit 24bf678 · fix(site-sync): ยืนยันก่อนอนุมัติ และบอกว่าอนุมัติช่องไหนของสาขาไหน
+
+diff --git a/src/pages/Admin/SiteSync.jsx b/src/pages/Admin/SiteSync.jsx
+index 6b49eda..62ff0e6 100644
+--- a/src/pages/Admin/SiteSync.jsx
++++ b/src/pages/Admin/SiteSync.jsx
+@@ -41,6 +41,20 @@ const FIELD_LABEL = {
+ 
+ const fieldName = (key) => FIELD_LABEL[key] || key
+ 
++// ลำดับการ์ดในแต่ละสาขา — ตรึงตามลำดับที่ประกาศใน FIELD_LABEL
++//
++// ฝั่ง API เรียงให้คงที่แล้ว (created_at desc, source_program_id, field_key) แต่หน้านี้
++// ตรึงลำดับของตัวเองด้วย เพราะคนตรวจจำตำแหน่งการ์ดจากหน้าจอ ไม่ใช่จากกฎของฐานข้อมูล
++// ถ้าวันหนึ่งฝั่ง API เปลี่ยนการเรียง ตำแหน่งการ์ดที่คนคุ้นอยู่ต้องไม่ขยับตาม
++const FIELD_ORDER = Object.keys(FIELD_LABEL)
++const fieldRank = (key) => {
++  const i = FIELD_ORDER.indexOf(key)
++  return i === -1 ? FIELD_ORDER.length : i
++}
++const byField = (a, b) =>
++  fieldRank(a.field_key) - fieldRank(b.field_key)
++  || String(a.field_key).localeCompare(String(b.field_key))
++
+ const asText = (value) => {
+   if (value === null || value === undefined) return '— ไม่มีค่า —'
+   if (Array.isArray(value)) {
+@@ -103,6 +117,8 @@ const SiteSyncContent = () => {
+   const [picked, setPicked] = useState({})
+   const [busy, setBusy] = useState(null)
+   const [message, setMessage] = useState(null)
++  // รายการที่กด "อนุมัติช่องนี้" ไว้แล้วรอยืนยัน — ทีละรายการเท่านั้น
++  const [confirming, setConfirming] = useState(null)
+   const [conflicts, setConflicts] = useState({})
+   const [loading, setLoading] = useState(true)
+   const [showTest, setShowTest] = useState(false)
+@@ -146,7 +162,9 @@ const SiteSyncContent = () => {
+       }
+       map.get(key).items.push(item)
+     })
+-    return [...map.values()].sort((a, b) => Number(a.sourceId) - Number(b.sourceId))
++    return [...map.values()]
++      .map((g) => ({ ...g, items: [...g.items].sort(byField) }))
++      .sort((a, b) => Number(a.sourceId) - Number(b.sourceId))
+   }, [queue])
+ 
+   // ตัวกรอง — คิวมีได้เป็นร้อยรายการ การเลื่อนหาทีละสาขาใช้ไม่ได้จริง
+@@ -173,19 +191,33 @@ const SiteSyncContent = () => {
+   const hiddenCount = (groups.length - matchedGroups.length) +
+     (proposals.length - shownProposals.length)
+ 
++  // ข้อความต้องบอกว่า "ช่องไหนของสาขาไหน" ไม่ใช่แค่ "อนุมัติแล้ว"
++  //
++  // สาขาโทกับเอกชื่อเหมือนกันทุกตัวอักษร ต่างกันแค่คำในวงเล็บ และการ์ดทุกใบหน้าตา
++  // เหมือนกันหมด · ถ้ากดโดนช่องอื่น ข้อความเดิมก็ยังขึ้นว่าสำเร็จ คนกดจึงไม่มีทางรู้
++  // ว่าที่อนุมัติไปไม่ใช่ช่องที่ตั้งใจ (เกิดขึ้นจริงกับคณาจารย์ของหลักสูตรเอก 3 พ.ย. 2569)
++  const itemName = (item) =>
++    `“${fieldName(item.field_key)}” ของ ` +
++    (item.course_title || `หน้าเว็บคณะ id=${item.source_program_id}`)
++
+   const decide = async (item, action) => {
++    setConfirming(null)
+     setBusy(`${item.id}-${action}`)
+     setMessage(null)
++    const what = itemName(item)
+     const r = await call(`/api/site-sync/${item.id}/${action}`, {
+       method: 'POST', body: JSON.stringify({})
+     })
+     if (r.ok) {
+-      setMessage({ kind: 'ok', text: action === 'approve' ? 'อนุมัติแล้ว' : 'ปฏิเสธแล้ว' })
++      setMessage({
++        kind: 'ok',
++        text: `${action === 'approve' ? 'อนุมัติ' : 'ปฏิเสธ'} ${what} แล้ว`
++      })
+       await load()
+     } else {
+       const conflict = r.data?.detail?.conflict
+       if (conflict) setConflicts((c) => ({ ...c, [item.id]: conflict }))
+-      setMessage({ kind: 'error', text: errorText(r.data) })
++      setMessage({ kind: 'error', text: `${what} ไม่สำเร็จ — ${errorText(r.data)}` })
+       await load()
+     }
+     setBusy(null)
+@@ -319,8 +351,26 @@ const SiteSyncContent = () => {
+                   <span className="text-xs text-rose-700 bg-rose-50 border border-rose-100 rounded-lg px-3 py-1.5">
+                     อ่านไม่เจอช่องนี้บนหน้าเว็บ — ไม่ใช่คำสั่งลบ จึงอนุมัติไม่ได้ ตรวจหน้าต้นทางก่อน
+                   </span>
++                ) : confirming === item.id ? (
++                  /* ขั้นยืนยัน — ปุ่มบอกชื่อช่องและหลักสูตรที่จะเขียนลง
++                     การอนุมัติเขียนทับข้อมูลที่เผยแพร่จริง และย้อนได้เฉพาะจากแผงประวัติ
++                     จึงให้อ่านยืนยันก่อนหนึ่งจังหวะ ดีกว่ารู้ตัวหลังข้อมูลขึ้นหน้าเว็บแล้ว */
++                  <>
++                    <button onClick={() => decide(item, 'approve')}
++                            disabled={busy === `${item.id}-approve`}
++                            className="text-xs px-3 py-1.5 rounded-lg bg-pnru text-white font-medium disabled:opacity-40">
++                      ยืนยันอนุมัติ “{fieldName(item.field_key)}”
++                    </button>
++                    <button onClick={() => setConfirming(null)}
++                            className="text-xs px-3 py-1.5 rounded-lg border border-gray-200 hover:bg-gray-50">
++                      ยกเลิก
++                    </button>
++                    <span className="text-xs text-gray-600">
++                      จะเขียนลง {group.courseTitle || 'หลักสูตรที่ผูกไว้'}
++                    </span>
++                  </>
+                 ) : (
+-                  <button onClick={() => decide(item, 'approve')}
++                  <button onClick={() => setConfirming(item.id)}
+                           disabled={busy === `${item.id}-approve` || !group.courseId}
+                           className="text-xs px-3 py-1.5 rounded-lg bg-pnru text-white font-medium disabled:opacity-40">
+                     อนุมัติช่องนี้
