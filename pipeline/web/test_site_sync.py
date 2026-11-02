@@ -213,11 +213,47 @@ def t11_null_keys_not_a_change() -> None:
     check(11, "ฝั่งหนึ่งมีค่าจริง อีกฝั่งไม่มี = เปลี่ยนจริง",
           not same_value(published, real))
 
-    # คีย์ที่คนกรอกเพิ่มเองต้องถือว่าต่าง ไม่ใช่กลืนหาย
-    hand = [{"name": "ก", "email": "k@x", "image": "u",
-             "positionTh": None, "roleTh": "ผู้ช่วยคณบดี"}]
-    check(11, "ค่าที่คนกรอกเองต่างจากของต้นทาง = เปลี่ยนจริง",
-          not same_value(hand, fresh))
+    # กรณีจริงบน production (id=26 ใบที่ 3) — ผู้ดูแลย้ายตำแหน่งวิชาการออก
+    # แล้วกรอก roleTh เอง · ต้องยังนับว่าต่าง ไม่งั้นระบบจะเขียนทับของที่คนกรอก
+    hand_edited = [{"name": "จักรพงษ์ หรั่งเจริญ", "email": "chakrapong@pnru.ac.th",
+                    "image": "u", "positionTh": None,
+                    "roleTh": "ผู้ช่วยคณบดี (ฝ่ายวิจัย) คณะวิทยาศาสตร์"}]
+    from_site = [{"name": "จักรพงษ์ หรั่งเจริญ", "email": "chakrapong@pnru.ac.th",
+                  "image": "u", "image_path": None,
+                  "positionTh": "ผู้ช่วยศาสาตราจารย์ ดร."}]
+    check(11, "roleTh ที่ผู้ดูแลกรอกเอง ยังนับว่าต่างจากค่าต้นทาง",
+          not same_value(hand_edited, from_site))
+
+
+def t12_audit_three_not_reproposed() -> None:
+    """สามรายการซ้ำจาก audit ต้องไม่ถูกเสนอใหม่ เมื่อตัวอ่านทำความสะอาดแล้ว"""
+    from pipeline.crawl.programs import _lines  # noqa: E402
+
+    # ของที่เผยแพร่อยู่ — สะอาด ไม่มีเครื่องหมายนำหน้า
+    careers_pub = ["นักวิชาการเกษตร", "นักวิชาชีพทางการเกษตร"]
+    qual_pub = ["สำเร็จการศึกษาระดับปริญญาโทหรือเทียบเท่า"]
+    course = {"id": "c1", "title": "x", "description": "คำโปรย",
+              "careers": careers_pub,
+              "detail": {"qualifications": qual_pub, "level": "ปริญญาตรี"}}
+
+    # ต้นทางสามแบบที่ audit เจอ
+    cases = (
+        ("id=26 อาชีพ (ดาว)", "careers",
+         "* นักวิชาการเกษตร<br />* นักวิชาชีพทางการเกษตร", careers_pub),
+        ("id=27 อาชีพ (U+F0FC)", "careers",
+         " นักวิชาการเกษตร<br /> นักวิชาชีพทางการเกษตร", careers_pub),
+        ("id=27 คุณสมบัติ (U+F0FC)", "qualifications",
+         " สำเร็จการศึกษาระดับปริญญาโทหรือเทียบเท่า", qual_pub),
+    )
+    for name, field, raw, want in cases:
+        got = _lines(raw)
+        check(12, f"{name} — ตัวอ่านให้ค่าตรงกับที่เผยแพร่", got == want, got)
+
+        fields = dict(BASE_FIELDS)
+        fields[field] = F("found", got)
+        keys = [c.field_key for c in changes_for(page(fields), course)]
+        target = "careers" if field == "careers" else "detail.qualifications"
+        check(12, f"{name} — ไม่ถูกเสนอให้แก้อีก", target not in keys, keys)
 
 
 def main() -> int:
@@ -225,7 +261,8 @@ def main() -> int:
     for fn in (t1_no_change, t2_changed, t3_missing_is_not_delete, t4_empty_is_a_real_change,
                t5_hash_stable, t6_bad_page_changes_nothing, t7_unlinked_course,
                t8_proposals, t9_field_map_targets, t10_site_shape,
-               t11_null_keys_not_a_change):
+               t11_null_keys_not_a_change,
+               t12_audit_three_not_reproposed):
         print(f"\n[{fn.__name__}] {fn.__doc__ or ''}".rstrip())
         fn()
     print("\nผ่านทั้งหมด")

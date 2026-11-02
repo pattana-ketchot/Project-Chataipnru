@@ -200,8 +200,15 @@ def t8_bullet_markers() -> None:
     b = parse_detail(icon, URL, "2", NOW).fields["careers"]["value"]
     check(8, "ตัด U+F0FC ที่ต้นบรรทัด",
           b == ["นักวิชาการ", "นักสถิติ", "นักวิจัย"], b)
-    check(8, "ไม่เหลืออักขระช่วง Private Use Area เลย",
-          not any("" <= c <= "" for x in b for c in x), b)
+    check(8, "ไม่เหลือ U+F0FC ในผลลัพธ์",
+          not any("" in x for x in b), b)
+
+    # ข2. อักขระ Private Use ตัวอื่นที่ยังไม่ยืนยันว่าเป็นไอคอน ต้องไม่ถูกลบ
+    #     ช่วงนี้ฟอนต์ไทยรุ่นเก่าใช้เก็บรูปสระด้วย ลบทั้งช่วงแล้วจะกินตัวอักษรจริง
+    other = FULL.replace(old, "<p> นักวิชาการ<br /> นักสถิติ</p>")
+    b2 = parse_detail(other, URL, "2", NOW).fields["careers"]["value"]
+    check(8, "อักขระ Private Use ตัวอื่นไม่ถูกลบ",
+          b2 == [" นักวิชาการ", " นักสถิติ"], b2)
 
     # ค. อักขระเดียวกันที่อยู่กลางข้อความต้องอยู่ครบ
     mid = FULL.replace(old, "<p>* เจ้าหน้าที่วิจัย-พัฒนา<br />* นักวิเคราะห์ระบบ • ฐานข้อมูล</p>")
