@@ -1,0 +1,236 @@
+commit 7d782b29327c9390a5e682cc26d33eaf6f4fa1d5
+Author: popoza11874 <zxcvbngunzapan@gmail.com>
+Date:   Tue Nov 3 01:26:45 2026 +0700
+
+    fix(site-sync): จำกัดการตัดอักขระ Private Use ให้เป็นรายการที่ยืนยันแล้ว
+    
+    รีวิวทักว่ากวาดทั้งช่วง U+E000-U+F8FF เสี่ยงเกินไป เพราะฟอนต์ไทยรุ่นเก่าบางตัว
+    ใช้ช่วงเดียวกันเก็บรูปสระและวรรณยุกต์ ถ้าลบหมดจะกินตัวอักษรจริงของผู้ใช้
+    โดยไม่มีใครรู้
+    
+    เปลี่ยนเป็นระบุทีละตัวใน _ICON_BULLETS ตอนนี้มีแค่ U+F0FC ที่ยืนยันว่าเจอจริง
+    ที่ id=27 พร้อมคอมเมนต์ว่าเจอที่ไหนเมื่อไร เจอตัวใหม่ให้เพิ่มทีละตัว
+    
+    เพิ่มกรณีควบคุม: อักขระ Private Use ตัวอื่น (U+E000, U+F500) ต้องไม่ถูกลบ ·
+    roleTh ที่ผู้ดูแลกรอกเองยังนับว่าต่างจากค่าต้นทาง (ใช้ค่าจริงของ id=26 ใบที่ 3) ·
+    และกรณีถดถอยว่าสามรายการจาก audit ไม่ถูกเสนอใหม่หลังทำความสะอาด
+    
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+diff --git a/pipeline/crawl/test_programs.py b/pipeline/crawl/test_programs.py
+index 05b05ee..6c512f4 100644
+--- a/pipeline/crawl/test_programs.py
++++ b/pipeline/crawl/test_programs.py
+@@ -200,8 +200,15 @@ def t8_bullet_markers() -> None:
+     b = parse_detail(icon, URL, "2", NOW).fields["careers"]["value"]
+     check(8, "ตัด U+F0FC ที่ต้นบรรทัด",
+           b == ["นักวิชาการ", "นักสถิติ", "นักวิจัย"], b)
+-    check(8, "ไม่เหลืออักขระช่วง Private Use Area เลย",
+-          not any("" <= c <= "" for x in b for c in x), b)
++    check(8, "ไม่เหลือ U+F0FC ในผลลัพธ์",
++          not any("" in x for x in b), b)
++
++    # ข2. อักขระ Private Use ตัวอื่นที่ยังไม่ยืนยันว่าเป็นไอคอน ต้องไม่ถูกลบ
++    #     ช่วงนี้ฟอนต์ไทยรุ่นเก่าใช้เก็บรูปสระด้วย ลบทั้งช่วงแล้วจะกินตัวอักษรจริง
++    other = FULL.replace(old, "<p> นักวิชาการ<br /> นักสถิติ</p>")
++    b2 = parse_detail(other, URL, "2", NOW).fields["careers"]["value"]
++    check(8, "อักขระ Private Use ตัวอื่นไม่ถูกลบ",
++          b2 == [" นักวิชาการ", " นักสถิติ"], b2)
+ 
+     # ค. อักขระเดียวกันที่อยู่กลางข้อความต้องอยู่ครบ
+     mid = FULL.replace(old, "<p>* เจ้าหน้าที่วิจัย-พัฒนา<br />* นักวิเคราะห์ระบบ • ฐานข้อมูล</p>")
+diff --git a/pipeline/web/test_site_sync.py b/pipeline/web/test_site_sync.py
+index 370dc5c..b9b21aa 100644
+--- a/pipeline/web/test_site_sync.py
++++ b/pipeline/web/test_site_sync.py
+@@ -213,11 +213,47 @@ def t11_null_keys_not_a_change() -> None:
+     check(11, "ฝั่งหนึ่งมีค่าจริง อีกฝั่งไม่มี = เปลี่ยนจริง",
+           not same_value(published, real))
+ 
+-    # คีย์ที่คนกรอกเพิ่มเองต้องถือว่าต่าง ไม่ใช่กลืนหาย
+-    hand = [{"name": "ก", "email": "k@x", "image": "u",
+-             "positionTh": None, "roleTh": "ผู้ช่วยคณบดี"}]
+-    check(11, "ค่าที่คนกรอกเองต่างจากของต้นทาง = เปลี่ยนจริง",
+-          not same_value(hand, fresh))
++    # กรณีจริงบน production (id=26 ใบที่ 3) — ผู้ดูแลย้ายตำแหน่งวิชาการออก
++    # แล้วกรอก roleTh เอง · ต้องยังนับว่าต่าง ไม่งั้นระบบจะเขียนทับของที่คนกรอก
++    hand_edited = [{"name": "จักรพงษ์ หรั่งเจริญ", "email": "chakrapong@pnru.ac.th",
++                    "image": "u", "positionTh": None,
++                    "roleTh": "ผู้ช่วยคณบดี (ฝ่ายวิจัย) คณะวิทยาศาสตร์"}]
++    from_site = [{"name": "จักรพงษ์ หรั่งเจริญ", "email": "chakrapong@pnru.ac.th",
++                  "image": "u", "image_path": None,
++                  "positionTh": "ผู้ช่วยศาสาตราจารย์ ดร."}]
++    check(11, "roleTh ที่ผู้ดูแลกรอกเอง ยังนับว่าต่างจากค่าต้นทาง",
++          not same_value(hand_edited, from_site))
++
++
++def t12_audit_three_not_reproposed() -> None:
++    """สามรายการซ้ำจาก audit ต้องไม่ถูกเสนอใหม่ เมื่อตัวอ่านทำความสะอาดแล้ว"""
++    from pipeline.crawl.programs import _lines  # noqa: E402
++
++    # ของที่เผยแพร่อยู่ — สะอาด ไม่มีเครื่องหมายนำหน้า
++    careers_pub = ["นักวิชาการเกษตร", "นักวิชาชีพทางการเกษตร"]
++    qual_pub = ["สำเร็จการศึกษาระดับปริญญาโทหรือเทียบเท่า"]
++    course = {"id": "c1", "title": "x", "description": "คำโปรย",
++              "careers": careers_pub,
++              "detail": {"qualifications": qual_pub, "level": "ปริญญาตรี"}}
++
++    # ต้นทางสามแบบที่ audit เจอ
++    cases = (
++        ("id=26 อาชีพ (ดาว)", "careers",
++         "* นักวิชาการเกษตร<br />* นักวิชาชีพทางการเกษตร", careers_pub),
++        ("id=27 อาชีพ (U+F0FC)", "careers",
++         " นักวิชาการเกษตร<br /> นักวิชาชีพทางการเกษตร", careers_pub),
++        ("id=27 คุณสมบัติ (U+F0FC)", "qualifications",
++         " สำเร็จการศึกษาระดับปริญญาโทหรือเทียบเท่า", qual_pub),
++    )
++    for name, field, raw, want in cases:
++        got = _lines(raw)
++        check(12, f"{name} — ตัวอ่านให้ค่าตรงกับที่เผยแพร่", got == want, got)
++
++        fields = dict(BASE_FIELDS)
++        fields[field] = F("found", got)
++        keys = [c.field_key for c in changes_for(page(fields), course)]
++        target = "careers" if field == "careers" else "detail.qualifications"
++        check(12, f"{name} — ไม่ถูกเสนอให้แก้อีก", target not in keys, keys)
+ 
+ 
+ def main() -> int:
+@@ -225,7 +261,8 @@ def main() -> int:
+     for fn in (t1_no_change, t2_changed, t3_missing_is_not_delete, t4_empty_is_a_real_change,
+                t5_hash_stable, t6_bad_page_changes_nothing, t7_unlinked_course,
+                t8_proposals, t9_field_map_targets, t10_site_shape,
+-               t11_null_keys_not_a_change):
++               t11_null_keys_not_a_change,
++               t12_audit_three_not_reproposed):
+         print(f"\n[{fn.__name__}] {fn.__doc__ or ''}".rstrip())
+         fn()
+     print("\nผ่านทั้งหมด")
+
+commit 434328b09c888b28d42998c2ac0f6ca0453aea63
+Author: popoza11874 <zxcvbngunzapan@gmail.com>
+Date:   Tue Nov 3 01:17:55 2026 +0700
+
+    fix(site-sync): ตัดเครื่องหมายหัวข้อย่อยหน้ารายการ และไม่นับคีย์ null ว่าเปลี่ยน
+    
+    ตัวอ่านหยิบไอคอนหัวข้อย่อยของเว็บคณะมาเป็นตัวอักษรด้วย (U+F0FC ในช่อง Private
+    Use Area) และบางหน้าใช้ "* " ผลคือค่าที่ดึงมาไม่มีวันตรงกับค่าที่เผยแพร่ ทั้งที่
+    เนื้อหาเหมือนกันทุกตัวอักษร แล้วระบบเสนอให้แก้ซ้ำทุกรอบ
+    
+    _lines ตัดเฉพาะต้นบรรทัดเท่านั้น อักขระเดียวกันกลางข้อความไม่ถูกแตะ และถ้าตัด
+    แล้วไม่เหลืออะไรจะคืนข้อความเดิม ดีกว่าทำข้อมูลหาย
+    
+    อีกจุด: ค่าที่เผยแพร่เขียนได้จากสองทาง หน้าแก้หลักสูตรตัดคีย์ที่ไม่มีค่าออก
+    ทำให้ image_path: null หายไป เทียบตรง ๆ แล้วเห็นเป็น "ต่าง" ทั้งที่เท่ากัน
+    เพิ่ม same_value() ที่มองข้ามคีย์ค่า null เฉพาะตอนเทียบ ไม่ใช่ตอนเก็บ
+    
+    ทดสอบ: ตัวอ่าน 8 ชุด · ตัวเทียบ 11 ชุด ผ่านหมด และเทียบกับค่าที่เผยแพร่จริง
+    ของ id=26/27 แล้ว careers กับ qualifications ตรงกันทุกข้อ ไม่ถูกเสนอให้แก้อีก
+    
+    Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+
+diff --git a/pipeline/crawl/test_programs.py b/pipeline/crawl/test_programs.py
+index d5f2a8e..05b05ee 100644
+--- a/pipeline/crawl/test_programs.py
++++ b/pipeline/crawl/test_programs.py
+@@ -185,10 +185,48 @@ def t7_source_id() -> None:
+     check(7, "id ที่ไม่ใช่ตัวเลข = None", program_id_of("https://x/program_detail.php?id=abc") is None)
+ 
+ 
++def t8_bullet_markers() -> None:
++    """ตัดเครื่องหมายหัวข้อย่อยหน้ารายการ โดยไม่แตะอักขระกลางข้อความ"""
++    old = "<p>1. นักวิชาการ<br /> 2. นักสถิติ<br /> 3. นักวิจัย</p>"
++
++    # ก. ดาวกับขีด แบบที่เว็บคณะใช้กับหลักสูตรปริญญาโท
++    star = FULL.replace(old, "<p>* นักวิชาการ<br />- นักสถิติ<br />• นักวิจัย</p>")
++    a = parse_detail(star, URL, "2", NOW).fields["careers"]["value"]
++    check(8, "ตัด * - • ที่ต้นบรรทัด",
++          a == ["นักวิชาการ", "นักสถิติ", "นักวิจัย"], a)
++
++    # ข. อักขระจากฟอนต์ไอคอน (Private Use Area) แบบที่เจอจริงกับ id=27
++    icon = FULL.replace(old, "<p> นักวิชาการ<br /> นักสถิติ<br /> นักวิจัย</p>")
++    b = parse_detail(icon, URL, "2", NOW).fields["careers"]["value"]
++    check(8, "ตัด U+F0FC ที่ต้นบรรทัด",
++          b == ["นักวิชาการ", "นักสถิติ", "นักวิจัย"], b)
++    check(8, "ไม่เหลืออักขระช่วง Private Use Area เลย",
++          not any("" <= c <= "" for x in b for c in x), b)
++
++    # ค. อักขระเดียวกันที่อยู่กลางข้อความต้องอยู่ครบ
++    mid = FULL.replace(old, "<p>* เจ้าหน้าที่วิจัย-พัฒนา<br />* นักวิเคราะห์ระบบ • ฐานข้อมูล</p>")
++    c = parse_detail(mid, URL, "2", NOW).fields["careers"]["value"]
++    check(8, "ขีดกลางและบุลเล็ตกลางข้อความไม่ถูกแตะ",
++          c == ["เจ้าหน้าที่วิจัย-พัฒนา", "นักวิเคราะห์ระบบ • ฐานข้อมูล"], c)
++
++    # ง. เลขลำดับยังตัดได้เหมือนเดิม และตัดได้แม้มีบุลเล็ตนำหน้าเลข
++    num = FULL.replace(old, "<p>* 1. นักวิชาการ<br />2) นักสถิติ</p>")
++    d = parse_detail(num, URL, "2", NOW).fields["careers"]["value"]
++    check(8, "บุลเล็ตนำหน้าเลขลำดับ ตัดได้ทั้งคู่",
++          d == ["นักวิชาการ", "นักสถิติ"], d)
++
++    # จ. บรรทัดที่มีแต่เครื่องหมาย ต้องไม่ทำให้ข้อมูลหาย
++    only = FULL.replace(old, "<p>—<br />นักสถิติ</p>")
++    e = parse_detail(only, URL, "2", NOW).fields["careers"]["value"]
++    check(8, "บรรทัดที่มีแต่เครื่องหมาย เก็บไว้ ไม่ทิ้งเงียบ",
++          e == ["—", "นักสถิติ"], e)
++
++
+ def main() -> int:
+     print("ทดสอบตัวอ่านหน้าเว็บหลักสูตร")
+     for fn in (t1_normal, t2_lecturers, t3_missing_vs_empty, t4_structure_changed,
+-               t5_no_year_no_guess, t6_master_doctoral, t7_source_id):
++               t5_no_year_no_guess, t6_master_doctoral, t7_source_id,
++               t8_bullet_markers):
+         print(f"\n[{fn.__name__}] {fn.__doc__ or ''}".rstrip())
+         fn()
+     print("\nผ่านทั้งหมด")
+diff --git a/pipeline/web/test_site_sync.py b/pipeline/web/test_site_sync.py
+index 3d2e4f8..370dc5c 100644
+--- a/pipeline/web/test_site_sync.py
++++ b/pipeline/web/test_site_sync.py
+@@ -15,7 +15,8 @@ if str(_REPO_ROOT) not in sys.path:
+     sys.path.insert(0, str(_REPO_ROOT))
+ 
+ from pipeline.web.site_sync import (  # noqa: E402
+-    canon, changes_for, propose_links, published_value, snapshot, value_hash,
++    canon, changes_for, propose_links, published_value, same_value, snapshot,
++    value_hash,
+ )
+ 
+ URL = "https://sci.pnru.ac.th/program_detail.php?id=2"
+@@ -196,11 +197,35 @@ def t10_site_shape():
+           [c.field_key for c in changes_for(page(f), course)])
+ 
+ 
++def t11_null_keys_not_a_change() -> None:
++    """คีย์ที่เป็น null ต่างกันไม่นับว่าเปลี่ยน — ไม่งั้นเสนอซ้ำทุกรอบ"""
++    # ที่เผยแพร่อยู่ถูกเขียนโดยหน้าแก้หลักสูตร ซึ่งตัดคีย์ที่ไม่มีค่าออก
++    published = [{"name": "ก", "email": "k@x", "image": "u", "positionTh": "ผศ."}]
++    # ที่ตัวอ่านให้ มีคีย์ image_path ติดมาด้วยแต่เป็น null
++    fresh = [{"name": "ก", "email": "k@x", "image": "u",
++              "image_path": None, "positionTh": "ผศ."}]
++    check(11, "ต่างแค่คีย์ที่เป็น null = ไม่ใช่การเปลี่ยน",
++          same_value(published, fresh))
++
++    # ค่าจริงที่ต่างกันต้องยังจับได้
++    real = [{"name": "ก", "email": "k@x", "image": "u",
++             "image_path": "/files/a.png", "positionTh": "ผศ."}]
++    check(11, "ฝั่งหนึ่งมีค่าจริง อีกฝั่งไม่มี = เปลี่ยนจริง",
++          not same_value(published, real))
++
++    # คีย์ที่คนกรอกเพิ่มเองต้องถือว่าต่าง ไม่ใช่กลืนหาย
++    hand = [{"name": "ก", "email": "k@x", "image": "u",
++             "positionTh": None, "roleTh": "ผู้ช่วยคณบดี"}]
++    check(11, "ค่าที่คนกรอกเองต่างจากของต้นทาง = เปลี่ยนจริง",
++          not same_value(hand, fresh))
++
++
+ def main() -> int:
+     print("ทดสอบตรรกะคิวรอตรวจ")
+     for fn in (t1_no_change, t2_changed, t3_missing_is_not_delete, t4_empty_is_a_real_change,
+                t5_hash_stable, t6_bad_page_changes_nothing, t7_unlinked_course,
+-               t8_proposals, t9_field_map_targets, t10_site_shape):
++               t8_proposals, t9_field_map_targets, t10_site_shape,
++               t11_null_keys_not_a_change):
+         print(f"\n[{fn.__name__}] {fn.__doc__ or ''}".rstrip())
+         fn()
+     print("\nผ่านทั้งหมด")
