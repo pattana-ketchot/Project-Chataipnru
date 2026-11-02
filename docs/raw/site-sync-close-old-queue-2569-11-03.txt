@@ -1,0 +1,97 @@
+ก่อนทำ: pending 157 · approved 2 · rejected 3 · ประวัติ 2 แถว
+เวลาจับคู่ 12 สาขา: 2026-11-02 19:24:21.755442+00:00
+คิวเก่า 112 รายการ · คิวใหม่ 36 รายการ
+อ่านเว็บคณะเพื่อคำนวณสิ่งที่ควรเสนอวันนี้…
+ควรเสนอวันนี้ 74 ช่อง
+กลุ่มที่คำนวณได้: {'A': 36, 'B': 38, 'C': 38, 'D': 0} · ที่คาดไว้: {'A': 36, 'B': 38, 'C': 38, 'D': 0}
+  A: {'careers': 12, 'detail.faculty': 12, 'detail.duration': 2, 'detail.qualifications': 8, 'description': 2}
+  B: {'detail.source_documents': 10, 'detail.duration': 10, 'detail.philosophy': 6, 'detail.tuition_source_text': 12}
+  C: {'title': 12, 'description': 10, 'detail.level': 12, 'detail.qualifications': 4}
+
+=== ปฏิเสธกลุ่ม A (36) ===
+  id=2   careers                      rejected
+  id=2   detail.faculty               rejected
+  id=2   detail.qualifications        rejected
+  id=8   careers                      rejected
+  id=8   detail.faculty               rejected
+  id=8   detail.qualifications        rejected
+  id=10  careers                      rejected
+  id=10  detail.duration              rejected
+  id=10  detail.faculty               rejected
+  id=11  careers                      rejected
+  id=11  detail.faculty               rejected
+  id=11  detail.qualifications        rejected
+  id=12  careers                      rejected
+  id=12  detail.faculty               rejected
+  id=12  detail.qualifications        rejected
+  id=14  careers                      rejected
+  id=14  detail.faculty               rejected
+  id=14  detail.qualifications        rejected
+  id=15  careers                      rejected
+  id=15  detail.faculty               rejected
+  id=17  careers                      rejected
+  id=17  detail.faculty               rejected
+  id=17  detail.qualifications        rejected
+  id=19  careers                      rejected
+  id=19  description                  rejected
+  id=19  detail.duration              rejected
+  id=19  detail.faculty               rejected
+  id=19  detail.qualifications        rejected
+  id=23  careers                      rejected
+  id=23  detail.faculty               rejected
+  id=23  detail.qualifications        rejected
+  id=24  careers                      rejected
+  id=24  description                  rejected
+  id=24  detail.faculty               rejected
+  id=25  careers                      rejected
+  id=25  detail.faculty               rejected
+
+=== ปฏิเสธกลุ่ม C (38) ===
+  id=2   description                  rejected
+  id=2   detail.level                 rejected
+  id=2   title                        rejected
+  id=8   description                  rejected
+  id=8   detail.level                 rejected
+  id=8   title                        rejected
+  id=10  description                  rejected
+  id=10  detail.level                 rejected
+  id=10  detail.qualifications        rejected
+  id=10  title                        rejected
+  id=11  description                  rejected
+  id=11  detail.level                 rejected
+  id=11  title                        rejected
+  id=12  description                  rejected
+  id=12  detail.level                 rejected
+  id=12  title                        rejected
+  id=14  description                  rejected
+  id=14  detail.level                 rejected
+  id=14  title                        rejected
+  id=15  description                  rejected
+  id=15  detail.level                 rejected
+  id=15  detail.qualifications        rejected
+  id=15  title                        rejected
+  id=17  description                  rejected
+  id=17  detail.level                 rejected
+  id=17  title                        rejected
+  id=19  detail.level                 rejected
+  id=19  title                        rejected
+  id=23  description                  rejected
+  id=23  detail.level                 rejected
+  id=23  title                        rejected
+  id=24  detail.level                 rejected
+  id=24  detail.qualifications        rejected
+  id=24  title                        rejected
+  id=25  description                  rejected
+  id=25  detail.level                 rejected
+  id=25  detail.qualifications        rejected
+  id=25  title                        rejected
+
+ปฏิเสธสำเร็จ A=36 C=38 · ล้มเหลว 0
+
+=== ตรวจหลังทำ ===
+หลังทำ: pending 83 · approved 2 · rejected 77 · ประวัติ 2 แถว
+ประวัติเพิ่มขึ้น 0 แถว (ต้องเป็น 0 — ไม่ได้เขียนข้อมูลเผยแพร่)
+กลุ่ม B 38 รายการ สถานะหลังทำ: {'pending': 38}
+แถวที่ผู้ดำเนินการรอบนี้ตัดสิน: {'rejected': 74}
+pending คงเหลือรายสาขา: {'8': 6, '12': 6, '10': 5, '11': 6, '2': 7, '24': 7, '17': 6, '15': 6, '19': 6, '23': 7, '14': 7, '25': 5}
+exit=0

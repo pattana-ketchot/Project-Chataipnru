@@ -1,0 +1,18 @@
+=== 1. เหตุผลที่บันทึกไว้กับแถวที่ปิด ===
+   38 แถว · close-old-queue-2569-11-03 · หลังยืนยันการจับคู่ ค่าช่องนี้ตรงกับที่เผย…
+   36 แถว · close-old-queue-2569-11-03 · คิวนี้ถ่ายไว้ก่อนยืนยันการจับคู่ ฐานเทียบเ…
+
+=== 2. คิวที่เหลือให้คนตรวจ (12 สาขาที่ผูกรอบนี้) ===
+  คิวเก่าที่เก็บไว้ (กลุ่ม B): 38 · รายช่อง {'detail.source_documents': 10, 'detail.duration': 10, 'detail.philosophy': 6, 'detail.tuition_source_text': 12}
+  คิวใหม่: 36 · รายช่อง {'careers': 12, 'detail.faculty': 12, 'description': 2, 'detail.qualifications': 8, 'detail.duration': 2}
+  สาขาอื่น (26/27): 9 · [('26', 'description'), ('26', 'detail.faculty'), ('26', 'detail.philosophy'), ('26', 'detail.source_documents'), ('27', 'description'), ('27', 'detail.faculty'), ('27', 'detail.philosophy'), ('27', 'detail.source_documents'), ('27', 'detail.tuition_source_text')]
+
+=== 3. ดึงแบบ dry-run — รอบถัดไปจะเสนออะไรเพิ่ม ===
+  ok=True · อ่าน 14 หน้า · ล้มเหลว 0
+  **จะเข้าคิวใหม่ 0 รายการ** · ข้าม 84 รายการ
+
+=== 4. ยืนยันว่า dry-run ไม่ได้เขียนอะไร ===
+  pending 83 · approved 2 · rejected 77 · ประวัติ 2 แถว · บันทึกรอบตรวจ 4 แถว
+
+(ไม่ได้อนุมัติรายการใด ไม่ได้เปลี่ยนข้อมูลที่เผยแพร่)
+exit=0
