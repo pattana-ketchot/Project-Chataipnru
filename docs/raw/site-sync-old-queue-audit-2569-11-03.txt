@@ -1,0 +1,116 @@
+กำลังอ่านเว็บคณะเพื่อคำนวณสิ่งที่ควรเสนอวันนี้…
+
+==========================================================================
+ข้อ 1 · สิ่งที่ควรเสนอวันนี้ เทียบกับที่อยู่ในคิว
+==========================================================================
+  ควรเสนอทั้งหมด 74 ช่อง
+  มีคิวใหม่รองรับ 36 ช่อง
+  มีแต่คิวเก่ารองรับ 38 ช่อง
+  **ไม่มีอยู่ในคิวเลย** 0 ช่อง
+
+==========================================================================
+ข้อ 2 · จำแนกคิวเก่ารายแถว
+==========================================================================
+
+  A มีคิวใหม่แทนแล้ว — 36 รายการ
+    รายสาขา: {'2': 3, '8': 3, '10': 3, '11': 3, '12': 3, '14': 3, '15': 2, '17': 3, '19': 5, '23': 3, '24': 3, '25': 2}
+    รายช่อง: {'careers': 12, 'detail.faculty': 12, 'detail.duration': 2, 'detail.qualifications': 8, 'description': 2}
+
+  B ยังเป็นข้อเสนอที่ถูกต้อง และไม่มีตัวแทน — 38 รายการ
+    รายสาขา: {'2': 4, '8': 3, '10': 2, '11': 3, '12': 3, '14': 4, '15': 4, '17': 3, '19': 1, '23': 4, '24': 4, '25': 3}
+    รายช่อง: {'detail.source_documents': 10, 'detail.duration': 10, 'detail.philosophy': 6, 'detail.tuition_source_text': 12}
+      id=2   detail.duration            ช่องยังว่าง=ใช่  dac23a0c-c6b8-4a14-8afe-38f003162449
+      id=2   detail.philosophy          ช่องยังว่าง=ใช่  66faec84-e50d-473c-b628-ec3fb23ef31a
+      id=2   detail.source_documents    ช่องยังว่าง=ใช่  685a9faf-ef80-4e7b-865c-07d034757024
+      id=2   detail.tuition_source_text ช่องยังว่าง=ใช่  0497494d-7141-4232-a4d3-48f6fc3d71f4
+      id=8   detail.duration            ช่องยังว่าง=ใช่  71aa4747-2ede-42bd-b2a1-75fca1f75395
+      id=8   detail.source_documents    ช่องยังว่าง=ใช่  100ddfd4-0ffb-49e2-84e0-c47cdda3425b
+      id=8   detail.tuition_source_text ช่องยังว่าง=ใช่  8350b426-7503-4baf-a3ce-89267b8b2d8c
+      id=10  detail.source_documents    ช่องยังว่าง=ใช่  ad88e3fb-8137-4948-ae47-e038875b9d00
+      id=10  detail.tuition_source_text ช่องยังว่าง=ใช่  9cf67a3c-491d-480e-8154-eac4843495e2
+      id=11  detail.duration            ช่องยังว่าง=ใช่  3711b8ee-7304-470c-928c-9f21689c93dd
+      id=11  detail.source_documents    ช่องยังว่าง=ใช่  f6acdd12-eefb-4ea4-9dac-ea2c6335d4a6
+      id=11  detail.tuition_source_text ช่องยังว่าง=ใช่  505b8a03-cdbd-43e6-9dff-003edc61ee18
+      id=12  detail.duration            ช่องยังว่าง=ใช่  d2b88d8d-c726-43e8-b509-b9c327650d25
+      id=12  detail.source_documents    ช่องยังว่าง=ใช่  4a82bd64-5a7e-49e3-aded-2067997270af
+      id=12  detail.tuition_source_text ช่องยังว่าง=ใช่  98139c67-b8c9-4d8f-b405-b7634c97d067
+      id=14  detail.duration            ช่องยังว่าง=ใช่  334d5914-ba37-4cf3-a4e0-34eef946871f
+      id=14  detail.philosophy          ช่องยังว่าง=ใช่  618b83cb-9cab-4ae8-9fcc-32c6ba612d82
+      id=14  detail.source_documents    ช่องยังว่าง=ใช่  27d2689f-8ff3-4f0a-abed-9450d733249f
+      id=14  detail.tuition_source_text ช่องยังว่าง=ใช่  e5f15808-e824-428e-a860-c2f4de0d9be5
+      id=15  detail.duration            ช่องยังว่าง=ใช่  ecce1d06-4039-4202-910b-5d21d80a80dd
+      id=15  detail.philosophy          ช่องยังว่าง=ใช่  8beb0a2e-be49-4b99-b76f-72815e7e8025
+      id=15  detail.source_documents    ช่องยังว่าง=ใช่  aa2ec20b-44db-4a72-8960-b9be2817068c
+      id=15  detail.tuition_source_text ช่องยังว่าง=ใช่  43751b4b-f7ed-46a4-9df5-2ebafd206b07
+      id=17  detail.duration            ช่องยังว่าง=ใช่  ae41bdab-ed5e-461e-9b47-e66be734121c
+      id=17  detail.source_documents    ช่องยังว่าง=ใช่  7eca590e-e9f7-4bc5-8f29-c09a9c641e22
+      id=17  detail.tuition_source_text ช่องยังว่าง=ใช่  e361c687-352e-47fc-9c7c-243e034c470a
+      id=19  detail.tuition_source_text ช่องยังว่าง=ใช่  d28b4ba8-e836-4b0e-8600-a5cf472c51e7
+      id=23  detail.duration            ช่องยังว่าง=ใช่  36e802fb-5626-4160-84b5-12bd72ba3c8a
+      id=23  detail.philosophy          ช่องยังว่าง=ใช่  2fd7563d-7f34-4ab1-986c-93fad269b926
+      id=23  detail.source_documents    ช่องยังว่าง=ใช่  077c8b7f-f33d-4b13-a11d-6753902df581
+      id=23  detail.tuition_source_text ช่องยังว่าง=ใช่  d224fb00-680a-43a7-9e68-d7b5b3ec74c0
+      id=24  detail.duration            ช่องยังว่าง=ใช่  25312786-0595-4549-b409-d5e5f31fa9dd
+      id=24  detail.philosophy          ช่องยังว่าง=ใช่  c1ce3804-2ed6-43c1-b0fd-3a2402601e4d
+      id=24  detail.source_documents    ช่องยังว่าง=ใช่  0cc366c3-3b0e-4636-b1b8-20eaa0564196
+      id=24  detail.tuition_source_text ช่องยังว่าง=ใช่  532bf53d-00ec-4581-8f1e-548f3efdf46c
+      id=25  detail.duration            ช่องยังว่าง=ใช่  8357951e-88d8-47a1-a141-f29d56f39855
+      id=25  detail.philosophy          ช่องยังว่าง=ใช่  d78ff5e5-946f-45c6-beb6-4344d1f06d42
+      id=25  detail.tuition_source_text ช่องยังว่าง=ใช่  e1aa8747-37f4-4b32-9717-bc84aae1f560
+
+  C ไม่ควรเสนอแล้ว — 38 รายการ
+    รายสาขา: {'2': 3, '8': 3, '10': 4, '11': 3, '12': 3, '14': 3, '15': 4, '17': 3, '19': 2, '23': 3, '24': 3, '25': 4}
+    รายช่อง: {'title': 12, 'description': 10, 'detail.level': 12, 'detail.qualifications': 4}
+
+==========================================================================
+ข้อ 3 · เฉพาะแถวที่ 'ช่องยังว่าง' (กดแล้วเขียนทับได้จริง)
+==========================================================================
+  รวม 112 รายการ
+    A มีคิวใหม่แทนแล้ว: 36 รายการ · ช่อง {'careers': 12, 'detail.faculty': 12, 'detail.duration': 2, 'detail.qualifications': 8, 'description': 2}
+    B ยังเป็นข้อเสนอที่ถูกต้อง และไม่มีตัวแทน: 38 รายการ · ช่อง {'detail.source_documents': 10, 'detail.duration': 10, 'detail.philosophy': 6, 'detail.tuition_source_text': 12}
+    C ไม่ควรเสนอแล้ว: 38 รายการ · ช่อง {'title': 12, 'description': 10, 'detail.level': 12, 'detail.qualifications': 4}
+
+==========================================================================
+ข้อ 4 · ตัวกันคิวซ้ำบังข้อมูลใหม่หรือไม่
+==========================================================================
+  ช่องที่ 'ควรเสนอ' แต่ไม่มีคิวใหม่ เพราะมีแถวเดิม change_hash เดียวกันอยู่แล้ว: 38
+    id=2   detail.duration            → [('dac23a0c-c6b8-4a14-8afe-38f003162449', 'pending', 'เก่า')]
+    id=2   detail.philosophy          → [('66faec84-e50d-473c-b628-ec3fb23ef31a', 'pending', 'เก่า')]
+    id=2   detail.source_documents    → [('685a9faf-ef80-4e7b-865c-07d034757024', 'pending', 'เก่า')]
+    id=2   detail.tuition_source_text → [('0497494d-7141-4232-a4d3-48f6fc3d71f4', 'pending', 'เก่า')]
+    id=8   detail.duration            → [('71aa4747-2ede-42bd-b2a1-75fca1f75395', 'pending', 'เก่า')]
+    id=8   detail.source_documents    → [('100ddfd4-0ffb-49e2-84e0-c47cdda3425b', 'pending', 'เก่า')]
+    id=8   detail.tuition_source_text → [('8350b426-7503-4baf-a3ce-89267b8b2d8c', 'pending', 'เก่า')]
+    id=10  detail.source_documents    → [('ad88e3fb-8137-4948-ae47-e038875b9d00', 'pending', 'เก่า')]
+    id=10  detail.tuition_source_text → [('9cf67a3c-491d-480e-8154-eac4843495e2', 'pending', 'เก่า')]
+    id=11  detail.duration            → [('3711b8ee-7304-470c-928c-9f21689c93dd', 'pending', 'เก่า')]
+    id=11  detail.source_documents    → [('f6acdd12-eefb-4ea4-9dac-ea2c6335d4a6', 'pending', 'เก่า')]
+    id=11  detail.tuition_source_text → [('505b8a03-cdbd-43e6-9dff-003edc61ee18', 'pending', 'เก่า')]
+    id=12  detail.duration            → [('d2b88d8d-c726-43e8-b509-b9c327650d25', 'pending', 'เก่า')]
+    id=12  detail.source_documents    → [('4a82bd64-5a7e-49e3-aded-2067997270af', 'pending', 'เก่า')]
+    id=12  detail.tuition_source_text → [('98139c67-b8c9-4d8f-b405-b7634c97d067', 'pending', 'เก่า')]
+    id=14  detail.duration            → [('334d5914-ba37-4cf3-a4e0-34eef946871f', 'pending', 'เก่า')]
+    id=14  detail.philosophy          → [('618b83cb-9cab-4ae8-9fcc-32c6ba612d82', 'pending', 'เก่า')]
+    id=14  detail.source_documents    → [('27d2689f-8ff3-4f0a-abed-9450d733249f', 'pending', 'เก่า')]
+    id=14  detail.tuition_source_text → [('e5f15808-e824-428e-a860-c2f4de0d9be5', 'pending', 'เก่า')]
+    id=15  detail.duration            → [('ecce1d06-4039-4202-910b-5d21d80a80dd', 'pending', 'เก่า')]
+    id=15  detail.philosophy          → [('8beb0a2e-be49-4b99-b76f-72815e7e8025', 'pending', 'เก่า')]
+    id=15  detail.source_documents    → [('aa2ec20b-44db-4a72-8960-b9be2817068c', 'pending', 'เก่า')]
+    id=15  detail.tuition_source_text → [('43751b4b-f7ed-46a4-9df5-2ebafd206b07', 'pending', 'เก่า')]
+    id=17  detail.duration            → [('ae41bdab-ed5e-461e-9b47-e66be734121c', 'pending', 'เก่า')]
+    id=17  detail.source_documents    → [('7eca590e-e9f7-4bc5-8f29-c09a9c641e22', 'pending', 'เก่า')]
+    id=17  detail.tuition_source_text → [('e361c687-352e-47fc-9c7c-243e034c470a', 'pending', 'เก่า')]
+    id=19  detail.tuition_source_text → [('d28b4ba8-e836-4b0e-8600-a5cf472c51e7', 'pending', 'เก่า')]
+    id=23  detail.duration            → [('36e802fb-5626-4160-84b5-12bd72ba3c8a', 'pending', 'เก่า')]
+    id=23  detail.philosophy          → [('2fd7563d-7f34-4ab1-986c-93fad269b926', 'pending', 'เก่า')]
+    id=23  detail.source_documents    → [('077c8b7f-f33d-4b13-a11d-6753902df581', 'pending', 'เก่า')]
+    id=23  detail.tuition_source_text → [('d224fb00-680a-43a7-9e68-d7b5b3ec74c0', 'pending', 'เก่า')]
+    id=24  detail.duration            → [('25312786-0595-4549-b409-d5e5f31fa9dd', 'pending', 'เก่า')]
+    id=24  detail.philosophy          → [('c1ce3804-2ed6-43c1-b0fd-3a2402601e4d', 'pending', 'เก่า')]
+    id=24  detail.source_documents    → [('0cc366c3-3b0e-4636-b1b8-20eaa0564196', 'pending', 'เก่า')]
+    id=24  detail.tuition_source_text → [('532bf53d-00ec-4581-8f1e-548f3efdf46c', 'pending', 'เก่า')]
+    id=25  detail.duration            → [('8357951e-88d8-47a1-a141-f29d56f39855', 'pending', 'เก่า')]
+    id=25  detail.philosophy          → [('d78ff5e5-946f-45c6-beb6-4344d1f06d42', 'pending', 'เก่า')]
+    id=25  detail.tuition_source_text → [('e1aa8747-37f4-4b32-9717-bc84aae1f560', 'pending', 'เก่า')]
+
+(อ่านอย่างเดียว ไม่ได้เปลี่ยนสถานะคิวใด)
