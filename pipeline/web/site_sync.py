@@ -157,6 +157,32 @@ def snapshot(page: dict) -> dict:
     return out
 
 
+def _without_nulls(v):
+    """
+    ตัดคีย์ที่ค่าเป็น null ออก — ใช้ **ตอนเทียบเท่านั้น** ไม่ใช่ค่าที่เก็บหรือเขียนลงจริง
+
+    ทำไมต้องมี: ค่าที่เผยแพร่ถูกเขียนได้จากสองทาง — การอนุมัติในหน้านี้ กับหน้าแก้
+    หลักสูตรของผู้ดูแล ซึ่งตัดคีย์ที่ไม่มีค่าออกตอนบันทึก ผลคือ `image_path: null`
+    หายไปจากฐาน ทั้งที่ค่าที่แท้จริงเท่ากัน ถ้าเทียบตรง ๆ ระบบจะเห็นว่า "ต่าง"
+    แล้วเสนอให้แก้ช่องคณาจารย์ซ้ำทุกรอบไปเรื่อย ๆ
+
+    ตรวจพบจริง 3 พ.ย. 2569 กับ id=26 ที่อนุมัติคณาจารย์ไปแล้วแต่ยังถูกเสนอซ้ำ
+
+    ความต่างที่เป็นเนื้อหาจริงยังจับได้เหมือนเดิม — ถ้าฝั่งหนึ่งมีค่าจริงอีกฝั่งเป็น null
+    ตัด null ทิ้งแล้วสองฝั่งก็ยังไม่เท่ากันอยู่ดี
+    """
+    if isinstance(v, list):
+        return [_without_nulls(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _without_nulls(x) for k, x in v.items() if x is not None}
+    return v
+
+
+def same_value(a, b) -> bool:
+    """เท่ากันในเชิงเนื้อหาไหม — มองข้ามคีย์ที่เป็น null ซึ่งไม่ได้บอกอะไร"""
+    return canon(_without_nulls(a)) == canon(_without_nulls(b))
+
+
 def changes_for(page: dict, course: dict | None) -> list[Change]:
     """
     เทียบค่าที่ดึงมากับค่าที่เผยแพร่ แล้วคืนเฉพาะช่องที่ต่างกัน
@@ -183,7 +209,7 @@ def changes_for(page: dict, course: dict | None) -> list[Change]:
             if old_value in (None, "", [], {}):
                 continue
             new_value = None
-        elif canon(old_value) == canon(new_value):
+        elif same_value(old_value, new_value):
             continue  # ไม่ขยับ ไม่ต้องให้ใครตรวจ
 
         out.append(Change(

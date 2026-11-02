@@ -185,10 +185,48 @@ def t7_source_id() -> None:
     check(7, "id ที่ไม่ใช่ตัวเลข = None", program_id_of("https://x/program_detail.php?id=abc") is None)
 
 
+def t8_bullet_markers() -> None:
+    """ตัดเครื่องหมายหัวข้อย่อยหน้ารายการ โดยไม่แตะอักขระกลางข้อความ"""
+    old = "<p>1. นักวิชาการ<br /> 2. นักสถิติ<br /> 3. นักวิจัย</p>"
+
+    # ก. ดาวกับขีด แบบที่เว็บคณะใช้กับหลักสูตรปริญญาโท
+    star = FULL.replace(old, "<p>* นักวิชาการ<br />- นักสถิติ<br />• นักวิจัย</p>")
+    a = parse_detail(star, URL, "2", NOW).fields["careers"]["value"]
+    check(8, "ตัด * - • ที่ต้นบรรทัด",
+          a == ["นักวิชาการ", "นักสถิติ", "นักวิจัย"], a)
+
+    # ข. อักขระจากฟอนต์ไอคอน (Private Use Area) แบบที่เจอจริงกับ id=27
+    icon = FULL.replace(old, "<p> นักวิชาการ<br /> นักสถิติ<br /> นักวิจัย</p>")
+    b = parse_detail(icon, URL, "2", NOW).fields["careers"]["value"]
+    check(8, "ตัด U+F0FC ที่ต้นบรรทัด",
+          b == ["นักวิชาการ", "นักสถิติ", "นักวิจัย"], b)
+    check(8, "ไม่เหลืออักขระช่วง Private Use Area เลย",
+          not any("" <= c <= "" for x in b for c in x), b)
+
+    # ค. อักขระเดียวกันที่อยู่กลางข้อความต้องอยู่ครบ
+    mid = FULL.replace(old, "<p>* เจ้าหน้าที่วิจัย-พัฒนา<br />* นักวิเคราะห์ระบบ • ฐานข้อมูล</p>")
+    c = parse_detail(mid, URL, "2", NOW).fields["careers"]["value"]
+    check(8, "ขีดกลางและบุลเล็ตกลางข้อความไม่ถูกแตะ",
+          c == ["เจ้าหน้าที่วิจัย-พัฒนา", "นักวิเคราะห์ระบบ • ฐานข้อมูล"], c)
+
+    # ง. เลขลำดับยังตัดได้เหมือนเดิม และตัดได้แม้มีบุลเล็ตนำหน้าเลข
+    num = FULL.replace(old, "<p>* 1. นักวิชาการ<br />2) นักสถิติ</p>")
+    d = parse_detail(num, URL, "2", NOW).fields["careers"]["value"]
+    check(8, "บุลเล็ตนำหน้าเลขลำดับ ตัดได้ทั้งคู่",
+          d == ["นักวิชาการ", "นักสถิติ"], d)
+
+    # จ. บรรทัดที่มีแต่เครื่องหมาย ต้องไม่ทำให้ข้อมูลหาย
+    only = FULL.replace(old, "<p>—<br />นักสถิติ</p>")
+    e = parse_detail(only, URL, "2", NOW).fields["careers"]["value"]
+    check(8, "บรรทัดที่มีแต่เครื่องหมาย เก็บไว้ ไม่ทิ้งเงียบ",
+          e == ["—", "นักสถิติ"], e)
+
+
 def main() -> int:
     print("ทดสอบตัวอ่านหน้าเว็บหลักสูตร")
     for fn in (t1_normal, t2_lecturers, t3_missing_vs_empty, t4_structure_changed,
-               t5_no_year_no_guess, t6_master_doctoral, t7_source_id):
+               t5_no_year_no_guess, t6_master_doctoral, t7_source_id,
+               t8_bullet_markers):
         print(f"\n[{fn.__name__}] {fn.__doc__ or ''}".rstrip())
         fn()
     print("\nผ่านทั้งหมด")

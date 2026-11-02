@@ -15,7 +15,8 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from pipeline.web.site_sync import (  # noqa: E402
-    canon, changes_for, propose_links, published_value, snapshot, value_hash,
+    canon, changes_for, propose_links, published_value, same_value, snapshot,
+    value_hash,
 )
 
 URL = "https://sci.pnru.ac.th/program_detail.php?id=2"
@@ -196,11 +197,35 @@ def t10_site_shape():
           [c.field_key for c in changes_for(page(f), course)])
 
 
+def t11_null_keys_not_a_change() -> None:
+    """คีย์ที่เป็น null ต่างกันไม่นับว่าเปลี่ยน — ไม่งั้นเสนอซ้ำทุกรอบ"""
+    # ที่เผยแพร่อยู่ถูกเขียนโดยหน้าแก้หลักสูตร ซึ่งตัดคีย์ที่ไม่มีค่าออก
+    published = [{"name": "ก", "email": "k@x", "image": "u", "positionTh": "ผศ."}]
+    # ที่ตัวอ่านให้ มีคีย์ image_path ติดมาด้วยแต่เป็น null
+    fresh = [{"name": "ก", "email": "k@x", "image": "u",
+              "image_path": None, "positionTh": "ผศ."}]
+    check(11, "ต่างแค่คีย์ที่เป็น null = ไม่ใช่การเปลี่ยน",
+          same_value(published, fresh))
+
+    # ค่าจริงที่ต่างกันต้องยังจับได้
+    real = [{"name": "ก", "email": "k@x", "image": "u",
+             "image_path": "/files/a.png", "positionTh": "ผศ."}]
+    check(11, "ฝั่งหนึ่งมีค่าจริง อีกฝั่งไม่มี = เปลี่ยนจริง",
+          not same_value(published, real))
+
+    # คีย์ที่คนกรอกเพิ่มเองต้องถือว่าต่าง ไม่ใช่กลืนหาย
+    hand = [{"name": "ก", "email": "k@x", "image": "u",
+             "positionTh": None, "roleTh": "ผู้ช่วยคณบดี"}]
+    check(11, "ค่าที่คนกรอกเองต่างจากของต้นทาง = เปลี่ยนจริง",
+          not same_value(hand, fresh))
+
+
 def main() -> int:
     print("ทดสอบตรรกะคิวรอตรวจ")
     for fn in (t1_no_change, t2_changed, t3_missing_is_not_delete, t4_empty_is_a_real_change,
                t5_hash_stable, t6_bad_page_changes_nothing, t7_unlinked_course,
-               t8_proposals, t9_field_map_targets, t10_site_shape):
+               t8_proposals, t9_field_map_targets, t10_site_shape,
+               t11_null_keys_not_a_change):
         print(f"\n[{fn.__name__}] {fn.__doc__ or ''}".rstrip())
         fn()
     print("\nผ่านทั้งหมด")
