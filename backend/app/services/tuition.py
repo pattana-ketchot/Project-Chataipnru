@@ -26,7 +26,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from app.services.query_expansion import expand_query
+from app.services.query_expansion import ALIASES, expand_query
 
 _DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "tuition.json"
 
@@ -157,6 +157,75 @@ def find_program(text: str, expand: bool = True) -> dict | None:
     return None
 
 
+@lru_cache(maxsize=1)
+def _mention_keys() -> list[tuple[str, str]]:
+    """
+    คู่ (คำที่ผู้ใช้อาจพิมพ์, ชื่อหลักสูตร) สำหรับหาว่าคำถามพูดถึงกี่หลักสูตร
+
+    รวมสามแหล่ง: ชื่อเต็มของหลักสูตรที่อยู่ในตารางค่าเทอม · ชื่อเดิมของหลักสูตรที่
+    เปลี่ยนชื่อแล้ว (aliases ในตาราง) · และตารางคำย่อของทั้งระบบ ซึ่งมีชื่อหลักสูตร
+    ที่ **ไม่ได้อยู่ในตารางค่าเทอม** ด้วย เช่นหลักสูตรบัณฑิตศึกษา — ต้องรู้จักไว้
+    เพื่อจะบอกได้ว่า "ฝั่งนี้ไม่มีข้อมูล" แทนที่จะเงียบไปข้างหนึ่ง
+
+    เรียงจากคำยาวไปสั้น เพราะคำสั้นมักเป็นส่วนหนึ่งของคำยาว
+    """
+    pairs: list[tuple[str, str]] = []
+    for item in _data()["programs"]:
+        pairs.append((_normalise(item["name"]), item["name"]))
+        for a in item.get("aliases", []):
+            pairs.append((_normalise(a), item["name"]))
+    for key, full in ALIASES.items():
+        pairs.append((_normalise(key), full))
+        pairs.append((_normalise(full), full))
+    seen: set[str] = set()
+    out = []
+    for key, full in sorted(pairs, key=lambda p: len(p[0]), reverse=True):
+        if key and key not in seen:
+            seen.add(key)
+            out.append((key, full))
+    return out
+
+
+def mentioned_programs(question: str) -> list[str]:
+    """
+    ชื่อหลักสูตรที่คำถามพูดถึง เรียงตามลำดับที่ปรากฏ ไม่ซ้ำ
+
+    เทียบจากข้อความที่ผู้ใช้พิมพ์จริง **ไม่ใช่ข้อความที่ผ่านตัวขยายคำย่อ** เพราะตัวขยาย
+    เติมชื่อหลักสูตรอื่นเข้ามาในข้อความ ซึ่งทำให้นับเกิน — คำถามเรื่องหลักสูตร
+    "การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน" มีคำว่า "เกษตร" อยู่ข้างใน
+    ตัวขยายจึงเติม "การจัดการเทคโนโลยีการเกษตรสมัยใหม่" (คนละหลักสูตร) ตามเข้ามาด้วย
+
+    กันการนับเกินด้วยการกินช่วงข้อความ: จับคำยาวก่อน แล้วตัดช่วงนั้นออกจากการค้นหา
+    คำสั้นที่อยู่ข้างในชื่อยาวจึงไม่ถูกนับเป็นอีกหลักสูตร
+    """
+    text = _normalise(question.lower())
+    taken: list[tuple[int, int]] = []
+    found: list[tuple[int, str]] = []
+    for key, full in _mention_keys():
+        start = 0
+        while (pos := text.find(key, start)) != -1:
+            end = pos + len(key)
+            if not any(a <= pos and end <= b for a, b in taken):
+                taken.append((pos, end))
+                found.append((pos, full))
+            start = pos + 1
+    out: list[str] = []
+    for _, name in sorted(found):
+        if name not in out:
+            out.append(name)
+    return out
+
+
+def row_of(name: str) -> dict | None:
+    """แถวค่าเทอมของชื่อหลักสูตรที่ระบุ — None เมื่อตารางไม่มีหลักสูตรนั้น"""
+    for item in _data()["programs"]:
+        if _normalise(item["name"]) == _normalise(name):
+            return item
+        if any(_normalise(a) == _normalise(name) for a in item.get("aliases", [])):
+            return item
+    return None
+
+
 def fee_for(course_title: str) -> dict | None:
     """
     หาค่าเทอมจากชื่อหลักสูตรเต็มในฐานข้อมูล ใช้โดยตารางเปรียบเทียบ
@@ -186,6 +255,59 @@ def describe(item: dict) -> str:
     """
     return (f"ภาคปกติ {item['regular']:,} บาท · "
             f"ภาค กศ.พบ (เสาร์-อาทิตย์) {item['kor_sor_por']:,} บาท")
+
+
+def _compare_answer(names: list[str], data: dict, tail: str) -> str:
+    """
+    เทียบค่าเทอมหลายหลักสูตรในคำตอบเดียว
+
+    กฎที่ยึด
+      * เทียบเฉพาะหน่วยเดียวกันและภาคเดียวกัน (ภาคปกติกับภาคปกติ · กศ.พบ กับ กศ.พบ)
+      * เท่ากันให้บอกว่าเท่ากัน ต่างกันให้บอกส่วนต่างเป็นตัวเลข
+      * หลักสูตรที่ตารางไม่มีอัตรา ให้บอกว่าฝั่งนั้นไม่มีข้อมูล
+        **ห้ามเอาอัตราของหลักสูตรอื่นมาแทน** ซึ่งเป็นบั๊กที่เพิ่งแก้ไปเมื่อ 3 พ.ย. 2569
+    """
+    rows = [(n, row_of(n)) for n in names]
+    have = [(n, r) for n, r in rows if r is not None]
+    missing = [n for n, r in rows if r is None]
+
+    lines = [f"เทียบค่าเทอม {len(names)} หลักสูตรที่ถามมา ({data['_unit']})"]
+    for n, r in have:
+        lines.append(f"• {n} ({r['degree']}) {describe(r)}")
+    for n in missing:
+        lines.append(f"• {n} — ยังไม่มีอัตราในตารางของระบบ จึงเทียบให้ไม่ได้")
+
+    if len(have) >= 2:
+        for field, label in (("regular", "ภาคปกติ"),
+                             ("kor_sor_por", "ภาค กศ.พบ (เสาร์-อาทิตย์)")):
+            vals = [(n, r[field]) for n, r in have]
+            lo_n, lo = min(vals, key=lambda x: x[1])
+            hi_n, hi = max(vals, key=lambda x: x[1])
+            if lo == hi:
+                lines.append(f"{label}: เท่ากันทุกหลักสูตรที่เทียบได้ {lo:,} บาทต่อภาคการศึกษา")
+            else:
+                lines.append(f"{label}: {hi_n} สูงกว่า {lo_n} อยู่ {hi - lo:,} บาทต่อภาคการศึกษา"
+                             f" ({hi:,} เทียบกับ {lo:,})")
+        first = {r["first_fee"] for _, r in have}
+        if len(first) == 1:
+            lines.append(f"ค่าธรรมเนียมแรกเข้า {first.pop():,} บาทเท่ากันทุกหลักสูตร "
+                         "ชำระในภาคการศึกษาแรกที่เข้าศึกษาเท่านั้น")
+        else:
+            lines.append("ค่าธรรมเนียมแรกเข้า · " +
+                         " · ".join(f"{n} {r['first_fee']:,} บาท" for n, r in have))
+    elif len(have) == 1:
+        lines.append("เทียบให้ไม่ได้เพราะมีอัตราอยู่หลักสูตรเดียว "
+                     "และจะไม่เอาอัตราของหลักสูตรอื่นมาแทนฝั่งที่ขาด")
+
+    if missing:
+        lines.append("ตารางค่าธรรมเนียมที่ระบบมีครอบคลุมเฉพาะหลักสูตรระดับปริญญาตรีของคณะ "
+                     "อัตราของหลักสูตรอื่นสอบถามได้ที่บัณฑิตวิทยาลัย "
+                     "หรือดูประกาศค่าธรรมเนียมการศึกษาของมหาวิทยาลัย")
+    # เหตุผลเดียวกับคำตอบสาขาเดียว — ตารางให้อัตราไว้ทุกสาขาแต่ไม่ได้บอกสถานะการเปิดรับ
+    if any(r.get("weekend_admission") is None for _, r in have):
+        lines.append("ตารางให้อัตราภาค กศ.พบ ไว้ทุกสาขา แต่ไม่ได้ระบุว่าสาขาใดเปิดรับภาคนั้น "
+                     "ต้องตรวจกับประกาศรับสมัครของมหาวิทยาลัยอีกครั้งครับ")
+    return "\n".join(lines) + tail
 
 
 def _no_rate_for_level(level: str, data: dict) -> str:
@@ -230,6 +352,13 @@ def answer(question: str) -> str:
             f"\n{data['_as_of']} (วันที่ของข้อมูลในตาราง ไม่ใช่วันที่ออกประกาศ)"
             f"\n{data['_source_url']}"
             f"\n{data['_disclaimer']}")
+
+    # ถามถึงหลายหลักสูตรในคำถามเดียว ("เปรียบเทียบวิทคอมกับไอที ค่าเทอมต่างกันไหม")
+    #
+    # เดิมตอบหลักสูตรเดียวแล้วจบ เพราะ find_program คืนตัวแรกที่จับคู่ติด อีกสาขาหายไป
+    # เงียบ ๆ ทั้งที่ผู้ใช้ถามมาสองสาขา — ตรวจเจอ 3 พ.ย. 2569 หลังปล่อยตัวกันข้ามระดับ
+    if len(asked_names := mentioned_programs(question)) >= 2:
+        return _compare_answer(asked_names, data, tail)
 
     if item is None:
         names = ", ".join(p["name"] for p in data["programs"][:4])
