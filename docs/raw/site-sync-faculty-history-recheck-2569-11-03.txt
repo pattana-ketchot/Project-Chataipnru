@@ -1,0 +1,89 @@
+ตรวจย้อนประวัติจริง — รายการที่กดอนุมัติเป็นอะไร (3 พ.ย. 2569, อ่านอย่างเดียว)
+
+=== A. ทุกรายการที่ถูกตัดสินว่า approved (ทั้งฐาน) ===
+BEGIN
+SET
+ src |         field_key          |            site_course_id            |    decided_by    |       decided_at       
+-----+----------------------------+--------------------------------------+------------------+------------------------
+ 26  | detail.tuition_source_text | 02147753-4aa6-4fc4-ad1b-337299f85f23 | Tester@gmail.com | 2026-11-03 00:46:10+07
+ 26  | detail.faculty             | 02147753-4aa6-4fc4-ad1b-337299f85f23 | Tester@gmail.com | 2026-11-03 00:48:44+07
+ 27  | detail.tuition_source_text | 396865a6-0a78-4c21-9fae-0c52dabe2303 | Tester@gmail.com | 2026-11-03 06:23:51+07
+(3 rows)
+
+=== B. ประวัติการเขียนข้อมูลที่เผยแพร่ (web.site_course_history) ===
+BEGIN
+            site_course_id            |         field_key          | action  |      actor       |        acted_at        | before_absent | after_absent 
+--------------------------------------+----------------------------+---------+------------------+------------------------+---------------+--------------
+ 02147753-4aa6-4fc4-ad1b-337299f85f23 | detail.tuition_source_text | approve | Tester@gmail.com | 2026-11-03 00:46:10+07 | t             | f
+ 02147753-4aa6-4fc4-ad1b-337299f85f23 | detail.faculty             | approve | Tester@gmail.com | 2026-11-03 00:48:44+07 | t             | f
+ 396865a6-0a78-4c21-9fae-0c52dabe2303 | detail.tuition_source_text | approve | Tester@gmail.com | 2026-11-03 06:23:51+07 | t             | f
+(3 rows)
+
+=== C. แถวคณาจารย์ของ id=26/27 สถานะล่าสุด ===
+BEGIN
+                  id                  | src |  status  |    decided_by    |            site_course_id            | people |       created_at       
+--------------------------------------+-----+----------+------------------+--------------------------------------+--------+------------------------
+ 8471c6fb-a35a-485f-917e-3d406aed99b7 | 27  | pending  | (ยังไม่ตัดสิน)       | 396865a6-0a78-4c21-9fae-0c52dabe2303 |      4 | 2026-11-03 00:29:23+07
+ 62110622-50c6-4dbb-97c6-c037e2f3d9ac | 26  | approved | Tester@gmail.com | 02147753-4aa6-4fc4-ad1b-337299f85f23 |      4 | 2026-11-03 00:29:23+07
+ f8c33626-24d0-4b0a-bcdc-2c09264529c3 | 26  | pending  | (ยังไม่ตัดสิน)       | 02147753-4aa6-4fc4-ad1b-337299f85f23 |      4 | 2026-11-03 01:41:18+07
+(3 rows)
+
+=== D. การผูกสาขา + ช่อง faculty ในฐาน ===
+BEGIN
+ src |   lvl    |            site_course_id            | faculty_in_db |       updated_at       
+-----+----------+--------------------------------------+---------------+------------------------
+ 26  | ปริญญาโท  | 02147753-4aa6-4fc4-ad1b-337299f85f23 |             4 | 2026-11-03 00:51:14+07
+ 27  | ปริญญาเอก | 396865a6-0a78-4c21-9fae-0c52dabe2303 |             0 | 2026-11-03 06:23:51+07
+(2 rows)
+
+=== E. คำขอ approve/reject ทุกคำขอใน log (คอนเทนเนอร์เริ่ม 3 พ.ย. 01:39 น.) ===
+2026-11-02T23:23:50.620708233Z INFO:     172.18.0.6:54494 - "POST /site-sync/91d9d9ad-0226-4ac8-9186-8613013a0be4/approve HTTP/1.1" 200 OK
+
+=== F. จำนวนคิวตามสถานะ ณ เวลาตรวจ ===
+BEGIN
+approved|3
+pending|82
+rejected|77
+
+=== G. ค่าคณาจารย์ที่อนุมัติไป ยังตรงกับที่อยู่ในฐานไหม (หลักสูตรโท) ===
+BEGIN
+f|ประกายดาว ยิ่งสง่า · ธนภูมิ ศิริงาม · จักรพงษ์ หรั่งเจริญ · ยุทธพล สาเอี่ยม
+=== H. รายชื่อที่แถว pending ของหลักสูตรเอกจะเขียน (ยังไม่ได้เขียน) ===
+BEGIN
+ประกายดาว ยิ่งสง่า · ธนภูมิ ศิริงาม · จักรพงษ์ หรั่งเจริญ · ยุทธพล สาเอี่ยม
+=== I. คำตอบ API หน้าหลักสูตร (สด ณ เวลาตรวจ) ===
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+  File "C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 0-11: character maps to <undefined>
+   396865a6-0a78-4c21-9fae-0c52dabe2303
+   title       : (ปริญญาเอก) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน
+   faculty     : Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+  File "C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 2-7: character maps to <undefined>
+   02147753-4aa6-4fc4-ad1b-337299f85f23
+   title       : (ปริญญาโท) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน
+   faculty     : 
+=== I. (ทำซ้ำ) คำตอบ API หน้าหลักสูตร สด ณ เวลาตรวจ ===
+   396865a6-0a78-4c21-9fae-0c52dabe2303
+   title      : (ปริญญาเอก) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน
+   faculty    : ไม่มีช่องนี้ใน API
+   ค่าเล่าเรียน  : ภาคพิเศษ (เสาร์-อาทิตย์)
+   02147753-4aa6-4fc4-ad1b-337299f85f23
+   title      : (ปริญญาโท) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน
+   faculty    : 4 รายการ
+      - ประกายดาว ยิ่งสง่า | ผู้ช่วยศาสาตราจารย์ ดร.
+      - ธนภูมิ ศิริงาม | รองศาสตราจารย์ ดร.
+      - จักรพงษ์ หรั่งเจริญ | ผู้ช่วยคณบดี (ฝ่ายวิจัย) คณะวิทยาศาสตร์
+      - ยุทธพล สาเอี่ยม | ผู้ช่วยศาสาตราจารย์ ดร.
+   ค่าเล่าเรียน  : ไม่มีช่องนี้ใน API
+
+=== J. ต่างกันตรงไหน ระหว่างค่าที่อนุมัติ 00:48 กับค่าในฐานวันนี้ (หลักสูตรโท) ===
+   1. คีย์ image_path ถูกตัดออกทั้ง 4 คน (ฟอร์มหลักสูตรในหน้าแอดมินไม่เก็บคีย์ที่เป็น null)
+   2. จักรพงษ์ หรั่งเจริญ: ค่าที่อนุมัติเป็น positionTh='ผู้ช่วยศาสาตราจารย์ ดร.' แต่ในฐานเป็น roleTh='ผู้ช่วยคณบดี (ฝ่ายวิจัย) คณะวิทยาศาสตร์'
+   (หลักสูตรโทถูกแก้ผ่านฟอร์มอีกครั้งเวลา 00:51:14 น. หลังอนุมัติ 00:48:44 น. — ไม่มีแถวในประวัติ site_course_history เพราะไม่ได้มาจาก Site Sync)
