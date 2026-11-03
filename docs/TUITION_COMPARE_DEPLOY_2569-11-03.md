@@ -96,5 +96,9 @@ sudo docker compose $ARGS -f /home/ubuntu/release-tuition-compare-2569-11-03/com
 
 * ไม่ได้ปล่อยงานอื่น — ลำดับคิว (`e3953b0`) · ช่องค้นหา Site Sync · ปุ่มยืนยันก่อนอนุมัติ · cron ยังค้างเหมือนเดิม
 * ไม่ได้แตะหน้าเว็บ (บันเดิลยังเป็น `index-C3bbgSew.js`)
-* ไม่ได้เปลี่ยนข้อมูล production ไม่ได้แตะคิว Site Sync (ยัง `pending 82 · approved 3 · rejected 77`)
+* ไม่ได้เปลี่ยนข้อมูล production และไม่ได้แตะคิว Site Sync เลยในรอบนี้
+  · ระหว่างที่กำลัง deploy อยู่ **เจ้าของระบบกดอนุมัติเอง 3 รายการ** เวลา 07:43–07:44 น.
+  (`id=27 detail.faculty` · `id=2 detail.qualifications` · `id=2 detail.tuition_source_text`)
+  คิวจึงเป็น `pending 79 · approved 6 · rejected 77` ไม่ใช่ตัวเลขเดิม — บันทึกไว้ให้ตรงความจริง
+  · ผลพลอยได้: หลักสูตรปริญญาเอกมีคณาจารย์ 4 คนขึ้นใน API แล้ว ตรงกับที่วิเคราะห์ไว้เมื่อเช้า
 * ไม่ได้ขยายงานแก้เพิ่มจากที่อนุมัติ
