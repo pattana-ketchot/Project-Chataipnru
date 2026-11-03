@@ -73,3 +73,54 @@ sudo docker exec course-advisor-system-postgres-1 psql -U postgres -d course_adv
 * ไม่ได้แตะบัญชีอื่นนอกจาก 50 บัญชีที่ขึ้นต้นด้วย `try-` และลงท้ายด้วย `@example.com`
 * ไม่ได้แก้โค้ด ไม่ได้ deploy ไม่ได้แตะคิว Site Sync หรือข้อมูลหลักสูตร
 * ไม่ได้เพิ่มปุ่มลบผู้ใช้ในหน้าแอดมิน (ยังไม่มี API สำหรับลบ)
+
+---
+
+# รอบที่ 2 — ลบบัญชีทดสอบ `@example.com` ทั้งหมด
+
+**3 พ.ย. 2569 · 08:09 น.** · เจ้าของระบบอนุมัติให้ลบทั้งหมดหลังเห็นผลกระทบแล้ว
+
+| | |
+|---|---|
+| ลบไป | **145 บัญชี** ที่อีเมลลงท้าย `@example.com` (รวมชุด `try-` ของรอบแรกที่ลบไปก่อนหน้า) |
+| ผู้ใช้ทั้งหมด | 157 → **12** |
+| ประวัติแชทที่ถูกลบตาม cascade | เซสชัน 4,549 → **2,681** · ข้อความ 8,632 → **4,934** |
+| ไฟล์สำรอง (สิทธิ์ 600) | `/home/ubuntu/backups/ex_users_20261103-080912.csv` (145 แถว) · `ex_sessions_…csv` (1,868 แถว) · `ex_messages_…csv` (3,698 แถว) |
+
+## ผลกระทบที่แจ้งก่อนลงมือ
+
+110 จาก 145 บัญชีมีประวัติแชทติดอยู่ รวม **1,868 เซสชัน · 3,698 ข้อความ**
+คิดเป็นราว **43%** ของประวัติทั้งระบบ · แจ้งตัวเลขนี้ก่อนแล้วจึงได้รับอนุมัติให้ลบทั้งหมด
+· รอบนี้จึงสำรอง **ทั้งสามตาราง** ไม่ใช่เฉพาะตารางผู้ใช้เหมือนรอบแรก
+
+กลุ่มบัญชีที่ลบ: `eval-` 33 · `probe-` 31 · `behaviour-` 15 · `match-` 12 · `spec-` 5 ·
+`dbg-` 3 · `v-` 3 · `test-` 2 · `chat-` 2 · `rep-` 2 · `fix-` 1 และชุด `try-` 50 จากรอบแรก
+— ทั้งหมด role `user` ไม่มีบัญชีจริงปน
+
+## บัญชีที่เหลือ 12 บัญชี
+
+ผู้ดูแล `Tester@gmail.com` (admin) · บัญชีมหาวิทยาลัยสองบัญชี (`@pnru.ac.th`,
+`@365.pnru.ac.th`) · **`public-web@stpnru.local` ซึ่งเป็นบัญชีที่หน้าเว็บสาธารณะใช้คุยกับแชท
+ยังอยู่ครบ** · และบัญชีทดสอบเก่าที่ใช้โดเมนทั่วไปอีก 8 บัญชี (ไม่เข้าเงื่อนไข `@example.com`
+จึงไม่ถูกลบ — ถ้าต้องการลบด้วยต้องสั่งแยก)
+
+## ตรวจหลังลบ
+
+| ข้อตรวจ | ผล |
+|---|---|
+| บัญชี `@example.com` คงเหลือ | 0 |
+| เว็บ · `/api/health` | HTTP 200 · `{"status":"ok"}` |
+| **แชทสาธารณะยังตอบได้** | ถามค่าเทอมวิทคอม ได้คำตอบปกติใน 0.26 วินาที |
+
+## กู้คืน
+
+ลำดับสำคัญ ต้องคืน `users` ก่อน แล้ว `chat_sessions` แล้วค่อย `chat_messages`
+(ไฟล์ทั้งสามอยู่ในโฟลเดอร์ `/home/ubuntu/backups/` ชุดเวลา `20261103-080912`)
+
+```bash
+P=course-advisor-system-postgres-1
+for f in ex_users ex_sessions ex_messages; do
+  sudo docker cp /home/ubuntu/backups/${f}_20261103-080912.csv $P:/tmp/$f.csv
+done
+sudo docker exec $P psql -U postgres -d course_advisor   -c "\copy users from '/tmp/ex_users.csv' with csv header"   -c "\copy chat_sessions from '/tmp/ex_sessions.csv' with csv header"   -c "\copy chat_messages from '/tmp/ex_messages.csv' with csv header"
+```
