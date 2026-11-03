@@ -225,6 +225,62 @@
 > ด้วยโมเดล bge-m3 เพื่อใช้ค้นเอกสาร เนื้อหาเอกสารหลักสูตรจึงไม่ได้ถูกส่งออกไปข้างนอก
 > ตอนค้น
 
+### 0. เข้าไปใน Ollama แบบนั่งอยู่ข้างใน (ถ้าอาจารย์อยากเห็นว่า "เข้าไปดู")
+
+```bash
+ssh -i ~/.ssh/oci.key ubuntu@161.118.237.37
+```
+
+```bash
+sudo docker exec -it course-advisor-system-ollama-1 bash
+```
+
+พรอมต์จะเปลี่ยนเป็น `root@<รหัสคอนเทนเนอร์>:/#` แปลว่าอยู่ข้างในแล้ว · พิมพ์คำสั่งพวกนี้ได้เลย
+
+```bash
+ollama --version      # ollama version is 0.32.14
+ollama list           # โมเดลทั้งหมดในเครื่อง — มี bge-m3:latest 1.2 GB
+ollama ps             # โมเดลที่ถูกโหลดอยู่ในหน่วยความจำตอนนี้
+ollama show bge-m3    # รายละเอียดของโมเดล
+```
+
+ผลจริงของสองคำสั่งหลังที่รันไว้วันนี้
+
+```
+$ ollama ps
+NAME             ID              SIZE      PROCESSOR    CONTEXT    UNTIL
+bge-m3:latest    790764642607    1.2 GB    100% CPU     4096       51 minutes from now
+
+$ ollama show bge-m3
+  Model
+    architecture        bert
+    parameters          566.70M
+    context length      8192
+    embedding length    1024
+    quantization        F16
+  Capabilities
+    embedding
+```
+
+> `ollama ps` ดีมากสำหรับโชว์ เพราะมันแปลว่าโมเดลนี้**กำลังถูกใช้งานอยู่จริง**
+> ไม่ใช่แค่ไฟล์ที่ดาวน์โหลดทิ้งไว้ · และ `ollama show` ยืนยันว่า embedding length คือ 1024
+> ตรงกับค่า `EMBED_DIM` ที่ตั้งไว้ และตรงกับมิติของเวกเตอร์ 9,039 ชิ้นในฐานข้อมูล
+>
+> บรรทัด `100% CPU` ก็อธิบายได้ว่าเซิร์ฟเวอร์ไม่มีการ์ดจอ ซึ่งเป็นเหตุผลที่เราใช้ Ollama
+> ทำแค่เวกเตอร์ ไม่ได้ใช้เขียนคำตอบ
+
+ออกจากคอนเทนเนอร์ด้วย `exit` (พิมพ์ `exit` อีกครั้งเพื่อออกจากเซิร์ฟเวอร์)
+
+**ห้ามพิมพ์ในคอนเทนเนอร์** `ollama run …` (ตอบช้าหลักนาที เพราะไม่มีการ์ดจอ) ·
+`ollama rm` / `ollama pull` (แก้ของจริงในระบบ)
+
+ถ้าไม่อยากเข้าไปข้างใน ใช้แบบบรรทัดเดียวจากเซิร์ฟเวอร์ก็ได้ — ผลเหมือนกัน
+
+```bash
+sudo docker exec course-advisor-system-ollama-1 ollama list
+sudo docker exec course-advisor-system-ollama-1 ollama ps
+```
+
 ### 1. คอนเทนเนอร์รันอยู่จริง
 
 ```bash
