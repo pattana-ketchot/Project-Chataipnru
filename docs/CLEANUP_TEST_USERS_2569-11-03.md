@@ -124,3 +124,23 @@ for f in ex_users ex_sessions ex_messages; do
 done
 sudo docker exec $P psql -U postgres -d course_advisor   -c "\copy users from '/tmp/ex_users.csv' with csv header"   -c "\copy chat_sessions from '/tmp/ex_sessions.csv' with csv header"   -c "\copy chat_messages from '/tmp/ex_messages.csv' with csv header"
 ```
+
+---
+
+# ปล่อยตัวปิดหน้าตั้งค่า AI (frontend เท่านั้น)
+
+**3 พ.ย. 2569 · 08:13 น.**
+
+| | |
+|---|---|
+| คอมมิต | `4e8e14a` (สาขาพัฒนา) → cherry-pick เป็น `f1e5d39` ในชุด release (tag `rel/hide-ai-settings`) |
+| บันเดิลก่อน | `index-C3bbgSew.js` |
+| บันเดิลหลัง | **`index-DadpkUMf.js`** (CSS เดิม `index-DCsCTR8d.css` ไม่เปลี่ยน) |
+| ย้อนกลับ | `cd /home/ubuntu/release-hide-ai-settings-2569-11-03 && ./rollback_web.sh --run web-run-20261103-081321` |
+
+ต่างจากชุดที่ live อยู่ **2 ไฟล์ · +11 −4 บรรทัด** คือปิดเมนูด้วยธง `enabled: false`
+ทำให้ตัวกรองเมนูอ่านธงนั้นจริง และเปลี่ยนเส้นทาง `/admin/ai-settings` ให้พาไปแดชบอร์ด
+
+ตรวจในบันเดิลที่เว็บเสิร์ฟจริง: `enabled:!1` มี 1 รายการ (อีก 9 เมนูยังเปิด) ·
+เส้นทาง ai-settings ชี้ไป `{to:"/admin/dashboard",replace:!0}` · ไม่มีช่องค้นหา Site Sync
+ปุ่มยืนยัน หรืองาน AiSettings ที่ยังไม่อนุมัติติดขึ้นไปด้วย
