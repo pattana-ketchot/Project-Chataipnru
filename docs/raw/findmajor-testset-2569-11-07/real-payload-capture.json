@@ -1,0 +1,36 @@
+{
+  "_note": "payload จริงที่หน้าเว็บ production ส่งไปยัง POST /api/recommend-major — ดักด้วยการแทน window.fetch ในเบราว์เซอร์ จึงไม่ได้เรียกโมเดลเลย",
+  "captured_at": "7 พ.ย. 2569",
+  "site": "https://stpnru-advisor.duckdns.org",
+  "frontend_bundle": "assets/index-DyIdZ_Dn.js",
+  "frontend_bundle_sha256": "8e788b97f28a4eb79c89e009576dd7fe5d7775ce70e8fd383a75474fd0d932fd",
+  "frontend_commit": "3092e3a (cherry-pick เป็น e28f1dd ในชุด release · tag rel/findmajor-students + คอมมิตนี้)",
+  "how": "เดินแบบสอบถามจริงทั้ง 4 ขั้นด้วยการคลิก แล้วแทน window.fetch ก่อนกดถัดไปขั้นสุดท้าย เพื่ออ่าน body โดยไม่ส่งถึงหลังบ้าน",
+  "method": "POST",
+  "url": "/api/recommend-major",
+  "answers": {
+    "track": "sci-math",
+    "gender": "ไม่ต้องการระบุ",
+    "subjects": ["ชีววิทยา"],
+    "interests": ["สุขภาพและการแพทย์"],
+    "skills": ["การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น"],
+    "goals": ["ทำงานเพื่อสังคม"],
+    "environment": "ทำงานเป็นทีม"
+  },
+  "sessionStorage_findMajorAnswers": "{\"track\":\"sci-math\",\"gender\":\"ไม่ต้องการระบุ\",\"subjects\":[\"ชีววิทยา\"],\"interests\":[\"สุขภาพและการแพทย์\"],\"skills\":[\"การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น\"],\"goals\":[\"ทำงานเพื่อสังคม\"],\"environment\":\"ทำงานเป็นทีม\"}",
+  "courses": {
+    "count": 12,
+    "shape": "ส่งแถวหลักสูตรทั้งก้อนตามที่ /api/site/courses คืนมา (มี detail, faculty, documents, careers ครบ) ไม่ได้ย่อเหลือ id/title/level",
+    "first_course_keys": ["careers", "course_id", "created_at", "description", "detail", "id",
+                          "logo", "logo_url", "title", "title_en", "updated_at"],
+    "first_course_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+    "first_course_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+  },
+  "ข้อสรุปที่ใช้แก้ชุดทดสอบ": [
+    "track เป็นรหัส (sci-math) — ข้อเดียวที่เป็นรหัส",
+    "gender / subjects / interests / skills / goals / environment เป็นข้อความไทยบนปุ่ม ไม่ใช่รหัส",
+    "ยืนยันซ้ำจากบันเดิลที่ deploy อยู่: มีสตริง 'การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น' (ข้อความบนปุ่ม) และไม่มี 'ถนัดการทำงานเป็นทีม...' (ข้อความในตารางของหลังบ้าน)",
+    "ยืนยันซ้ำจากโค้ด: onClick ของทุกขั้นส่ง option.label ยกเว้นสายการเรียนที่ส่ง track.id",
+    "ข้อความบนปุ่มของ 7 ใน 8 ตัวเลือกความถนัด ไม่ตรงกับค่าในตาราง OPTION_LABELS ของหลังบ้าน การส่งรหัสจึงได้ข้อความคนละแบบ และได้เวกเตอร์คนละตัว"
+  ]
+}

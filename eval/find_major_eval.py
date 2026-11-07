@@ -1,8 +1,9 @@
 """
 วัดการแนะนำสาขาของ "หน้าเว็บ" ตามเส้นทางที่นักเรียนใช้จริง
 
-    python -m eval.find_major_eval --set tune                    # ยิงหลังบ้านในเครื่อง
+    python -m eval.find_major_eval --set tune                     # ยิงหลังบ้านในเครื่อง
     python -m eval.find_major_eval --set holdout --out result.json
+    python -m eval.find_major_eval --set api                      # ทดสอบหลังบ้านเมื่อข้อมูลขาด
 
 ต่างจาก eval/match_eval.py อย่างไร
 ---------------------------------
@@ -10,24 +11,23 @@ match_eval ยิง `/match` ซึ่งรับช่องข้อคว�
 โปรไฟล์ก็ใส่ข้อความนั้นไป **แต่แบบสอบถามบนหน้าเว็บไม่มีช่องนั้น** ตัวเลขที่ได้จึงไม่ใช่
 ความแม่นของเส้นทางที่นักเรียนใช้
 
-ชุดนี้ยิง `/recommend-major` ด้วย payload รูปแบบเดียวกับที่หน้าเว็บส่ง คือ
-`{answers, courses}` โดย courses มาจาก `/site/courses` แล้วกรองบัณฑิตศึกษาออก
-เหมือนที่ `src/pages/FindMajorResult.jsx` ทำ
+ชุดนี้ส่ง payload แบบเดียวกับที่หน้าเว็บส่งจริง ทั้งรูปแบบค่าและรูปร่างของ courses
+(ดักมาจากเบราว์เซอร์จริง — docs/raw/findmajor-testset-2569-11-07/real-payload-capture.json)
 
-ความปลอดภัย
------------
-ค่าเริ่มต้นชี้ไปหลังบ้านในเครื่อง **ไม่ใช่เว็บจริง** · ถ้าจะยิงเว็บจริงต้องใส่
-`--allow-production` ด้วยตัวเอง เพราะทุกเคสเรียกโมเดลเขียนคำอธิบายหนึ่งครั้ง
-52 เคสจึงกินโควตาจริงและใช้เวลาหลายนาที (ชุดนี้ไม่เขียนฐานข้อมูล)
+ตัวชี้วัด — สามตัว ถามคนละคำถาม
+------------------------------
+* **top1_acceptable** สาขาอันดับ 1 อยู่ในกลุ่มที่ยอมรับได้หรือไม่
+  (ไม่บังคับลำดับระหว่างสาขาในกลุ่มนั้น — ตัวเลือกในแบบสอบถามแยกบางสาขาไม่ออกอยู่แล้ว)
+* **hit@3** มีสาขาที่ยอมรับได้อย่างน้อยหนึ่งสาขาใน 3 อันดับแรกหรือไม่
+* **required_all_in_top3** สาขาที่กำหนดว่า "ต้องมี" อยู่ครบทุกสาขาใน 3 อันดับแรกหรือไม่
+  ใช้เฉพาะเคสที่ตั้ง required_programmes ไว้ และรายงานแยกเสมอ ไม่รวมกับสองตัวบน
 
-อ่านผลอย่างไร
--------------
-* **อันดับ 1 ถูก** วัดเฉพาะเคสที่ตั้ง `expect_top` ไว้ — เคสที่แบบสอบถามไม่มีตัวเลือก
-  แยกสาขานั้นออกจากสาขาอื่นได้ จะไม่ถูกนับในตัวชี้วัดนี้โดยตั้งใจ
-* **ติด 3 อันดับแรก** วัดทุกเคสที่มีเฉลย
-* รายงานพร้อมช่วงความเชื่อมั่น 95% (Wilson) เสมอ — ตัวเลขเดี่ยวจากตัวอย่าง ~24 ข้อ
-  ตีความผิดได้ง่าย
-* **เฉลยทั้งหมดยังเป็นร่างจนกว่าอาจารย์จะยืนยัน** สคริปต์จะเตือนไว้ท้ายผลทุกครั้ง
+ความปลอดภัยและความซื่อตรงของตัวเลข
+---------------------------------
+* ค่าเริ่มต้นชี้ไปหลังบ้านในเครื่อง **ไม่ใช่เว็บจริง** ต้องใส่ `--allow-production` เอง
+* **เคสที่เรียกไม่สำเร็จจะไม่หายไปเงียบ ๆ** — รายงานแยกพร้อมรหัสเคสและสาเหตุทุกครั้ง
+  และระบุชัดว่าตัวหารของทุกตัวชี้วัดไม่รวมเคสเหล่านั้น
+* **เฉลยทั้งหมดยังเป็นร่างจนกว่าอาจารย์จะยืนยัน** สคริปต์เตือนไว้ท้ายผลทุกครั้ง
 """
 from __future__ import annotations
 
@@ -72,13 +72,26 @@ def undergraduate(courses: list[dict]) -> list[dict]:
             if str((c.get("detail") or {}).get("level") or "").strip() not in GRADUATE_LEVELS]
 
 
+def score(case: dict, ranked: list[str]) -> dict:
+    """สามตัวชี้วัด — คืน None เมื่อเคสนั้นไม่ได้ตั้งเฉลยของตัวชี้วัดนั้นไว้"""
+    acceptable = case.get("acceptable_programmes") or []
+    required = case.get("required_programmes") or []
+    top3 = ranked[:3]
+    return {
+        "top1_acceptable": (ranked[0] in acceptable) if (acceptable and ranked) else None,
+        "hit@3": any(p in top3 for p in acceptable) if acceptable else None,
+        "required_all_in_top3": all(p in top3 for p in required) if required else None,
+    }
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--api", default="http://127.0.0.1:9000",
                     help="ฐานของ API — เว็บจริงคือ https://stpnru-advisor.duckdns.org/api")
     ap.add_argument("--set", dest="which", default="tune",
-                    choices=["tune", "holdout", "all"],
-                    help="tune = ชุดปรับค่า (ค่าเริ่มต้น) · holdout = ชุดวัดผล ห้ามใช้ปรับค่า")
+                    choices=["tune", "holdout", "api", "all"],
+                    help="tune = ชุดปรับค่า (ค่าเริ่มต้น) · holdout = ชุดวัดผล ห้ามใช้ปรับค่า "
+                         "· api = ทดสอบหลังบ้านเมื่อข้อมูลขาด")
     ap.add_argument("--out", help="ไฟล์ JSON สำหรับเก็บผลดิบ")
     ap.add_argument("--cases", default=str(HERE / "find_major_cases.json"))
     ap.add_argument("--allow-production", action="store_true",
@@ -87,15 +100,21 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     # ── กันยิงเว็บจริงโดยไม่ตั้งใจ ────────────────────────────────────
-    is_prod = "duckdns.org" in args.api or args.api.startswith("https://")
-    if is_prod and not args.allow_production:
+    if ("duckdns.org" in args.api or args.api.startswith("https://")) \
+            and not args.allow_production:
         print(f"ปฏิเสธ: {args.api} ดูเหมือนเว็บจริง · ถ้าตั้งใจให้ใส่ --allow-production")
         return 2
 
     doc = json.loads(Path(args.cases).read_text(encoding="utf-8"))
     cases = [c for c in doc["cases"] if args.which == "all" or c["set"] == args.which]
-    if args.which == "holdout":
+    if not cases:
+        print("ไม่มีเคสในชุดที่เลือก")
+        return 1
+    if args.which in ("holdout", "all"):
         print("** ชุดวัดผล — ห้ามนำผลนี้ไปปรับค่าคงที่หรือเลือกสูตร **\n")
+
+    records: list[dict] = []
+    problems: list[dict] = []
 
     with httpx.Client(base_url=args.api.rstrip("/"), timeout=args.timeout) as client:
         courses = undergraduate((client.get("/site/courses").json() or {}).get("courses") or [])
@@ -113,101 +132,136 @@ def main(argv=None) -> int:
             print(f"   เพิ่มมา: {sorted(live - snapshot)}")
             print(f"   หายไป : {sorted(snapshot - live)}\n")
 
-        payload_courses = [{"id": c["id"], "title": c.get("title", ""),
-                            "level": (c.get("detail") or {}).get("level", "")}
-                           for c in courses]
-
-        records, failed = [], 0
         for case in cases:
             t0 = time.time()
+            status = None
             try:
+                # ส่งแถวหลักสูตรทั้งก้อนเหมือนที่หน้าเว็บส่ง ไม่ย่อเหลือ id/title/level
                 r = client.post("/recommend-major",
-                                json={"answers": case["answers"], "courses": payload_courses})
+                                json={"answers": case["answers"], "courses": courses})
+                status = r.status_code
+                data = r.json() if status == 200 else None
             except httpx.HTTPError as e:
-                print(f'  ล้ม   {case["id"]} {case["name"]} — {type(e).__name__}')
-                failed += 1
+                problems.append({"id": case["id"], "set": case["set"],
+                                 "reason": f"เรียกไม่สำเร็จ: {type(e).__name__}"})
+                print(f'  ล้ม    {case["id"]} {case["name"]} — {type(e).__name__}')
                 continue
-            if r.status_code != 200:
-                print(f'  ล้ม   {case["id"]} {case["name"]} — HTTP {r.status_code}')
-                failed += 1
+            except json.JSONDecodeError:
+                problems.append({"id": case["id"], "set": case["set"],
+                                 "reason": f"HTTP {status} แต่อ่าน JSON ไม่ได้"})
+                print(f'  ล้ม    {case["id"]} {case["name"]} — อ่าน JSON ไม่ได้')
                 continue
 
-            data = r.json()
+            # ── เคสทดสอบหลังบ้านเมื่อข้อมูลขาด — วัดคนละอย่าง ────────
+            if case["set"] == "api":
+                ok = status < 500
+                print(f'  {"ผ่าน " if ok else "ไม่ผ่าน"} {case["id"]} HTTP {status}  {case["name"]}')
+                records.append({"id": case["id"], "set": "api", "kind": "api_robustness",
+                                "name": case["name"], "omits_required": case.get("omits_required"),
+                                "http_status": status, "not_5xx": ok,
+                                "seconds": round(time.time() - t0, 1)})
+                continue
+
+            if status != 200 or not data:
+                problems.append({"id": case["id"], "set": case["set"],
+                                 "reason": f"HTTP {status}"})
+                print(f'  ล้ม    {case["id"]} {case["name"]} — HTTP {status}')
+                continue
+
             cards = [data["primary"], *data.get("alternatives", [])]
             ranked = [title_of.get(c["courseId"], c["courseId"]) for c in cards]
             percents = [c.get("matchScore") for c in cards]
-            # คำอธิบายผ่านด่านตรวจหลักฐานหรือไม่ — เก็บไว้ดูคู่กับอันดับ ไม่ใช่เกณฑ์ตัดสิน
+            # คำอธิบายผ่านด่านตรวจหลักฐานหรือไม่ — ข้อมูลประกอบ ไม่ใช่เกณฑ์ตัดสิน
             grounded = [not (c.get("why") or {}).get("no_evidence", False) for c in cards]
+            m = score(case, ranked)
 
-            want_top = case["expect_top"]
-            want3 = case["expect_in_top3"]
-            top1 = (ranked[0] == want_top) if want_top else None
-            top3 = all(p in ranked[:3] for p in want3) if want3 else None
-
-            mark = "    " if top1 is None else ("ถูก " if top1 else "ผิด ")
-            print(f'  {mark} {case["id"]} {time.time()-t0:5.1f}s  {case["name"][:42]:44s}'
+            mark = "    " if m["top1_acceptable"] is None else (
+                "ถูก " if m["top1_acceptable"] else "ผิด ")
+            print(f'  {mark} {case["id"]} {time.time()-t0:5.1f}s  {case["name"][:40]:42s}'
                   f' {" > ".join(ranked[:3])}')
 
             records.append({
                 "id": case["id"], "set": case["set"], "kind": case["kind"],
-                "name": case["name"], "expect_top": want_top, "expect_in_top3": want3,
+                "name": case["name"],
+                "acceptable_programmes": case["acceptable_programmes"],
+                "required_programmes": case["required_programmes"],
                 "ambiguous_with": case["ambiguous_with"],
                 "ranked": ranked, "percents": percents, "grounded": grounded,
-                "top1": top1, "top3": top3,
+                **m,
                 "gap_1_to_3": (percents[0] - percents[2])
                 if len(percents) >= 3 and None not in percents[:3] else None,
                 "profile_text": data.get("profileText", ""),
-                "seconds": round(time.time() - t0, 1),
+                "http_status": status, "seconds": round(time.time() - t0, 1),
             })
 
     # ── สรุป ─────────────────────────────────────────────────────────
-    scored1 = [r for r in records if r["top1"] is not None]
-    scored3 = [r for r in records if r["top3"] is not None]
-    hit1 = sum(1 for r in scored1 if r["top1"])
-    hit3 = sum(1 for r in scored3 if r["top3"])
-    print()
-    for label, hit, group in (("อันดับ 1 ถูก   ", hit1, scored1),
-                              ("ติด 3 อันดับแรก", hit3, scored3)):
-        if group:
-            lo, hi = wilson(hit, len(group))
-            print(f"  {label}  {hit:2d}/{len(group):2d} = {hit/len(group)*100:3.0f}%"
+    web = [r for r in records if r["set"] in ("tune", "holdout")]
+    api = [r for r in records if r["set"] == "api"]
+
+    if web:
+        print()
+        for key, label in (("top1_acceptable", "อันดับ 1 อยู่ในกลุ่มที่ยอมรับได้"),
+                           ("hit@3", "มีสาขาที่ยอมรับได้ใน 3 อันดับแรก"),
+                           ("required_all_in_top3", "สาขาที่กำหนดว่าต้องมี ติดครบใน 3 อันดับแรก")):
+            g = [r for r in web if r.get(key) is not None]
+            if not g:
+                continue
+            hit = sum(1 for r in g if r[key])
+            lo, hi = wilson(hit, len(g))
+            print(f"  {label:48s} {hit:2d}/{len(g):2d} = {hit/len(g)*100:3.0f}%"
                   f"   ช่วงความเชื่อมั่น 95% {lo*100:.0f}-{hi*100:.0f}%")
 
-    ctrl = [r for r in records if r["kind"] == "control"]
-    if ctrl:
-        best = [r["percents"][0] for r in ctrl if r["percents"] and r["percents"][0] is not None]
-        others = [r["percents"][0] for r in records
-                  if r["kind"] == "scored" and r["percents"] and r["percents"][0] is not None]
-        if best and others:
-            print(f"\n  โปรไฟล์ควบคุม อันดับ 1 ได้ {best} "
-                  f"· โปรไฟล์ที่มีเฉลยได้ {min(others)}-{max(others)}")
-            print("  (ควบคุมควรต่ำกว่าอย่างเห็นได้ ถ้าสูงพอกันแปลว่าคะแนนไม่ได้สะท้อนความมั่นใจ)")
+        ctrl = [r for r in web if r["kind"] == "control"]
+        if ctrl:
+            best = [r["percents"][0] for r in ctrl if r["percents"] and r["percents"][0] is not None]
+            others = [r["percents"][0] for r in web
+                      if r["kind"] == "scored" and r["percents"] and r["percents"][0] is not None]
+            if best and others:
+                print(f"\n  โปรไฟล์ควบคุม อันดับ 1 ได้ {best} "
+                      f"· โปรไฟล์ที่มีเฉลยได้ {min(others)}-{max(others)}")
+                print("  (ควบคุมควรต่ำกว่าอย่างเห็นได้ ถ้าสูงพอกันแปลว่าคะแนนไม่ได้สะท้อนความมั่นใจ)")
 
-    top_counts: dict[str, int] = {}
-    for r in records:
-        if r["ranked"]:
-            top_counts[r["ranked"][0]] = top_counts.get(r["ranked"][0], 0) + 1
-    print("\n  สาขาที่ขึ้นอันดับ 1 บ่อยที่สุด (ดูอคติต่อหลักสูตรที่ถ้อยคำกว้าง)")
-    for name, n in sorted(top_counts.items(), key=lambda kv: -kv[1])[:5]:
-        print(f"    {n:2d} ครั้ง  {name}")
+        top_counts: dict[str, int] = {}
+        for r in web:
+            if r["ranked"]:
+                top_counts[r["ranked"][0]] = top_counts.get(r["ranked"][0], 0) + 1
+        print("\n  สาขาที่ขึ้นอันดับ 1 บ่อยที่สุด (ดูอคติต่อหลักสูตรที่ถ้อยคำกว้าง)")
+        for name, n in sorted(top_counts.items(), key=lambda kv: -kv[1])[:5]:
+            print(f"    {n:2d} ครั้ง  {name}")
 
-    ungrounded = sum(1 for r in records for g in r["grounded"] if not g)
-    total_cards = sum(len(r["grounded"]) for r in records)
-    if total_cards:
-        print(f"\n  การ์ดที่คำอธิบายไม่ผ่านด่านตรวจหลักฐาน {ungrounded}/{total_cards}"
-              f" ({ungrounded/total_cards*100:.0f}%)")
-        print("  (เป็นข้อมูลประกอบ ไม่ใช่เกณฑ์ตัดสินว่าสาขานั้นไม่เกี่ยวข้อง)")
+        ungrounded = sum(1 for r in web for g in r["grounded"] if not g)
+        total_cards = sum(len(r["grounded"]) for r in web)
+        if total_cards:
+            print(f"\n  การ์ดที่คำอธิบายไม่ผ่านด่านตรวจหลักฐาน {ungrounded}/{total_cards}"
+                  f" ({ungrounded/total_cards*100:.0f}%)")
+            print("  (เป็นข้อมูลประกอบ ไม่ใช่เกณฑ์ตัดสินว่าสาขานั้นไม่เกี่ยวข้อง)")
 
-    if failed:
-        print(f"\n  เรียกไม่สำเร็จ {failed} เคส — ตัวเลขข้างบนไม่รวมเคสเหล่านี้")
+    if api:
+        bad = [r for r in api if not r["not_5xx"]]
+        print(f"\n  ทดสอบหลังบ้านเมื่อข้อมูลขาด {len(api) - len(bad)}/{len(api)} เคสไม่ล้มด้วย 5xx")
+        for r in bad:
+            print(f"    HTTP {r['http_status']}  {r['id']} {r['name']} "
+                  f"(เว้น {', '.join(r['omits_required'] or [])})")
+        if bad:
+            print("    หมายเหตุ: หน้าเว็บบังคับตอบครบทุกข้อ ผู้ใช้จึงสร้างคำขอแบบนี้ไม่ได้ "
+                  "— เป็นข้อสังเกตสำหรับทีม ไม่ใช่ข้อบกพร่องที่ผู้ใช้เจอ")
+
+    # ── เคสที่เรียกไม่สำเร็จ ต้องไม่หายไปจากสรุป ─────────────────────
+    if problems:
+        print(f"\n  ** เรียกไม่สำเร็จ {len(problems)} เคส — ตัวหารของทุกตัวชี้วัดข้างบนไม่รวมเคสเหล่านี้ **")
+        for p in problems:
+            print(f"    {p['id']} ({p['set']}) — {p['reason']}")
+        print("    ถ้าเคสที่ล้มมีจำนวนมากหรือกระจุกในสาขาเดียว ตัวเลขข้างบนตีความไม่ได้")
+    else:
+        print("\n  เรียกสำเร็จทุกเคส")
 
     print("\n** เฉลยในชุดนี้ยังเป็นร่าง รอให้อาจารย์ยืนยัน · "
-          "รายงานผลต้องระบุข้อนี้และวันที่วัดเสมอ **")
+          "รายงานผลต้องระบุข้อนี้ วันที่วัด และสถานะคลังเอกสารเสมอ **")
 
     if args.out:
         Path(args.out).write_text(
-            json.dumps({"api": args.api, "set": args.which,
-                        "cases_file": str(args.cases), "records": records},
+            json.dumps({"api": args.api, "set": args.which, "cases_file": str(args.cases),
+                        "records": records, "problems": problems},
                        ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"เก็บผลดิบไว้ที่ {args.out}")
     return 0
