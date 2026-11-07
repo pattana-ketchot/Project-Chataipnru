@@ -7,7 +7,7 @@
 |---|---|
 | ไฟล์ที่แก้ | `backend/app/services/web_compat.py` (+119 −1) |
 | ไฟล์ที่เพิ่ม | `backend/tests/test_match_by_link.py` (ชุดทดสอบใหม่ 20 ข้อ) |
-| คอมมิต | `<commit>` |
+| คอมมิต | `733b4a8` |
 | ทดสอบบน | ฐาน `course_advisor_test` · อิมเมจ `course-advisor-system-backend:tuition-compare-2569-11-03` (อิมเมจเดียวกับที่ production รันอยู่) โดย mount ไฟล์ที่แก้ทับ |
 | เรียกโมเดลไหม | **ไม่เลย** — ทั้งการตรวจและการทดสอบไม่ใช้ embedding และไม่ใช้ Gemini |
 
