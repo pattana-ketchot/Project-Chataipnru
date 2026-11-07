@@ -22,9 +22,10 @@
 """
 from __future__ import annotations
 
+import logging
 import uuid
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
@@ -33,7 +34,10 @@ from app.models.user import User
 # ใช้ตัวย่อชื่อตัวเดียวกับที่ตารางค่าเทอมใช้ เพื่อให้การเทียบชื่อสาขาทั้งระบบให้ผล
 # เหมือนกัน รวมถึงกรณีที่ชื่อสาขาเป็นคำเดียวกับชื่อปริญญา (การแพทย์แผนไทยประยุกต์)
 from app.services.course_scope import degree_level_of, degree_of_title
+from app.services.offered import is_offered
 from app.services.tuition import _normalise as normalise_title
+
+logger = logging.getLogger("course_advisor")
 
 # อีเมลของบัญชีกลาง ไม่ได้ใช้ส่งอีเมลจริง เป็นเพียงคีย์ที่หาแถวเดิมเจอทุกครั้ง
 SHARED_USER_EMAIL = "public-web@stpnru.local"
@@ -191,6 +195,98 @@ def _keys_for(title: str) -> list[str]:
     return list(dict.fromkeys(keys))
 
 
+def _linked_course_id(db: Session, card_id: str) -> uuid.UUID | None:
+    """
+    รหัสหลักสูตรที่ "เซิร์ฟเวอร์" ผูกไว้กับการ์ดใบนี้ — อ่านจาก web.site_courses เอง
+
+    **ไม่อ่านจาก payload ที่ผู้เรียกส่งมา** เพราะเส้นทางนี้เปิดให้หน้าเว็บสาธารณะเรียกได้
+    ถ้าเชื่อ course_id ที่ส่งมา ใครก็บังคับให้ระบบหยิบเอกสารของหลักสูตรอื่นมาตอบได้
+
+    คืน None เงียบ ๆ เมื่ออ่านไม่ได้ (เช่นฐานทดสอบที่ยังไม่มี schema web) เพื่อให้
+    พฤติกรรมเดิมคือ "จับคู่ไม่ได้" ไม่ใช่ทำให้ทั้งคำขอล้ม
+    """
+    try:
+        uuid.UUID(card_id)
+    except (ValueError, AttributeError, TypeError):
+        return None
+    try:
+        row = db.execute(
+            text("select course_id from web.site_courses where id = :i and is_published"),
+            {"i": card_id},
+        ).first()
+    except Exception:  # noqa: BLE001 — ไม่มี schema web ก็แค่ไม่มีทางสำรอง
+        return None
+    return row[0] if row and row[0] else None
+
+
+def _match_by_link(db: Session, item: dict, latest_by_level: dict, levels_of_key: dict,
+                   used: set) -> Course | None:
+    """
+    ทางสำรองเมื่อเทียบชื่อไม่ได้ — ใช้ความสัมพันธ์ที่ผู้ดูแลผูกไว้แล้ว
+
+    ทำไมต้องมี
+    ---------
+    ชื่อบนการ์ดกับชื่อในเล่ม มคอ.2 ไม่จำเป็นต้องตรงกัน การ์ด "เทคโนโลยีการเกษตรสมัยใหม่"
+    คู่กับเล่ม "…สาขาวิชา**การจัดการ**เทคโนโลยีการเกษตรสมัยใหม่…" ซึ่งเทียบชื่อแล้วคนละคีย์
+    ผลคือสาขานี้ถูกข้ามทุกครั้งที่จัดอันดับ ไม่ว่าคะแนนจะสูงแค่ไหน (ตรวจพบ 7 พ.ย. 2569
+    จากชุดทดสอบ 26 โปรไฟล์ ที่สาขานี้ไม่ติด 3 อันดับแรกเลยสักเคส)
+
+    **ไม่ใช้การเทียบชื่อแบบหลวมหรือการตัดคำ** เพราะคลังนี้มี "การจัดการเทคโนโลยีการเกษตร
+    และบริหารทรัพยากรชุมชน" ระดับโทและเอกอยู่ด้วย การตัดคำว่า "การจัดการ" ทิ้งจะทำให้
+    สองสาขาที่คนละเรื่องกันชนกันทันที
+
+    ด่านที่ต้องผ่านครบ ไม่งั้นถือว่าจับคู่ไม่ได้เหมือนเดิม
+        1. การ์ดต้องมีรหัส และต้องไม่ระบุปีหลักสูตรมาในชื่อ (ระบุปี = ต้องได้เล่มปีนั้น)
+        2. ความสัมพันธ์ต้องอ่านจากฐานของเซิร์ฟเวอร์ ไม่ใช่จาก payload
+        3. หลักสูตรปลายทางต้องมีอยู่จริง ใช้งานอยู่ และอยู่ในรายการที่คณะเปิดรับ
+        4. ระดับปริญญาต้องตรงกับที่การ์ดบอก · ถ้าการ์ดไม่บอก ชื่อนั้นต้องมีระดับเดียว
+        5. ต้องไม่ไปชนกับหลักสูตรที่การ์ดใบอื่นจับคู่ไปแล้ว
+    ผ่านแล้วจึงเลือกฉบับด้วย **กติกาเดิม** คือฉบับล่าสุดของสาขาและระดับเดียวกันนั้น
+    ไม่ยึดฉบับที่ลิงก์ชี้ตรง ๆ เพราะลิงก์ไม่ได้อัปเดตเองเมื่อมีเล่มปรับปรุงใหม่
+    """
+    card_id = str(item.get("id") or "").strip()
+    title = str(item.get("title") or "")
+    if not card_id or _edition_year(title):
+        return None
+
+    course_id = _linked_course_id(db, card_id)
+    if course_id is None:
+        return None
+    course = db.get(Course, course_id)
+    if course is None:
+        logger.warning("ทางสำรองการจับคู่: การ์ด %s ผูกไว้กับหลักสูตรที่ไม่มีอยู่แล้ว", card_id)
+        return None
+    if not course.is_active or not is_offered(course.title):
+        logger.warning("ทางสำรองการจับคู่: การ์ด %s ผูกไว้กับหลักสูตรที่ไม่ได้เปิดเสนอ (%s)",
+                       card_id, course.title[:60])
+        return None
+
+    key = normalise_title(course.title)
+    level = degree_level_of(degree_of_title(course.title))
+    if level is None:
+        return None
+    want = degree_level_of(item.get("level") or "") or degree_level_of(title)
+    if want is None:
+        # การ์ดไม่บอกระดับ — รับได้เฉพาะเมื่อชื่อนั้นมีระดับเดียวในคลัง ไม่เดาให้
+        if len(levels_of_key.get(key, ())) > 1:
+            logger.warning("ทางสำรองการจับคู่: การ์ด %s ไม่บอกระดับปริญญา และชื่อนี้มีหลายระดับ",
+                           card_id)
+            return None
+    elif want != level:
+        logger.warning("ทางสำรองการจับคู่: การ์ด %s ระบุระดับ %s แต่หลักสูตรที่ผูกไว้เป็น %s",
+                       card_id, want, level)
+        return None
+
+    chosen = latest_by_level.get((key, level), course)
+    if chosen.id in used:
+        logger.warning("ทางสำรองการจับคู่: การ์ด %s ชี้ไปหลักสูตรที่การ์ดใบอื่นจับคู่ไปแล้ว",
+                       card_id)
+        return None
+    logger.info("ทางสำรองการจับคู่: การ์ด %s (%s) -> %s",
+                card_id, title[:40], chosen.title[:60])
+    return chosen
+
+
 def match_by_title(db: Session, sent: list[dict]) -> tuple[list[tuple[dict, Course]], list[dict]]:
     """
     จับคู่สาขาที่หน้าเว็บส่งมากับหลักสูตรในคลังเอกสาร โดยเทียบจากชื่อ
@@ -274,4 +370,26 @@ def match_by_title(db: Session, sent: list[dict]) -> tuple[list[tuple[dict, Cour
             matched.append((item, hit))
         else:
             unmatched.append(item)
+
+    # ── ทางสำรอง: ใช้ความสัมพันธ์ที่ผูกไว้ เมื่อเทียบชื่อไม่ได้เท่านั้น ──
+    #
+    # วางไว้หลังลูปหลักโดยตั้งใจ การ์ดที่เทียบชื่อได้อยู่แล้วจึงได้ผลเหมือนเดิมทุกใบ
+    if unmatched:
+        used = {c.id for _, c in matched}
+        still: list[dict] = []
+        for item in unmatched:
+            hit = _match_by_link(db, item, latest_by_level, levels_of_key, used)
+            if hit is None:
+                still.append(item)
+                continue
+            used.add(hit.id)
+            matched.append((item, hit))
+        unmatched = still
+
+    if unmatched:
+        # ปัญหานี้ซ่อนอยู่ได้นานเพราะไม่มีใครเห็น — เส้นทางแนะนำสาขาทิ้ง unmatched ไปเฉย ๆ
+        # บันทึกเฉพาะรหัสและชื่อสาขา ซึ่งเป็นข้อมูลสาธารณะบนหน้าเว็บ ไม่มีคำตอบของผู้ใช้
+        logger.warning("จับคู่สาขากับเอกสารไม่ได้ %d รายการ: %s", len(unmatched),
+                       ", ".join(str(u.get("title") or u.get("id") or "?")[:40]
+                                 for u in unmatched))
     return matched, unmatched
