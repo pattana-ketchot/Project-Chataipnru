@@ -72,6 +72,50 @@ def undergraduate(courses: list[dict]) -> list[dict]:
             if str((c.get("detail") or {}).get("level") or "").strip() not in GRADUATE_LEVELS]
 
 
+# ชื่อช่องที่ห้ามหลุดลงไฟล์ผล — หลังบ้านไม่เคยส่งมาใน response ของเส้นทางนี้
+# แต่ไฟล์ผลถูกส่งต่อและ commit จึงกรองไว้อีกชั้นแทนการเชื่อว่าจะไม่มีวันมี
+_SECRET_HINTS = ("key", "token", "secret", "password", "authorization", "credential")
+
+
+def sanitise(value):
+    """คัดช่องที่ชื่อส่อว่าเป็นความลับออกจาก response ก่อนบันทึก — ทำซ้ำทุกชั้น"""
+    if isinstance(value, dict):
+        return {k: sanitise(v) for k, v in value.items()
+                if not any(h in str(k).lower() for h in _SECRET_HINTS)}
+    if isinstance(value, list):
+        return [sanitise(v) for v in value]
+    return value
+
+
+def card_detail(card: dict, title: str) -> dict:
+    """
+    รายละเอียดของการ์ดหนึ่งใบเท่าที่ API ส่งมาจริง — ไม่เติมอะไรที่ไม่ได้ส่งมา
+
+    เก็บข้อความเหตุผลและหลักฐานไว้ด้วย เพราะรอบ 7 พ.ย. 2569 เก็บแค่ว่า "ผ่านด่านตรวจ
+    หรือไม่" แล้วตรวจย้อนหลังไม่ได้เลยว่าเหตุผลเขียนว่าอะไร อ้างไฟล์หน้าไหน
+    และคะแนนสององค์ประกอบก่อนผสมเป็นเท่าไร
+    """
+    why = card.get("why") or {}
+    return {
+        "programme": title,
+        "course_id": card.get("courseId"),
+        "match_percent": card.get("matchScore"),
+        "reason": card.get("reason"),
+        "reason_from_model": why.get("reason_from_model"),
+        "no_evidence": why.get("no_evidence"),
+        # คะแนนสององค์ประกอบก่อนผสม — ที่มาของอันดับที่ตรวจย้อนหลังได้
+        "content_similarity": why.get("content_similarity"),
+        "title_similarity": why.get("title_similarity"),
+        "title_weight": why.get("title_weight"),
+        "blended_score": why.get("blended_score"),
+        "percent_floor": why.get("percent_floor"),
+        "percent_ceiling": why.get("percent_ceiling"),
+        "chunks_used": why.get("chunks_used"),
+        # ชิ้นข้อความที่ถูกเลือก พร้อมชื่อไฟล์ หน้า และความคล้าย
+        "evidence": why.get("evidence"),
+    }
+
+
 def score(case: dict, ranked: list[str]) -> dict:
     """สามตัวชี้วัด — คืน None เมื่อเคสนั้นไม่ได้ตั้งเฉลยของตัวชี้วัดนั้นไว้"""
     acceptable = case.get("acceptable_programmes") or []
@@ -183,6 +227,7 @@ def main(argv=None) -> int:
             records.append({
                 "id": case["id"], "set": case["set"], "kind": case["kind"],
                 "name": case["name"],
+                "answers": case["answers"],
                 "acceptable_programmes": case["acceptable_programmes"],
                 "required_programmes": case["required_programmes"],
                 "ambiguous_with": case["ambiguous_with"],
@@ -191,6 +236,16 @@ def main(argv=None) -> int:
                 "gap_1_to_3": (percents[0] - percents[2])
                 if len(percents) >= 3 and None not in percents[:3] else None,
                 "profile_text": data.get("profileText", ""),
+                # ข้อความที่เข้าสูตรจัดอันดับจริง ต่างจาก profileText ที่รวมสายการเรียน
+                # และสภาพแวดล้อมซึ่งไม่เข้าสูตร
+                "query_text": (data.get("scoringDetail") or {}).get("queryText"),
+                "answers_used": (data.get("scoringDetail") or {}).get("answersUsed"),
+                "answers_not_scored": (data.get("scoringDetail") or {}).get("answersNotScored"),
+                "cards": [card_detail(c, t) for c, t in zip(cards, ranked)],
+                "summary": data.get("summary"),
+                "engine": data.get("engine"),
+                # response เต็มตามที่ API ส่งมา กรองเฉพาะชื่อช่องที่ส่อว่าเป็นความลับ
+                "response": sanitise(data),
                 "http_status": status, "seconds": round(time.time() - t0, 1),
             })
 

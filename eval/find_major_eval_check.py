@@ -98,12 +98,34 @@ class FakeClient:
         st = REPLY_STATUS[cid]
         if st != 200:
             return FakeResponse({"detail": "จำลองความล้มเหลว"}, st)
-        card = lambda c, pct, ok: {"courseId": c, "matchScore": pct,
-                                   "why": {"no_evidence": not ok}}
-        return FakeResponse({"primary": card("c-cs", 60, True),
-                             "alternatives": [card("c-it", 50, False),
-                                              card("c-ma", 40, True)],
-                             "profileText": "ทดสอบ"})
+        def card(c, pct, ok):
+            return {
+                "courseId": c, "matchScore": pct,
+                "reason": f"เหตุผลจำลองของ {c}" if ok else
+                          "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+                "why": {"no_evidence": not ok, "reason_from_model": ok,
+                        "content_similarity": 0.61, "title_similarity": 0.47,
+                        "title_weight": 0.5, "blended_score": 0.54,
+                        "percent": pct, "percent_floor": 0.35, "percent_ceiling": 0.72,
+                        "chunks_used": 5,
+                        "evidence": [{"file": f"{c}.pdf", "page": 7,
+                                      "similarity": 0.62, "excerpt": "ข้อความตัวอย่าง"}]},
+            }
+        return FakeResponse({
+            "primary": card("c-cs", 60, True),
+            "alternatives": [card("c-it", 50, False), card("c-ma", 40, True)],
+            "profileText": "เรียนสายวิทย์-คณิต ชอบวิชา คอมพิวเตอร์ อยากทำงานแบบ ออฟฟิศ",
+            "summary": "สรุปจำลอง",
+            "engine": {"explanation": {"provider": "gemini", "model": "รุ่นจำลอง"},
+                       "embedding": {"provider": "ollama", "model": "bge-m3"}},
+            "scoringDetail": {"queryText": "ชอบวิชา คอมพิวเตอร์",
+                              "answersUsed": [{"field": "favorite_subjects",
+                                               "values": ["คอมพิวเตอร์"]}],
+                              "answersNotScored": [{"field": "study_track",
+                                                    "values": ["วิทย์-คณิต"]}]},
+            # ช่องที่ส่อว่าเป็นความลับ ต้องถูกกรองออกก่อนบันทึก
+            "debugApiKey": "ห้ามหลุด", "nested": {"authorization": "ห้ามหลุด", "ok": 1},
+        })
 
 
 def check(no, name, cond, detail=""):
@@ -177,6 +199,42 @@ def main(argv=None) -> int:
     check(5, "เก็บสถานะว่าคำอธิบายผ่านด่านตรวจหลักฐานหรือไม่",
           rec["T1"]["grounded"] == [True, False, True], rec["T1"]["grounded"])
     check(5, "คำนวณช่องว่างอันดับ 1 ถึง 3", rec["T1"]["gap_1_to_3"] == 20)
+
+    # ── 5ก. เก็บหลักฐานให้ครบพอตรวจย้อนหลังได้ ──────────────────────
+    #
+    # รอบ 7 พ.ย. 2569 เก็บแค่ ranked/percents/grounded แล้วตรวจย้อนหลังไม่ได้เลยว่า
+    # เหตุผลเขียนว่าอะไร อ้างไฟล์หน้าไหน และคะแนนสององค์ประกอบก่อนผสมเป็นเท่าไร
+    t1 = rec["T1"]
+    check("5ก", "เก็บข้อความที่เข้าสูตรจัดอันดับจริง (ไม่ใช่ profileText)",
+          t1["query_text"] == "ชอบวิชา คอมพิวเตอร์" and t1["query_text"] != t1["profile_text"])
+    check("5ก", "เก็บคำตอบที่เข้าสูตรและที่ไม่เข้าสูตรแยกกัน",
+          bool(t1["answers_used"]) and bool(t1["answers_not_scored"]))
+    check("5ก", "เก็บคำตอบของเคสไว้ในผลด้วย", t1["answers"]["subjects"] == ["คอมพิวเตอร์"])
+
+    c0 = t1["cards"][0]
+    check("5ก", "เก็บข้อความเหตุผลของแต่ละการ์ด", c0["reason"] == "เหตุผลจำลองของ c-cs")
+    check("5ก", "เก็บคะแนนสององค์ประกอบก่อนผสม",
+          c0["content_similarity"] == 0.61 and c0["title_similarity"] == 0.47
+          and c0["title_weight"] == 0.5 and c0["blended_score"] == 0.54)
+    check("5ก", "เก็บชิ้นข้อความที่ถูกเลือก พร้อมชื่อไฟล์และหน้า",
+          c0["evidence"][0]["file"] == "c-cs.pdf" and c0["evidence"][0]["page"] == 7)
+    check("5ก", "เก็บสถานะของคำอธิบายทั้งสองค่า",
+          c0["reason_from_model"] is True and c0["no_evidence"] is False)
+    check("5ก", "การ์ดที่ไม่ผ่านด่านตรวจก็ยังเก็บข้อความที่แสดงจริงไว้",
+          "ไม่ได้ระบุข้อมูล" in t1["cards"][1]["reason"]
+          and t1["cards"][1]["no_evidence"] is True)
+    check("5ก", "เก็บสถานะโมเดลเท่าที่ API ส่งมา",
+          t1["engine"]["explanation"]["model"] == "รุ่นจำลอง")
+    check("5ก", "เก็บ response เต็มไว้ตรวจย้อนหลัง",
+          t1["response"]["primary"]["matchScore"] == 60 and t1["response"]["summary"] == "สรุปจำลอง")
+
+    # ── 5ข. ต้องไม่บันทึกช่องที่ส่อว่าเป็นความลับ ───────────────────
+    blob = json.dumps(out, ensure_ascii=False)
+    check("5ข", "กรองช่องที่ชื่อส่อว่าเป็นความลับออกจากผล", "ห้ามหลุด" not in blob)
+    check("5ข", "กรองลึกถึงช่องที่ซ้อนอยู่ข้างใน",
+          "authorization" not in t1["response"].get("nested", {})
+          and t1["response"]["nested"]["ok"] == 1)
+    check("5ข", "ช่องปกติไม่ถูกกรองทิ้งไปด้วย", "profileText" in t1["response"])
 
     # ── 6. เลือกชุดได้ และตัวหารแยกตามชุด ───────────────────────────
     _, only_api = run(CASES, "api")
