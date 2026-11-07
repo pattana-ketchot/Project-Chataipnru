@@ -109,7 +109,13 @@ class TimeoutBehaviourTests(unittest.TestCase):
         """
         def ranked_without_rationale(*_a, **_k):
             # เหมือนกับที่ match_programs คืนเมื่อ _generate_rationales ล้ม: เหตุผลว่าง
-            return [SimpleNamespace(title=TITLE, match_percent=72, rationale="")]
+            #
+            # ต้องมี breakdown และ evidence ด้วย เพราะ ProgramMatch ของจริงมีสองช่องนี้
+            # และหน้าแนะนำสาขาอ่านทั้งคู่ตั้งแต่ 29 ต.ค. 2569 (คอมมิต 4595869 ที่เปิด
+            # ที่มาของคะแนนรายสาขา) ตัวปลอมที่ขาดสองช่องนี้ทำให้ได้ 500 ซึ่งเป็นอาการ
+            # ของตัวปลอมล้าสมัย ไม่ใช่ของระบบ — ข้อตรวจทุกข้อด้านล่างไม่ได้ถูกแก้
+            return [SimpleNamespace(title=TITLE, match_percent=72, rationale="",
+                                    breakdown={}, evidence=[])]
 
         web_compat.match_programs = ranked_without_rationale
         res = self.client.post("/recommend-major", json={"answers": {}, "courses": SENT})

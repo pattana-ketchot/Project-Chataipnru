@@ -204,23 +204,34 @@ def _linked_course_id(db: Session, card_id: str) -> uuid.UUID | None:
 
     คืน None เงียบ ๆ เมื่ออ่านไม่ได้ (เช่นฐานทดสอบที่ยังไม่มี schema web) เพื่อให้
     พฤติกรรมเดิมคือ "จับคู่ไม่ได้" ไม่ใช่ทำให้ทั้งคำขอล้ม
+
+    **ต้องครอบด้วย savepoint** เพราะเมื่อคำสั่ง SQL ล้มใน PostgreSQL ทรานแซกชันทั้งก้อน
+    จะเข้าสถานะ aborted คำสั่งถัดไปทุกคำสั่งในเซสชันเดียวกันจะล้มตามด้วย
+    `InFailedSqlTransaction` ถ้าจับข้อผิดพลาดแล้วคืน None เฉย ๆ ผู้เรียกจะพังทีหลัง
+    ในจุดที่ไม่เกี่ยวข้องกันเลย และหาสาเหตุยากมาก
+
+    ใช้ savepoint แทนการ rollback ทั้งก้อน เพราะฟังก์ชันนี้เป็นเพียงการอ่านเสริม
+    **ไม่มีสิทธิ์ทิ้งงานที่ผู้เรียกทำค้างไว้**
     """
     try:
         uuid.UUID(card_id)
     except (ValueError, AttributeError, TypeError):
         return None
     try:
-        row = db.execute(
-            text("select course_id from web.site_courses where id = :i and is_published"),
-            {"i": card_id},
-        ).first()
+        # begin_nested() = SAVEPOINT · ล้มแล้วย้อนกลับแค่ถึงจุดนี้
+        # ทรานแซกชันของผู้เรียกยังใช้ต่อได้ตามปกติ
+        with db.begin_nested():
+            row = db.execute(
+                text("select course_id from web.site_courses where id = :i and is_published"),
+                {"i": card_id},
+            ).first()
     except Exception:  # noqa: BLE001 — ไม่มี schema web ก็แค่ไม่มีทางสำรอง
+        logger.warning("ทางสำรองการจับคู่: อ่านความสัมพันธ์ของการ์ด %s ไม่ได้", card_id)
         return None
     return row[0] if row and row[0] else None
 
 
-def _match_by_link(db: Session, item: dict, latest_by_level: dict, levels_of_key: dict,
-                   used: set) -> Course | None:
+def _match_by_link(db: Session, item: dict, latest_by_level: dict, used: set) -> Course | None:
     """
     ทางสำรองเมื่อเทียบชื่อไม่ได้ — ใช้ความสัมพันธ์ที่ผู้ดูแลผูกไว้แล้ว
 
@@ -239,7 +250,7 @@ def _match_by_link(db: Session, item: dict, latest_by_level: dict, levels_of_key
         1. การ์ดต้องมีรหัส และต้องไม่ระบุปีหลักสูตรมาในชื่อ (ระบุปี = ต้องได้เล่มปีนั้น)
         2. ความสัมพันธ์ต้องอ่านจากฐานของเซิร์ฟเวอร์ ไม่ใช่จาก payload
         3. หลักสูตรปลายทางต้องมีอยู่จริง ใช้งานอยู่ และอยู่ในรายการที่คณะเปิดรับ
-        4. ระดับปริญญาต้องตรงกับที่การ์ดบอก · ถ้าการ์ดไม่บอก ชื่อนั้นต้องมีระดับเดียว
+        4. การ์ดต้องระบุระดับปริญญามา และต้องตรงกับหลักสูตรปลายทาง (ไม่ระบุ = จับคู่ไม่ได้)
         5. ต้องไม่ไปชนกับหลักสูตรที่การ์ดใบอื่นจับคู่ไปแล้ว
     ผ่านแล้วจึงเลือกฉบับด้วย **กติกาเดิม** คือฉบับล่าสุดของสาขาและระดับเดียวกันนั้น
     ไม่ยึดฉบับที่ลิงก์ชี้ตรง ๆ เพราะลิงก์ไม่ได้อัปเดตเองเมื่อมีเล่มปรับปรุงใหม่
@@ -267,12 +278,14 @@ def _match_by_link(db: Session, item: dict, latest_by_level: dict, levels_of_key
         return None
     want = degree_level_of(item.get("level") or "") or degree_level_of(title)
     if want is None:
-        # การ์ดไม่บอกระดับ — รับได้เฉพาะเมื่อชื่อนั้นมีระดับเดียวในคลัง ไม่เดาให้
-        if len(levels_of_key.get(key, ())) > 1:
-            logger.warning("ทางสำรองการจับคู่: การ์ด %s ไม่บอกระดับปริญญา และชื่อนี้มีหลายระดับ",
-                           card_id)
-            return None
-    elif want != level:
+        # **การ์ดต้องบอกระดับปริญญามาเสมอจึงจะใช้ทางสำรองได้**
+        #
+        # ไม่อนุมานจากการที่ "ตอนนี้คลังมีระดับเดียว" เพราะคลังโตขึ้นเรื่อย ๆ
+        # วันที่มีเล่มโทของสาขาเดียวกันเข้ามา การอนุมานเดิมจะกลายเป็นการเดาผิด
+        # โดยไม่มีอะไรเปลี่ยนในโค้ดให้ใครสังเกตเห็น
+        logger.warning("ทางสำรองการจับคู่: การ์ด %s ไม่ได้ระบุระดับปริญญา", card_id)
+        return None
+    if want != level:
         logger.warning("ทางสำรองการจับคู่: การ์ด %s ระบุระดับ %s แต่หลักสูตรที่ผูกไว้เป็น %s",
                        card_id, want, level)
         return None
@@ -378,7 +391,7 @@ def match_by_title(db: Session, sent: list[dict]) -> tuple[list[tuple[dict, Cour
         used = {c.id for _, c in matched}
         still: list[dict] = []
         for item in unmatched:
-            hit = _match_by_link(db, item, latest_by_level, levels_of_key, used)
+            hit = _match_by_link(db, item, latest_by_level, used)
             if hit is None:
                 still.append(item)
                 continue
