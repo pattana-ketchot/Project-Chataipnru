@@ -1,0 +1,319 @@
+{
+  "note": "ตารางแปลงรหัสกลางในไฟล์ของอาจารย์ กลับเป็นรหัสเคสจริง — **ห้ามส่งไฟล์นี้ให้อาจารย์** เพราะเปิดเผยว่าเคสใดอยู่ชุดใดและเคสใดเป็นเคสควบคุม",
+  "created": "2569-11-07",
+  "shuffle_seed": 25691107,
+  "map": [
+    {
+      "review_id": "C01",
+      "case_id": "B23",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C02",
+      "case_id": "A19",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C03",
+      "case_id": "A03",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C04",
+      "case_id": "A07",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C05",
+      "case_id": "A16",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C06",
+      "case_id": "B13",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C07",
+      "case_id": "B02",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C08",
+      "case_id": "A12",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C09",
+      "case_id": "A14",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C10",
+      "case_id": "A22",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C11",
+      "case_id": "B04",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C12",
+      "case_id": "B08",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C13",
+      "case_id": "B11",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C14",
+      "case_id": "A21",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C15",
+      "case_id": "A06",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C16",
+      "case_id": "A23",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C17",
+      "case_id": "A15",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C18",
+      "case_id": "B24",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C19",
+      "case_id": "B06",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C20",
+      "case_id": "B25",
+      "set": "holdout",
+      "kind": "control"
+    },
+    {
+      "review_id": "C21",
+      "case_id": "A20",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C22",
+      "case_id": "B18",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C23",
+      "case_id": "B26",
+      "set": "holdout",
+      "kind": "control"
+    },
+    {
+      "review_id": "C24",
+      "case_id": "A24",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C25",
+      "case_id": "B20",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C26",
+      "case_id": "A02",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C27",
+      "case_id": "A10",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C28",
+      "case_id": "A11",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C29",
+      "case_id": "A08",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C30",
+      "case_id": "A04",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C31",
+      "case_id": "A09",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C32",
+      "case_id": "B21",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C33",
+      "case_id": "B14",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C34",
+      "case_id": "B17",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C35",
+      "case_id": "B09",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C36",
+      "case_id": "B03",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C37",
+      "case_id": "B15",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C38",
+      "case_id": "A13",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C39",
+      "case_id": "B22",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C40",
+      "case_id": "A05",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C41",
+      "case_id": "B07",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C42",
+      "case_id": "A17",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C43",
+      "case_id": "A18",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C44",
+      "case_id": "B19",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C45",
+      "case_id": "A25",
+      "set": "tune",
+      "kind": "control"
+    },
+    {
+      "review_id": "C46",
+      "case_id": "B10",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C47",
+      "case_id": "B12",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C48",
+      "case_id": "B01",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C49",
+      "case_id": "B05",
+      "set": "holdout",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C50",
+      "case_id": "A26",
+      "set": "tune",
+      "kind": "control"
+    },
+    {
+      "review_id": "C51",
+      "case_id": "A01",
+      "set": "tune",
+      "kind": "scored"
+    },
+    {
+      "review_id": "C52",
+      "case_id": "B16",
+      "set": "holdout",
+      "kind": "scored"
+    }
+  ]
+}
