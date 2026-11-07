@@ -7,7 +7,7 @@
 |---|---|
 | ไฟล์ที่แก้ | `backend/app/services/web_compat.py` · `backend/tests/test_result_page_timeout_behaviour.py` |
 | ไฟล์ที่เพิ่ม | `backend/tests/test_match_by_link.py` (ชุดทดสอบใหม่ **32 ข้อ**) |
-| คอมมิต | `733b4a8` (รอบแรก) + `<commit2>` (ปิดจุดตรวจค้าง) |
+| คอมมิต | `733b4a8` (รอบแรก) + `f04a0d1` (ปิดจุดตรวจค้าง) |
 | ทดสอบบน | ฐาน `course_advisor_test` · อิมเมจ `course-advisor-system-backend:tuition-compare-2569-11-03` (อิมเมจเดียวกับที่ production รันอยู่) โดย mount ไฟล์ที่แก้ทับ |
 | เรียกโมเดลไหม | **ไม่เลย** — ทั้งการตรวจและการทดสอบไม่ใช้ embedding และไม่ใช้ Gemini |
 
