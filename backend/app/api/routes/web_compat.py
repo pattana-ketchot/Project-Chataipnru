@@ -152,7 +152,58 @@ def _b64(value: str) -> str:
     return base64.b64encode(value.encode("utf-8")).decode("ascii")
 
 
-def _source_headers(db: Session, source: dict | None) -> dict[str, str]:
+# จำนวนปุ่มเอกสารมากสุดที่ส่งให้หน้าเว็บ และความยาว header สูงสุดที่ยอมส่ง
+#
+# สี่ปุ่มพอกับทุกกรณีที่เจอจริง (หลักสูตรที่มีหลายฉบับปีมากสุดคือสองฉบับ) ส่วนขีดความยาว
+# ตั้งต่ำกว่าเพดานของพร็อกซีมาก เพราะ header ที่ยาวเกินทำให้ทั้งคำตอบส่งไม่ได้
+_MAX_SOURCE_BUTTONS = 4
+_MAX_SOURCES_HEADER_CHARS = 2000
+
+
+def _all_sources_header(sources: list | tuple | None) -> dict[str, str]:
+    """
+    ที่มาทุกฉบับที่คำตอบอ้างถึง ส่งเป็น header เดียวให้หน้าเว็บทำปุ่มเอกสารหลายปุ่ม
+
+    ทำไมต้องมี: `X-Source-Document` ส่งได้ฉบับเดียว คำตอบที่อ้างสองฉบับ (เช่นหน่วยกิต
+    ของหลักสูตรที่มีสองฉบับปี) จึงไม่มี header เลย แล้วกล่อง "ข้อมูลเพิ่มเติม" หายทั้งแถว
+    ทั้งที่ที่มาอยู่ในข้อความคำตอบครบ — ตรวจเจอเมื่อ 3 พ.ย. 2569
+
+    ส่งเฉพาะฉบับที่รู้ document_id จริง เพราะหน้าเว็บเอาไปทำลิงก์ /documents/{id}/pdf
+    ฉบับที่ไม่มีรหัสจะเปิดไม่ได้ ตัดทิ้งดีกว่าให้ผู้ใช้กดแล้วเจอ 404
+
+    จำกัดจำนวนและความยาวไว้ เพราะ header ยาวเกินถูกตัดทิ้งทั้งคำขอโดยพร็อกซี
+    ข้อมูลนี้เป็นของเสริม ไม่ควรทำให้คำตอบทั้งก้อนส่งไม่ได้
+    """
+    if not isinstance(sources, (list, tuple)):
+        return {}
+    items = []
+    for s in sources:
+        if not isinstance(s, dict):
+            continue
+        document_id = str(s.get("document_id") or "").strip()
+        if not document_id:
+            continue
+        item = {"id": document_id}
+        page = s.get("page_start")
+        if isinstance(page, int) and page > 0:
+            item["page"] = page
+        if (file := str(s.get("file") or "").strip()):
+            item["file"] = file
+        if (programme := str(s.get("course_title") or "").strip()):
+            item["programme"] = programme
+        items.append(item)
+        if len(items) >= _MAX_SOURCE_BUTTONS:
+            break
+    if not items:
+        return {}
+    encoded = _b64(json.dumps(items, ensure_ascii=False, separators=(",", ":")))
+    if len(encoded) > _MAX_SOURCES_HEADER_CHARS:
+        return {}
+    return {"X-Sources": encoded}
+
+
+def _source_headers(db: Session, source: dict | None,
+                    sources: list | tuple | None = None) -> dict[str, str]:
     """
     header บอกที่มาของคำตอบ ให้หน้าเว็บทำปุ่ม "เปิดเอกสารต้นฉบับ" ได้
 
@@ -165,12 +216,14 @@ def _source_headers(db: Session, source: dict | None) -> dict[str, str]:
     ไม่ได้เดาจากข้อความที่ AI ตอบ ถ้าหาแถวไม่เจอก็ไม่ส่งสองค่านี้ แต่ยังส่ง
     X-Source-Document/X-Source-Page ตามเดิม เพื่อไม่ให้พฤติกรรมที่มีอยู่เปลี่ยน
     """
+    # ที่มาของทุกฉบับส่งไปด้วยเสมอ แม้คำตอบจะไม่มี "ฉบับเดียว" ให้ชี้
+    all_sources = _all_sources_header(sources)
     if not isinstance(source, dict):
-        return {}
+        return all_sources
     document_id = str(source.get("document_id") or "").strip()
     if not document_id:
-        return {}
-    headers = {"X-Source-Document": document_id}
+        return all_sources
+    headers = {"X-Source-Document": document_id, **all_sources}
     page = source.get("page_start")
     if isinstance(page, int) and page > 0:
         headers["X-Source-Page"] = str(page)
@@ -267,7 +320,7 @@ def chat_web(payload: WebChatRequest, db: Session = Depends(get_db)) -> Streamin
                                prior=prior, connector=chosen, budget_s=budget_s)
         kind, parsed = _parse_event(next(stream, ""))
         if kind == "meta" and parsed:
-            source_headers = _source_headers(db, parsed.get("source"))
+            source_headers = _source_headers(db, parsed.get("source"), parsed.get("sources"))
     except LLMConnectionError as e:
         # ส่งต่อเฉพาะข้อความที่ "เขียนไว้ให้ผู้ใช้" ไม่ใช่ str(exc) ซึ่งมีรายละเอียด
         # วินิจฉัยและอาจพาเนื้อหาจากปลายทางออกมา (ดู LLMConnectionError.user_text)
