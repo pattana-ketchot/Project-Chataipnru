@@ -1,0 +1,89 @@
+commit 3092e3add1ef15261a6b23b9216e4adbb3027fa0
+fix(find-major): การ์ดที่ไม่มีเหตุผลเปลี่ยนหัวข้อเป็นชวนไปศึกษาต่อ
+
+
+diff --git a/src/pages/FindMajorResult.jsx b/src/pages/FindMajorResult.jsx
+index 3cdbe33..dc204d9 100644
+--- a/src/pages/FindMajorResult.jsx
++++ b/src/pages/FindMajorResult.jsx
+@@ -22,9 +22,15 @@ const steps = [
+ const HOW_IT_WORKS =
+   'ระบบนำความสนใจและเป้าหมายที่คุณระบุมาเทียบกับข้อมูลการเรียนของแต่ละสาขา เพื่อเสนอทางเลือกให้ศึกษาต่อ'
+ 
+-// บอกตามจริงเมื่อเขียนเหตุผลของสาขานั้นไม่ได้ ดีกว่าข้อความกลาง ๆ ที่อ่านแล้วเหมือนวิเคราะห์รายคน
++// ข้อความของการ์ดที่ยังไม่มีเหตุผลผ่านการตรวจ
++//
++// หัวข้อเดิมคือ "ทำไมจึงแนะนำสาขานี้" แล้วตามด้วยบรรทัดว่าสรุปเหตุผลไม่ได้ ซึ่งอ่านแล้วขัดกันเอง
++// การ์ดแบบนี้จึงเปลี่ยนหัวข้อเป็นชวนไปศึกษาต่อ และเขียนเป็นข้อความธรรมดา ไม่ใช่หัวข้อย่อย
++// เพราะจุดนำหน้าทำให้ดูเหมือนเป็นเหตุผลข้อหนึ่งทั้งที่ไม่ใช่
++const NO_REASON_HEADING = 'ศึกษาสาขานี้เพิ่มเติม'
+ const NO_REASON =
+-  'รอบนี้ยังสรุปเหตุผลเฉพาะสาขานี้จากข้อมูลการเรียนที่ตรวจแล้วไม่ได้ ลองเปิดดูรายละเอียดหลักสูตรประกอบ'
++  'ระบบยังอธิบายความเชื่อมโยงกับคำตอบของคุณได้ไม่ชัดเจน ' +
++  'ลองดูวิชาที่เรียนและแนวทางอาชีพของสาขานี้ประกอบการตัดสินใจ'
+ 
+ /**
+  * คำตอบที่นักเรียนเลือกไว้ — ใช้ถ้อยคำของเขาเองทุกตัวอักษร ไม่เติมความสนใจหรือความถนัดใหม่
+@@ -49,25 +55,26 @@ const answerChips = (detail) => {
+ }
+ 
+ /**
+- * เหตุผลของสาขาหนึ่งใบ — ใช้เฉพาะคำอธิบายของสาขานั้นที่ผ่านการตรวจหลักฐานแล้ว
++ * เหตุผลของสาขาหนึ่งใบ — คืน null เมื่อยังไม่มีเหตุผลที่ผ่านการตรวจหลักฐาน
+  *
+- * **ไม่เติมบรรทัดที่เอาคำตอบของนักเรียนมาแปะทุกการ์ด** รอบก่อนเติมคำตอบชุดเดียวกัน
+- * ลงไปทุกใบว่า "สอดคล้องกับสิ่งที่คุณเลือกไว้" ซึ่งอ่านแล้วเหมือนระบบตรวจความเชื่อมโยง
+- * รายสาขามาแล้ว ทั้งที่ไม่มีข้อมูลนั้น — คำตอบของนักเรียนจึงไปอยู่รวมกันที่ป้ายด้านบนแทน
++ * หลังบ้านบอกสถานะมาสองธง: `no_evidence` คือหาข้อความในเอกสารมายืนยันคำอธิบายไม่ได้
++ * `reason_from_model` คือรอบนั้นไม่ได้ใช้ข้อความจากโมเดล · ทั้งสองกรณีหลังบ้านจะใส่
++ * ประโยคสำเร็จรูปมาในช่อง reason อยู่แล้ว หน้าเว็บจึงต้องดูธง ไม่ใช่ดูว่า reason ว่างหรือไม่
+  *
+- * มีเหตุผลเดียวก็แสดงข้อเดียว ไม่เติมให้ครบจำนวน และไม่ตัดประโยคของหลังบ้านมาทำเป็นหลายข้อ
+- * เพราะการตัดเองเปลี่ยนความหมายได้ · ไม่มีคำอธิบายที่ผ่านการตรวจ = บอกตรง ๆ ว่ารอบนี้สรุปไม่ได้
++ * ธงไม่ครบ (หลังบ้านรุ่นเก่าไม่ส่ง why มาเลย) = ถือว่าใช้ได้ตามเดิม ตราบใดที่มีข้อความ
++ *
++ * **ไม่เขียนเหตุผลแทนให้** และไม่ตัดประโยคของหลังบ้านมาทำเป็นหลายข้อ
+  */
+-const whyBullets = (card) => {
++const verifiedReason = (card) => {
+   const reason = String(card?.reason || '').trim()
+   const grounded = reason && card?.why?.no_evidence !== true && card?.why?.reason_from_model !== false
+-  return grounded ? [reason] : [NO_REASON]
++  return grounded ? reason : null
+ }
+ 
+ const RecommendationCard = ({ course, card, highlight }) => {
+   const navigate = useNavigate()
+   if (!course) return null
+-  const bullets = whyBullets(card)
++  const reason = verifiedReason(card)
+ 
+   return (
+     <div className={`rounded-xl border-2 p-5 lg:p-6 ${highlight ? 'border-pnru bg-[#E8F5F1]' : 'border-gray-200 bg-white'}`}>
+@@ -76,15 +83,19 @@ const RecommendationCard = ({ course, card, highlight }) => {
+         {course.title_en && <p className="text-sm text-gray-500">{course.title_en}</p>}
+       </div>
+ 
+-      <p className="text-sm font-semibold text-gray-800 mb-1.5">ทำไมจึงแนะนำสาขานี้</p>
+-      <ul className="space-y-1.5 text-sm lg:text-base text-gray-700 leading-relaxed">
+-        {bullets.map((line, i) => (
+-          <li key={i} className="flex gap-2">
++      <p className="text-sm font-semibold text-gray-800 mb-1.5">
++        {reason ? 'ทำไมจึงแนะนำสาขานี้' : NO_REASON_HEADING}
++      </p>
++      {reason ? (
++        <ul className="space-y-1.5 text-sm lg:text-base text-gray-700 leading-relaxed">
++          <li className="flex gap-2">
+             <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-pnru" aria-hidden="true" />
+-            <span className="min-w-0">{line}</span>
++            <span className="min-w-0">{reason}</span>
+           </li>
+-        ))}
+-      </ul>
++        </ul>
++      ) : (
++        <p className="text-sm lg:text-base text-gray-700 leading-relaxed">{NO_REASON}</p>
++      )}
+ 
+       <button
+         onClick={() => navigate(`/courses/${course.id}`)}
