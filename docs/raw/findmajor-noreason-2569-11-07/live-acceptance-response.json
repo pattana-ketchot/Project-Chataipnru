@@ -1,0 +1,46 @@
+{
+  "_note": "ย่อจาก response จริงของ POST /api/recommend-major บนเว็บ production หลังปล่อย 7 พ.ย. 2569 04:16 UTC — ตัดเฉพาะช่องที่ใช้ตรวจรับ (ช่อง evidence ของจริงยาวมาก ไม่ได้คัดมา)",
+  "_profileText": "เรียนสายวิทย์-คณิต ชอบวิชา ชีววิทยา สนใจด้าน สุขภาพและการแพทย์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ทำงานเพื่อสังคม อยากทำงานแบบ ทำงานเป็นทีม",
+  "primary": {
+    "courseId": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "_titleOnPage": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "matchScore": 52,
+    "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+    "why": { "reason_from_model": false, "no_evidence": true },
+    "_headingRendered": "ศึกษาสาขานี้เพิ่มเติม"
+  },
+  "alternatives": [
+    {
+      "courseId": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "_titleOnPage": "สาขาวิชาสาธารณสุขศาสตร์",
+      "matchScore": 49,
+      "reason": "หลักสูตรนี้มุ่งเน้นด้านสุขภาพและการแพทย์ ตรงกับความสนใจของนักเรียนที่สนใจด้านสุขภาพและการแพทย์",
+      "why": { "reason_from_model": true, "no_evidence": false },
+      "_headingRendered": "ทำไมจึงแนะนำสาขานี้"
+    },
+    {
+      "courseId": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "_titleOnPage": "วิทยาการคอมพิวเตอร์",
+      "matchScore": 42,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": { "reason_from_model": false, "no_evidence": true },
+      "_headingRendered": "ศึกษาสาขานี้เพิ่มเติม"
+    }
+  ],
+  "engine": {
+    "explanation": { "provider": "gemini", "model": "gemini-3.5-flash-lite" },
+    "scoring": "embedding_and_rules",
+    "embedding": { "provider": "ollama", "model": "bge-m3" }
+  },
+  "_pageChecks": {
+    "percentSignsInBodyText": 0,
+    "noReasonCardsRendered": 2,
+    "withReasonCardsRendered": 1,
+    "greenBulletsRendered": 1,
+    "detailButtons": 3,
+    "orderOnPage": ["เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ", "สาขาวิชาสาธารณสุขศาสตร์", "วิทยาการคอมพิวเตอร์"],
+    "orderFromApi": ["primary 3aaea8f8", "alt b64e613b", "alt 20c3ca9c"],
+    "mobile375": { "scrollWidth": 375, "innerWidth": 375, "overflowingElements": 0 },
+    "detailButtonClick": "การ์ดใบแรก (ไม่มีเหตุผล) -> /courses/3aaea8f8-977f-4341-bdc1-7a0827f3ecb3 เปิดหน้าหลักสูตรถูกสาขา"
+  }
+}
