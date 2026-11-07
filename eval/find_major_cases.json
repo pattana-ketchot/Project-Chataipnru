@@ -1,0 +1,1954 @@
+{
+  "note": "ชุดทดสอบการแนะนำสาขาของหน้าเว็บ (POST /recommend-major) — ทุกคำตอบเป็นตัวเลือกที่แบบสอบถามบนหน้าเว็บมีจริงเท่านั้น ไม่มีช่องข้อความอิสระ เพื่อให้ผลที่วัดได้เป็นผลของเส้นทางที่นักเรียนใช้จริง",
+  "created": "2569-11-07",
+  "status": "ร่าง — เฉลยทุกข้อยังรอให้อาจารย์ยืนยันหรือแก้ไข (ดู advisor_review ของแต่ละข้อ)",
+  "sets": {
+    "tune": "ชุดปรับค่า — ใช้ปรับค่าคงที่หรือทดลองสูตรได้",
+    "holdout": "ชุดวัดผล — ห้ามนำไปปรับค่าใด ๆ ใช้รายงานผลเท่านั้น"
+  },
+  "fields": {
+    "expect_top": "สาขาที่ควรอยู่อันดับ 1 · null = แบบสอบถามไม่มีตัวเลือกที่แยกสาขานี้ออกจากสาขาอื่นได้ จึงไม่วัดอันดับ 1",
+    "expect_in_top3": "สาขาที่อย่างน้อยต้องติด 3 อันดับแรก",
+    "expect_basis": "เหตุผลที่ตั้งเฉลยเช่นนี้ เขียนไว้ให้อาจารย์ตรวจค้านได้",
+    "ambiguous_with": "สาขาที่ตัวเลือกในแบบสอบถามแยกออกจากกันไม่ได้ชัด — ติดมาด้วยไม่ถือว่าผิด",
+    "advisor_review": "สถานะการตรวจของอาจารย์ · draft = ยังไม่ตรวจ"
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ชอบคอมพิวเตอร์ อยากเขียนโปรแกรม",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คอมพิวเตอร์",
+          "คณิตศาสตร์"
+        ],
+        "interests": [
+          "tech"
+        ],
+        "skills": [
+          "creative",
+          "math"
+        ],
+        "goals": [
+          "career-growth"
+        ],
+        "environment": "office"
+      },
+      "expect_top": "วิทยาการคอมพิวเตอร์",
+      "expect_in_top3": [
+        "วิทยาการคอมพิวเตอร์",
+        "เทคโนโลยีสารสนเทศ"
+      ],
+      "expect_basis": "ตัวเลือก 'ชอบเขียนโค้ด พัฒนาโปรแกรม' เป็นตัวแยกจากสาขาคอมพิวเตอร์อื่นในแบบสอบถาม",
+      "ambiguous_with": [
+        "เทคโนโลยีสารสนเทศ",
+        "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A02",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ชอบคอมพิวเตอร์ แต่เน้นงานระบบและธุรกิจ",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คอมพิวเตอร์"
+        ],
+        "interests": [
+          "tech",
+          "environment"
+        ],
+        "skills": [
+          "analysis",
+          "communication"
+        ],
+        "goals": [
+          "career-growth"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": "เทคโนโลยีสารสนเทศ",
+      "expect_in_top3": [
+        "เทคโนโลยีสารสนเทศ",
+        "วิทยาการคอมพิวเตอร์"
+      ],
+      "expect_basis": "ความสนใจธุรกิจและการจัดการ + ถนัดทีม/สื่อสาร เป็นตัวแยกจากวิทยาการคอมพิวเตอร์",
+      "ambiguous_with": [
+        "วิทยาการคอมพิวเตอร์"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A03",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ชอบวาดและงานออกแบบสื่อ",
+      "answers": {
+        "track": "art-cal",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ศิลปะ",
+          "คอมพิวเตอร์"
+        ],
+        "interests": [
+          "industry",
+          "tech"
+        ],
+        "skills": [
+          "practical"
+        ],
+        "goals": [
+          "international"
+        ],
+        "environment": "outdoor"
+      },
+      "expect_top": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "expect_in_top3": [
+        "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+      ],
+      "expect_basis": "ตัวเลือก 'การออกแบบและสื่อสร้างสรรค์' ชี้ไปสาขานี้สาขาเดียวในรายการที่เปิดรับ",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A04",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ชอบคำนวณและการวิเคราะห์",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คณิตศาสตร์"
+        ],
+        "interests": [
+          "health"
+        ],
+        "skills": [
+          "programming",
+          "math"
+        ],
+        "goals": [
+          "business"
+        ],
+        "environment": "collaborative"
+      },
+      "expect_top": "คณิตศาสตร์",
+      "expect_in_top3": [
+        "คณิตศาสตร์"
+      ],
+      "expect_basis": "ตัวเลือก 'คณิตศาสตร์และการวิเคราะห์' ชี้ไปสาขานี้สาขาเดียว",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A05",
+      "set": "tune",
+      "kind": "scored",
+      "name": "อยากดูแลสุขภาพคนในชุมชน",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ชีววิทยา",
+          "สุขศึกษา"
+        ],
+        "interests": [
+          "innovation"
+        ],
+        "skills": [
+          "analysis"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "remote"
+      },
+      "expect_top": "สาธารณสุขศาสตร์",
+      "expect_in_top3": [
+        "สาธารณสุขศาสตร์",
+        "การแพทย์แผนไทยประยุกต์"
+      ],
+      "expect_basis": "สุขภาพและการแพทย์ + ทำงานเพื่อสังคม + ออกพื้นที่ เป็นชุดที่ใกล้สาธารณสุขที่สุดเท่าที่ตัวเลือกมี",
+      "ambiguous_with": [
+        "การแพทย์แผนไทยประยุกต์"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A06",
+      "set": "tune",
+      "kind": "scored",
+      "name": "สนใจการแพทย์แผนไทยและสมุนไพร",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ชีววิทยา",
+          "สุขศึกษา"
+        ],
+        "interests": [
+          "innovation"
+        ],
+        "skills": [
+          "practical",
+          "analysis"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "office"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "การแพทย์แผนไทยประยุกต์"
+      ],
+      "expect_basis": "แบบสอบถามไม่มีตัวเลือกใดที่ชี้สาขานี้โดยเฉพาะ จึงวัดได้แค่ว่าติด 3 อันดับแรกหรือไม่",
+      "ambiguous_with": [
+        "สาธารณสุขศาสตร์",
+        "วิทยาศาสตร์เครื่องสำอาง"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A07",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ชอบเคมีและอยากพัฒนาผลิตภัณฑ์ความงาม",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "เคมี"
+        ],
+        "interests": [
+          "science",
+          "innovation"
+        ],
+        "skills": [
+          "research"
+        ],
+        "goals": [
+          "help-people"
+        ],
+        "environment": "office"
+      },
+      "expect_top": "วิทยาศาสตร์เครื่องสำอาง",
+      "expect_in_top3": [
+        "วิทยาศาสตร์เครื่องสำอาง"
+      ],
+      "expect_basis": "วิทยาศาสตร์และการทดลอง + สุขภาพและการแพทย์ + ถนัดทดลอง เป็นชุดที่ใกล้สาขานี้ที่สุด",
+      "ambiguous_with": [
+        "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A08",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ชอบชีววิทยา อยากต่อยอดเป็นธุรกิจ",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ชีววิทยา",
+          "เคมี"
+        ],
+        "interests": [
+          "science",
+          "environment"
+        ],
+        "skills": [
+          "research"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "office"
+      },
+      "expect_top": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "expect_in_top3": [
+        "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+      ],
+      "expect_basis": "วิทยาศาสตร์ + ธุรกิจและการจัดการ + เป็นเจ้าของธุรกิจ ตรงกับชื่อและแก่นของสาขานี้",
+      "ambiguous_with": [
+        "วิทยาศาสตร์เครื่องสำอาง"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A09",
+      "set": "tune",
+      "kind": "scored",
+      "name": "สนใจอาหาร อยากเปิดกิจการของตัวเอง",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "เคมี",
+          "คหกรรม"
+        ],
+        "interests": [
+          "agriculture",
+          "environment"
+        ],
+        "skills": [
+          "research"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "expect_in_top3": [
+        "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+        "การประกอบอาหารและการบริการอาหาร"
+      ],
+      "expect_basis": "อาหารและโภชนาการ + ธุรกิจ + ถนัดทดลอง เอนไปทางเทคโนโลยีอาหารมากกว่างานครัว",
+      "ambiguous_with": [
+        "การประกอบอาหารและการบริการอาหาร"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A10",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ชอบทำอาหารและงานบริการ",
+      "answers": {
+        "track": "voc",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คหกรรม"
+        ],
+        "interests": [
+          "agriculture"
+        ],
+        "skills": [
+          "practical"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": "การประกอบอาหารและการบริการอาหาร",
+      "expect_in_top3": [
+        "การประกอบอาหารและการบริการอาหาร",
+        "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+      ],
+      "expect_basis": "วิชาคหกรรม + ถนัดลงมือทำ + สายปวช. เอนไปทางงานประกอบอาหารมากกว่างานวิจัยอาหาร",
+      "ambiguous_with": [
+        "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A11",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ห่วงเรื่องสิ่งแวดล้อมและชุมชน",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ชีววิทยา",
+          "สังคมศึกษา"
+        ],
+        "interests": [
+          "food"
+        ],
+        "skills": [
+          "math"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "remote"
+      },
+      "expect_top": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "expect_in_top3": [
+        "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+        "เทคโนโลยีการเกษตรสมัยใหม่"
+      ],
+      "expect_basis": "เกษตรและสิ่งแวดล้อม + ทำงานเพื่อสังคม + วิเคราะห์ปัญหา เอนไปทางสิ่งแวดล้อม",
+      "ambiguous_with": [
+        "เทคโนโลยีการเกษตรสมัยใหม่"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A12",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ชอบงานเกษตรและอยากทำฟาร์มสมัยใหม่",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "เกษตร",
+          "ชีววิทยา"
+        ],
+        "interests": [
+          "food"
+        ],
+        "skills": [
+          "practical"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "remote"
+      },
+      "expect_top": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "expect_in_top3": [
+        "เทคโนโลยีการเกษตรสมัยใหม่",
+        "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+      ],
+      "expect_basis": "วิชาเกษตร + ถนัดลงมือทำ + เป็นเจ้าของธุรกิจ เอนไปทางการเกษตรมากกว่าการจัดการสิ่งแวดล้อม",
+      "ambiguous_with": [
+        "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A13",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบคอมพิวเตอร์อย่างเดียว",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คอมพิวเตอร์"
+        ],
+        "interests": [
+          "tech"
+        ],
+        "skills": [
+          "creative"
+        ],
+        "goals": [
+          "career-growth"
+        ],
+        "environment": "office"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "วิทยาการคอมพิวเตอร์",
+        "เทคโนโลยีสารสนเทศ"
+      ],
+      "expect_basis": "ตอบกว้าง ๆ ว่าชอบคอมพิวเตอร์ ไม่ควรบังคับว่าสาขาใดต้องเป็นอันดับ 1",
+      "ambiguous_with": [
+        "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A14",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบออกแบบ",
+      "answers": {
+        "track": "other",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ศิลปะ"
+        ],
+        "interests": [
+          "industry"
+        ],
+        "skills": [
+          "practical"
+        ],
+        "goals": [
+          "international"
+        ],
+        "environment": "outdoor"
+      },
+      "expect_top": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "expect_in_top3": [
+        "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+      ],
+      "expect_basis": "แม้ตอบน้อย แต่ 'การออกแบบและสื่อสร้างสรรค์' ยังชี้สาขาเดียว",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A15",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบเลข",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คณิตศาสตร์"
+        ],
+        "interests": [
+          "health"
+        ],
+        "skills": [
+          "math"
+        ],
+        "goals": [
+          "business"
+        ],
+        "environment": "collaborative"
+      },
+      "expect_top": "คณิตศาสตร์",
+      "expect_in_top3": [
+        "คณิตศาสตร์"
+      ],
+      "expect_basis": "ตัวเลือกคณิตศาสตร์และการวิเคราะห์ยังชี้สาขาเดียว",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A16",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: สนใจสุขภาพ",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "สุขศึกษา"
+        ],
+        "interests": [
+          "innovation"
+        ],
+        "skills": [
+          "analysis"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "remote"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "สาธารณสุขศาสตร์",
+        "การแพทย์แผนไทยประยุกต์"
+      ],
+      "expect_basis": "ตัวเลือกสุขภาพและการแพทย์ใช้ร่วมกันสามสาขา จึงวัดได้แค่ติด 3 อันดับแรก",
+      "ambiguous_with": [
+        "วิทยาศาสตร์เครื่องสำอาง"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A17",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบทดลองในห้องแล็บ",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "เคมี"
+        ],
+        "interests": [
+          "science"
+        ],
+        "skills": [
+          "research"
+        ],
+        "goals": [
+          "help-people"
+        ],
+        "environment": "office"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "วิทยาศาสตร์เครื่องสำอาง",
+        "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+      ],
+      "expect_basis": "วิทยาศาสตร์และการทดลองใช้ร่วมกันหลายสาขา",
+      "ambiguous_with": [
+        "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A18",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: สนใจอาหาร",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คหกรรม"
+        ],
+        "interests": [
+          "agriculture"
+        ],
+        "skills": [
+          "practical"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "การประกอบอาหารและการบริการอาหาร",
+        "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+      ],
+      "expect_basis": "อาหารและโภชนาการใช้ร่วมกันสองสาขา",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A19",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: สนใจสิ่งแวดล้อม",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ชีววิทยา"
+        ],
+        "interests": [
+          "food"
+        ],
+        "skills": [
+          "math"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "remote"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+        "เทคโนโลยีการเกษตรสมัยใหม่"
+      ],
+      "expect_basis": "เกษตรและสิ่งแวดล้อมใช้ร่วมกันสองสาขา",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A20",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: สนใจธุรกิจและการจัดการ",
+      "answers": {
+        "track": "art-cal",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "สังคมศึกษา"
+        ],
+        "interests": [
+          "environment"
+        ],
+        "skills": [
+          "communication"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "office"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+        "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+        "เทคโนโลยีสารสนเทศ"
+      ],
+      "expect_basis": "คณะไม่มีสาขาบริหารธุรกิจโดยตรง ข้อนี้ใช้ดูว่าระบบเสนออะไรเมื่อคำตอบไม่ตรงกับสาขาใดเลย",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A21",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบเกษตร",
+      "answers": {
+        "track": "voc",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "เกษตร"
+        ],
+        "interests": [
+          "food"
+        ],
+        "skills": [
+          "practical"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "remote"
+      },
+      "expect_top": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "expect_in_top3": [
+        "เทคโนโลยีการเกษตรสมัยใหม่",
+        "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+      ],
+      "expect_basis": "วิชาเกษตร + สายปวช. เอนไปทางสาขาการเกษตรชัดกว่าข้อ A19",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A22",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบงานวิจัยด้านชีวภาพ",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ชีววิทยา"
+        ],
+        "interests": [
+          "science"
+        ],
+        "skills": [
+          "research"
+        ],
+        "goals": [
+          "business"
+        ],
+        "environment": "office"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+        "วิทยาศาสตร์เครื่องสำอาง"
+      ],
+      "expect_basis": "ชีววิทยา + ทดลอง ยังแยกไม่ขาดระหว่างสองสาขานี้",
+      "ambiguous_with": [
+        "สาธารณสุขศาสตร์"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A23",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบสื่อสารและทำงานกับคน",
+      "answers": {
+        "track": "art-lang",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ภาษา"
+        ],
+        "interests": [
+          "innovation"
+        ],
+        "skills": [
+          "communication",
+          "analysis"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "สาธารณสุขศาสตร์"
+      ],
+      "expect_basis": "ทักษะสื่อสารไม่ชี้สาขาใดโดยตรง ใช้ดูว่าระบบยังเสนอสาขาด้านสุขภาพตามความสนใจหรือไม่",
+      "ambiguous_with": [
+        "การแพทย์แผนไทยประยุกต์"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A24",
+      "set": "tune",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบคอมพิวเตอร์และงานข้อมูล",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คอมพิวเตอร์",
+          "คณิตศาสตร์"
+        ],
+        "interests": [
+          "tech",
+          "health"
+        ],
+        "skills": [
+          "math",
+          "programming"
+        ],
+        "goals": [
+          "career-growth"
+        ],
+        "environment": "office"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "วิทยาการคอมพิวเตอร์",
+        "เทคโนโลยีสารสนเทศ",
+        "คณิตศาสตร์"
+      ],
+      "expect_basis": "ความสนใจสองด้านที่ทับกัน ใช้ดูว่าระบบเรียงสามสาขานี้อย่างสมเหตุสมผลหรือไม่",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A25",
+      "set": "tune",
+      "kind": "control",
+      "name": "ควบคุม: ตอบกว้างมาก ไม่ชี้ไปทางไหน",
+      "answers": {
+        "track": "other",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "อื่นๆ"
+        ],
+        "interests": [
+          "tech",
+          "science",
+          "environment",
+          "agriculture"
+        ],
+        "skills": [
+          "teamwork",
+          "communication"
+        ],
+        "goals": [
+          "career-growth",
+          "high-income"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": null,
+      "expect_in_top3": [],
+      "expect_basis": "ไม่มีคำตอบถูก ใช้ดูว่าคะแนนอันดับ 1 ต่ำกว่าโปรไฟล์ที่ชัดเจนหรือไม่",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "A26",
+      "set": "tune",
+      "kind": "control",
+      "name": "ควบคุม: ตอบขั้นต่ำสุดเท่าที่หน้าเว็บยอมให้ผ่าน",
+      "answers": {
+        "track": "other",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "อื่นๆ"
+        ],
+        "interests": [
+          "tech"
+        ],
+        "skills": [
+          "teamwork"
+        ],
+        "goals": [
+          "career-growth"
+        ],
+        "environment": "office"
+      },
+      "expect_top": null,
+      "expect_in_top3": [],
+      "expect_basis": "ไม่มีคำตอบถูก ใช้ดูพฤติกรรมเมื่อข้อมูลน้อยที่สุด",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B01",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากเป็นนักพัฒนาซอฟต์แวร์",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คอมพิวเตอร์",
+          "ฟิสิกส์"
+        ],
+        "interests": [
+          "tech"
+        ],
+        "skills": [
+          "creative",
+          "practical"
+        ],
+        "goals": [
+          "business"
+        ],
+        "environment": "collaborative"
+      },
+      "expect_top": "วิทยาการคอมพิวเตอร์",
+      "expect_in_top3": [
+        "วิทยาการคอมพิวเตอร์",
+        "เทคโนโลยีสารสนเทศ"
+      ],
+      "expect_basis": "ชอบเขียนโค้ดเป็นตัวแยกเหมือน A01 แต่คำตอบข้ออื่นต่างกันหมด",
+      "ambiguous_with": [
+        "เทคโนโลยีสารสนเทศ"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B02",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากดูแลระบบไอทีขององค์กร",
+      "answers": {
+        "track": "voc",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คอมพิวเตอร์",
+          "สังคมศึกษา"
+        ],
+        "interests": [
+          "tech",
+          "environment"
+        ],
+        "skills": [
+          "analysis",
+          "teamwork"
+        ],
+        "goals": [
+          "career-growth"
+        ],
+        "environment": "office"
+      },
+      "expect_top": "เทคโนโลยีสารสนเทศ",
+      "expect_in_top3": [
+        "เทคโนโลยีสารสนเทศ",
+        "วิทยาการคอมพิวเตอร์"
+      ],
+      "expect_basis": "ธุรกิจและการจัดการ + ทำงานเป็นทีม เอนไปทาง IT",
+      "ambiguous_with": [
+        "วิทยาการคอมพิวเตอร์"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B03",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากทำการ์ตูนและเกม",
+      "answers": {
+        "track": "art-lang",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ศิลปะ"
+        ],
+        "interests": [
+          "industry",
+          "tech"
+        ],
+        "skills": [
+          "practical",
+          "creative"
+        ],
+        "goals": [
+          "international"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "expect_in_top3": [
+        "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+      ],
+      "expect_basis": "การออกแบบและสื่อสร้างสรรค์ยังเป็นตัวชี้เฉพาะ",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B04",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากเป็นครูคณิตศาสตร์",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คณิตศาสตร์",
+          "ภาษา"
+        ],
+        "interests": [
+          "health"
+        ],
+        "skills": [
+          "math",
+          "communication"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "office"
+      },
+      "expect_top": "คณิตศาสตร์",
+      "expect_in_top3": [
+        "คณิตศาสตร์"
+      ],
+      "expect_basis": "คณิตศาสตร์และการวิเคราะห์ยังเป็นตัวชี้เฉพาะ แม้เป้าหมายอาชีพต่างจาก A04",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B05",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากทำงานโรงพยาบาลส่งเสริมสุขภาพตำบล",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ชีววิทยา",
+          "สุขศึกษา",
+          "สังคมศึกษา"
+        ],
+        "interests": [
+          "innovation"
+        ],
+        "skills": [
+          "analysis",
+          "communication"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "remote"
+      },
+      "expect_top": "สาธารณสุขศาสตร์",
+      "expect_in_top3": [
+        "สาธารณสุขศาสตร์",
+        "การแพทย์แผนไทยประยุกต์"
+      ],
+      "expect_basis": "ชุดเดียวกับ A05 แต่เพิ่มวิชาสังคมและทักษะสื่อสาร",
+      "ambiguous_with": [
+        "การแพทย์แผนไทยประยุกต์"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B06",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากเปิดคลินิกนวดแผนไทย",
+      "answers": {
+        "track": "voc",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "สุขศึกษา",
+          "ชีววิทยา"
+        ],
+        "interests": [
+          "innovation"
+        ],
+        "skills": [
+          "practical"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "การแพทย์แผนไทยประยุกต์"
+      ],
+      "expect_basis": "ยังไม่มีตัวเลือกที่ชี้สาขานี้โดยเฉพาะ เช่นเดียวกับ A06",
+      "ambiguous_with": [
+        "สาธารณสุขศาสตร์",
+        "วิทยาศาสตร์เครื่องสำอาง"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B07",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากทำงานวิจัยเครื่องสำอาง",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "เคมี",
+          "ชีววิทยา"
+        ],
+        "interests": [
+          "science",
+          "industry"
+        ],
+        "skills": [
+          "research",
+          "practical"
+        ],
+        "goals": [
+          "help-people"
+        ],
+        "environment": "collaborative"
+      },
+      "expect_top": "วิทยาศาสตร์เครื่องสำอาง",
+      "expect_in_top3": [
+        "วิทยาศาสตร์เครื่องสำอาง",
+        "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+      ],
+      "expect_basis": "เพิ่มความสนใจด้านการออกแบบเข้ามา ใช้ดูว่ายังไม่ถูกดึงไปทางแอนิเมชัน",
+      "ambiguous_with": [
+        "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B08",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากแปรรูปผลผลิตชีวภาพขาย",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ชีววิทยา",
+          "เกษตร"
+        ],
+        "interests": [
+          "science",
+          "environment"
+        ],
+        "skills": [
+          "research",
+          "practical"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "expect_in_top3": [
+        "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+        "เทคโนโลยีการเกษตรสมัยใหม่"
+      ],
+      "expect_basis": "เพิ่มวิชาเกษตรเข้ามา ใช้ดูว่ายังไม่ถูกดึงไปทางสาขาเกษตร",
+      "ambiguous_with": [
+        "เทคโนโลยีการเกษตรสมัยใหม่"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B09",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากทำโรงงานอาหารและแบรนด์ของตัวเอง",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "เคมี",
+          "ชีววิทยา"
+        ],
+        "interests": [
+          "agriculture",
+          "environment"
+        ],
+        "skills": [
+          "research",
+          "communication"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "office"
+      },
+      "expect_top": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "expect_in_top3": [
+        "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+        "การประกอบอาหารและการบริการอาหาร"
+      ],
+      "expect_basis": "อาหาร + ธุรกิจ + ทดลอง เหมือน A09 แต่คำตอบข้ออื่นต่างกัน",
+      "ambiguous_with": [
+        "การประกอบอาหารและการบริการอาหาร"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B10",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากเป็นเชฟและดูแลร้านอาหาร",
+      "answers": {
+        "track": "voc",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คหกรรม",
+          "ภาษา"
+        ],
+        "interests": [
+          "agriculture"
+        ],
+        "skills": [
+          "practical",
+          "teamwork"
+        ],
+        "goals": [
+          "international"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": "การประกอบอาหารและการบริการอาหาร",
+      "expect_in_top3": [
+        "การประกอบอาหารและการบริการอาหาร",
+        "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+      ],
+      "expect_basis": "เน้นงานบริการและลงมือทำ",
+      "ambiguous_with": [
+        "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B11",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากทำงานด้านมลพิษและคุณภาพน้ำ",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "เคมี",
+          "ชีววิทยา"
+        ],
+        "interests": [
+          "food",
+          "science"
+        ],
+        "skills": [
+          "research",
+          "math"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "remote"
+      },
+      "expect_top": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "expect_in_top3": [
+        "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+        "เทคโนโลยีการเกษตรสมัยใหม่"
+      ],
+      "expect_basis": "เพิ่มเคมีและงานทดลอง ใช้ดูว่ายังไม่ถูกดึงไปทางเครื่องสำอาง",
+      "ambiguous_with": [
+        "วิทยาศาสตร์เครื่องสำอาง"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B12",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "อยากกลับไปพัฒนาฟาร์มที่บ้าน",
+      "answers": {
+        "track": "voc",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "เกษตร"
+        ],
+        "interests": [
+          "food",
+          "environment"
+        ],
+        "skills": [
+          "practical",
+          "analysis"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "remote"
+      },
+      "expect_top": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "expect_in_top3": [
+        "เทคโนโลยีการเกษตรสมัยใหม่",
+        "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+      ],
+      "expect_basis": "เกษตร + ธุรกิจ + ออกพื้นที่",
+      "ambiguous_with": [
+        "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B13",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: อยากทำงานสายไอที",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คอมพิวเตอร์"
+        ],
+        "interests": [
+          "tech"
+        ],
+        "skills": [
+          "analysis"
+        ],
+        "goals": [
+          "career-growth"
+        ],
+        "environment": "office"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "เทคโนโลยีสารสนเทศ",
+        "วิทยาการคอมพิวเตอร์"
+      ],
+      "expect_basis": "คู่กับ A13 แต่เน้นทักษะทีมแทนการเขียนโค้ด",
+      "ambiguous_with": [
+        "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B14",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบงานสื่อสร้างสรรค์",
+      "answers": {
+        "track": "art-cal",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ศิลปะ"
+        ],
+        "interests": [
+          "industry"
+        ],
+        "skills": [
+          "creative"
+        ],
+        "goals": [
+          "international"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "expect_in_top3": [
+        "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+      ],
+      "expect_basis": "ตัวชี้เฉพาะยังอยู่",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B15",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: ถนัดตัวเลข",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คณิตศาสตร์"
+        ],
+        "interests": [
+          "health"
+        ],
+        "skills": [
+          "programming"
+        ],
+        "goals": [
+          "career-growth"
+        ],
+        "environment": "office"
+      },
+      "expect_top": "คณิตศาสตร์",
+      "expect_in_top3": [
+        "คณิตศาสตร์"
+      ],
+      "expect_basis": "ตัวชี้เฉพาะยังอยู่",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B16",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: อยากช่วยคนเรื่องสุขภาพ",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ชีววิทยา"
+        ],
+        "interests": [
+          "innovation"
+        ],
+        "skills": [
+          "analysis"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "สาธารณสุขศาสตร์",
+        "การแพทย์แผนไทยประยุกต์"
+      ],
+      "expect_basis": "คู่กับ A16",
+      "ambiguous_with": [
+        "วิทยาศาสตร์เครื่องสำอาง"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B17",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบวิทยาศาสตร์",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ฟิสิกส์",
+          "เคมี"
+        ],
+        "interests": [
+          "science"
+        ],
+        "skills": [
+          "research"
+        ],
+        "goals": [
+          "business"
+        ],
+        "environment": "collaborative"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "วิทยาศาสตร์เครื่องสำอาง",
+        "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+      ],
+      "expect_basis": "คู่กับ A17 แต่เพิ่มฟิสิกส์ซึ่งไม่มีสาขาใดรับโดยตรง",
+      "ambiguous_with": [
+        "คณิตศาสตร์"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B18",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบงานครัว",
+      "answers": {
+        "track": "voc",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คหกรรม"
+        ],
+        "interests": [
+          "agriculture"
+        ],
+        "skills": [
+          "teamwork"
+        ],
+        "goals": [
+          "career-growth"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "การประกอบอาหารและการบริการอาหาร",
+        "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+      ],
+      "expect_basis": "คู่กับ A18",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B19",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: อยากดูแลธรรมชาติ",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "สังคมศึกษา"
+        ],
+        "interests": [
+          "food"
+        ],
+        "skills": [
+          "analysis"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "outdoor"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+        "เทคโนโลยีการเกษตรสมัยใหม่"
+      ],
+      "expect_basis": "คู่กับ A19 แต่ไม่มีวิชาวิทยาศาสตร์เลย",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B20",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: อยากมีธุรกิจของตัวเอง",
+      "answers": {
+        "track": "art-cal",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "อื่นๆ"
+        ],
+        "interests": [
+          "environment"
+        ],
+        "skills": [
+          "communication",
+          "practical"
+        ],
+        "goals": [
+          "high-income"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+        "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+      ],
+      "expect_basis": "คู่กับ A20 — คณะไม่มีสาขาบริหารธุรกิจโดยตรง",
+      "ambiguous_with": [
+        "เทคโนโลยีสารสนเทศ"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B21",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: โตมากับการเกษตร",
+      "answers": {
+        "track": "voc",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "เกษตร",
+          "ชีววิทยา"
+        ],
+        "interests": [
+          "food"
+        ],
+        "skills": [
+          "research"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "remote"
+      },
+      "expect_top": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "expect_in_top3": [
+        "เทคโนโลยีการเกษตรสมัยใหม่",
+        "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+      ],
+      "expect_basis": "คู่กับ A21 แต่เปลี่ยนทักษะและเป้าหมาย",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B22",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบงานห้องปฏิบัติการด้านชีวภาพ",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ชีววิทยา",
+          "เคมี"
+        ],
+        "interests": [
+          "science"
+        ],
+        "skills": [
+          "research",
+          "math"
+        ],
+        "goals": [
+          "help-people"
+        ],
+        "environment": "office"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+        "วิทยาศาสตร์เครื่องสำอาง"
+      ],
+      "expect_basis": "คู่กับ A22",
+      "ambiguous_with": [
+        "สาธารณสุขศาสตร์"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B23",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: ถนัดพูดและทำงานกับผู้คน",
+      "answers": {
+        "track": "art-lang",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "สังคมศึกษา",
+          "ภาษา"
+        ],
+        "interests": [
+          "innovation"
+        ],
+        "skills": [
+          "communication"
+        ],
+        "goals": [
+          "innovation"
+        ],
+        "environment": "flexible"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "สาธารณสุขศาสตร์"
+      ],
+      "expect_basis": "คู่กับ A23",
+      "ambiguous_with": [
+        "การแพทย์แผนไทยประยุกต์"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B24",
+      "set": "holdout",
+      "kind": "scored",
+      "name": "ตอบน้อย: ชอบทั้งคอมพิวเตอร์และการออกแบบ",
+      "answers": {
+        "track": "sci-math",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "คอมพิวเตอร์",
+          "ศิลปะ"
+        ],
+        "interests": [
+          "tech",
+          "industry"
+        ],
+        "skills": [
+          "creative",
+          "practical"
+        ],
+        "goals": [
+          "international"
+        ],
+        "environment": "outdoor"
+      },
+      "expect_top": null,
+      "expect_in_top3": [
+        "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+        "วิทยาการคอมพิวเตอร์"
+      ],
+      "expect_basis": "ความสนใจสองด้านที่ทับกัน ใช้ดูว่าระบบเรียงสองสาขานี้อย่างสมเหตุสมผลหรือไม่",
+      "ambiguous_with": [
+        "เทคโนโลยีสารสนเทศ"
+      ],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B25",
+      "set": "holdout",
+      "kind": "control",
+      "name": "ควบคุม: ยังไม่รู้ว่าชอบอะไร",
+      "answers": {
+        "track": "other",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "อื่นๆ"
+        ],
+        "interests": [
+          "tech",
+          "innovation",
+          "agriculture",
+          "food"
+        ],
+        "skills": [
+          "teamwork",
+          "analysis"
+        ],
+        "goals": [
+          "career-growth",
+          "business"
+        ],
+        "environment": "outdoor"
+      },
+      "expect_top": null,
+      "expect_in_top3": [],
+      "expect_basis": "ไม่มีคำตอบถูก คู่กับ A25",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "B26",
+      "set": "holdout",
+      "kind": "control",
+      "name": "ควบคุม: ตอบสวนทางกันเอง",
+      "answers": {
+        "track": "art-lang",
+        "gender": "ไม่ต้องการระบุ",
+        "subjects": [
+          "ภาษา",
+          "เกษตร"
+        ],
+        "interests": [
+          "tech",
+          "agriculture"
+        ],
+        "skills": [
+          "communication",
+          "research"
+        ],
+        "goals": [
+          "international",
+          "innovation"
+        ],
+        "environment": "collaborative"
+      },
+      "expect_top": null,
+      "expect_in_top3": [],
+      "expect_basis": "คำตอบขัดกันเอง ใช้ดูว่าระบบยังให้คะแนนสูงอยู่หรือไม่",
+      "ambiguous_with": [],
+      "advisor_review": {
+        "status": "draft",
+        "decided_by": null,
+        "note": ""
+      }
+    }
+  ]
+}
