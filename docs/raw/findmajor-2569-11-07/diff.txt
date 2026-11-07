@@ -1,0 +1,386 @@
+ src/pages/FindMajorResult.jsx | 306 +++++++++++++++---------------------------
+ 1 file changed, 111 insertions(+), 195 deletions(-)
+commit 58f71ef15b9daa9dbaa1bcbc573f82e2ff8ff2d7
+feat(find-major): หน้าผลลัพธ์เขียนใหม่ให้นักเรียนอ่าน ไม่ใช่ผู้ตรวจระบบ
+
+
+diff --git a/src/pages/FindMajorResult.jsx b/src/pages/FindMajorResult.jsx
+index c90e296..23b8c48 100644
+--- a/src/pages/FindMajorResult.jsx
++++ b/src/pages/FindMajorResult.jsx
+@@ -1,14 +1,10 @@
+ import { useState, useEffect, useCallback } from 'react'
+ import { useNavigate } from 'react-router-dom'
+-import { Sparkles, Loader2, RotateCcw, ArrowRight, AlertTriangle, Info, ChevronDown } from 'lucide-react'
++import { Sparkles, Loader2, RotateCcw, ArrowRight, AlertTriangle } from 'lucide-react'
+ import { fetchSiteCourses } from '../lib/siteCourses'
+ import { forUndergraduateAdvice } from '../lib/courseLevels'
+ import { getFindMajorAnswers, clearFindMajorAnswers } from '../lib/findMajorAnswers'
+-import EngineNote from '../components/EngineNote'
+ import { postJsonWithTimeout } from '../lib/apiRequest'
+-import {
+-  PERCENT_DISCLAIMER, answerLines, formulaLines, gapLines, hasScoreDetail, matchItems
+-} from '../lib/scoreDetail'
+ 
+ // ยาวกว่าเพดานของหลังบ้าน (90 วินาที) เล็กน้อย เพื่อให้ข้อความบอกเหตุของหลังบ้าน
+ // มาถึงผู้ใช้ก่อน ส่วนค่านี้เป็นตาข่ายรองรับกรณีคำขอค้างระหว่างทาง
+@@ -22,124 +18,84 @@ const steps = [
+   { id: 5, title: 'ผลลัพธ์', status: 'current' }
+ ]
+ 
++// ข้อความอธิบายวิธีทำงานของหน้านี้ — เขียนไว้ตายตัว ไม่ได้มาจากโมเดลและไม่ได้อ้างอิงคำตอบรายคน
++const HOW_IT_WORKS =
++  'ระบบนำความสนใจและเป้าหมายที่คุณระบุมาเทียบกับข้อมูลการเรียนของแต่ละสาขา เพื่อเสนอทางเลือกให้ศึกษาต่อ'
++
++// บอกตามจริงเมื่อเขียนเหตุผลของสาขานั้นไม่ได้ ดีกว่าข้อความกลาง ๆ ที่อ่านแล้วเหมือนวิเคราะห์รายคน
++const NO_REASON =
++  'รอบนี้ยังสรุปเหตุผลเฉพาะสาขานี้จากข้อมูลการเรียนที่ตรวจแล้วไม่ได้ ลองเปิดดูรายละเอียดหลักสูตรประกอบ'
++
+ /**
+- * "ทำไมได้คะแนนนี้" ของสาขาใบนี้ใบเดียว
++ * คำตอบที่นักเรียนเลือกไว้ — ใช้ถ้อยคำของเขาเองทุกตัวอักษร ไม่เติมความสนใจหรือความถนัดใหม่
+  *
+- * ทุกบรรทัดมาจาก why ของการ์ดใบนี้ ซึ่งหลังบ้านคำนวณมาแล้วและแยกตามหลักสูตรตั้งแต่
+- * ชั้น SQL — ไฟล์/หน้าหลักฐานจึงเป็นของสาขานี้และฉบับนี้เสมอ ที่นี่ไม่คิดเลขใหม่
+- * ไม่เรียกโมเดลเพิ่ม และไม่เอาค่าของการ์ดใบอื่นมาแทนเมื่อใบนี้ไม่มีค่า
++ * หน้านี้ไม่บอกว่าคำตอบข้อไหนถูกนำไปคิดอะไร เพราะบางข้อใช้เฉพาะตอนเขียนคำอธิบาย
++ * การเขียนรวม ๆ ว่า "ใช้ทุกข้อ" จึงไม่ตรงกับสิ่งที่ระบบทำจริง
+  */
+-const WhyThisScore = ({ why, detail, courseId }) => {
+-  const [open, setOpen] = useState(false)
+-  const panelId = `why-score-${courseId}`
+-
+-  // หลังบ้านรุ่นก่อนไม่ส่ง why มา — ไม่แสดงปุ่มเลย ดีกว่าเปิดมาแล้วว่างเปล่า
+-  if (!hasScoreDetail(why)) return null
+-
+-  const answers = answerLines(detail)
+-  const matches = matchItems(why)
+-  const gaps = gapLines(why, detail)
+-  const formula = formulaLines(why)
+-
+-  const section = (title, items, empty) => (
+-    <div>
+-      <p className="font-semibold text-gray-800">{title}</p>
+-      {items.length > 0 ? (
+-        <ul className="mt-1 list-disc pl-5 space-y-0.5">
+-          {items.map((item, index) => <li key={index}>{item}</li>)}
+-        </ul>
+-      ) : (
+-        <p className="mt-1 text-gray-500">{empty}</p>
+-      )}
+-    </div>
+-  )
++const answerChips = (detail) => {
++  const rows = [...(detail?.answersUsed || []), ...(detail?.answersNotScored || [])]
++  const seen = new Set()
++  const out = []
++  for (const row of rows) {
++    for (const value of row?.values || []) {
++      const text = String(value || '').trim()
++      if (text && !seen.has(text)) {
++        seen.add(text)
++        out.push(text)
++      }
++    }
++  }
++  return out
++}
+ 
+-  return (
+-    <div className="mt-3 border-t border-gray-200 pt-3">
+-      <button
+-        type="button"
+-        onClick={() => setOpen((v) => !v)}
+-        aria-expanded={open}
+-        aria-controls={panelId}
+-        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md text-sm font-medium text-pnru hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-pnru/40"
+-      >
+-        <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
+-        ทำไมได้คะแนนนี้?
+-        <ChevronDown
+-          className={`w-4 h-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
+-          aria-hidden="true"
+-        />
+-      </button>
+-      <div
+-        id={panelId}
+-        role="region"
+-        aria-label="ทำไมได้คะแนนนี้"
+-        hidden={!open}
+-        className="mt-3 rounded-lg bg-white/70 border border-gray-200 p-4 text-sm text-gray-700 leading-relaxed space-y-3"
+-      >
+-        {section(
+-          'คำตอบของคุณที่ใช้คิดคะแนน',
+-          answers,
+-          'ไม่มีคำตอบในข้อที่ระบบใช้คิดคะแนน'
+-        )}
+-        <p className="text-xs text-gray-500">
+-          ระบบใช้คำตอบชุดนี้ชุดเดียวเทียบกับทุกสาขา คะแนนที่ต่างกันจึงมาจากเนื้อหาของแต่ละสาขา
+-        </p>
+-        <div>
+-          <p className="font-semibold text-gray-800">ส่วนของเอกสารที่ใช้เทียบคะแนน</p>
+-          {matches.length > 0 ? (
+-            <ul className="mt-1 space-y-2">
+-              {matches.map((item, index) => (
+-                <li key={index}>
+-                  <p className="text-gray-600">{item.where}</p>
+-                  {item.excerpt && (
+-                    <p className="mt-0.5 border-l-2 border-gray-300 pl-2 text-gray-700">
+-                      “{item.excerpt}”
+-                    </p>
+-                  )}
+-                </li>
+-              ))}
+-            </ul>
+-          ) : (
+-            <p className="mt-1 text-gray-500">ยังไม่พบส่วนของเอกสารที่ระบบใช้เทียบกับคำตอบของคุณ</p>
+-          )}
+-          <p className="mt-1 text-xs text-gray-500">
+-            ความใกล้เคียงเชิงข้อความเป็นค่าที่วัดจากเวกเตอร์ของข้อความ ไม่ใช่การยืนยันว่าเนื้อหาส่วนนี้ตรงกับคำตอบของคุณ
+-          </p>
+-        </div>
+-        {section(
+-          'ส่วนที่ยังไม่พบข้อมูลเชื่อมโยง',
+-          gaps,
+-          'ยังไม่มีรายละเอียดช่องว่างเพิ่มเติมจากข้อมูลที่ระบบตรวจในรอบนี้'
+-        )}
+-        {section('เปอร์เซ็นต์นี้คิดมาอย่างไร', formula, 'หลังบ้านไม่ได้ส่งรายละเอียดการคำนวณมา')}
+-        <p className="text-xs text-gray-500">{PERCENT_DISCLAIMER}</p>
+-      </div>
+-    </div>
+-  )
++/**
++ * เหตุผลสั้น ๆ ของสาขาหนึ่งใบ — 2 ข้อ
++ *
++ *   ข้อแรก  สิ่งที่สาขานี้สอนหรือเส้นทางอาชีพ มาจากคำอธิบายที่หลังบ้านตรวจกับเอกสารของสาขาแล้ว
++ *   ข้อสอง  โยงกลับไปที่สิ่งที่นักเรียนเลือกไว้เอง
++ *
++ * ไม่มีคำอธิบายที่ผ่านการตรวจ = ไม่เขียนแทนให้ บอกตรง ๆ ว่ารอบนี้สรุปให้ไม่ได้
++ */
++const whyBullets = (card, chips) => {
++  const reason = String(card?.reason || '').trim()
++  const grounded = reason && card?.why?.no_evidence !== true && card?.why?.reason_from_model !== false
++
++  // เขียนเหตุผลของสาขานี้ไม่ได้ ก็ไม่พูดต่อว่า "สอดคล้องกับที่คุณเลือก"
++  // เพราะยังไม่มีอะไรยืนยันความสอดคล้องนั้น — บอกข้อเดียวตามจริงพอ
++  if (!grounded) return [NO_REASON]
++
++  const bullets = [reason]
++  if (chips.length > 0) {
++    bullets.push(`สอดคล้องกับสิ่งที่คุณเลือกไว้ — ${chips.slice(0, 4).join(' · ')}`)
++  }
++  return bullets
+ }
+ 
+-const RecommendationCard = ({ course, matchScore, reason, why, detail, highlight }) => {
++const RecommendationCard = ({ course, card, chips, highlight }) => {
+   const navigate = useNavigate()
+   if (!course) return null
++  const bullets = whyBullets(card, chips)
+ 
+   return (
+     <div className={`rounded-xl border-2 p-5 lg:p-6 ${highlight ? 'border-pnru bg-[#E8F5F1]' : 'border-gray-200 bg-white'}`}>
+-      <div className="flex items-start justify-between gap-3 mb-2">
+-        <div>
+-          <h3 className="text-lg lg:text-xl font-bold text-gray-800">{course.title}</h3>
+-          {course.title_en && <p className="text-sm text-gray-500">{course.title_en}</p>}
+-        </div>
+-        <div className={`shrink-0 px-3 py-1 rounded-full text-sm font-semibold ${highlight ? 'bg-pnru text-white' : 'bg-gray-100 text-gray-700'}`}>
+-          {matchScore}% เหมาะสม
+-        </div>
++      <div className="mb-3">
++        <h3 className="text-lg lg:text-xl font-bold text-gray-800">{course.title}</h3>
++        {course.title_en && <p className="text-sm text-gray-500">{course.title_en}</p>}
+       </div>
+-      <p className="text-sm lg:text-base text-gray-700 leading-relaxed mb-2">{reason}</p>
+-      {/* ที่มาของคะแนนใบนี้ — ใต้เปอร์เซ็นต์ของการ์ดใบเดียวกัน */}
+-      <WhyThisScore why={why} detail={detail} courseId={course.id} />
++
++      <p className="text-sm font-semibold text-gray-800 mb-1.5">ทำไมจึงแนะนำสาขานี้</p>
++      <ul className="space-y-1.5 text-sm lg:text-base text-gray-700 leading-relaxed">
++        {bullets.map((line, i) => (
++          <li key={i} className="flex gap-2">
++            <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-pnru" aria-hidden="true" />
++            <span className="min-w-0">{line}</span>
++          </li>
++        ))}
++      </ul>
++
+       <button
+         onClick={() => navigate(`/courses/${course.id}`)}
+-        className={`mt-3 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium ${highlight ? 'text-pnru' : 'text-gray-600'} hover:underline`}
++        className={`mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium ${highlight ? 'text-pnru' : 'text-gray-600'} hover:underline`}
+       >
+         ดูรายละเอียดหลักสูตร
+         <ArrowRight className="w-4 h-4" />
+@@ -148,58 +104,6 @@ const RecommendationCard = ({ course, matchScore, reason, why, detail, highlight
+   )
+ }
+ 
+-/**
+- * คำอธิบายที่มาของเปอร์เซ็นต์ แบบกดเปิด/ปิด
+- *
+- * ผู้ใช้เห็น "65% เหมาะสม" แล้วเข้าใจได้ง่ายว่าเป็นโอกาสที่จะเหมาะหรือเรียนสำเร็จ ซึ่งไม่ใช่ —
+- * หลังบ้านวัดความใกล้เคียงระหว่างคำตอบกับเนื้อหาในเอกสารหลักสูตรและชื่อสาขา คิดแยกทีละสาขา
+- * ส่วน AI เขียนเฉพาะคำอธิบายเหตุผล ไม่ได้ให้คะแนน
+- *
+- * ข้อที่ใช้คำนวณคือวิชาที่ชอบ ความสนใจ ความถนัด และเป้าหมายอาชีพเท่านั้น สายการเรียนและ
+- * สภาพแวดล้อมการทำงานใช้แค่ตอนเขียนเหตุผล จึงเขียนว่า "ได้แก่" ไม่ใช่ "เช่น"
+- */
+-const ScoreExplanation = () => {
+-  const [open, setOpen] = useState(false)
+-  const panelId = 'score-explanation-panel'
+-
+-  return (
+-    <div className="mt-3 border-t border-gray-100 pt-3">
+-      <button
+-        type="button"
+-        onClick={() => setOpen((v) => !v)}
+-        aria-expanded={open}
+-        aria-controls={panelId}
+-        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md text-sm font-medium text-pnru hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-pnru/40"
+-      >
+-        <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
+-        เปอร์เซ็นต์คำนวณอย่างไร?
+-        <ChevronDown
+-          className={`w-4 h-4 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
+-          aria-hidden="true"
+-        />
+-      </button>
+-      <div
+-        id={panelId}
+-        role="region"
+-        aria-label="เปอร์เซ็นต์คำนวณอย่างไร"
+-        hidden={!open}
+-        className="mt-3 rounded-lg bg-[#E8F5F1] p-4 text-sm text-gray-700 leading-relaxed space-y-2"
+-      >
+-        <p>
+-          คะแนนความใกล้เคียงคำนวณจากคำตอบในแบบสอบถาม ได้แก่ วิชาที่ชอบ ความสนใจ ความถนัด
+-          และเป้าหมายอาชีพ โดยนำไปเปรียบเทียบกับเนื้อหาจริงในเอกสารหลักสูตรและชื่อของแต่ละสาขา
+-          ส่วน AI ทำหน้าที่เขียนคำอธิบายเหตุผลเท่านั้น ไม่ได้เป็นผู้ให้คะแนน
+-        </p>
+-        <p className="text-gray-600">
+-          <span className="font-semibold text-gray-700">หมายเหตุ:</span>{' '}
+-          เปอร์เซ็นต์นี้เป็นระดับความใกล้เคียงของข้อมูล ไม่ใช่ความน่าจะเป็นที่จะเรียนสำเร็จหรือเหมาะสมแบบตายตัว
+-          และคะแนนของแต่ละสาขาคำนวณแยกกัน จึงไม่จำเป็นต้องรวมกันเป็น 100%
+-        </p>
+-      </div>
+-    </div>
+-  )
+-}
+-
+ const FindMajorResult = () => {
+   const navigate = useNavigate()
+   const [answers, setAnswers] = useState(null)
+@@ -209,6 +113,8 @@ const FindMajorResult = () => {
+   const [error, setError] = useState('')
+ 
+   const findCourse = (id) => courses.find((c) => c.id === id)
++  // คำตอบที่นักเรียนเลือกไว้ ใช้ทั้งบนหัวและในเหตุผลของแต่ละการ์ด
++  const chips = answerChips(result?.scoringDetail)
+ 
+   const runRecommendation = useCallback(async (savedAnswers, coursesData) => {
+     setLoading(true)
+@@ -324,11 +230,12 @@ const FindMajorResult = () => {
+             <div className="mb-2">
+               <h1 className="text-2xl lg:text-3xl font-bold text-pnru mb-1">ผลลัพธ์</h1>
+               <p className="text-xs lg:text-sm text-gray-500 mb-3">ขั้นตอนที่ 5 จาก 5</p>
++              {/* ตัวเลขข้างแถบถูกตัดออก เพราะอ่านแล้วแยกไม่ออกจากคะแนนความเหมาะสม
++                  ความคืบหน้าบอกด้วยแถบและลำดับขั้นด้านซ้ายอยู่แล้ว */}
+               <div className="flex items-center gap-3">
+                 <div className="flex-1 bg-gray-200 rounded-full h-2">
+                   <div className="bg-pnru h-2 rounded-full" style={{ width: '100%' }}></div>
+                 </div>
+-                <span className="text-sm font-medium text-pnru">100%</span>
+               </div>
+             </div>
+ 
+@@ -363,46 +270,55 @@ const FindMajorResult = () => {
+ 
+             {!loading && !error && result && (
+               <div className="space-y-5 lg:space-y-6">
++                {/* คำอธิบายวิธีทำงาน แทนบล็อกสรุปเดิมที่พูดถึงคะแนนและอันดับ
++                    ค่าคะแนน เปอร์เซ็นต์ และที่มาเชิงเทคนิคยังส่งมาจากหลังบ้านครบเหมือนเดิม
++                    แต่ไม่แสดงในหน้านี้ เพราะผู้อ่านคือนักเรียนที่กำลังเลือกที่เรียน */}
+                 <div className="bg-white rounded-xl border border-gray-200 p-5 lg:p-6 shadow-sm">
+-                  <div className="flex items-center gap-2 mb-3">
++                  <div className="flex items-center gap-2 mb-2">
+                     <Sparkles className="w-5 h-5 text-pnru" />
+-                    <h3 className="font-semibold text-gray-800">สรุปจาก AI</h3>
++                    <h3 className="font-semibold text-gray-800">ผลจากคำตอบของคุณ</h3>
+                   </div>
+-                  <p className="text-sm lg:text-base text-gray-700 leading-relaxed">{result.summary}</p>
+-                  {/* ใครเขียนคำอธิบาย และคะแนนมาจากไหน — ค่าทั้งหมดมาจากหลังบ้าน */}
+-                  <EngineNote engine={result.engine} className="mt-2" />
+-                  <ScoreExplanation />
++                  <p className="text-sm lg:text-base text-gray-700 leading-relaxed">{HOW_IT_WORKS}</p>
++                  {chips.length > 0 && (
++                    <div className="mt-3">
++                      <p className="text-xs font-semibold text-gray-500 mb-1.5">สิ่งที่คุณเลือกไว้</p>
++                      <div className="flex flex-wrap gap-1.5">
++                        {chips.map((chip) => (
++                          <span key={chip} className="rounded-full bg-[#E8F5F1] px-3 py-1 text-xs text-gray-700">
++                            {chip}
++                          </span>
++                        ))}
++                      </div>
++                    </div>
++                  )}
+                 </div>
+ 
+                 <div>
+-                  <h3 className="text-lg font-bold text-gray-800 mb-3">สาขาที่แนะนำสำหรับคุณ</h3>
+-                  <RecommendationCard
+-                    course={findCourse(result.primary.courseId)}
+-                    matchScore={result.primary.matchScore}
+-                    reason={result.primary.reason}
+-                    why={result.primary.why}
+-                    detail={result.scoringDetail}
+-                    highlight
+-                  />
+-                </div>
+-
+-                {result.alternatives?.length > 0 && (
+-                  <div>
+-                    <h3 className="text-lg font-bold text-gray-800 mb-3">สาขาทางเลือกอื่นๆ</h3>
+-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+-                      {result.alternatives.map((alt) => (
+-                        <RecommendationCard
+-                          key={alt.courseId}
+-                          course={findCourse(alt.courseId)}
+-                          matchScore={alt.matchScore}
+-                          reason={alt.reason}
+-                          why={alt.why}
+-                          detail={result.scoringDetail}
+-                        />
+-                      ))}
+-                    </div>
++                  <h3 className="text-lg font-bold text-gray-800 mb-1">สาขาที่น่าลองศึกษา</h3>
++                  <p className="text-sm text-gray-500 mb-3">
++                    เรียงตามลำดับที่ระบบเสนอ ลองอ่านประกอบกันทุกสาขาก่อนตัดสินใจ
++                  </p>
++                  <div className="space-y-4">
++                    <RecommendationCard
++                      course={findCourse(result.primary.courseId)}
++                      card={result.primary}
++                      chips={chips}
++                      highlight
++                    />
++                    {result.alternatives?.length > 0 && (
++                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
++                        {result.alternatives.map((alt) => (
++                          <RecommendationCard
++                            key={alt.courseId}
++                            course={findCourse(alt.courseId)}
++                            card={alt}
++                            chips={chips}
++                          />
++                        ))}
++                      </div>
++                    )}
+                   </div>
+-                )}
++                </div>
+ 
+                 <div className="flex justify-end pt-2">
+                   <button
