@@ -1,0 +1,67 @@
+commit 7abd8f5cb70aa3b89e0df8aecb5670247acf38c9
+fix(find-major): การ์ดแต่ละสาขาใช้เฉพาะเหตุผลของตัวเอง
+
+
+diff --git a/src/pages/FindMajorResult.jsx b/src/pages/FindMajorResult.jsx
+index 23b8c48..3cdbe33 100644
+--- a/src/pages/FindMajorResult.jsx
++++ b/src/pages/FindMajorResult.jsx
+@@ -49,32 +49,25 @@ const answerChips = (detail) => {
+ }
+ 
+ /**
+- * เหตุผลสั้น ๆ ของสาขาหนึ่งใบ — 2 ข้อ
++ * เหตุผลของสาขาหนึ่งใบ — ใช้เฉพาะคำอธิบายของสาขานั้นที่ผ่านการตรวจหลักฐานแล้ว
+  *
+- *   ข้อแรก  สิ่งที่สาขานี้สอนหรือเส้นทางอาชีพ มาจากคำอธิบายที่หลังบ้านตรวจกับเอกสารของสาขาแล้ว
+- *   ข้อสอง  โยงกลับไปที่สิ่งที่นักเรียนเลือกไว้เอง
++ * **ไม่เติมบรรทัดที่เอาคำตอบของนักเรียนมาแปะทุกการ์ด** รอบก่อนเติมคำตอบชุดเดียวกัน
++ * ลงไปทุกใบว่า "สอดคล้องกับสิ่งที่คุณเลือกไว้" ซึ่งอ่านแล้วเหมือนระบบตรวจความเชื่อมโยง
++ * รายสาขามาแล้ว ทั้งที่ไม่มีข้อมูลนั้น — คำตอบของนักเรียนจึงไปอยู่รวมกันที่ป้ายด้านบนแทน
+  *
+- * ไม่มีคำอธิบายที่ผ่านการตรวจ = ไม่เขียนแทนให้ บอกตรง ๆ ว่ารอบนี้สรุปให้ไม่ได้
++ * มีเหตุผลเดียวก็แสดงข้อเดียว ไม่เติมให้ครบจำนวน และไม่ตัดประโยคของหลังบ้านมาทำเป็นหลายข้อ
++ * เพราะการตัดเองเปลี่ยนความหมายได้ · ไม่มีคำอธิบายที่ผ่านการตรวจ = บอกตรง ๆ ว่ารอบนี้สรุปไม่ได้
+  */
+-const whyBullets = (card, chips) => {
++const whyBullets = (card) => {
+   const reason = String(card?.reason || '').trim()
+   const grounded = reason && card?.why?.no_evidence !== true && card?.why?.reason_from_model !== false
+-
+-  // เขียนเหตุผลของสาขานี้ไม่ได้ ก็ไม่พูดต่อว่า "สอดคล้องกับที่คุณเลือก"
+-  // เพราะยังไม่มีอะไรยืนยันความสอดคล้องนั้น — บอกข้อเดียวตามจริงพอ
+-  if (!grounded) return [NO_REASON]
+-
+-  const bullets = [reason]
+-  if (chips.length > 0) {
+-    bullets.push(`สอดคล้องกับสิ่งที่คุณเลือกไว้ — ${chips.slice(0, 4).join(' · ')}`)
+-  }
+-  return bullets
++  return grounded ? [reason] : [NO_REASON]
+ }
+ 
+-const RecommendationCard = ({ course, card, chips, highlight }) => {
++const RecommendationCard = ({ course, card, highlight }) => {
+   const navigate = useNavigate()
+   if (!course) return null
+-  const bullets = whyBullets(card, chips)
++  const bullets = whyBullets(card)
+ 
+   return (
+     <div className={`rounded-xl border-2 p-5 lg:p-6 ${highlight ? 'border-pnru bg-[#E8F5F1]' : 'border-gray-200 bg-white'}`}>
+@@ -302,7 +295,6 @@ const FindMajorResult = () => {
+                     <RecommendationCard
+                       course={findCourse(result.primary.courseId)}
+                       card={result.primary}
+-                      chips={chips}
+                       highlight
+                     />
+                     {result.alternatives?.length > 0 && (
+@@ -312,7 +304,6 @@ const FindMajorResult = () => {
+                             key={alt.courseId}
+                             course={findCourse(alt.courseId)}
+                             card={alt}
+-                            chips={chips}
+                           />
+                         ))}
+                       </div>
