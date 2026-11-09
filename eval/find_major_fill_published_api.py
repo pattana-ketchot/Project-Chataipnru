@@ -35,12 +35,13 @@ from app.services.course_scope import _distinctive_name
 from app.services.llm_client import get_llm_connector
 from app.services.program_match import _UNDERGRAD_ONLY, build_match_query
 
-from eval.find_major_fill_published import (Embedder, answers_of, card_names, rank,
-                                            score_pool)
+from eval.find_major_fill_published import Embedder, answers_of, card_names, rank
+from eval.find_major_gened_cut import score_pool as pool_with_cut
 
 HERE = Path(__file__).parent
 CASES_PATH = HERE / "find_major_cases.json"
 TIMING_LOG = HERE / "api_timings.jsonl"
+REJECT_LOG = HERE / "rationale_reject.jsonl"
 BASE_URL = "http://127.0.0.1:8000"
 
 # โปรไฟล์จากภาพที่ผู้ใช้ส่งมา — รูปแบบเดียวกับที่หน้าเว็บส่งจริง
@@ -169,19 +170,28 @@ def check_reasons(cards: list[dict], title_of, full_text_of) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", required=True, choices=["baseline", "fill_published"])
+    ap.add_argument("--arm", required=True,
+                    choices=["baseline", "fill_published", "gened_cut",
+                             "fill_published+gened_cut"],
+                    help="ชื่อแขน — ต้องตั้งธง FINDMAJOR_* ของคอนเทนเนอร์ให้ตรงกันเอง")
     # ขั้นเขียนเหตุผลเรียกโมเดลภาษา ผลจึงไม่คงที่ — สังเกตแล้วว่าเคสเดียวกันเคยได้ทั้ง
     # ข้อความจากโมเดลและข้อความสำรอง จึงต้องรายงานเป็นอัตรา ไม่ใช่ผลรันครั้งเดียว
     ap.add_argument("--repeat", type=int, default=3,
-                    help="จำนวนรอบที่ยิงแต่ละเคส (เฉพาะสี่เคสนี้ ไม่ใช่ทั้งชุด)")
+                    help="จำนวนรอบที่ยิงแต่ละเคส (เฉพาะเคสที่ระบุ ไม่ใช่ทั้งชุด)")
+    ap.add_argument("--cases", default="image,A14,A05,A09",
+                    help="รายชื่อเคสคั่นด้วยคอมมา · 'image' คือโปรไฟล์จากภาพ")
     args = ap.parse_args()
 
     allcases = {c["id"]: c for c in
                 json.loads(CASES_PATH.read_text(encoding="utf-8"))["cases"]}
-    picked = [IMAGE_CASE] + [allcases[i] for i in ("A14", "A05", "A09")]
+    wanted = [x.strip() for x in args.cases.split(",") if x.strip()]
+    picked = [IMAGE_CASE if i == "image" else allcases[i] for i in wanted]
+    print(f"เคสที่ยิง: {wanted} · {args.repeat} รอบต่อเคส")
 
     if TIMING_LOG.exists():
         TIMING_LOG.unlink()
+    if REJECT_LOG.exists():
+        REJECT_LOG.unlink()
 
     embed = Embedder(get_llm_connector())
     with httpx.Client(timeout=120) as cl:
@@ -192,6 +202,9 @@ def main() -> None:
     results = []
     with SessionLocal() as db:
         shown = card_names(db)
+        # เวกเตอร์ชื่อหลักสูตร สำหรับคำนวณอันดับซ้ำเทียบกับที่ API คืนมา
+        titles = {r.id: embed(_distinctive_name(r.title)) for r in db.execute(
+            text(f"select id, title from courses c where {_UNDERGRAD_ONLY}")).all()}
         # การ์ดใน response มีแต่ courseId — แปลงเป็นชื่อที่ผู้ใช้เห็น ด้วยตารางการ์ดเอง
         _card_title = {r.id: _distinctive_name(r.title) for r in db.execute(
             text("select id::text as id, title from web.site_courses"
@@ -259,7 +272,9 @@ def main() -> None:
             answers = answers_of(case["answers"])
             qtext = build_match_query(answers)
             vec = embed(qtext)
-            scored = rank(vec, score_pool(db, vec, args.arm == "fill_published"), titles)
+            # กองชิ้นข้อความต้องตรงกับธงที่ตั้งให้คอนเทนเนอร์ ไม่งั้นเทียบกับ API ไม่ได้
+            scored = rank(vec, pool_with_cut(db, vec, "gened_cut" in args.arm,
+                                             "fill_published" in args.arm), titles)
             offline_order = [shown(s["title"]) for s in scored]
 
             cards = [c for c in [body.get("primary")] + (body.get("alternatives") or [])
@@ -314,12 +329,29 @@ def main() -> None:
               f" · อื่น {rec['other']:5.2f}s"
               f" · ธงเติมข้อมูล={rec['fill_published']}")
 
-    out = HERE / f"fill_published_api_{args.arm}.json"
+    rejects = ([json.loads(x) for x in
+                REJECT_LOG.read_text(encoding="utf-8").splitlines()]
+               if REJECT_LOG.exists() else [])
+    print(f"\n=== สาเหตุที่คำอธิบายถูกปฏิเสธ ({len(rejects)} ใบที่สังเกตได้) ===")
+    from collections import Counter
+    for k, n in Counter(r.get("verdict", "(ไม่มีข้อมูล)") for r in rejects).most_common():
+        print(f"  {k:46s} {n}")
+    for r in rejects:
+        if r.get("verdict") in (None, "ผ่านทั้งสองด่าน"):
+            continue
+        print(f"\n{str(r.get('programme'))[:50]:52s} → {r.get('verdict')}")
+        if r.get("quote_raw"):
+            print(f"    ข้อความอ้างอิงที่โมเดลยกมา: {r['quote_raw'][:160]}")
+        if r.get("reason_raw"):
+            print(f"    เหตุผลดิบ: {r['reason_raw'][:200]}")
+
+    out = HERE / f"fill_published_api_{args.arm.replace('+', '_')}.json"
     out.write_text(json.dumps({
         "arm": args.arm,
         "note": "ยิง API จริงบนฐานทดสอบ · response กรองข้อมูลลับแล้ว"
                 " · เรียกผลว่าความสอดคล้องกับเฉลยร่างของทีมพัฒนา",
-        "stage_timings": timings, "cases": results,
+        "stage_timings": timings, "rationale_rejects": rejects,
+        "cases": results,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     embed.save()
     print(f"\nบันทึกลง {out.name}")

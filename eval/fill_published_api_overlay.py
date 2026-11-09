@@ -186,3 +186,128 @@ def match_programs(*a, **k):                           # noqa: F811
                 fh.write(_json.dumps(rec, ensure_ascii=False) + "\n")
         except Exception:
             pass
+
+
+# ── เก็บสาเหตุที่คำอธิบายถูกปฏิเสธ · **ไม่เปลี่ยนเกณฑ์ตรวจ** ──────────
+#
+# ห่อ `_verified_rationales` เพื่อ **สังเกต** ว่าแต่ละใบตกด่านไหน โดยปล่อยให้ของเดิม
+# ตัดสินเองทั้งหมดแล้วค่อยเทียบผลลัพธ์ · ไม่แก้ค่า ไม่ลดเกณฑ์ ไม่เขียนเหตุผลทดแทน
+#
+# การแยกด่านทำจากการเทียบ input กับ output ของฟังก์ชันเดิม ไม่ใช่การเดา
+#     โมเดลไม่คืนเหตุผล        คีย์ไม่มีใน raw หรือข้อความว่าง
+#     ชื่อไม่ตรงหลักฐาน        มีข้อความ แต่คีย์หายไปจาก output (หาหลักฐานของชื่อนั้นไม่ได้)
+#     โมเดลระบุเองว่าไม่มีหลักฐาน  ข้อความดิบมีเครื่องหมายนั้นมาตั้งแต่ต้น
+#     quote ตรวจไม่ผ่าน       output เป็นเครื่องหมาย และ quote_is_supported() คืน False
+#     claims ตรวจไม่ผ่าน      output เป็นเครื่องหมาย แต่ quote ผ่าน (เหลือด่านเดียว)
+_REJECT_LOG = "/app/eval/rationale_reject.jsonl"
+_SECRETY = __import__("re").compile(
+    r"key|token|secret|password|authorization|credential|cookie", __import__("re").I)
+_orig_verified_rationales = _verified_rationales            # noqa: F821
+
+
+def _scrub(s: str, limit: int = 1200) -> str:
+    """ตัดค่าที่หน้าตาเหมือนความลับออกจากข้อความดิบก่อนบันทึก"""
+    out = []
+    for line in (s or "").splitlines():
+        out.append("<ตัดออก>" if _SECRETY.search(line) else line)
+    return "\n".join(out)[:limit]
+
+
+def _verified_rationales(raw, evidence):                    # noqa: F811
+    result = _orig_verified_rationales(raw, evidence)
+    try:
+        excerpt_of = {str(e["title"]): str(e.get("excerpt") or "") for e in evidence}
+        recs = []
+        for title, value in (raw or {}).items():
+            key = str(title)
+            if isinstance(value, dict):
+                reason = str(value.get("เหตุผล") or value.get("rationale") or "").strip()
+                quote = str(value.get("ข้อความอ้างอิง") or value.get("quote") or "").strip()
+            else:
+                reason, quote = str(value).strip(), ""
+            got = result.get(key)
+            source = excerpt_of.get(key) or _excerpt_like(key, excerpt_of)   # noqa: F821
+            if not reason:
+                verdict = "โมเดลไม่คืนเหตุผล"
+            elif key not in result:
+                verdict = "ชื่อหลักสูตรไม่ตรงกับหลักฐานที่ส่งไป"
+            elif NO_EVIDENCE_MARKER in reason:                               # noqa: F821
+                verdict = "โมเดลระบุเองว่าไม่มีหลักฐาน"
+            elif got == NO_EVIDENCE_MARKER:                                  # noqa: F821
+                verdict = ("quote ตรวจไม่ผ่าน"
+                           if not quote_is_supported(quote, source or "")    # noqa: F821
+                           else "claims ตรวจไม่ผ่าน")
+            else:
+                verdict = "ผ่านทั้งสองด่าน"
+            recs.append({"programme": key[:80], "verdict": verdict,
+                         "quote_raw": _scrub(quote, 400),
+                         "reason_raw": _scrub(reason),
+                         "evidence_used": _scrub(source or "", 1600),
+                         "evidence_titles": sorted(excerpt_of)[:8]})
+        # คีย์ที่โมเดลไม่ได้พูดถึงเลย ก็ต้องนับ ไม่ใช่หายไปเงียบ ๆ
+        for t in excerpt_of:
+            if str(t) not in {str(k) for k in (raw or {})}:
+                recs.append({"programme": str(t)[:80],
+                             "verdict": "โมเดลไม่คืนเหตุผล (ไม่มีคีย์นี้ในคำตอบ)",
+                             "quote_raw": "", "reason_raw": "",
+                             "evidence_used": _scrub(excerpt_of[t], 1600),
+                             "evidence_titles": sorted(excerpt_of)[:8]})
+        with open(_REJECT_LOG, "a", encoding="utf-8") as fh:
+            for r in recs:
+                fh.write(_json.dumps(r, ensure_ascii=False) + "\n")
+    except Exception as exc:                       # การสังเกตต้องไม่ทำให้คำขอล้ม
+        try:
+            with open(_REJECT_LOG, "a", encoding="utf-8") as fh:
+                fh.write(_json.dumps({"error": repr(exc)[:200]}, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
+    return result
+
+
+# ── ตัดชิ้นหมวดศึกษาทั่วไปออกจากกองจัดอันดับ (ธงแยกจาก fill) ──────────
+_CUT_ON = _os.getenv("FINDMAJOR_GENED_CUT") == "1"
+_score_before_cut = score_all_programs          # ตัวที่ผ่านการห่อจับเวลามาแล้ว
+
+
+def score_all_programs(db, profile_embedding):   # noqa: F811
+    # ตัวจับเวลาถูกห่อไว้ชั้นใน (`_score_before_cut`) ซึ่งสายนี้ไม่ได้เรียก
+    # จึงต้องจับเวลาเองที่นี่ ไม่งั้นเวลาขั้นจัดอันดับจะเป็น 0 เมื่อเปิดธงตัด
+    if not _CUT_ON:
+        return _score_before_cut(db, profile_embedding)
+    _t0 = _time.perf_counter()
+    try:
+        return _score_with_cut(db, profile_embedding)
+    finally:
+        _t["rank"] += _time.perf_counter() - _t0
+
+
+def _score_with_cut(db, profile_embedding):
+    rows = db.execute(
+        text(f"""
+            WITH pool AS (
+                SELECT ch.course_id, ch.id AS chunk_id, ch.embedding
+                  FROM course_chunks ch JOIN courses c ON c.id = ch.course_id
+                 WHERE {_UNDERGRAD_ONLY}
+                   AND NOT EXISTS (SELECT 1 FROM exp.gened_cut g
+                                    WHERE g.chunk_id = ch.id AND g.cut)
+                {"UNION ALL SELECT f.course_id, f.chunk_uuid, f.embedding"
+                 " FROM exp.fill_published f JOIN courses c ON c.id = f.course_id"
+                 f" WHERE {_UNDERGRAD_ONLY}" if _FILL_ON else ""}
+            ), ranked AS (
+                SELECT pool.course_id, pool.chunk_id,
+                       1 - (pool.embedding <=> CAST(:q AS vector)) AS sim,
+                       row_number() OVER (PARTITION BY pool.course_id
+                           ORDER BY pool.embedding <=> CAST(:q AS vector)) AS rn
+                  FROM pool
+            )
+            SELECT r.course_id, c.title, avg(r.sim) AS score,
+                   array_agg(r.chunk_id ORDER BY r.sim DESC) AS chunk_ids,
+                   array_agg(r.sim ORDER BY r.sim DESC) AS sims
+              FROM ranked r JOIN courses c ON c.id = r.course_id
+             WHERE r.rn <= :k GROUP BY r.course_id, c.title ORDER BY score DESC
+        """),
+        {"q": str(profile_embedding), "k": CHUNKS_PER_COURSE},    # noqa: F821
+    ).all()
+    return [{"course_id": r.course_id, "title": r.title, "score": float(r.score),
+             "chunk_ids": list(r.chunk_ids), "sims": [float(x) for x in r.sims]}
+            for r in rows]
