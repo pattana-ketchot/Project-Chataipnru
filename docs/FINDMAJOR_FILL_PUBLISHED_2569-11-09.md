@@ -305,6 +305,10 @@
 | `eval/fill_published_recheck.json` | ใหม่ | ผลตรวจที่มาของหลักฐาน |
 | `docs/FINDMAJOR_FILL_PUBLISHED_2569-11-09.md` | ใหม่ | รายงานฉบับนี้ |
 
+**คอมมิต** `5b77604` บน branch `experiment/findmajor-fill-published`
+(แยกจาก `feature/public-model-choice` ซึ่งแยกจาก `mko-phase2` ที่เป็น branch ของ
+production อีกชั้น) — **ยังไม่ merge ยังไม่ deploy**
+
 **ไม่มีไฟล์ของระบบถูกแก้** — `git diff HEAD -- backend/ src/` ว่างเปล่า
 สูตรใน `backend/app/services/program_match.py` และ `web_compat.py` ไม่ถูกแตะ
 การเปลี่ยนพฤติกรรมของ API ทำด้วยการต่อท้ายไฟล์**ในคอนเทนเนอร์** ซึ่งถูกลบไปพร้อม
