@@ -318,3 +318,18 @@ EDITION_SOURCE_UNKNOWN  = "unknown"    # ชื่อเล่มไม่มี
 
 **ยังไม่แก้โค้ดในรอบนี้** · แผนแก้และกรณีทดสอบเขียนไว้ครบในหัวข้อ 7
 **และต้องวัดด้วยชุดใหม่ (C-set) ไม่ใช่ holdout ชุดที่เปิดดูแล้ว**
+
+---
+
+## 9. คอมมิตและไฟล์หลักฐานของรอบนี้
+
+| สิ่งของ | ที่อยู่ |
+|---|---|
+| คอมมิตของรอบนี้ | `7df8761` บน branch `experiment/findmajor-fill-published` |
+| ฐานเทียบ (ไม่มีไฟล์ระบบถูกแก้) | `git diff --stat 4cab370..7df8761 -- backend/ src/ pipeline/ llm/` → ว่างเปล่า |
+| สคริปต์ตรวจตารางจับคู่ | [`eval/find_major_edition_audit.py`](../eval/find_major_edition_audit.py) — อ่านอย่างเดียว |
+| ตารางจับคู่ทั้ง 14 การ์ด (ผลดิบ) | [`eval/edition_audit.json`](../eval/edition_audit.json) |
+| หลักฐาน sha256 ของฉบับที่คณะเผยแพร่ | [`eval/official_edition_evidence.json`](../eval/official_edition_evidence.json) |
+
+ยังไม่ merge และยังไม่ deploy · คอมมิตที่ยังไม่ปล่อยและห้าม deploy ยังเป็นชุดเดิม
+(`733b4a8`, `f04a0d1`, `efeb1f1`, `276dc80`, `e3953b0`, `24bf678`, `0543cd7`)
