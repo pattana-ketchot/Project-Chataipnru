@@ -265,6 +265,9 @@ python -m eval.answer_key_cards_check     →  ผ่านทุกข้อ
 
 ## 9. คอมมิตและไฟล์ของรอบนี้
 
+คอมมิต: **`b6dcaba`** `fix(eval): เทียบเฉลยกับการ์ดด้วยรหัส ไม่ใช่ชื่อ แล้วนับผล tune ใหม่`
+(บน branch `experiment/findmajor-fill-published` · ยังไม่ merge เข้า `mko-phase2`)
+
 | ไฟล์ | บทบาท |
 |---|---|
 | [`eval/answer_key_cards.py`](../eval/answer_key_cards.py) | โมดูลจับคู่เฉลย→รหัสการ์ด และนับคะแนน (ไม่ต่อฐาน ไม่เรียกโมเดล) |
@@ -275,4 +278,20 @@ python -m eval.answer_key_cards_check     →  ผ่านทุกข้อ
 | [`eval/find_major_web_measure.py`](../eval/find_major_web_measure.py) | แก้ให้นับด้วยรหัสการ์ดและบันทึก `shown_card_ids` (ยังไม่รัน) |
 | [`docs/FINDMAJOR_EDITION_FIXES_2569-11-10.md`](FINDMAJOR_EDITION_FIXES_2569-11-10.md) | ใส่บล็อกแก้ 5 จุดให้ตรงกับหลักฐานใหม่ |
 
-diff เทียบ `a7b25d4` — **แตะเฉพาะตัววัดและเอกสาร ไม่แตะโค้ดระบบเลย**
+### diff เทียบ `a7b25d4` — เฉพาะตัววัดและเอกสาร ไม่แตะโค้ดระบบเลย
+
+```
+docs/FINDMAJOR_EDITION_FIXES_2569-11-10.md       |   40 +-
+docs/FINDMAJOR_MEASURE_COUNT_FIX_2569-11-10.md   |  278 ++
+eval/answer_key_cards.py                         |  216 ++
+eval/answer_key_cards_check.py                   |  281 ++
+eval/find_major_recount.py                       |  262 ++
+eval/find_major_web_measure.py                   |   65 +-
+eval/site_cards_snapshot.json                    |   92 +
+eval/web_measure_recount.json                    | 3865 ++
+8 files changed, 5077 insertions(+), 22 deletions(-)
+```
+
+ไม่มีไฟล์ใดใน `backend/app/` เปลี่ยน — สูตร น้ำหนัก แบบสอบถาม เกณฑ์ตรวจคำอธิบาย
+เฉลย และโค้ดจัดอันดับคงเดิมทั้งหมด · ฐานทดสอบ `course_advisor_test` ถูกอ่านอย่างเดียว
+(คิวรีเดียวเพื่อเก็บรายการการ์ดที่เผยแพร่) ไม่มีการเขียนและไม่มีคอนเทนเนอร์ค้างไว้
