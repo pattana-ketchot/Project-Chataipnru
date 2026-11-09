@@ -1,0 +1,527 @@
+{
+  "label": "เคสจากภาพ (ศิลปะ/ออกแบบ/ทีม/ฟรีแลนซ์)",
+  "answers": {
+    "study_track": "ศิลป์-คำนวณ",
+    "favorite_subjects": [
+      "ศิลปะ"
+    ],
+    "interests": [
+      "การออกแบบและสื่อสร้างสรรค์"
+    ],
+    "aptitudes": [
+      "การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น"
+    ],
+    "career_goal": [
+      "ฟรีแลนซ์"
+    ],
+    "work_environment": [
+      "ทำงานที่ไหนก็ได้"
+    ]
+  },
+  "rows": [
+    {
+      "course_id": "34c21266-4e5a-407c-8e77-fc95d7c94fe1",
+      "title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561)",
+      "distinctive": "วิทยาการคอมพิวเตอร์",
+      "offered": true,
+      "base_content": 0.6017,
+      "base_title": 0.4148,
+      "base_blended": 0.5082,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.5452,
+          "title": 0.4711,
+          "objective": null,
+          "career": null
+        },
+        "interests": {
+          "content": 0.5548,
+          "title": 0.4378,
+          "objective": null,
+          "career": null
+        },
+        "aptitudes": {
+          "content": 0.584,
+          "title": 0.3851,
+          "objective": null,
+          "career": null
+        },
+        "career_goal": {
+          "content": 0.4988,
+          "title": 0.3496,
+          "objective": null,
+          "career": null
+        }
+      },
+      "chunk_ids": [
+        "e88e309c-bf05-4624-9287-e1494e319e9f",
+        "b86d8453-17ef-47e8-87b7-f23f4dd03883",
+        "d9d4516a-9be6-41d7-bef7-505e9a5d3a50"
+      ],
+      "has_objective": false,
+      "has_career": false
+    },
+    {
+      "course_id": "4caeb377-0845-46ab-9c80-010795a00389",
+      "title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2564)",
+      "distinctive": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "offered": true,
+      "base_content": 0.5936,
+      "base_title": 0.4165,
+      "base_blended": 0.505,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.5329,
+          "title": 0.4238,
+          "objective": null,
+          "career": null
+        },
+        "interests": {
+          "content": 0.5792,
+          "title": 0.5211,
+          "objective": null,
+          "career": null
+        },
+        "aptitudes": {
+          "content": 0.5771,
+          "title": 0.3835,
+          "objective": null,
+          "career": null
+        },
+        "career_goal": {
+          "content": 0.4729,
+          "title": 0.3217,
+          "objective": null,
+          "career": null
+        }
+      },
+      "chunk_ids": [
+        "5fcaadce-95cd-4ef0-a998-70b40de849ef",
+        "6eab8297-26c3-434f-9efe-8fcf90a139d4",
+        "e8ef079c-867d-41ef-a5fe-5e4daf85d898"
+      ],
+      "has_objective": false,
+      "has_career": false
+    },
+    {
+      "course_id": "10af2695-ed83-4d53-846f-52123d9d8961",
+      "title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566)",
+      "distinctive": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "offered": true,
+      "base_content": 0.5727,
+      "base_title": 0.4214,
+      "base_blended": 0.497,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.5064,
+          "title": 0.3727,
+          "objective": 0.5254,
+          "career": 0.3791
+        },
+        "interests": {
+          "content": 0.5552,
+          "title": 0.4815,
+          "objective": 0.5828,
+          "career": 0.4469
+        },
+        "aptitudes": {
+          "content": 0.5762,
+          "title": 0.4169,
+          "objective": 0.7152,
+          "career": 0.3995
+        },
+        "career_goal": {
+          "content": 0.4736,
+          "title": 0.4561,
+          "objective": 0.4825,
+          "career": 0.464
+        }
+      },
+      "chunk_ids": [
+        "208513b6-a16c-4504-ae29-e0e08258bf39",
+        "5c59eaa0-3bfd-4800-a837-bf1de44d136c",
+        "8b4542c4-5ef8-436f-a2c1-753f2cebacdb"
+      ],
+      "has_objective": true,
+      "has_career": true
+    },
+    {
+      "course_id": "051a0318-b06e-4fba-9838-66f184a62239",
+      "title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)",
+      "distinctive": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "offered": true,
+      "base_content": 0.5865,
+      "base_title": 0.3981,
+      "base_blended": 0.4923,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.5564,
+          "title": 0.3607,
+          "objective": 0.502,
+          "career": 0.4381
+        },
+        "interests": {
+          "content": 0.5796,
+          "title": 0.4399,
+          "objective": 0.5198,
+          "career": 0.5489
+        },
+        "aptitudes": {
+          "content": 0.5918,
+          "title": 0.3792,
+          "objective": 0.5671,
+          "career": 0.4908
+        },
+        "career_goal": {
+          "content": 0.491,
+          "title": 0.415,
+          "objective": 0.5045,
+          "career": 0.5668
+        }
+      },
+      "chunk_ids": [
+        "77b9030d-1b43-4e76-9dd3-c5a7ad879071",
+        "bf882832-b49b-4ab4-aeec-5e3e32ad73e7",
+        "7009e53e-60f8-42b8-9491-8e8247f39d2d"
+      ],
+      "has_objective": true,
+      "has_career": true
+    },
+    {
+      "course_id": "2fa6627f-e2fa-4956-b9d0-d0c82ad3dcaf",
+      "title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566)",
+      "distinctive": "เทคโนโลยีสารสนเทศ",
+      "offered": true,
+      "base_content": 0.5841,
+      "base_title": 0.3958,
+      "base_blended": 0.49,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.5118,
+          "title": 0.3984,
+          "objective": 0.5231,
+          "career": 0.4545
+        },
+        "interests": {
+          "content": 0.5661,
+          "title": 0.4521,
+          "objective": 0.6319,
+          "career": 0.5367
+        },
+        "aptitudes": {
+          "content": 0.5943,
+          "title": 0.4133,
+          "objective": 0.6661,
+          "career": 0.468
+        },
+        "career_goal": {
+          "content": 0.4775,
+          "title": 0.3505,
+          "objective": 0.4667,
+          "career": 0.4491
+        }
+      },
+      "chunk_ids": [
+        "ec2a0dcc-42cf-4f48-b1bf-46fa3efc1bfc",
+        "5b0e4e4a-aad0-4190-8306-af52222aeb95",
+        "a771ed2b-a9fd-40db-abf9-0b7a46f8d9f1"
+      ],
+      "has_objective": true,
+      "has_career": true
+    },
+    {
+      "course_id": "fb69cc26-f51c-4625-a975-0d2be2620b6f",
+      "title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์เครื่องสำอาง (พ.ศ. 2566)",
+      "distinctive": "วิทยาศาสตร์เครื่องสำอาง",
+      "offered": true,
+      "base_content": 0.5733,
+      "base_title": 0.4066,
+      "base_blended": 0.49,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.5352,
+          "title": 0.4875,
+          "objective": 0.5305,
+          "career": 0.4847
+        },
+        "interests": {
+          "content": 0.5631,
+          "title": 0.484,
+          "objective": 0.5843,
+          "career": 0.548
+        },
+        "aptitudes": {
+          "content": 0.555,
+          "title": 0.349,
+          "objective": 0.6778,
+          "career": 0.415
+        },
+        "career_goal": {
+          "content": 0.468,
+          "title": 0.3109,
+          "objective": 0.4855,
+          "career": 0.4347
+        }
+      },
+      "chunk_ids": [
+        "66c73d13-0557-4c80-9827-5c8872c8de02",
+        "96051638-84c4-475c-8ee5-5e851e613af0",
+        "f5ccc1a1-82fe-46b2-80a9-6b71e1f03094"
+      ],
+      "has_objective": true,
+      "has_career": true
+    },
+    {
+      "course_id": "7b46836a-de02-447d-a8e0-53cb45830e36",
+      "title": "หลักสูตรศิลปศาสตรบัณฑิต สาขาวิชาการประกอบอาหารและการบริการอาหาร (พ.ศ. 2569)",
+      "distinctive": "การประกอบอาหารและการบริการอาหาร",
+      "offered": true,
+      "base_content": 0.5649,
+      "base_title": 0.404,
+      "base_blended": 0.4845,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.5068,
+          "title": 0.4036,
+          "objective": 0.5232,
+          "career": null
+        },
+        "interests": {
+          "content": 0.541,
+          "title": 0.4686,
+          "objective": 0.576,
+          "career": null
+        },
+        "aptitudes": {
+          "content": 0.5395,
+          "title": 0.4868,
+          "objective": 0.6452,
+          "career": null
+        },
+        "career_goal": {
+          "content": 0.472,
+          "title": 0.3612,
+          "objective": 0.4699,
+          "career": null
+        }
+      },
+      "chunk_ids": [
+        "9f1e863c-cddc-4b37-b361-801700a95278",
+        "1feeb930-dc6d-4193-869f-c9055db15b2e",
+        "f8a99281-fd33-42f4-9c2a-8a84578b371c"
+      ],
+      "has_objective": true,
+      "has_career": false
+    },
+    {
+      "course_id": "589bc11f-0b3c-4ad7-a545-6fe25685ea40",
+      "title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2564)",
+      "distinctive": "คณิตศาสตร์",
+      "offered": true,
+      "base_content": 0.5694,
+      "base_title": 0.3594,
+      "base_blended": 0.4644,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.521,
+          "title": 0.4616,
+          "objective": null,
+          "career": 0.4666
+        },
+        "interests": {
+          "content": 0.5525,
+          "title": 0.4002,
+          "objective": null,
+          "career": 0.4752
+        },
+        "aptitudes": {
+          "content": 0.5786,
+          "title": 0.3904,
+          "objective": null,
+          "career": 0.5426
+        },
+        "career_goal": {
+          "content": 0.4485,
+          "title": 0.3077,
+          "objective": null,
+          "career": 0.4793
+        }
+      },
+      "chunk_ids": [
+        "37a45949-c470-45d5-94c2-ddfa793e8623",
+        "ec67193e-b917-4071-98d4-94d955c758b5",
+        "f1811627-9884-4817-a88b-38b0e8811daf"
+      ],
+      "has_objective": false,
+      "has_career": true
+    },
+    {
+      "course_id": "4024d0b0-ebee-4d6d-9b92-5e826aaf3956",
+      "title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาการจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (พ.ศ. 2565)",
+      "distinctive": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "offered": true,
+      "base_content": 0.5603,
+      "base_title": 0.3556,
+      "base_blended": 0.458,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.5076,
+          "title": 0.3524,
+          "objective": 0.5488,
+          "career": 0.4088
+        },
+        "interests": {
+          "content": 0.551,
+          "title": 0.4266,
+          "objective": 0.6191,
+          "career": 0.4611
+        },
+        "aptitudes": {
+          "content": 0.5652,
+          "title": 0.4033,
+          "objective": 0.6589,
+          "career": 0.4433
+        },
+        "career_goal": {
+          "content": 0.4742,
+          "title": 0.2959,
+          "objective": 0.5158,
+          "career": 0.4492
+        }
+      },
+      "chunk_ids": [
+        "4938903c-d32f-496b-88cf-d0fafc8ea0d3",
+        "6c88e3c6-8405-42fb-a76f-2f031d8ab7ab",
+        "8fedfc11-7f6c-4e89-80a8-e578138dc597"
+      ],
+      "has_objective": true,
+      "has_career": true
+    },
+    {
+      "course_id": "00bcafa7-3ade-415b-829c-9cc400ae50b3",
+      "title": "หลักสูตรสาธารณสุขศาสตรบัณฑิต สาขาวิชาสาธารณสุขศาสตร์",
+      "distinctive": "สาธารณสุขศาสตร์",
+      "offered": true,
+      "base_content": 0.4887,
+      "base_title": 0.4046,
+      "base_blended": 0.4466,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.4104,
+          "title": 0.4156,
+          "objective": null,
+          "career": null
+        },
+        "interests": {
+          "content": 0.4192,
+          "title": 0.3951,
+          "objective": null,
+          "career": null
+        },
+        "aptitudes": {
+          "content": 0.4733,
+          "title": 0.4418,
+          "objective": null,
+          "career": null
+        },
+        "career_goal": {
+          "content": 0.4277,
+          "title": 0.3449,
+          "objective": null,
+          "career": null
+        }
+      },
+      "chunk_ids": [
+        "5b794691-8d91-45f7-9517-7817ff8b1dfd",
+        "94907524-89ac-4359-bc78-8525c790f07b",
+        "c655f7b5-49f2-4334-8f28-6edbf223b089"
+      ],
+      "has_objective": false,
+      "has_career": false
+    },
+    {
+      "course_id": "1bcfb69c-a88f-4652-8799-c3d9fb6aa11d",
+      "title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรสมัยใหม่ (พ.ศ. 2564)",
+      "distinctive": "การจัดการเทคโนโลยีการเกษตรสมัยใหม่",
+      "offered": true,
+      "base_content": 0.5947,
+      "base_title": 0.2914,
+      "base_blended": 0.4431,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.5125,
+          "title": 0.3168,
+          "objective": 0.5241,
+          "career": 0.4827
+        },
+        "interests": {
+          "content": 0.5418,
+          "title": 0.3393,
+          "objective": 0.5377,
+          "career": 0.5026
+        },
+        "aptitudes": {
+          "content": 0.6139,
+          "title": 0.3561,
+          "objective": 0.5926,
+          "career": 0.5204
+        },
+        "career_goal": {
+          "content": 0.5427,
+          "title": 0.3095,
+          "objective": 0.4478,
+          "career": 0.6217
+        }
+      },
+      "chunk_ids": [
+        "8e7ea51a-8c49-4907-89d7-7c9fc0a06d45",
+        "2002e9b2-ee38-4e23-bfd6-a5af51be5ee9",
+        "83044fab-757e-450c-8069-35d6f789d4f2"
+      ],
+      "has_objective": true,
+      "has_career": true
+    },
+    {
+      "course_id": "37ebaf72-0f2c-4299-9198-0aba2b6a6d2c",
+      "title": "หลักสูตรการแพทย์แผนไทยประยุกต์บัณฑิต (พ.ศ. 2565)",
+      "distinctive": "การแพทย์แผนไทยประยุกต์",
+      "offered": true,
+      "base_content": 0.5666,
+      "base_title": 0.3065,
+      "base_blended": 0.4366,
+      "per_field": {
+        "favorite_subjects": {
+          "content": 0.5188,
+          "title": 0.3161,
+          "objective": 0.5572,
+          "career": null
+        },
+        "interests": {
+          "content": 0.5508,
+          "title": 0.3536,
+          "objective": 0.6014,
+          "career": null
+        },
+        "aptitudes": {
+          "content": 0.5835,
+          "title": 0.3677,
+          "objective": 0.7294,
+          "career": null
+        },
+        "career_goal": {
+          "content": 0.482,
+          "title": 0.2711,
+          "objective": 0.4862,
+          "career": null
+        }
+      },
+      "chunk_ids": [
+        "bdc060d4-9cb4-4060-ae00-dfc0b3804ef1",
+        "a8a3a381-3341-4f0a-89b1-71a5a2c5083a",
+        "2f8b7713-bae9-45fb-b028-ed577a80f680"
+      ],
+      "has_objective": true,
+      "has_career": false
+    }
+  ]
+}
