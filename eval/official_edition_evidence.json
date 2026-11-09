@@ -1,0 +1,46 @@
+{
+  "note": "ไฟล์หลักสูตรที่เว็บคณะเผยแพร่อยู่ เทียบกับเอกสารในคลังด้วย sha256 แบบตรงกันทุกไบต์",
+  "method": [
+    "เปิดหน้าหลักสูตรของเว็บคณะ (program_detail.php?id=...) อ่าน href ของลิงก์ ดาวน์โหลดหลักสูตร",
+    "ดาวน์โหลดไฟล์ แล้วคำนวณ sha256",
+    "เทียบกับ course_documents.file_sha256 ในคลัง",
+    "ตรงกันทุกไบต์ = ไฟล์เดียวกัน จึงระบุฉบับได้โดยไม่ต้องอ่านปกเอกสาร"
+  ],
+  "checked_on": "2569-11-09",
+  "source_host": "sci.pnru.ac.th",
+  "results": [
+    {"programme": "วิทยาการคอมพิวเตอร์", "page_id": 10,
+     "official_sha256": "db37f8d587ccb966e9a8ab442105fcd33b8b81343895af93143852a89d9d7825",
+     "matches_corpus_file": "cs66_brief.pdf", "edition": "2566",
+     "corpus_also_has": ["cs61.pdf (2561)", "cs66.pdf (2566)"]},
+    {"programme": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย", "page_id": 15,
+     "official_sha256": "390cb59f60d38c9c737fccdccd57c3e339e8f1b228a2b9415aefde7eccea1ff0",
+     "matches_corpus_file": "animation69.pdf", "edition": "2569",
+     "corpus_also_has": ["animation64.pdf (2564)"]},
+    {"programme": "คณิตศาสตร์", "page_id": 2,
+     "official_sha256": "755613494128a0fa40e67608980195d0a9b0639ea5a53ed1a9c0481824d1e756",
+     "matches_corpus_file": "ma69.pdf", "edition": "2569",
+     "corpus_also_has": ["ma64.pdf (2564)"]},
+    {"programme": "เทคโนโลยีสารสนเทศ", "page_id": 8,
+     "official_sha256": "31b49b24feda9a94fd6afbc593d753a4a28e296f830d1333cae869a2d8d18569",
+     "matches_corpus_file": "it66_brief.pdf", "edition": "2566",
+     "corpus_also_has": ["it61.pdf (2561)", "it66.pdf (2566)"]},
+    {"programme": "การแพทย์แผนไทยประยุกต์", "page_id": 17,
+     "official_sha256": "2c7d4967f360e149f4c75d4ed1504a57afd9868931146d07fdbd08440df04cd1",
+     "matches_corpus_file": "attm65_brief.pdf", "edition": "2565",
+     "corpus_also_has": ["attm.pdf (2560)", "attm65.pdf (2565)"]},
+    {"programme": "วิทยาศาสตร์เครื่องสำอาง", "page_id": 14,
+     "official_sha256": "a761e7ed64c992b1f7271236aea717f4247964052db7a97fafffb93ed35e06a9",
+     "matches_corpus_file": "cos66_brief.pdf", "edition": "2566",
+     "corpus_also_has": ["cosmetic61.pdf (2561)", "cos66.pdf (2566)"]}
+  ],
+  "not_checked": [
+    "สาธารณสุขศาสตร์ — หน้าหลักสูตรไม่มีลิงก์ดาวน์โหลด (ตรวจเมื่อ 2569-11-09)",
+    "สาขาที่มีฉบับเดียวในคลัง ไม่จำเป็นต้องตรวจเพื่อเลือกฉบับ"
+  ],
+  "limits": [
+    "ลิงก์บนหน้าหลักสูตรเป็นสิ่งที่คณะเผยแพร่อยู่ ซึ่งเป็นหลักฐานที่ดีที่สุดที่เข้าถึงได้",
+    "แต่ไม่ใช่ประกาศรับสมัครหรือประกาศอนุมัติหลักสูตรอย่างเป็นทางการ",
+    "ผู้ดูแลโครงการต้องยืนยันกับประกาศของคณะหรือสำนักส่งเสริมวิชาการอีกชั้น"
+  ]
+}

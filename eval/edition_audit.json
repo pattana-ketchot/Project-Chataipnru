@@ -1,0 +1,510 @@
+{
+ "note": "ตารางจับคู่ฉบับปีหลักสูตรของเส้นทางแนะนำสาขา · อ่านอย่างเดียว",
+ "cards": 14,
+ "unmatched_cards": [
+  "eb3812e5-24ee-42f9-9448-bc538deb207f"
+ ],
+ "rows": [
+  {
+   "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+   "distinctive_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "4024d0b0-ebee-4d6d-9b92-5e826aaf3956",
+   "document_editions": [
+    "2565"
+   ],
+   "document_titles": [
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาการจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (พ.ศ. 2565)"
+   ],
+   "name_path_to_documents": "ตรง",
+   "link_path_to_documents": "ตรง",
+   "document_course_ids": [
+    "4024d0b0"
+   ],
+   "edition_match_by_title_picks": "2565",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    {
+     "edition": "2565",
+     "career": 6,
+     "admission": 1,
+     "objective": 6
+    }
+   ],
+   "mko_curricula": [
+    {
+     "cid": "4024d0b0-ebee-4d6d-9b92-5e826aaf3956",
+     "edition_year_be": null,
+     "revision_type": null,
+     "status": "published",
+     "total_credits": null,
+     "published_at": "2026-09-16 21:40:10.998999+00:00"
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "การแพทย์แผนไทยประยุกต์",
+   "distinctive_name": "การแพทย์แผนไทยประยุกต์",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "37ebaf72-0f2c-4299-9198-0aba2b6a6d2c",
+   "document_editions": [
+    "2560",
+    "2565"
+   ],
+   "document_titles": [
+    "หลักสูตรการแพทย์แผนไทยประยุกต์บัณฑิต (พ.ศ. 2560)",
+    "หลักสูตรการแพทย์แผนไทยประยุกต์บัณฑิต (พ.ศ. 2565)"
+   ],
+   "name_path_to_documents": "ตรง",
+   "link_path_to_documents": "ตรง",
+   "document_course_ids": [
+    "d4142e19",
+    "37ebaf72"
+   ],
+   "edition_match_by_title_picks": "2565",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    {
+     "edition": "2565",
+     "admission": 1,
+     "objective": 6
+    }
+   ],
+   "mko_curricula": [
+    {
+     "cid": "37ebaf72-0f2c-4299-9198-0aba2b6a6d2c",
+     "edition_year_be": null,
+     "revision_type": null,
+     "status": "published",
+     "total_credits": null,
+     "published_at": "2026-09-16 21:40:10.998999+00:00"
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "คณิตศาสตร์",
+   "distinctive_name": "คณิตศาสตร์",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "163c0edc-a4e2-4ff2-ae96-b21160348ec1",
+   "document_editions": [
+    "2564",
+    "2569"
+   ],
+   "document_titles": [
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2564)",
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2569)"
+   ],
+   "name_path_to_documents": "ตรง",
+   "link_path_to_documents": "ตรง",
+   "document_course_ids": [
+    "589bc11f",
+    "163c0edc"
+   ],
+   "edition_match_by_title_picks": "2569",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    {
+     "edition": "2564",
+     "career": 5
+    },
+    {
+     "edition": "2569",
+     "objective": 4
+    }
+   ],
+   "mko_curricula": [
+    {
+     "cid": "163c0edc-a4e2-4ff2-ae96-b21160348ec1",
+     "edition_year_be": null,
+     "revision_type": null,
+     "status": "published",
+     "total_credits": null,
+     "published_at": "2026-09-16 21:40:10.998999+00:00"
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "distinctive_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "a6b4c251-3d62-48fa-a68d-bf4c36d0fc5a",
+   "document_editions": [
+    "2564",
+    "2569"
+   ],
+   "document_titles": [
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2564)",
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2569)"
+   ],
+   "name_path_to_documents": "ตรง",
+   "link_path_to_documents": "ตรง",
+   "document_course_ids": [
+    "4caeb377",
+    "a6b4c251"
+   ],
+   "edition_match_by_title_picks": "2569",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    {
+     "edition": "2569",
+     "objective": 6
+    }
+   ],
+   "mko_curricula": [
+    {
+     "cid": "a6b4c251-3d62-48fa-a68d-bf4c36d0fc5a",
+     "edition_year_be": null,
+     "revision_type": null,
+     "status": "published",
+     "total_credits": null,
+     "published_at": "2026-09-16 21:40:10.998999+00:00"
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+   "distinctive_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "1bcfb69c-a88f-4652-8799-c3d9fb6aa11d",
+   "document_editions": [
+    "2564"
+   ],
+   "document_titles": [
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรสมัยใหม่ (พ.ศ. 2564)"
+   ],
+   "name_path_to_documents": "จับคู่ไม่ได้ (ชื่อ)",
+   "link_path_to_documents": "ตรง",
+   "document_course_ids": [
+    "1bcfb69c"
+   ],
+   "edition_match_by_title_picks": "จับคู่ไม่ได้",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    {
+     "edition": "2564",
+     "admission": 1,
+     "objective": 5,
+     "career": 3
+    }
+   ],
+   "mko_curricula": [
+    {
+     "cid": "1bcfb69c-a88f-4652-8799-c3d9fb6aa11d",
+     "edition_year_be": null,
+     "revision_type": null,
+     "status": "published",
+     "total_credits": null,
+     "published_at": "2026-09-16 21:40:10.998999+00:00"
+    }
+   ],
+   "is_offered_by_name": false
+  },
+  {
+   "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+   "distinctive_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "051a0318-b06e-4fba-9838-66f184a62239",
+   "document_editions": [
+    "2568"
+   ],
+   "document_titles": [
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)"
+   ],
+   "name_path_to_documents": "ตรง",
+   "link_path_to_documents": "ตรง",
+   "document_course_ids": [
+    "051a0318"
+   ],
+   "edition_match_by_title_picks": "2568",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    {
+     "edition": "2568",
+     "career": 5,
+     "objective": 4
+    }
+   ],
+   "mko_curricula": [
+    {
+     "cid": "051a0318-b06e-4fba-9838-66f184a62239",
+     "edition_year_be": null,
+     "revision_type": null,
+     "status": "published",
+     "total_credits": null,
+     "published_at": "2026-09-16 21:40:10.998999+00:00"
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "เทคโนโลยีสารสนเทศ",
+   "distinctive_name": "เทคโนโลยีสารสนเทศ",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "2fa6627f-e2fa-4956-b9d0-d0c82ad3dcaf",
+   "document_editions": [
+    "2561",
+    "2566"
+   ],
+   "document_titles": [
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2561)",
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566)"
+   ],
+   "name_path_to_documents": "ตรง",
+   "link_path_to_documents": "ตรง",
+   "document_course_ids": [
+    "b85149f2",
+    "2fa6627f"
+   ],
+   "edition_match_by_title_picks": "2566",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    {
+     "edition": "2566",
+     "career": 9,
+     "objective": 5,
+     "admission": 3
+    }
+   ],
+   "mko_curricula": [
+    {
+     "cid": "2fa6627f-e2fa-4956-b9d0-d0c82ad3dcaf",
+     "edition_year_be": null,
+     "revision_type": null,
+     "status": "published",
+     "total_credits": null,
+     "published_at": "2026-09-16 21:40:10.998999+00:00"
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "(ปริญญาโท) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "distinctive_name": "(ปริญญาโท) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "degree_level_from_card": "master",
+   "linked_course_id": "จับคู่ไม่ได้",
+   "document_editions": [
+    "ไม่มีข้อมูล"
+   ],
+   "document_titles": [],
+   "name_path_to_documents": "ไม่มีข้อมูล",
+   "link_path_to_documents": "จับคู่ไม่ได้ (ไม่ผูก course_id)",
+   "document_course_ids": [],
+   "edition_match_by_title_picks": "2568",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    "ไม่มีข้อมูล"
+   ],
+   "mko_curricula": [
+    "จับคู่ไม่ได้"
+   ],
+   "is_offered_by_name": false
+  },
+  {
+   "card_title": "(ปริญญาเอก) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "distinctive_name": "(ปริญญาเอก) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "degree_level_from_card": "doctoral",
+   "linked_course_id": "จับคู่ไม่ได้",
+   "document_editions": [
+    "ไม่มีข้อมูล"
+   ],
+   "document_titles": [],
+   "name_path_to_documents": "ไม่มีข้อมูล",
+   "link_path_to_documents": "จับคู่ไม่ได้ (ไม่ผูก course_id)",
+   "document_course_ids": [],
+   "edition_match_by_title_picks": "2568",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    "ไม่มีข้อมูล"
+   ],
+   "mko_curricula": [
+    "จับคู่ไม่ได้"
+   ],
+   "is_offered_by_name": false
+  },
+  {
+   "card_title": "วิทยาการคอมพิวเตอร์",
+   "distinctive_name": "วิทยาการคอมพิวเตอร์",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "จับคู่ไม่ได้",
+   "document_editions": [
+    "2561",
+    "2566"
+   ],
+   "document_titles": [
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561)",
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)"
+   ],
+   "name_path_to_documents": "ตรง",
+   "link_path_to_documents": "จับคู่ไม่ได้ (ไม่ผูก course_id)",
+   "document_course_ids": [
+    "34c21266",
+    "02bb0f00"
+   ],
+   "edition_match_by_title_picks": "2566",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    {
+     "edition": "2566",
+     "objective": 4,
+     "career": 9
+    }
+   ],
+   "mko_curricula": [
+    "จับคู่ไม่ได้"
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+   "distinctive_name": "วิทยาศาสตร์เครื่องสำอาง",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "fb69cc26-f51c-4625-a975-0d2be2620b6f",
+   "document_editions": [
+    "2561",
+    "2566"
+   ],
+   "document_titles": [
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์เครื่องสำอาง (พ.ศ. 2561)",
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์เครื่องสำอาง (พ.ศ. 2566)"
+   ],
+   "name_path_to_documents": "ตรง",
+   "link_path_to_documents": "ตรง",
+   "document_course_ids": [
+    "36b63165",
+    "fb69cc26"
+   ],
+   "edition_match_by_title_picks": "2566",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    {
+     "edition": "2566",
+     "admission": 1,
+     "career": 7,
+     "objective": 6
+    }
+   ],
+   "mko_curricula": [
+    {
+     "cid": "fb69cc26-f51c-4625-a975-0d2be2620b6f",
+     "edition_year_be": null,
+     "revision_type": null,
+     "status": "published",
+     "total_credits": null,
+     "published_at": "2026-09-16 21:40:10.998999+00:00"
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+   "distinctive_name": "การประกอบอาหารและการบริการอาหาร",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "7b46836a-de02-447d-a8e0-53cb45830e36",
+   "document_editions": [
+    "2569"
+   ],
+   "document_titles": [
+    "หลักสูตรศิลปศาสตรบัณฑิต สาขาวิชาการประกอบอาหารและการบริการอาหาร (พ.ศ. 2569)"
+   ],
+   "name_path_to_documents": "ตรง",
+   "link_path_to_documents": "ตรง",
+   "document_course_ids": [
+    "7b46836a"
+   ],
+   "edition_match_by_title_picks": "2569",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    {
+     "edition": "2569",
+     "objective": 4
+    }
+   ],
+   "mko_curricula": [
+    {
+     "cid": "7b46836a-de02-447d-a8e0-53cb45830e36",
+     "edition_year_be": null,
+     "revision_type": null,
+     "status": "published",
+     "total_credits": null,
+     "published_at": "2026-09-16 21:40:10.998999+00:00"
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+   "distinctive_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "10af2695-ed83-4d53-846f-52123d9d8961",
+   "document_editions": [
+    "2566"
+   ],
+   "document_titles": [
+    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566)"
+   ],
+   "name_path_to_documents": "ตรง",
+   "link_path_to_documents": "ตรง",
+   "document_course_ids": [
+    "10af2695"
+   ],
+   "edition_match_by_title_picks": "2566",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    {
+     "edition": "2566",
+     "career": 4,
+     "objective": 4,
+     "admission": 1
+    }
+   ],
+   "mko_curricula": [
+    {
+     "cid": "10af2695-ed83-4d53-846f-52123d9d8961",
+     "edition_year_be": null,
+     "revision_type": null,
+     "status": "published",
+     "total_credits": null,
+     "published_at": "2026-09-16 21:40:10.998999+00:00"
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+   "distinctive_name": "สาธารณสุขศาสตร์",
+   "degree_level_from_card": "ไม่ระบุในชื่อการ์ด",
+   "linked_course_id": "00bcafa7-3ade-415b-829c-9cc400ae50b3",
+   "document_editions": [
+    "ไม่ระบุปีในชื่อ"
+   ],
+   "document_titles": [
+    "หลักสูตรสาธารณสุขศาสตรบัณฑิต สาขาวิชาสาธารณสุขศาสตร์"
+   ],
+   "name_path_to_documents": "ตรง",
+   "link_path_to_documents": "ตรง",
+   "document_course_ids": [
+    "00bcafa7"
+   ],
+   "edition_match_by_title_picks": "ไม่ระบุปีในชื่อ",
+   "edition_used_for_ranking": "ฉบับที่ได้คะแนนสูงสุด — ขึ้นกับคำถาม",
+   "published_items_editions": [
+    "ไม่มีข้อมูล"
+   ],
+   "mko_curricula": [
+    {
+     "cid": "00bcafa7-3ade-415b-829c-9cc400ae50b3",
+     "edition_year_be": null,
+     "revision_type": null,
+     "status": "draft",
+     "total_credits": null,
+     "published_at": null
+    }
+   ],
+   "is_offered_by_name": true
+  }
+ ]
+}
