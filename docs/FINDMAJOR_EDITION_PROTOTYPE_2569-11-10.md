@@ -433,7 +433,7 @@ embedding จากแคชทั้งหมด **ไม่เรียก Gem
 
 | สิ่งของ | ที่อยู่ |
 |---|---|
-| คอมมิตของรอบนี้ | *(เติมหลังคอมมิต)* |
+| คอมมิตของรอบนี้ | `f247205` บน branch `experiment/findmajor-fill-published` |
 | ฐานเทียบ | `4695a8d` · `git diff --stat` เทียบฐานเทียบ แตะเฉพาะ `program_match.py` (`+69/−5`) และไฟล์ใหม่ |
 | โค้ดต้นแบบ | [`backend/app/services/program_edition.py`](../backend/app/services/program_edition.py) · [`backend/app/data/program_editions.json`](../backend/app/data/program_editions.json) |
 | เทสต์ | [`backend/tests/test_verified_edition.py`](../backend/tests/test_verified_edition.py) |
