@@ -343,7 +343,7 @@ A14 เสียแอนิเมชันออกจากสามใบ ซ
 
 | สิ่งของ | ที่อยู่ |
 |---|---|
-| คอมมิตของรอบนี้ | *(เติมหลังคอมมิต)* |
+| คอมมิตของรอบนี้ | `9568c7d` บน branch `experiment/findmajor-fill-published` |
 | ฐานที่เทียบ | `f1d0a89` |
 | diff โค้ดระบบ เทียบ `f1d0a89` | `program_edition.py` +206/−15 · `services/web_compat.py` +77/−9 · `program_match.py` +13/−2 · `routes/web_compat.py` +7/−1 · `program_editions.json` +34/−1 |
 | เทสต์ใหม่ | [`backend/tests/test_card_link_level.py`](../backend/tests/test_card_link_level.py) — 26 ข้อ |
