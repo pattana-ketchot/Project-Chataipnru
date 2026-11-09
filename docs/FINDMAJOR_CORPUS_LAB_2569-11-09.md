@@ -310,7 +310,8 @@
 | `docs/FINDMAJOR_FORMULA_LAB_2569-11-09.md` | แก้ | ข้อแก้ไขสามจุดตามข้อ 5 |
 | `docs/FINDMAJOR_CORPUS_LAB_2569-11-09.md` | ใหม่ | รายงานฉบับนี้ |
 
-**คอมมิต** `7bfa80b` บน branch `feature/public-model-choice` — **ยังไม่ merge ยังไม่ deploy**
+**คอมมิต** `7b07d4f` (ห้องทดลอง ผลลัพธ์ และรายงาน) บน branch `feature/public-model-choice`
+— **ยังไม่ merge ยังไม่ deploy**
 
 **ไม่มีไฟล์ของระบบถูกแก้** — `backend/app/services/program_match.py` และ
 `backend/app/services/web_compat.py` ไม่ถูกแตะในรอบนี้
