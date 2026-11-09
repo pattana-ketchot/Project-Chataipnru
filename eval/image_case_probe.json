@@ -1,0 +1,443 @@
+{
+ "note": "ไล่หลักฐานเคสในรูป ใช้เฉพาะ embedding ที่แคชไว้ ไม่เรียกโมเดลใหม่",
+ "scores": [
+  {
+   "course_id": "4caeb377-0845-46ab-9c80-010795a00389",
+   "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "edition": "2564",
+   "content": 0.5936,
+   "chunks_used": 5,
+   "title": 0.4165,
+   "blended": 0.505
+  },
+  {
+   "course_id": "34c21266-4e5a-407c-8e77-fc95d7c94fe1",
+   "name": "วิทยาการคอมพิวเตอร์",
+   "edition": "2561",
+   "content": 0.6017,
+   "chunks_used": 5,
+   "title": 0.4148,
+   "blended": 0.5082
+  },
+  {
+   "course_id": "02bb0f00-a6af-448b-8772-b064d399f770",
+   "name": "วิทยาการคอมพิวเตอร์",
+   "edition": "2566",
+   "content": 0.569,
+   "chunks_used": 5,
+   "title": 0.4148,
+   "blended": 0.4919
+  },
+  {
+   "course_id": "a6b4c251-3d62-48fa-a68d-bf4c36d0fc5a",
+   "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "edition": "2569",
+   "content": 0.5695,
+   "chunks_used": 5,
+   "title": 0.4165,
+   "blended": 0.493
+  }
+ ],
+ "evidence": {
+  "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย|2564": [
+   {
+    "rank": 1,
+    "sim": 0.5999,
+    "file": "animation64.pdf",
+    "page": 8,
+    "label": "unclear",
+    "in_formula": true,
+    "text": "มคอ. 2 3 8. อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา 8.1 นักผลิตสื่อแอนิเมชันและมัลติมีเดีย 8.2 นักออกแบบและพัฒนาเว็บไซต์ 8.3 นักออกแบบและพัฒนาเกม 8.4 นักออกแบบและพัฒนาสื่อการเรียนการสอน สื่อการฝึกอบรมแบบมัลติมีเดียปฏิสัมพันธ์ 8.5 นักผลิตงานด้านคอมพิวเตอร์กราฟิก 8.6 นักผลิตสื่อดิจิทัล 8.7 นักผลิตภา"
+   },
+   {
+    "rank": 2,
+    "sim": 0.5998,
+    "file": "animation64.pdf",
+    "page": 176,
+    "label": "core",
+    "in_formula": true,
+    "text": "รถทำงานกับ ผู้อื่นได้ 4141101 หลักการทางคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย 4141301 การวาดภาพ 4142401 การวาดและลงสีดิจิทัล 4142404 ความคิดสร้างสรรค์ในการออกแบบ 4143104 ภาพยนตร์แอนิเมชัน 4143701 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา 4144901 การฝึกประสบการณ์วิชาชีพ 4144902 สหกิจศึกษา 3. ม"
+   },
+   {
+    "rank": 3,
+    "sim": 0.5977,
+    "file": "animation64.pdf",
+    "page": 47,
+    "label": "core",
+    "in_formula": true,
+    "text": "ยีต่อสังคม บทบาท ของวิชาชีพที่มีต่อสังคมในเชิงจริยธรรม 4141301 การวาดภาพ 3(2-2-5) Drawing การใช้เครื่องมือและอุปกรณ์ในการวาดภาพ การวาดภาพธรรมชาติและสิ่งที่มนุษย์สร้างขึ้น เน้นความถูกต้องของการวาดภาพและระบายสีเหมือนจริง 4141302 หลักการออกแบบ 3(2-2-5) Principles of Design ความสัมพันธ์ของทัศนธาตุ ทฤษฎี"
+   },
+   {
+    "rank": 4,
+    "sim": 0.5883,
+    "file": "animation64.pdf",
+    "page": 13,
+    "label": "core",
+    "in_formula": true,
+    "text": "อย่างต่อเนื่อง มีความสามารถด้านการสื่อสาร เป็นผู้นำทางด้าน แอนิเมชันและมัลติมีเดีย และสามารถทำงานกับผู้อื่นได้ 1.3.4 มีคุณธรรม จริยธรรมวิชาชีพ มีจิตสำนึกและเจตคติที่ดี ในการสร้างสรรค์งานแอนิเมชันและ มัลติมีเดียสู่สังคม"
+   },
+   {
+    "rank": 5,
+    "sim": 0.5823,
+    "file": "animation64.pdf",
+    "page": 130,
+    "label": "survey",
+    "in_formula": true,
+    "text": "และของกลุ่ม 3.79 0.4258 มาก 6. มีความรับผิดชอบการพัฒนาการเรียนรู้ทั้งของตนเองและ ทางวิชาชีพอย่างต่อเนื่อง 4.00 0.5547 มาก จากตารางที่ 20 พบว่า ความพึงพอใจของอาจารย์ต่อมาตรฐานผลการเรียนรู้ของนักศึกษา สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย ด้านทักษะความสัมพันธ์ระหว่างบุคคลและความ รับผิดชอบของนักศึ"
+   },
+   {
+    "rank": 6,
+    "sim": 0.5816,
+    "file": "animation64.pdf",
+    "page": 87,
+    "label": "core",
+    "in_formula": false,
+    "text": "ทักษะเชิง การวิเคราะห์ถึงความสัมพันธ์ระหว่างทฤษฎีกับการปฏิบัติจริงโดยการสาธิต หรือการใช้สื่อการสอน เครื่องมือ และอุปกรณ์เฉพาะทาง 3 นักศึกษามีความรู้ ความเข้าใจด้านคอมพิวเตอร์แอนิเมชันและ มัลติมีเดีย สามารถการออกแบบผลงานทางแอนิเมชัน และเกมส์ ได้อย่าง ถูกต้องเหมาะสม โดยมีกลยุทธ์คือ - สนับสนุนให้นักศึก"
+   },
+   {
+    "rank": 7,
+    "sim": 0.5775,
+    "file": "animation64.pdf",
+    "page": 98,
+    "label": "core",
+    "in_formula": false,
+    "text": "รมการฝึกประสบการณ์วิชาชีพและสหกิจทางคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย ให้แก่นักศึกษาชั้นปีที่ 4 เพื่อให้นักศึกษาได้รับความรู้และประสบการณ์ตรงจากการทำงานใน สถานประกอบการ ทั้งในภาครัฐและเอกชน ซึ่งทำให้นักศึกษาได้เรียนรู้วิธีการทำงานใน รูปแบบการทำงานจริง นอกเหนือจากในห้องเรียนหรือในมหาวิทยาลัย สามารถพ"
+   },
+   {
+    "rank": 8,
+    "sim": 0.5752,
+    "file": "animation64.pdf",
+    "page": 72,
+    "label": "core",
+    "in_formula": false,
+    "text": "แนวทางแก้ไขที่สร้างสรรค์เพื่อป้องกันและแก้ไขปัญหาที่เกิดขึ้น (3) มีทักษะในการบูรณาการความรู้และนำไปใช้ในการดำรงชีวิตอย่างมีความสุขเพื่อการ มีคุณภาพชีวิตที่ดี (4) มีทักษะการแสวงหาความรู้ตลอดชีวิตเพื่อการพัฒนาตนเอง ชุมชนและท้องถิ่น"
+   }
+  ],
+  "วิทยาการคอมพิวเตอร์|2561": [
+   {
+    "rank": 1,
+    "sim": 0.6319,
+    "file": "cs61.pdf",
+    "page": 31,
+    "label": "gened_code",
+    "in_formula": true,
+    "text": "motion perception; ability to express oneself creatively in arts, music, and dances for developing emotional, social and intellectual and promoting morals and ethics; application of arts, knowledge acquisition and creation of arts leading to understanding of one’s self and others; awareness of chang"
+   },
+   {
+    "rank": 2,
+    "sim": 0.6052,
+    "file": "cs61.pdf",
+    "page": 112,
+    "label": "core",
+    "in_formula": true,
+    "text": "ัฒนาความรู้ เพื่อพัฒนาตนเอง พัฒนางาน พัฒนาสังคม และดำรงชีวิตอยู่ในโลกได้อย่างมีความสุข 3.89 0.87 มาก 1.9.4 วัตถุประสงค์ของหลักสูตร มีความสามารถในการติดต่อสื่อสาร และทำงานร่วมกับผู้อื่นได้เป็นอย่างดี 3.98 0.81 มาก รวม 4.02 0.81 มาก"
+   },
+   {
+    "rank": 3,
+    "sim": 0.5979,
+    "file": "cs61.pdf",
+    "page": 122,
+    "label": "core",
+    "in_formula": true,
+    "text": "1. มีความอดทน ตระหนักในสิ่งที่ทำ มีความพยายาม 2. มีความคิดสร้างสรรค์ แก้ไขปัญหาเฉพาะหน้าได้อย่างดี 3. เข้าใจเร็วคิดอย่างเป็นหลักการ 4. ทำงานได้กับทุกประเภทงาน อดทน ต่อแรงกดดัน แก้ปัญหาเฉพาะหน้าได้ดี 5. นักศึกษามีประสิทธิภาพตามเกรด ตำแหน่งงาน จำนวน (คน) 1. นักวิเคราะห์และออกแบบระบบ 3 2. นักเขียนโปรแก"
+   },
+   {
+    "rank": 4,
+    "sim": 0.5963,
+    "file": "cs61.pdf",
+    "page": 112,
+    "label": "core",
+    "in_formula": true,
+    "text": ".96 0.90 มาก 1.6 อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ได้แก่ นักเขียนโปรแกรม นักวิเคราะห์และออกแบบระบบงานสารสนเทศ นักพัฒนาเว็บไซต์ ผู้ดูแลระบบ เครือข่ายและเครื่องแม่ข่าย ผู้ดูแลระบบฐานข้อมูล 3.98 0.68 มาก 1.7 ปรัชญาของหลักสูตร “ก้าวหน้า พัฒนาองค์ความรู้ คู่คุณธรรม” 3.99 0.75 มาก 1.8 ความสำคัญขอ"
+   },
+   {
+    "rank": 5,
+    "sim": 0.5772,
+    "file": "cs61.pdf",
+    "page": 93,
+    "label": "core",
+    "in_formula": true,
+    "text": "ั้งประยุกต์ความรู้ ทักษะ และการเลือกใช้เครื่องมือที่ เหมาะสมในการแก้ไขปัญหา 4. มีความรู้ในแนวกว้างของสาขาวิชาที่ศึกษา เห็นการเปลี่ยนแปลง และเข้าใจผลกระทบ ของเทคโนโลยีใหม่ๆ ที่เกี่ยวข้อง 5. สามารถรวบรวม ศึกษา วิเคราะห์ และสรุปประเด็นปัญหาและความต้องการ 6. สามารถเป็นผู้ริเริ่มแสดงประเด็นในการแก้ไขสถาน"
+   },
+   {
+    "rank": 6,
+    "sim": 0.5771,
+    "file": "cs61.pdf",
+    "page": 124,
+    "label": "core",
+    "in_formula": false,
+    "text": "ห้เปลี่ยนอุปกรณ์ที่มี ปัญหา เพราะวิชากราฟิกส์ อุปกรณ์เหล่านี้สำคัญมาก 6. ให้ปรับทำเลอาคารใหม่ ให้สามารถรองรับนักศึกษาที่มีจำนวนมากได้ 7. อยากให้มีการสอนแบบปฏิบัติมากกว่านี้ 8. ออกข้อบังคับและโทษ เรื่องสูบบุหรี่ในอาคารเรียน 9. อยากให้มีการจัดอบรมทัศนศึกษานอกสถานที่ 10. อยากให้มีแจกโปรแกรมที่ได้เรียนใ"
+   },
+   {
+    "rank": 7,
+    "sim": 0.5688,
+    "file": "cs61.pdf",
+    "page": 31,
+    "label": "gened_code",
+    "in_formula": false,
+    "text": "and contributing to society; raising awareness of seeking knowledge and lifelong learning, and formulating pride of being “Phranakhon Citizen”. 0020102 คุณค่าแห่งความงาม คุณธรรมและความสุข Aesthetic Value, Virtue, and Happiness 3(3-0-6) การรับรู้สุนทรียภาพในความงามของธรรมชาติ การสร้างสรรค์งานศิลปกรรม"
+   },
+   {
+    "rank": 8,
+    "sim": 0.5659,
+    "file": "cs61.pdf",
+    "page": 200,
+    "label": "core",
+    "in_formula": false,
+    "text": "ูปและการประยุกต์ใช้งาน ระบบคอมพิวเตอร์และสถาปัตยกรรม ปฏิสัมพันธ์ระหว่างมนุษย์และคอมพิวเตอร์ คลังข้อมูลและธุรกิจอัจฉริยะ ระบบฐานข้อมูลขั้นสูง การเขียนโปรแกรมบนอุปกรณ์เคลื่อนที่ การออกแบบและจัดการเครือข่ายในองค์กร เทคโนโลยีประมวลผลแบบกลุ่มเมฆ อินเทอร์เน็ตในทุกสิ่ง วิศวกรรมซอฟต์แวร์ การออกแบบและพัฒนาเก"
+   }
+  ],
+  "วิทยาการคอมพิวเตอร์|2566": [
+   {
+    "rank": 1,
+    "sim": 0.5884,
+    "file": "cs66.pdf",
+    "page": 25,
+    "label": "gened_code",
+    "in_formula": true,
+    "text": "ามของธรรมชาติ การสร้างสรรค์งานศิลปกรรมของมนุษย์ ความเชื่อ ความศรัทธา ในชาติ ศาสนา พระมหากษัตริย์ สังคม และวัฒนธรรมประเพณีไทยบนพื้นฐานแห่งการรับรู้ การมองเห็น การได้ยิน และการเคลื่อนไหว ในการแสดงออกเชิงสร้างสรรค์ทางวัฒนธรรมไทยเพื่อการพัฒนาทางกาย อารมณ์ สังคม และ สติปัญญา ส่งเสริมคุณธรรมจริยธรรม และกา"
+   },
+   {
+    "rank": 2,
+    "sim": 0.5746,
+    "file": "cs66_brief.pdf",
+    "page": 9,
+    "label": "gened_code",
+    "in_formula": true,
+    "text": "9 skills, cultural awareness, creativity, Information sharing and decision making skills needed for 21st century learners using communicative activities and innovative materials. 1.1.2) กลุ่มพัฒนาความเป็นมนุษย์ 8 หน่วยกิต 0020110 ความจริงของชีวิต The Truths of Life 2(1-2-3) ความหมายและธรรมชาติของชีว"
+   },
+   {
+    "rank": 3,
+    "sim": 0.5653,
+    "file": "cs66.pdf",
+    "page": 25,
+    "label": "gened_code",
+    "in_formula": true,
+    "text": "collaboration skills, critical thinking skills, cultural awareness, creativity, Information sharing and decision making skills needed for 21st century learners using communicative activities and innovative materials. 1.1.2) กลุ่มพัฒนาความเป็นมนุษย์ 8 หน่วยกิต 0020110 ความจริงของชีวิต The Truths of L"
+   },
+   {
+    "rank": 4,
+    "sim": 0.5599,
+    "file": "cs66.pdf",
+    "page": 41,
+    "label": "core",
+    "in_formula": true,
+    "text": "rching, object-oriented design, class design, designing the relationship between classes and objects, using software engineering tools, basic software for design patterns"
+   },
+   {
+    "rank": 5,
+    "sim": 0.5567,
+    "file": "cs66_brief.pdf",
+    "page": 14,
+    "label": "gened_code",
+    "in_formula": true,
+    "text": "นชีวิต การสร้างมนุษยสัมพันธ์ การพัฒนาภาวะผู้นำ การจัดการภาวะวิกฤตของชีวิต การพัฒนาตัวเอง ด้วยการเรียนรู้ตลอดชีวิต Life quality development, self-development, adjustment for balance and happy life, life-planning, human-relationship development, leadership, life-crisis management, lifelong learning fo"
+   },
+   {
+    "rank": 6,
+    "sim": 0.5524,
+    "file": "cs66_brief.pdf",
+    "page": 20,
+    "label": "core",
+    "in_formula": false,
+    "text": "20 4123103 ปฏิสัมพันธ์ระหว่างมนุษย์และคอมพิวเตอร์ Human Computer Interaction แนวคิดและความสำคัญเกี่ยวกับการปฏิสัมพันธ์ระหว่างมนุษย์กับคอมพิวเตอร์ กระบวนการพัฒนาส่วนติดต่อผู้ใช้ สภาพแวดล้อมการใช้งาน ความต้องการของผู้ใช้ที่มีต่อระบบคอมพิวเตอร์ วิธีการรวบรวมข้อมูลความต้องการ การวิเคราะห์ความต้องการผู้ใ"
+   },
+   {
+    "rank": 7,
+    "sim": 0.5496,
+    "file": "cs66_brief.pdf",
+    "page": 12,
+    "label": "gened_code",
+    "in_formula": false,
+    "text": "using information, selecting of sources of information, information searching, evaluation of information values, information analysis and synthesis, extracting of knowledge, writing reference and presentation in academic article. 0020116 แหล่งเรียนรู้เชิงสร้างสรรค์ Creative Learning Spaces 2(1-2-3) "
+   },
+   {
+    "rank": 8,
+    "sim": 0.5495,
+    "file": "cs66_brief.pdf",
+    "page": 2,
+    "label": "gened_run",
+    "in_formula": false,
+    "text": "์ Smart Thinking with Sciences 2(1-2-3) 0030109 การออกกำลังกายและกีฬาเพื่อสุขภาพ Exercises and Sports for Health 1(0-2-1) 1.1.4 กลุ่มสหวิทยาการและการจัดการ 4 หน่วยกิต 0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุคใหม่ Awareness and Adaptation in Disruptive World 2(1-2-3) 0040102 องค์กรแห่ง"
+   }
+  ],
+  "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย|2569": [
+   {
+    "rank": 1,
+    "sim": 0.576,
+    "file": "animation69.pdf",
+    "page": 10,
+    "label": "core",
+    "in_formula": true,
+    "text": "Social Engineer skills, integrating interdisciplinary in Social Engineer process, practicing in target area and applying Social Engineer tools for solving problem. 1.2 วิชาเลือก 6 หน่วยกิต มุ่งให้ผู้เรียนได้เรียนรู้และพัฒนาทักษะ รวมทั้งคุณลักษณะผ่านศาสตร์ต่าง ๆ ตามที่ ผู้เรียนสนใจ จำนวนไม่น้อยกว่า 8"
+   },
+   {
+    "rank": 2,
+    "sim": 0.5737,
+    "file": "animation69.pdf",
+    "page": 31,
+    "label": "core",
+    "in_formula": true,
+    "text": "of motion design, 3D modeling techniques, lighting, materials and texturing, camera movement, and the integration of various elements to produce works suitable for digital media. 4143206 กระบวนการออกแบบและการนำเสนองาน Design Process and Presentation การวางแผนการออกแบบแอนิเมชัน การค้นคว้าข้อมูลเพื่อก"
+   },
+   {
+    "rank": 3,
+    "sim": 0.5726,
+    "file": "animation69.pdf",
+    "page": 2,
+    "label": "gened_run",
+    "in_formula": true,
+    "text": "าง ๆ ตามที่ ผู้เรียนสนใจ จำนวนไม่น้อยกว่า 6 หน่วยกิต 0200201 การสร้างรายได้จากของเหลือใช้ Creating Income from Leftovers 2(1-2-3) 0200202 การสร้างสรรค์นวัตกรรมด้วยเทคโนโลยี Creating Innovation with Technology 2(1-2-3) 0200203 การออมเพื่อคุณภาพชีวิต Saving for Quality of Life 2(1-2-3) 0200204 ทรัพยาก"
+   },
+   {
+    "rank": 4,
+    "sim": 0.5672,
+    "file": "animation69.pdf",
+    "page": 24,
+    "label": "core",
+    "in_formula": true,
+    "text": "งค์ประกอบภาพ การใช้สี ตัวอักษร และองค์ประกอบที่สื่อความหมายในงานออกแบบ เทคนิคการสร้างสรรค์ภาพและเนื้อหาที่เหมาะสมกับการใช้งานในสื่อสิ่งพิมพ์และสื่อดิจิทัล Knowledge and skills in computer graphic design; utilization of graphic software such as Adobe Photoshop, Adobe Illustrator, and related programs"
+   },
+   {
+    "rank": 5,
+    "sim": 0.5577,
+    "file": "animation69.pdf",
+    "page": 20,
+    "label": "core",
+    "in_formula": true,
+    "text": "rvice by social networks. 0200235 ศิลปะการแสดงเพื่อสุขภาพ Performing Arts for Health 2(1-2-3) บทบาทของศิลปะการแสดงที่มีต่อมนุษย์และสังคม คุณค่าและประโยชน์ของศิลปะการแสดง ต่าง ๆ การประยุกต์ใช้และฝึกปฏิบัติสร้างสรรค์ศิลปะการแสดง และนำเสนอกิจกรรมในรูปแบบของการออก กำลังกายเพื่อส่งเสริมสุขภาพได้ตามความสน"
+   },
+   {
+    "rank": 6,
+    "sim": 0.5543,
+    "file": "animation69.pdf",
+    "page": 13,
+    "label": "core",
+    "in_formula": false,
+    "text": "ุขภาพ ครอบครัวและความสัมพันธ์ การเรียนและการงาน การเงิน การพัฒนาตนเอง การให้และการแบ่งปัน การตั้งเป้าหมายและการดำเนินชีวิตตาม เป้าหมาย ค้นหาความสมดุลของชีวิตและมีความสุข Principles and concepts of life balance, the six life aspects; physical health, family and relationship fulfillment, work and care"
+   },
+   {
+    "rank": 7,
+    "sim": 0.5535,
+    "file": "animation69.pdf",
+    "page": 24,
+    "label": "core",
+    "in_formula": false,
+    "text": "ffects หรือโปรแกรมที่เกี่ยวข้อง การวางแผนสร้างสรรค์งาน ที่มีประสิทธิภาพ การพัฒนาทักษะในการสร้างเอฟเฟกต์ภาพเคลื่อนไหว การจัดการสี การผสานเอฟเฟกต์ในวิดีโอ เพื่อสร้างเนื้อหาที่น่าสนใจและสื่อสารอย่างมีประสิทธิผล Knowledge and skills in video editing and visual effects through hands-on learning processes"
+   },
+   {
+    "rank": 8,
+    "sim": 0.5494,
+    "file": "animation69.pdf",
+    "page": 20,
+    "label": "core",
+    "in_formula": false,
+    "text": "sentation of projects related to soft power. 0200234 ความร่วมมือสำหรับการพัฒนาท้องถิ่น Cooperation for Local Development 2(1-2-3) ปรัชญา แนวคิด ความร่วมมือในการพัฒนาท้องถิ่น การพัฒนาเครือข่ายความร่วมมือ การสร้าง ความร่วมมือนโยบายสาธารณะและบริการสาธารณะ เครือข่ายความร่วมมือ การบริหารและการจัดการนโยบา"
+   }
+  ]
+ },
+ "per_field": {
+  "วิชาที่ชอบ": {
+   "คอมพิวเตอร์แ 2564": {
+    "content": 0.5329,
+    "title": 0.4238
+   },
+   "วิทยาการคอมพ 2561": {
+    "content": 0.5452,
+    "title": 0.4711
+   },
+   "วิทยาการคอมพ 2566": {
+    "content": 0.5048,
+    "title": 0.4711
+   },
+   "คอมพิวเตอร์แ 2569": {
+    "content": 0.5216,
+    "title": 0.4238
+   }
+  },
+  "ความสนใจ": {
+   "คอมพิวเตอร์แ 2564": {
+    "content": 0.5792,
+    "title": 0.5211
+   },
+   "วิทยาการคอมพ 2561": {
+    "content": 0.5548,
+    "title": 0.4378
+   },
+   "วิทยาการคอมพ 2566": {
+    "content": 0.5517,
+    "title": 0.4378
+   },
+   "คอมพิวเตอร์แ 2569": {
+    "content": 0.5842,
+    "title": 0.5211
+   }
+  },
+  "ความถนัด": {
+   "คอมพิวเตอร์แ 2564": {
+    "content": 0.5771,
+    "title": 0.3835
+   },
+   "วิทยาการคอมพ 2561": {
+    "content": 0.584,
+    "title": 0.3851
+   },
+   "วิทยาการคอมพ 2566": {
+    "content": 0.5392,
+    "title": 0.3851
+   },
+   "คอมพิวเตอร์แ 2569": {
+    "content": 0.5401,
+    "title": 0.3835
+   }
+  },
+  "เป้าหมายอาชีพ": {
+   "คอมพิวเตอร์แ 2564": {
+    "content": 0.4729,
+    "title": 0.3217
+   },
+   "วิทยาการคอมพ 2561": {
+    "content": 0.4988,
+    "title": 0.3496
+   },
+   "วิทยาการคอมพ 2566": {
+    "content": 0.4616,
+    "title": 0.3496
+   },
+   "คอมพิวเตอร์แ 2569": {
+    "content": 0.4786,
+    "title": 0.3217
+   }
+  }
+ },
+ "without_gened": [
+  {
+   "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "edition": "2564",
+   "content_before": 0.5936,
+   "content_after": 0.5936,
+   "blended_after": 0.505
+  },
+  {
+   "name": "วิทยาการคอมพิวเตอร์",
+   "edition": "2561",
+   "content_before": 0.6017,
+   "content_after": 0.5907,
+   "blended_after": 0.5028
+  },
+  {
+   "name": "วิทยาการคอมพิวเตอร์",
+   "edition": "2566",
+   "content_before": 0.569,
+   "content_after": 0.5457,
+   "blended_after": 0.4802
+  },
+  {
+   "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "edition": "2569",
+   "content_before": 0.5695,
+   "content_after": 0.5658,
+   "blended_after": 0.4911
+  }
+ ]
+}
