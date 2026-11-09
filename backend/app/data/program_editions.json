@@ -1,0 +1,243 @@
+{
+ "schema_version": 1,
+ "note": "ฉบับหลักสูตรที่ตรวจยืนยันไว้สำหรับใช้แนะนำสาขา — ไม่ใช่ประกาศรับสมัคร และไม่ใช่หลักฐานว่าฉบับนี้ใช้สอนอยู่",
+ "how_evidence_was_collected": [
+  "faculty_site = ไฟล์ที่หน้าหลักสูตรของเว็บคณะให้ดาวน์โหลด ตรงกับเอกสารในคลังด้วย sha256 ทุกไบต์",
+  "only_edition = สาขานี้มีฉบับเดียวในคลัง จึงไม่มีอะไรให้เลือก ไม่ใช่หลักฐานว่าเป็นฉบับที่เปิดรับ",
+  "unknown = มีหลายฉบับแต่ยังไม่มีหลักฐานชี้ว่าฉบับไหน — ห้ามเดาปีล่าสุด สาขานั้นจะไม่เข้าการจัดอันดับ"
+ ],
+ "not_an_approval": "ไฟล์นี้บันทึกหลักฐานที่ตรวจได้ ไม่ใช่การอนุมัติ ยังไม่มีรายการใดผ่านการตรวจของผู้ดูแลโครงการหรืออาจารย์",
+ "collected_by": "eval/find_major_edition_evidence.py และ eval/build_edition_registry.py (2569-11-10)",
+ "entries": [
+  {
+   "programme": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+   "degree_level": "bachelor",
+   "course_id": "4024d0b0-ebee-4d6d-9b92-5e826aaf3956",
+   "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาการจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (พ.ศ. 2565)",
+   "edition_year_be": 2565,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=12",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/72ae7e74abdb01eb0a6034eccb5bca14.pdf",
+   "source_file": "en65_brief.pdf",
+   "source_sha256": "a7a59951cb12d217094661d6e038cfb8e78883f485d3c84ebac9af1fbfab81bc",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2565"
+   ]
+  },
+  {
+   "programme": "การจัดการเทคโนโลยีการเกษตรสมัยใหม่",
+   "degree_level": "bachelor",
+   "course_id": "1bcfb69c-a88f-4652-8799-c3d9fb6aa11d",
+   "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรสมัยใหม่ (พ.ศ. 2564)",
+   "edition_year_be": 2564,
+   "evidence": "only_edition",
+   "source_page_url": null,
+   "source_url": null,
+   "source_file": null,
+   "source_sha256": null,
+   "checked_on": null,
+   "editions_in_corpus": [
+    "2564"
+   ]
+  },
+  {
+   "programme": "การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "degree_level": "doctoral",
+   "course_id": "4f75afc6-6d74-4181-8f4a-578a3f09f7e7",
+   "course_title": "หลักสูตรปรัชญาดุษฎีบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (พ.ศ. 2568)",
+   "edition_year_be": 2568,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=27",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/24d048df23fb5ffcb042453161c9e5c8.pdf",
+   "source_file": "agri68_phd.pdf",
+   "source_sha256": "05171c68339e731460d4c9ff57b2fc0c883c1b45fff21c295739d7feafa28bf4",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2568"
+   ]
+  },
+  {
+   "programme": "การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "degree_level": "master",
+   "course_id": "ca48baf1-8f54-4b12-93c5-a3c0ce291703",
+   "course_title": "หลักสูตรวิทยาศาสตรมหาบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (พ.ศ. 2568)",
+   "edition_year_be": 2568,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=26",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/9cca29c04de025965ba82bf72700bfb5.pdf",
+   "source_file": "agri68_master.pdf",
+   "source_sha256": "f822df99328241cefaff3814a5c97db1825be65e9c10c6a1710910a279a7d19f",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2568"
+   ]
+  },
+  {
+   "programme": "การประกอบอาหารและการบริการอาหาร",
+   "degree_level": "bachelor",
+   "course_id": "7b46836a-de02-447d-a8e0-53cb45830e36",
+   "course_title": "หลักสูตรศิลปศาสตรบัณฑิต สาขาวิชาการประกอบอาหารและการบริการอาหาร (พ.ศ. 2569)",
+   "edition_year_be": 2569,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=24",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/51f29a11f984d322eb5628062d1b93e8.pdf",
+   "source_file": "cook69.pdf",
+   "source_sha256": "2af6c3469b07a516a977dabd9cab2a195217cc11da057e6934eafb9bc0026102",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2569"
+   ]
+  },
+  {
+   "programme": "การแพทย์แผนไทยประยุกต์",
+   "degree_level": "bachelor",
+   "course_id": "37ebaf72-0f2c-4299-9198-0aba2b6a6d2c",
+   "course_title": "หลักสูตรการแพทย์แผนไทยประยุกต์บัณฑิต (พ.ศ. 2565)",
+   "edition_year_be": 2565,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=17",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/aa91fe541eba09523e459308bc50b07a.pdf",
+   "source_file": "attm65_brief.pdf",
+   "source_sha256": "2c7d4967f360e149f4c75d4ed1504a57afd9868931146d07fdbd08440df04cd1",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2560",
+    "2565"
+   ]
+  },
+  {
+   "programme": "คณิตศาสตร์",
+   "degree_level": "bachelor",
+   "course_id": "163c0edc-a4e2-4ff2-ae96-b21160348ec1",
+   "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2569)",
+   "edition_year_be": 2569,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=2",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/5b30100f0b217d5427657ca432b26dba.pdf",
+   "source_file": "ma69.pdf",
+   "source_sha256": "755613494128a0fa40e67608980195d0a9b0639ea5a53ed1a9c0481824d1e756",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2564",
+    "2569"
+   ]
+  },
+  {
+   "programme": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "degree_level": "bachelor",
+   "course_id": "a6b4c251-3d62-48fa-a68d-bf4c36d0fc5a",
+   "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2569)",
+   "edition_year_be": 2569,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=15",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/460afd3bc569750f0327ac9bd09dc6ce.pdf",
+   "source_file": "animation69.pdf",
+   "source_sha256": "390cb59f60d38c9c737fccdccd57c3e339e8f1b228a2b9415aefde7eccea1ff0",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2564",
+    "2569"
+   ]
+  },
+  {
+   "programme": "วิทยาการคอมพิวเตอร์",
+   "degree_level": "bachelor",
+   "course_id": "02bb0f00-a6af-448b-8772-b064d399f770",
+   "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)",
+   "edition_year_be": 2566,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=10",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/33691df6b880b3d5d500c94740c2ee95.pdf",
+   "source_file": "cs66_brief.pdf",
+   "source_sha256": "db37f8d587ccb966e9a8ab442105fcd33b8b81343895af93143852a89d9d7825",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2561",
+    "2566"
+   ]
+  },
+  {
+   "programme": "วิทยาศาสตร์เครื่องสำอาง",
+   "degree_level": "bachelor",
+   "course_id": "fb69cc26-f51c-4625-a975-0d2be2620b6f",
+   "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์เครื่องสำอาง (พ.ศ. 2566)",
+   "edition_year_be": 2566,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=14",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/edfafa9567a5e5b4d4cf51af6d230a95.pdf",
+   "source_file": "cos66_brief.pdf",
+   "source_sha256": "a761e7ed64c992b1f7271236aea717f4247964052db7a97fafffb93ed35e06a9",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2561",
+    "2566"
+   ]
+  },
+  {
+   "programme": "สาธารณสุขศาสตร์",
+   "degree_level": "bachelor",
+   "course_id": "00bcafa7-3ade-415b-829c-9cc400ae50b3",
+   "course_title": "หลักสูตรสาธารณสุขศาสตรบัณฑิต สาขาวิชาสาธารณสุขศาสตร์",
+   "edition_year_be": null,
+   "evidence": "only_edition",
+   "source_page_url": null,
+   "source_url": null,
+   "source_file": null,
+   "source_sha256": null,
+   "checked_on": null,
+   "editions_in_corpus": [
+    "ไม่ระบุปี"
+   ]
+  },
+  {
+   "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+   "degree_level": "bachelor",
+   "course_id": "051a0318-b06e-4fba-9838-66f184a62239",
+   "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)",
+   "edition_year_be": 2568,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=23",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/e47bec9dffb22866f236816fa96bb9f4.pdf",
+   "source_file": "bio2568_brief.pdf",
+   "source_sha256": "7a352e705bfd64c9cd81163850ed1fe1d3d9868496129f00dfffae2d8699add1",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2568"
+   ]
+  },
+  {
+   "programme": "เทคโนโลยีสารสนเทศ",
+   "degree_level": "bachelor",
+   "course_id": "2fa6627f-e2fa-4956-b9d0-d0c82ad3dcaf",
+   "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566)",
+   "edition_year_be": 2566,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=8",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/ef9c6ec259ea95e89ae1ac9a72d829ce.pdf",
+   "source_file": "it66_brief.pdf",
+   "source_sha256": "31b49b24feda9a94fd6afbc593d753a4a28e296f830d1333cae869a2d8d18569",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2561",
+    "2566"
+   ]
+  },
+  {
+   "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+   "degree_level": "bachelor",
+   "course_id": "10af2695-ed83-4d53-846f-52123d9d8961",
+   "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566)",
+   "edition_year_be": 2566,
+   "evidence": "faculty_site",
+   "source_page_url": "https://sci.pnru.ac.th/program_detail.php?id=11",
+   "source_url": "https://sci.pnru.ac.th/uploads/programs/b2d9f0c2a73bd03818337c075a7b41eb.pdf",
+   "source_file": "food66_brief.pdf",
+   "source_sha256": "ad325f9efa66fae1333fbf484b4071f55cf485a76e4ad861ee8e98007cea233d",
+   "checked_on": "2569-11-10",
+   "editions_in_corpus": [
+    "2566"
+   ]
+  }
+ ]
+}

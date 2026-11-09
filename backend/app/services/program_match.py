@@ -65,6 +65,12 @@ from sqlalchemy.orm import Session
 
 from app.services.course_scope import _distinctive_name
 from app.services.offered import is_offered
+from app.services.program_edition import (
+    EditionScope,
+    edition_note,
+    recommendation_scope,
+    verified_edition_enabled,
+)
 from app.services.llm_client import get_llm_connector
 
 from llm.connector import ChatMessage as LLMMessage, LLMConnectionError  # noqa: E402
@@ -225,14 +231,26 @@ def build_match_query(answers: dict) -> str:
     return " ".join(parts)
 
 
-def score_all_programs(db: Session, profile_embedding: list[float]) -> list[dict]:
+def score_all_programs(db: Session, profile_embedding: list[float],
+                       only_course_ids: list[uuid.UUID] | None = None) -> list[dict]:
     """
     ให้คะแนนทุกหลักสูตรที่เปิดใช้งาน เรียงจากเหมาะที่สุด
 
     ทำใน SQL ครั้งเดียวแทนการวนลูปถามทีละหลักสูตร เพราะการจัดอันดับภายในแต่ละเล่ม
     ต้องใช้ window function อยู่แล้ว และการดึงเวกเตอร์ 7,301 ชิ้นออกมาคำนวณฝั่ง Python
     จะช้ากว่ามากโดยไม่ได้อะไรเพิ่ม
+
+    only_course_ids จำกัดให้คิดคะแนนเฉพาะฉบับที่ผู้เรียกเลือกไว้แล้ว (นโยบายฉบับที่
+    ตรวจยืนยันไว้ · ดู services/program_edition.py) · ค่า None คือพฤติกรรมเดิมทุกฉบับ
+    รายการว่างคือ "ไม่มีฉบับไหนใช้ได้" ซึ่งต้องได้ผลว่าง ไม่ใช่ถอยไปคิดทุกฉบับ
     """
+    if only_course_ids is not None and not only_course_ids:
+        return []
+    params: dict[str, object] = {"q": str(profile_embedding), "k": CHUNKS_PER_COURSE}
+    scope_clause = ""
+    if only_course_ids is not None:
+        scope_clause = "AND ch.course_id = ANY(:ids)"
+        params["ids"] = list(only_course_ids)
     rows = db.execute(
         text(f"""
             WITH ranked AS (
@@ -245,7 +263,7 @@ def score_all_programs(db: Session, profile_embedding: list[float]) -> list[dict
                        ) AS rn
                 FROM course_chunks ch
                 JOIN courses c ON c.id = ch.course_id
-                WHERE {_UNDERGRAD_ONLY}
+                WHERE {_UNDERGRAD_ONLY} {scope_clause}
             )
             SELECT r.course_id,
                    c.title,
@@ -258,7 +276,7 @@ def score_all_programs(db: Session, profile_embedding: list[float]) -> list[dict
             GROUP BY r.course_id, c.title
             ORDER BY score DESC
         """),
-        {"q": str(profile_embedding), "k": CHUNKS_PER_COURSE},
+        params,
     ).all()
     return [
         {"course_id": r.course_id, "title": r.title, "score": float(r.score),
@@ -478,7 +496,13 @@ def match_programs(
         raise ValueError("ต้องตอบอย่างน้อยหนึ่งข้อในหัวข้อวิชาที่ชอบ ความสนใจ หรือความถนัด")
 
     profile_vec = connector.embed(query_text)
-    scored = score_all_programs(db, profile_vec)
+
+    # นโยบาย "ฉบับที่ตรวจยืนยันไว้" — เลือกฉบับ **ก่อน** คิดคะแนน เพื่อไม่ให้ฉบับของสาขา
+    # เดียวกันแข่งคะแนนกันเอง แล้วฉบับเก่าชนะเพราะข้อความบังเอิญใกล้คำตอบของผู้ใช้กว่า
+    # ปิดธงแล้วค่า scope เป็น None และทุกอย่างเป็นพฤติกรรมเดิม (services/program_edition.py)
+    scope = recommendation_scope(db) if verified_edition_enabled() else None
+    scored = score_all_programs(
+        db, profile_vec, only_course_ids=scope["course_ids"] if scope else None)
 
     # ผสมความใกล้เคียงกับ "ชื่อหลักสูตร" เข้ากับความใกล้เคียงของเนื้อหา
     #
@@ -503,10 +527,15 @@ def match_programs(
     # คำถามของนักศึกษาที่กำลังเรียนอยู่ แต่ผิดสำหรับการแนะนำที่เรียนให้คนที่ยังไม่ได้
     # สมัคร — เขาจะวางแผนไปสมัครในสิ่งที่ไม่มีอยู่แล้ว (ดู services/offered.py)
     scored = [s for s in scored if is_offered(s["title"])]
+    # เมื่อนโยบายฉบับเปิดอยู่ ขอบเขตมีฉบับเดียวต่อสาขาอยู่แล้ว การยุบจึงไม่เปลี่ยนอะไร
+    # คงไว้เป็นตัวกันพลาดกรณีไฟล์รายการมีสองฉบับของสาขาเดียวกันโดยไม่ตั้งใจ
     scored = _collapse_editions(scored)
     if relevant_only:
         scored = _close_to_best(scored)
     scored = scored[:limit]
+
+    if scope is not None:
+        _attach_edition_notes(db, scored, scope)
 
     # ขอเหตุผลทั้งชุดในการเรียกโมเดลครั้งเดียว ไม่ใช่หลักสูตรละครั้ง เพราะการเรียกทีละ
     # หลักสูตรทำให้ผู้ใช้รอเป็นจำนวนเท่าของหลักสูตรที่แนะนำ และเปลืองโควตาโดยไม่จำเป็น
@@ -548,6 +577,37 @@ def match_programs(
     ]
 
 
+def _attach_edition_notes(db: Session, scored: list[dict], scope: EditionScope) -> None:
+    """
+    ติดที่มาของฉบับให้แต่ละใบที่จะแสดง พร้อมบอกว่าข้อมูลชนิดไหนขาดในฉบับนั้น
+
+    นับรายการที่เผยแพร่ของ **ฉบับที่ใช้คิดคะแนนเท่านั้น** การไปนับของอีกปีแล้วบอกว่า
+    "มีข้อมูล" คือการอ้างข้อมูลผิดฉบับ ซึ่งเป็นสิ่งที่นโยบายนี้ตั้งใจไม่ทำ
+    """
+    if not scored:
+        return
+    counts: dict[uuid.UUID, dict[str, int]] = {}
+    rows = db.execute(
+        text("""SELECT course_id, item_type, count(*) AS n
+                FROM mko.v_live_list_items
+                WHERE course_id = ANY(:ids)
+                GROUP BY course_id, item_type"""),
+        {"ids": [s["course_id"] for s in scored]},
+    ).all()
+    for row in rows:
+        counts.setdefault(row.course_id, {})[row.item_type] = row.n
+
+    for item in scored:
+        entry = scope["by_course_id"].get(item["course_id"])
+        if entry is None:
+            # คิดคะแนนเฉพาะรหัสในขอบเขต จึงไม่ควรเกิด — ถ้าเกิด แปลว่าขอบเขตกับผล
+            # ไม่ตรงกัน ต้องเห็นใน log ไม่ใช่เงียบ
+            logger.warning("นโยบายฉบับ: ไม่พบรายการฉบับของหลักสูตร %s", item["course_id"])
+            continue
+        got = counts.get(item["course_id"], {})
+        item["edition"] = edition_note(entry, got.get("objective", 0), got.get("career", 0))
+
+
 def _breakdown_of(s: dict) -> dict:
     """
     ที่มาของคะแนนใบหนึ่ง — ทุกค่าเป็นค่าที่คำนวณไปแล้ว ไม่ได้คำนวณใหม่ตรงนี้
@@ -556,7 +616,7 @@ def _breakdown_of(s: dict) -> dict:
         blended = (1 - title_weight) * content + title_weight * title
         percent = clamp((blended - floor) / (ceiling - floor) * 100)
     """
-    return {
+    out = {
         "content_similarity": round(s["content_similarity"], 4),
         "title_similarity": round(s["title_similarity"], 4),
         "title_weight": _TITLE_WEIGHT,
@@ -566,6 +626,10 @@ def _breakdown_of(s: dict) -> dict:
         "percent_ceiling": _PCT_CEILING,
         "chunks_used": len(s["chunk_ids"][:CHUNKS_PER_COURSE]),
     }
+    # มีช่องนี้เฉพาะเมื่อนโยบายฉบับเปิดอยู่ ปิดธงแล้วรูปคำตอบจึงเหมือนเดิมทุกช่อง
+    if "edition" in s:
+        out["edition"] = s["edition"]
+    return out
 
 
 # ความยาวข้อความตัวอย่างของชิ้นเอกสารที่ส่งให้หน้าเว็บ

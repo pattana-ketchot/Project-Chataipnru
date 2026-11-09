@@ -1,0 +1,550 @@
+{
+ "note": "หลักฐานฉบับจากเว็บคณะ และตารางจับคู่การ์ดแยกตามรูปคำขอจริง",
+ "official_pages": [
+  {
+   "page_id": 2,
+   "name_on_site": "คณิตศาสตร์",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/5b30100f0b217d5427657ca432b26dba.pdf",
+   "sha256": "755613494128a0fa40e67608980195d0a9b0639ea5a53ed1a9c0481824d1e756",
+   "corpus_filename": "ma69.pdf",
+   "corpus_course_id": "163c0edc-a4e2-4ff2-ae96-b21160348ec1",
+   "corpus_course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2569)",
+   "edition": "2569",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  },
+  {
+   "page_id": 8,
+   "name_on_site": "เทคโนโลยีสารสนเทศ",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/ef9c6ec259ea95e89ae1ac9a72d829ce.pdf",
+   "sha256": "31b49b24feda9a94fd6afbc593d753a4a28e296f830d1333cae869a2d8d18569",
+   "corpus_filename": "it66_brief.pdf",
+   "corpus_course_id": "2fa6627f-e2fa-4956-b9d0-d0c82ad3dcaf",
+   "corpus_course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566)",
+   "edition": "2566",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  },
+  {
+   "page_id": 10,
+   "name_on_site": "วิทยาการคอมพิวเตอร์",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/33691df6b880b3d5d500c94740c2ee95.pdf",
+   "sha256": "db37f8d587ccb966e9a8ab442105fcd33b8b81343895af93143852a89d9d7825",
+   "corpus_filename": "cs66_brief.pdf",
+   "corpus_course_id": "02bb0f00-a6af-448b-8772-b064d399f770",
+   "corpus_course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)",
+   "edition": "2566",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  },
+  {
+   "page_id": 11,
+   "name_on_site": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/b2d9f0c2a73bd03818337c075a7b41eb.pdf",
+   "sha256": "ad325f9efa66fae1333fbf484b4071f55cf485a76e4ad861ee8e98007cea233d",
+   "corpus_filename": "food66_brief.pdf",
+   "corpus_course_id": "10af2695-ed83-4d53-846f-52123d9d8961",
+   "corpus_course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566)",
+   "edition": "2566",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  },
+  {
+   "page_id": 12,
+   "name_on_site": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/72ae7e74abdb01eb0a6034eccb5bca14.pdf",
+   "sha256": "a7a59951cb12d217094661d6e038cfb8e78883f485d3c84ebac9af1fbfab81bc",
+   "corpus_filename": "en65_brief.pdf",
+   "corpus_course_id": "4024d0b0-ebee-4d6d-9b92-5e826aaf3956",
+   "corpus_course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาการจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (พ.ศ. 2565)",
+   "edition": "2565",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  },
+  {
+   "page_id": 14,
+   "name_on_site": "วิทยาศาสตร์เครื่องสำอาง",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/edfafa9567a5e5b4d4cf51af6d230a95.pdf",
+   "sha256": "a761e7ed64c992b1f7271236aea717f4247964052db7a97fafffb93ed35e06a9",
+   "corpus_filename": "cos66_brief.pdf",
+   "corpus_course_id": "fb69cc26-f51c-4625-a975-0d2be2620b6f",
+   "corpus_course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์เครื่องสำอาง (พ.ศ. 2566)",
+   "edition": "2566",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  },
+  {
+   "page_id": 15,
+   "name_on_site": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/460afd3bc569750f0327ac9bd09dc6ce.pdf",
+   "sha256": "390cb59f60d38c9c737fccdccd57c3e339e8f1b228a2b9415aefde7eccea1ff0",
+   "corpus_filename": "animation69.pdf",
+   "corpus_course_id": "a6b4c251-3d62-48fa-a68d-bf4c36d0fc5a",
+   "corpus_course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2569)",
+   "edition": "2569",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  },
+  {
+   "page_id": 17,
+   "name_on_site": "การแพทย์แผนไทยประยุกต์",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/aa91fe541eba09523e459308bc50b07a.pdf",
+   "sha256": "2c7d4967f360e149f4c75d4ed1504a57afd9868931146d07fdbd08440df04cd1",
+   "corpus_filename": "attm65_brief.pdf",
+   "corpus_course_id": "37ebaf72-0f2c-4299-9198-0aba2b6a6d2c",
+   "corpus_course_title": "หลักสูตรการแพทย์แผนไทยประยุกต์บัณฑิต (พ.ศ. 2565)",
+   "edition": "2565",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  },
+  {
+   "page_id": 19,
+   "name_on_site": "เทคโนโลยีการเกษตรสมัยใหม่",
+   "pdf_url": null,
+   "sha256": null,
+   "corpus_filename": null,
+   "corpus_course_id": null,
+   "corpus_course_title": null,
+   "edition": null,
+   "verdict": "ไม่มีไฟล์บนหน้าหลักสูตร"
+  },
+  {
+   "page_id": 23,
+   "name_on_site": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/e47bec9dffb22866f236816fa96bb9f4.pdf",
+   "sha256": "7a352e705bfd64c9cd81163850ed1fe1d3d9868496129f00dfffae2d8699add1",
+   "corpus_filename": "bio2568_brief.pdf",
+   "corpus_course_id": "051a0318-b06e-4fba-9838-66f184a62239",
+   "corpus_course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)",
+   "edition": "2568",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  },
+  {
+   "page_id": 24,
+   "name_on_site": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/51f29a11f984d322eb5628062d1b93e8.pdf",
+   "sha256": "2af6c3469b07a516a977dabd9cab2a195217cc11da057e6934eafb9bc0026102",
+   "corpus_filename": "cook69.pdf",
+   "corpus_course_id": "7b46836a-de02-447d-a8e0-53cb45830e36",
+   "corpus_course_title": "หลักสูตรศิลปศาสตรบัณฑิต สาขาวิชาการประกอบอาหารและการบริการอาหาร (พ.ศ. 2569)",
+   "edition": "2569",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  },
+  {
+   "page_id": 25,
+   "name_on_site": "สาขาวิชาสาธารณสุขศาสตร์",
+   "pdf_url": null,
+   "sha256": null,
+   "corpus_filename": null,
+   "corpus_course_id": null,
+   "corpus_course_title": null,
+   "edition": null,
+   "verdict": "ไม่มีไฟล์บนหน้าหลักสูตร"
+  },
+  {
+   "page_id": 26,
+   "name_on_site": "(ปริญญาโท) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/9cca29c04de025965ba82bf72700bfb5.pdf",
+   "sha256": "f822df99328241cefaff3814a5c97db1825be65e9c10c6a1710910a279a7d19f",
+   "corpus_filename": "agri68_master.pdf",
+   "corpus_course_id": "ca48baf1-8f54-4b12-93c5-a3c0ce291703",
+   "corpus_course_title": "หลักสูตรวิทยาศาสตรมหาบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (พ.ศ. 2568)",
+   "edition": "2568",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  },
+  {
+   "page_id": 27,
+   "name_on_site": "(ปริญญาเอก) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "pdf_url": "https://sci.pnru.ac.th/uploads/programs/24d048df23fb5ffcb042453161c9e5c8.pdf",
+   "sha256": "05171c68339e731460d4c9ff57b2fc0c883c1b45fff21c295739d7feafa28bf4",
+   "corpus_filename": "agri68_phd.pdf",
+   "corpus_course_id": "4f75afc6-6d74-4181-8f4a-578a3f09f7e7",
+   "corpus_course_title": "หลักสูตรปรัชญาดุษฎีบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (พ.ศ. 2568)",
+   "edition": "2568",
+   "verdict": "ตรงกับเอกสารในคลัง"
+  }
+ ],
+ "cards": [
+  {
+   "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+   "normalised_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "4024d0b0-ebee-4d6d-9b92-5e826aaf3956",
+   "document_editions": [
+    "2565"
+   ],
+   "name_path": "ตรง",
+   "link_path": "ตรง",
+   "recommend_major_result": "2565",
+   "compare_courses_result": "2565",
+   "published_items": [
+    {
+     "edition": "2565",
+     "course_id": "4024d0b0",
+     "chunks": 516,
+     "career": 6,
+     "admission": 1,
+     "objective": 6
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "การแพทย์แผนไทยประยุกต์",
+   "normalised_name": "การแพทย์แผนไทยประยุกต์",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "37ebaf72-0f2c-4299-9198-0aba2b6a6d2c",
+   "document_editions": [
+    "2560",
+    "2565"
+   ],
+   "name_path": "ตรง",
+   "link_path": "ตรง",
+   "recommend_major_result": "2565",
+   "compare_courses_result": "2565",
+   "published_items": [
+    {
+     "edition": "2560",
+     "course_id": "d4142e19",
+     "chunks": 406
+    },
+    {
+     "edition": "2565",
+     "course_id": "37ebaf72",
+     "chunks": 588,
+     "admission": 1,
+     "objective": 6
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "คณิตศาสตร์",
+   "normalised_name": "คณิตศาสตร์",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "163c0edc-a4e2-4ff2-ae96-b21160348ec1",
+   "document_editions": [
+    "2564",
+    "2569"
+   ],
+   "name_path": "ตรง",
+   "link_path": "ตรง",
+   "recommend_major_result": "2569",
+   "compare_courses_result": "2569",
+   "published_items": [
+    {
+     "edition": "2564",
+     "course_id": "589bc11f",
+     "chunks": 325,
+     "career": 5
+    },
+    {
+     "edition": "2569",
+     "course_id": "163c0edc",
+     "chunks": 92,
+     "objective": 4
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "normalised_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "a6b4c251-3d62-48fa-a68d-bf4c36d0fc5a",
+   "document_editions": [
+    "2564",
+    "2569"
+   ],
+   "name_path": "ตรง",
+   "link_path": "ตรง",
+   "recommend_major_result": "2569",
+   "compare_courses_result": "2569",
+   "published_items": [
+    {
+     "edition": "2564",
+     "course_id": "4caeb377",
+     "chunks": 404
+    },
+    {
+     "edition": "2569",
+     "course_id": "a6b4c251",
+     "chunks": 100,
+     "objective": 6
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+   "normalised_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "1bcfb69c-a88f-4652-8799-c3d9fb6aa11d",
+   "document_editions": [
+    "2564"
+   ],
+   "name_path": "จับคู่ไม่ได้",
+   "link_path": "ตรง",
+   "recommend_major_result": "จับคู่ไม่ได้",
+   "compare_courses_result": "2564",
+   "published_items": [
+    {
+     "edition": "2564",
+     "course_id": "1bcfb69c",
+     "chunks": 545,
+     "admission": 1,
+     "objective": 5,
+     "career": 3
+    }
+   ],
+   "is_offered_by_name": false
+  },
+  {
+   "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+   "normalised_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "051a0318-b06e-4fba-9838-66f184a62239",
+   "document_editions": [
+    "2568"
+   ],
+   "name_path": "ตรง",
+   "link_path": "ตรง",
+   "recommend_major_result": "2568",
+   "compare_courses_result": "2568",
+   "published_items": [
+    {
+     "edition": "2568",
+     "course_id": "051a0318",
+     "chunks": 732,
+     "career": 5,
+     "objective": 4
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "เทคโนโลยีสารสนเทศ",
+   "normalised_name": "เทคโนโลยีสารสนเทศ",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "2fa6627f-e2fa-4956-b9d0-d0c82ad3dcaf",
+   "document_editions": [
+    "2561",
+    "2566"
+   ],
+   "name_path": "ตรง",
+   "link_path": "ตรง",
+   "recommend_major_result": "2566",
+   "compare_courses_result": "2566",
+   "published_items": [
+    {
+     "edition": "2561",
+     "course_id": "b85149f2",
+     "chunks": 529
+    },
+    {
+     "edition": "2566",
+     "course_id": "2fa6627f",
+     "chunks": 708,
+     "career": 9,
+     "objective": 5,
+     "admission": 3
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "(ปริญญาโท) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "normalised_name": "การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "degree_level_in_detail": "ปริญญาโท",
+   "linked_course_id": "จับคู่ไม่ได้",
+   "document_editions": [
+    "2568",
+    "2568"
+   ],
+   "name_path": "ตรง",
+   "link_path": "จับคู่ไม่ได้ (ไม่ผูก course_id)",
+   "recommend_major_result": "ไม่ได้ส่งไปเส้นทางนี้",
+   "compare_courses_result": "2568",
+   "published_items": [
+    {
+     "edition": "2568",
+     "course_id": "ca48baf1",
+     "chunks": 216,
+     "admission": 3,
+     "objective": 5,
+     "career": 6
+    },
+    {
+     "edition": "2568",
+     "course_id": "4f75afc6",
+     "chunks": 231,
+     "admission": 2,
+     "objective": 4,
+     "career": 6
+    }
+   ],
+   "is_offered_by_name": false
+  },
+  {
+   "card_title": "(ปริญญาเอก) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "normalised_name": "การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "degree_level_in_detail": "ปริญญาเอก",
+   "linked_course_id": "จับคู่ไม่ได้",
+   "document_editions": [
+    "2568",
+    "2568"
+   ],
+   "name_path": "ตรง",
+   "link_path": "จับคู่ไม่ได้ (ไม่ผูก course_id)",
+   "recommend_major_result": "ไม่ได้ส่งไปเส้นทางนี้",
+   "compare_courses_result": "2568",
+   "published_items": [
+    {
+     "edition": "2568",
+     "course_id": "ca48baf1",
+     "chunks": 216,
+     "admission": 3,
+     "objective": 5,
+     "career": 6
+    },
+    {
+     "edition": "2568",
+     "course_id": "4f75afc6",
+     "chunks": 231,
+     "admission": 2,
+     "objective": 4,
+     "career": 6
+    }
+   ],
+   "is_offered_by_name": false
+  },
+  {
+   "card_title": "วิทยาการคอมพิวเตอร์",
+   "normalised_name": "วิทยาการคอมพิวเตอร์",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "จับคู่ไม่ได้",
+   "document_editions": [
+    "2561",
+    "2566"
+   ],
+   "name_path": "ตรง",
+   "link_path": "จับคู่ไม่ได้ (ไม่ผูก course_id)",
+   "recommend_major_result": "2566",
+   "compare_courses_result": "2566",
+   "published_items": [
+    {
+     "edition": "2561",
+     "course_id": "34c21266",
+     "chunks": 420
+    },
+    {
+     "edition": "2566",
+     "course_id": "02bb0f00",
+     "chunks": 220,
+     "objective": 4,
+     "career": 9
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+   "normalised_name": "วิทยาศาสตร์เครื่องสำอาง",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "fb69cc26-f51c-4625-a975-0d2be2620b6f",
+   "document_editions": [
+    "2561",
+    "2566"
+   ],
+   "name_path": "ตรง",
+   "link_path": "ตรง",
+   "recommend_major_result": "2566",
+   "compare_courses_result": "2566",
+   "published_items": [
+    {
+     "edition": "2561",
+     "course_id": "36b63165",
+     "chunks": 364
+    },
+    {
+     "edition": "2566",
+     "course_id": "fb69cc26",
+     "chunks": 469,
+     "admission": 1,
+     "career": 7,
+     "objective": 6
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+   "normalised_name": "การประกอบอาหารและการบริการอาหาร",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "7b46836a-de02-447d-a8e0-53cb45830e36",
+   "document_editions": [
+    "2569"
+   ],
+   "name_path": "ตรง",
+   "link_path": "ตรง",
+   "recommend_major_result": "2569",
+   "compare_courses_result": "2569",
+   "published_items": [
+    {
+     "edition": "2569",
+     "course_id": "7b46836a",
+     "chunks": 85,
+     "objective": 4
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+   "normalised_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "10af2695-ed83-4d53-846f-52123d9d8961",
+   "document_editions": [
+    "2566"
+   ],
+   "name_path": "ตรง",
+   "link_path": "ตรง",
+   "recommend_major_result": "2566",
+   "compare_courses_result": "2566",
+   "published_items": [
+    {
+     "edition": "2566",
+     "course_id": "10af2695",
+     "chunks": 570,
+     "career": 4,
+     "objective": 4,
+     "admission": 1
+    }
+   ],
+   "is_offered_by_name": true
+  },
+  {
+   "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+   "normalised_name": "สาธารณสุขศาสตร์",
+   "degree_level_in_detail": "ปริญญาตรี",
+   "linked_course_id": "00bcafa7-3ade-415b-829c-9cc400ae50b3",
+   "document_editions": [
+    "ไม่ระบุปีในชื่อ"
+   ],
+   "name_path": "ตรง",
+   "link_path": "ตรง",
+   "recommend_major_result": "ไม่ระบุปีในชื่อ",
+   "compare_courses_result": "ไม่ระบุปีในชื่อ",
+   "published_items": [
+    {
+     "edition": "ไม่ระบุปีในชื่อ",
+     "course_id": "00bcafa7",
+     "chunks": 9
+    }
+   ],
+   "is_offered_by_name": true
+  }
+ ],
+ "unmatched": {
+  "recommend_not_sent": [
+   "7adce3a9-cc40-4955-b0f0-0408f4bb9d97",
+   "868043f9-c1c1-4965-90a2-ac5c28ac1e50"
+  ],
+  "recommend_unmatched": [
+   "eb3812e5-24ee-42f9-9448-bc538deb207f"
+  ],
+  "compare_unmatched": []
+ }
+}
