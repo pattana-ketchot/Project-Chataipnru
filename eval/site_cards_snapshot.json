@@ -1,0 +1,92 @@
+{
+ "note": "การ์ดสาขาที่เผยแพร่บนเว็บ ณ วันที่ตรวจ — ใช้เป็นหลักฐานว่าชื่อการ์ดไม่ซ้ำกัน จึงกู้รหัสการ์ดจากชื่อที่บันทึกไว้ในผลดิบได้อย่างไม่กำกวม",
+ "read_from": "course_advisor_test · web.site_courses where is_published",
+ "read_on": "2569-11-10",
+ "read_with": "docker exec course-advisor-system-postgres-1 psql (อ่านอย่างเดียว)",
+ "cards": [
+  {
+   "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+   "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": "4024d0b0-ebee-4d6d-9b92-5e826aaf3956"
+  },
+  {
+   "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+   "card_title": "การแพทย์แผนไทยประยุกต์",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": "37ebaf72-0f2c-4299-9198-0aba2b6a6d2c"
+  },
+  {
+   "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+   "card_title": "คณิตศาสตร์",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": "163c0edc-a4e2-4ff2-ae96-b21160348ec1"
+  },
+  {
+   "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+   "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": "a6b4c251-3d62-48fa-a68d-bf4c36d0fc5a"
+  },
+  {
+   "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+   "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": "1bcfb69c-a88f-4652-8799-c3d9fb6aa11d"
+  },
+  {
+   "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+   "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": "051a0318-b06e-4fba-9838-66f184a62239"
+  },
+  {
+   "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+   "card_title": "เทคโนโลยีสารสนเทศ",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": "2fa6627f-e2fa-4956-b9d0-d0c82ad3dcaf"
+  },
+  {
+   "card_id": "868043f9-c1c1-4965-90a2-ac5c28ac1e50",
+   "card_title": "(ปริญญาโท) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "card_level": "ปริญญาโท",
+   "linked_course_id": null
+  },
+  {
+   "card_id": "7adce3a9-cc40-4955-b0f0-0408f4bb9d97",
+   "card_title": "(ปริญญาเอก) การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน",
+   "card_level": "ปริญญาเอก",
+   "linked_course_id": null
+  },
+  {
+   "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+   "card_title": "วิทยาการคอมพิวเตอร์",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": null
+  },
+  {
+   "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+   "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": "fb69cc26-f51c-4625-a975-0d2be2620b6f"
+  },
+  {
+   "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+   "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": "7b46836a-de02-447d-a8e0-53cb45830e36"
+  },
+  {
+   "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+   "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": "10af2695-ed83-4d53-846f-52123d9d8961"
+  },
+  {
+   "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+   "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+   "card_level": "ปริญญาตรี",
+   "linked_course_id": "00bcafa7-3ade-415b-829c-9cc400ae50b3"
+  }
+ ]
+}

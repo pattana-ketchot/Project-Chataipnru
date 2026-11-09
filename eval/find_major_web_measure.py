@@ -16,6 +16,14 @@
 ตัวนี้ส่ง **รูปคำขอเดียวกับหน้าเว็บจริง** (แถวจาก /site/courses กรองบัณฑิตศึกษาออก
 และไม่มีช่อง level) แล้วอ่านการ์ดที่ผู้ใช้จะเห็นจริงสามใบ ตัวเลขจึงตรงกับหน้าเว็บ
 
+นับคะแนนด้วยรหัสการ์ด ไม่ใช่ด้วยชื่อ
+-----------------------------------
+ชื่อการ์ดบนเว็บกับชื่อสาขาในเฉลยเขียนไม่เหมือนกันในสามสาขา (เช่น
+"สาขาวิชาสาธารณสุขศาสตร์" กับ "สาธารณสุขศาสตร์") รุ่นแรกของตัววัดนี้เทียบชื่อ
+ตรงตัว จึงนับสาขาเดียวกันว่าไม่ตรงเฉลย · ตอนนี้เทียบด้วยรหัสการ์ดผ่าน
+eval/answer_key_cards.py และเก็บชื่อไว้แสดงผลเท่านั้น
+(การนับผลดิบชุดเดิมซ้ำอยู่ที่ eval/find_major_recount.py)
+
 แขนที่เทียบ — แยกเครดิตการจับคู่ออกจากเครดิตนโยบายฉบับ
     before_card_fix   ก่อนแก้การจับคู่ · ไม่มีนโยบาย   (ฐานเทียบ)
     after_card_fix    หลังแก้การจับคู่ · ไม่มีนโยบาย
@@ -40,10 +48,13 @@ from app.services import program_edition as pe
 from app.services import program_match as pm
 from app.services import web_compat as wc
 
+from eval.answer_key_cards import NameMatch, answer_key_index, score_case
 from eval.find_major_gened_cut2 import IMAGE_CASE, answers_of, cached
 
 HERE = Path(__file__).parent
+REPO = HERE.parent
 CASES_PATH = HERE / "find_major_cases.json"
+REGISTRY_PATH = REPO / "backend" / "app" / "data" / "program_editions.json"
 OUT = HERE / "web_measure.json"
 RECOMMEND_PATH = "/recommend-major"
 GRADUATE_LEVELS = ("ปริญญาโท", "ปริญญาเอก")
@@ -83,34 +94,49 @@ def displayed_cards(body: dict) -> list[dict]:
     return [c for c in [body.get("primary"), *(body.get("alternatives") or [])] if c]
 
 
-def run_case(client, cards: list[dict], case: dict, titles: dict[str, str]) -> dict:
+def run_case(client, cards: list[dict], case: dict, titles: dict[str, str],
+             matched: dict[str, NameMatch]) -> dict:
+    """
+    ยิงหนึ่งเคสผ่านเส้นทางจริง แล้วนับคะแนนด้วย **รหัสการ์ด** ไม่ใช่ด้วยชื่อ
+
+    ชื่อการ์ดบนเว็บกับชื่อสาขาในเฉลยเขียนไม่เหมือนกันในบางสาขา (เช่น
+    "สาขาวิชาสาธารณสุขศาสตร์" กับ "สาธารณสุขศาสตร์") การเทียบชื่อตรงตัวจึงนับ
+    สาขาเดียวกันว่าผิด — เก็บชื่อไว้แสดงผลเท่านั้น และเทียบคะแนนด้วยรหัส
+    """
+    acceptable_ids = [matched[name].card_id for name in case["acceptable_programmes"]]
+    required_ids = [matched[name].card_id
+                    for name in case.get("required_programmes") or []]
+
     response = client.post(RECOMMEND_PATH,
                            json={"answers": case["answers"], "courses": cards})
     if response.status_code != 200:
         # เคสที่ระบบตอบไม่ได้ **ยังอยู่ในรายงานและยังอยู่ในตัวหาร** ไม่ตัดออกเงียบ ๆ
+        empty = score_case([], acceptable_ids, required_ids)
         return {"id": case["id"], "name": case["name"], "status": response.status_code,
-                "error": str(response.json())[:160], "shown": [], "editions": [],
-                "top1_acceptable": False if case["acceptable_programmes"] else None,
-                "hit@3": False if case["acceptable_programmes"] else None,
-                "required_all_in_top3": False if case.get("required_programmes") else None}
+                "error": str(response.json())[:160], "shown": [], "shown_card_ids": [],
+                "editions": [],
+                "top1_acceptable": empty.top1_acceptable, "hit@3": empty.hit_at_3,
+                "required_all_in_top3": empty.required_all_in_top3}
 
     body = response.json()
     shown_cards = displayed_cards(body)
-    shown = [titles.get(c["courseId"], c["courseId"]) for c in shown_cards]
+    shown_ids = [c["courseId"] for c in shown_cards]
+    shown = [titles.get(card_id, card_id) for card_id in shown_ids]
     editions = [str(((c.get("why") or {}).get("edition") or {}).get("year") or "-")
                 for c in shown_cards]
-    acceptable = case["acceptable_programmes"]
-    required = case.get("required_programmes") or []
+    score = score_case(shown_ids, acceptable_ids, required_ids)
     return {
         "id": case["id"], "name": case["name"], "status": 200,
-        "shown": shown, "editions": editions,
+        "shown": shown, "shown_card_ids": shown_ids, "editions": editions,
         "evidence_files": sorted({item.get("file") for c in shown_cards
                                   for item in (c.get("why") or {}).get("evidence") or []
                                   if item.get("file")}),
-        "top1_acceptable": (bool(shown and shown[0] in acceptable) if acceptable else None),
-        "hit@3": (any(name in acceptable for name in shown) if acceptable else None),
-        "required_all_in_top3": (all(r in shown for r in required) if required else None),
-        "missing_from_display": sorted(set(acceptable) - set(shown)) if acceptable else [],
+        "top1_acceptable": score.top1_acceptable,
+        "hit@3": score.hit_at_3,
+        "required_all_in_top3": score.required_all_in_top3,
+        "missing_from_display": sorted(matched[name].card_title
+                                       for name in case["acceptable_programmes"]
+                                       if matched[name].card_id not in shown_ids),
     }
 
 
@@ -125,7 +151,13 @@ def main() -> None:
         titles = card_titles(db)
         scope = pe.recommendation_scope(db)
 
+    registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    matched = answer_key_index(cases, registry, {str(card["id"]) for card in cards})
+    differing = sorted(name for name, hit in matched.items() if hit.card_title != name)
+
     print(f"การ์ดที่ส่งไปเส้นทางแนะนำสาขา {len(cards)} ใบ (กรองบัณฑิตศึกษาออกเหมือนหน้าเว็บ)")
+    print(f"ชื่อสาขาในเฉลยจับคู่รหัสการ์ดได้ {len(matched)} ชื่อ"
+          f" · ชื่อที่ต่างจากชื่อการ์ด {differing or 'ไม่มี'}")
     print(f"เคสที่วัด {len(cases)} = ชุดปรับค่า 24 + เคสในรูป 1")
     print(f"ขอบเขตนโยบาย {len(scope['course_ids'])} ฉบับ · ช่องว่าง"
           f" {[g['reason'][:30] for g in scope['gaps']] or 'ไม่มี'}"
@@ -164,7 +196,8 @@ def main() -> None:
             with TestClient(app) as client, SessionLocal() as db:
                 unmatched_cards = sorted(
                     {u["title"] for u in wc.match_by_title(db, cards)[1]})
-                per_case = [run_case(client, cards, case, titles) for case in cases]
+                per_case = [run_case(client, cards, case, titles, matched)
+                            for case in cases]
             results[arm] = {"unmatched_cards": unmatched_cards, "cases": per_case}
     finally:
         pm.get_llm_connector = original_connector
@@ -238,7 +271,9 @@ def main() -> None:
 
     OUT.write_text(json.dumps({
         "note": "ความสอดคล้องกับเฉลยร่างของทีมพัฒนา · วัดจากการ์ดที่ผู้ใช้เห็นจริง"
-                " ผ่าน POST /recommend-major · embedding จากแคช ไม่เรียกโมเดล",
+                " ผ่าน POST /recommend-major · นับด้วยรหัสการ์ด ไม่ใช่ชื่อ"
+                " · embedding จากแคช ไม่เรียกโมเดล",
+        "answer_key_to_card": {name: vars(hit) for name, hit in matched.items()},
         "cards_sent": len(cards),
         "scope_size": len(scope["course_ids"]),
         "scope_gaps": scope["gaps"],

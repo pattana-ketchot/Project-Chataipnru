@@ -1,0 +1,3865 @@
+{
+ "note": "นับผล tune ใหม่ด้วยรหัสการ์ด · คิดจากผลดิบ web_measure.json เท่านั้น ไม่ยิง API ไม่เรียกโมเดล ไม่ต่อฐานข้อมูล",
+ "raw_source": "web_measure.json",
+ "answer_key_to_card": {
+  "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ": {
+   "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+   "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+   "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+   "programme": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+   "matched_field": "programme"
+  },
+  "การประกอบอาหารและการบริการอาหาร": {
+   "name": "การประกอบอาหารและการบริการอาหาร",
+   "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+   "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+   "programme": "การประกอบอาหารและการบริการอาหาร",
+   "matched_field": "programme"
+  },
+  "การแพทย์แผนไทยประยุกต์": {
+   "name": "การแพทย์แผนไทยประยุกต์",
+   "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+   "card_title": "การแพทย์แผนไทยประยุกต์",
+   "programme": "การแพทย์แผนไทยประยุกต์",
+   "matched_field": "programme"
+  },
+  "คณิตศาสตร์": {
+   "name": "คณิตศาสตร์",
+   "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+   "card_title": "คณิตศาสตร์",
+   "programme": "คณิตศาสตร์",
+   "matched_field": "programme"
+  },
+  "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย": {
+   "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+   "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "programme": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "matched_field": "programme"
+  },
+  "วิทยาการคอมพิวเตอร์": {
+   "name": "วิทยาการคอมพิวเตอร์",
+   "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+   "card_title": "วิทยาการคอมพิวเตอร์",
+   "programme": "วิทยาการคอมพิวเตอร์",
+   "matched_field": "programme"
+  },
+  "วิทยาศาสตร์เครื่องสำอาง": {
+   "name": "วิทยาศาสตร์เครื่องสำอาง",
+   "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+   "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+   "programme": "วิทยาศาสตร์เครื่องสำอาง",
+   "matched_field": "programme"
+  },
+  "สาธารณสุขศาสตร์": {
+   "name": "สาธารณสุขศาสตร์",
+   "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+   "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+   "programme": "สาธารณสุขศาสตร์",
+   "matched_field": "programme"
+  },
+  "เทคโนโลยีการเกษตรสมัยใหม่": {
+   "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+   "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+   "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+   "programme": "การจัดการเทคโนโลยีการเกษตรสมัยใหม่",
+   "matched_field": "card_title"
+  },
+  "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ": {
+   "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+   "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+   "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+   "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+   "matched_field": "programme"
+  },
+  "เทคโนโลยีสารสนเทศ": {
+   "name": "เทคโนโลยีสารสนเทศ",
+   "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+   "card_title": "เทคโนโลยีสารสนเทศ",
+   "programme": "เทคโนโลยีสารสนเทศ",
+   "matched_field": "programme"
+  },
+  "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่": {
+   "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+   "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+   "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+   "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+   "matched_field": "programme"
+  }
+ },
+ "cases_without_answer_key": [
+  "image"
+ ],
+ "cases_with_failed_request": [],
+ "metrics": {
+  "top1_acceptable": {
+   "before_card_fix": {
+    "divisor": 24,
+    "old_count": 9,
+    "new_count": 15,
+    "new_hits": [
+     "A01",
+     "A04",
+     "A05",
+     "A07",
+     "A08",
+     "A09",
+     "A13",
+     "A15",
+     "A16",
+     "A17",
+     "A18",
+     "A20",
+     "A22",
+     "A23",
+     "A24"
+    ]
+   },
+   "after_card_fix": {
+    "divisor": 24,
+    "old_count": 9,
+    "new_count": 15,
+    "new_hits": [
+     "A01",
+     "A04",
+     "A05",
+     "A07",
+     "A08",
+     "A09",
+     "A13",
+     "A15",
+     "A16",
+     "A17",
+     "A18",
+     "A20",
+     "A22",
+     "A23",
+     "A24"
+    ]
+   },
+   "card_fix+edition": {
+    "divisor": 24,
+    "old_count": 9,
+    "new_count": 15,
+    "new_hits": [
+     "A02",
+     "A04",
+     "A05",
+     "A07",
+     "A08",
+     "A09",
+     "A13",
+     "A15",
+     "A16",
+     "A17",
+     "A18",
+     "A20",
+     "A22",
+     "A23",
+     "A24"
+    ]
+   }
+  },
+  "hit@3": {
+   "before_card_fix": {
+    "divisor": 24,
+    "old_count": 14,
+    "new_count": 20,
+    "new_hits": [
+     "A01",
+     "A02",
+     "A03",
+     "A04",
+     "A05",
+     "A07",
+     "A08",
+     "A09",
+     "A10",
+     "A11",
+     "A13",
+     "A15",
+     "A16",
+     "A17",
+     "A18",
+     "A19",
+     "A20",
+     "A22",
+     "A23",
+     "A24"
+    ]
+   },
+   "after_card_fix": {
+    "divisor": 24,
+    "old_count": 16,
+    "new_count": 22,
+    "new_hits": [
+     "A01",
+     "A02",
+     "A03",
+     "A04",
+     "A05",
+     "A07",
+     "A08",
+     "A09",
+     "A10",
+     "A11",
+     "A12",
+     "A13",
+     "A15",
+     "A16",
+     "A17",
+     "A18",
+     "A19",
+     "A20",
+     "A21",
+     "A22",
+     "A23",
+     "A24"
+    ]
+   },
+   "card_fix+edition": {
+    "divisor": 24,
+    "old_count": 15,
+    "new_count": 21,
+    "new_hits": [
+     "A01",
+     "A02",
+     "A04",
+     "A05",
+     "A07",
+     "A08",
+     "A09",
+     "A10",
+     "A11",
+     "A12",
+     "A13",
+     "A15",
+     "A16",
+     "A17",
+     "A18",
+     "A19",
+     "A20",
+     "A21",
+     "A22",
+     "A23",
+     "A24"
+    ]
+   }
+  },
+  "required_all_in_top3": {
+   "before_card_fix": {
+    "divisor": 14,
+    "old_count": 7,
+    "new_count": 8,
+    "new_hits": [
+     "A01",
+     "A02",
+     "A03",
+     "A04",
+     "A07",
+     "A08",
+     "A10",
+     "A15"
+    ]
+   },
+   "after_card_fix": {
+    "divisor": 14,
+    "old_count": 7,
+    "new_count": 8,
+    "new_hits": [
+     "A01",
+     "A02",
+     "A03",
+     "A04",
+     "A07",
+     "A08",
+     "A10",
+     "A15"
+    ]
+   },
+   "card_fix+edition": {
+    "divisor": 14,
+    "old_count": 6,
+    "new_count": 7,
+    "new_hits": [
+     "A01",
+     "A02",
+     "A04",
+     "A07",
+     "A08",
+     "A10",
+     "A15"
+    ]
+   }
+  }
+ },
+ "per_arm": {
+  "before_card_fix": {
+   "A01": {
+    "id": "A01",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ",
+     "คณิตศาสตร์"
+    ],
+    "shown_card_ids": [
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A02": {
+    "id": "A02",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A03": {
+    "id": "A03",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ",
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+    ],
+    "shown_card_ids": [
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A04": {
+    "id": "A04",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "คณิตศาสตร์",
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ"
+    ],
+    "shown_card_ids": [
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A05": {
+    "id": "A05",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาสาธารณสุขศาสตร์",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A06": {
+    "id": "A06",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "สาขาวิชาสาธารณสุขศาสตร์"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A07": {
+    "id": "A07",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาศาสตร์เครื่องสำอาง",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3ba89209-e915-4271-be19-36837a292d39",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A08": {
+    "id": "A08",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "วิทยาศาสตร์เครื่องสำอาง"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "3ba89209-e915-4271-be19-36837a292d39"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A09": {
+    "id": "A09",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาศาสตร์เครื่องสำอาง"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "3ba89209-e915-4271-be19-36837a292d39"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A10": {
+    "id": "A10",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     }
+    ]
+   },
+   "A11": {
+    "id": "A11",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "a3fafaf6-98b7-4b16-9820-b317f2df092f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": false,
+      "reason": "การ์ดจับคู่เอกสารไม่ได้ จึงไม่มีโอกาสขึ้นแสดง"
+     }
+    ]
+   },
+   "A12": {
+    "id": "A12",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "a3fafaf6-98b7-4b16-9820-b317f2df092f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": false,
+      "reason": "การ์ดจับคู่เอกสารไม่ได้ จึงไม่มีโอกาสขึ้นแสดง"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": false,
+      "reason": "การ์ดจับคู่เอกสารไม่ได้ จึงไม่มีโอกาสขึ้นแสดง"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A13": {
+    "id": "A13",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ",
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+    ],
+    "shown_card_ids": [
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A14": {
+    "id": "A14",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A15": {
+    "id": "A15",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "คณิตศาสตร์",
+     "วิทยาการคอมพิวเตอร์",
+     "วิทยาศาสตร์เครื่องสำอาง"
+    ],
+    "shown_card_ids": [
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3ba89209-e915-4271-be19-36837a292d39"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A16": {
+    "id": "A16",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาสาธารณสุขศาสตร์",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A17": {
+    "id": "A17",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาศาสตร์เครื่องสำอาง",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3ba89209-e915-4271-be19-36837a292d39",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A18": {
+    "id": "A18",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     }
+    ]
+   },
+   "A19": {
+    "id": "A19",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "a3fafaf6-98b7-4b16-9820-b317f2df092f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": false,
+      "reason": "การ์ดจับคู่เอกสารไม่ได้ จึงไม่มีโอกาสขึ้นแสดง"
+     }
+    ]
+   },
+   "A20": {
+    "id": "A20",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A21": {
+    "id": "A21",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "a3fafaf6-98b7-4b16-9820-b317f2df092f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": false,
+      "reason": "การ์ดจับคู่เอกสารไม่ได้ จึงไม่มีโอกาสขึ้นแสดง"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": false,
+      "reason": "การ์ดจับคู่เอกสารไม่ได้ จึงไม่มีโอกาสขึ้นแสดง"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A22": {
+    "id": "A22",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาศาสตร์เครื่องสำอาง",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "3ba89209-e915-4271-be19-36837a292d39",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A23": {
+    "id": "A23",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาสาธารณสุขศาสตร์",
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ"
+    ],
+    "shown_card_ids": [
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A24": {
+    "id": "A24",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีสารสนเทศ",
+     "คณิตศาสตร์",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "image": {
+    "id": "image",
+    "status": 200,
+    "has_answer_key": false,
+    "shown_titles": [
+     "วิทยาการคอมพิวเตอร์",
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+    ],
+    "old": {
+     "top1_acceptable": null,
+     "hit@3": null,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": null,
+     "hit@3": null,
+     "required_all_in_top3": null
+    },
+    "name_audit": []
+   }
+  },
+  "after_card_fix": {
+   "A01": {
+    "id": "A01",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ",
+     "คณิตศาสตร์"
+    ],
+    "shown_card_ids": [
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A02": {
+    "id": "A02",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A03": {
+    "id": "A03",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ",
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+    ],
+    "shown_card_ids": [
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A04": {
+    "id": "A04",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "คณิตศาสตร์",
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ"
+    ],
+    "shown_card_ids": [
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A05": {
+    "id": "A05",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาสาธารณสุขศาสตร์",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A06": {
+    "id": "A06",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "สาขาวิชาสาธารณสุขศาสตร์"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A07": {
+    "id": "A07",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาศาสตร์เครื่องสำอาง",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3ba89209-e915-4271-be19-36837a292d39",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A08": {
+    "id": "A08",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "วิทยาศาสตร์เครื่องสำอาง"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "3ba89209-e915-4271-be19-36837a292d39"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A09": {
+    "id": "A09",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาศาสตร์เครื่องสำอาง"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "3ba89209-e915-4271-be19-36837a292d39"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A10": {
+    "id": "A10",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     }
+    ]
+   },
+   "A11": {
+    "id": "A11",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "a3fafaf6-98b7-4b16-9820-b317f2df092f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A12": {
+    "id": "A12",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "เทคโนโลยีการเกษตรสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "eb3812e5-24ee-42f9-9448-bc538deb207f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A13": {
+    "id": "A13",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ",
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+    ],
+    "shown_card_ids": [
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A14": {
+    "id": "A14",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A15": {
+    "id": "A15",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "คณิตศาสตร์",
+     "วิทยาการคอมพิวเตอร์",
+     "วิทยาศาสตร์เครื่องสำอาง"
+    ],
+    "shown_card_ids": [
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3ba89209-e915-4271-be19-36837a292d39"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A16": {
+    "id": "A16",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาสาธารณสุขศาสตร์",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A17": {
+    "id": "A17",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาศาสตร์เครื่องสำอาง",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3ba89209-e915-4271-be19-36837a292d39",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A18": {
+    "id": "A18",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     }
+    ]
+   },
+   "A19": {
+    "id": "A19",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "a3fafaf6-98b7-4b16-9820-b317f2df092f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A20": {
+    "id": "A20",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A21": {
+    "id": "A21",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "เทคโนโลยีการเกษตรสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "eb3812e5-24ee-42f9-9448-bc538deb207f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A22": {
+    "id": "A22",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาศาสตร์เครื่องสำอาง",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "3ba89209-e915-4271-be19-36837a292d39",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A23": {
+    "id": "A23",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาสาธารณสุขศาสตร์",
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีสารสนเทศ"
+    ],
+    "shown_card_ids": [
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A24": {
+    "id": "A24",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีสารสนเทศ",
+     "คณิตศาสตร์",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "image": {
+    "id": "image",
+    "status": 200,
+    "has_answer_key": false,
+    "shown_titles": [
+     "วิทยาการคอมพิวเตอร์",
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+    ],
+    "old": {
+     "top1_acceptable": null,
+     "hit@3": null,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": null,
+     "hit@3": null,
+     "required_all_in_top3": null
+    },
+    "name_audit": []
+   }
+  },
+  "card_fix+edition": {
+   "A01": {
+    "id": "A01",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีสารสนเทศ",
+     "วิทยาการคอมพิวเตอร์",
+     "คณิตศาสตร์"
+    ],
+    "shown_card_ids": [
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A02": {
+    "id": "A02",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีสารสนเทศ",
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A03": {
+    "id": "A03",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีสารสนเทศ",
+     "วิทยาการคอมพิวเตอร์",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A04": {
+    "id": "A04",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "คณิตศาสตร์",
+     "เทคโนโลยีสารสนเทศ",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A05": {
+    "id": "A05",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาสาธารณสุขศาสตร์",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A06": {
+    "id": "A06",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "สาขาวิชาสาธารณสุขศาสตร์"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A07": {
+    "id": "A07",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาศาสตร์เครื่องสำอาง",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3ba89209-e915-4271-be19-36837a292d39",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A08": {
+    "id": "A08",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "วิทยาศาสตร์เครื่องสำอาง"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "3ba89209-e915-4271-be19-36837a292d39"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A09": {
+    "id": "A09",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาศาสตร์เครื่องสำอาง"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "3ba89209-e915-4271-be19-36837a292d39"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A10": {
+    "id": "A10",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     }
+    ]
+   },
+   "A11": {
+    "id": "A11",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "a3fafaf6-98b7-4b16-9820-b317f2df092f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A12": {
+    "id": "A12",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "เทคโนโลยีการเกษตรสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "eb3812e5-24ee-42f9-9448-bc538deb207f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A13": {
+    "id": "A13",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีสารสนเทศ",
+     "วิทยาการคอมพิวเตอร์",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A14": {
+    "id": "A14",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาศาสตร์เครื่องสำอาง"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "3ba89209-e915-4271-be19-36837a292d39"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_title": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "card_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A15": {
+    "id": "A15",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "คณิตศาสตร์",
+     "วิทยาศาสตร์เครื่องสำอาง",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+     "3ba89209-e915-4271-be19-36837a292d39",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A16": {
+    "id": "A16",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาสาธารณสุขศาสตร์",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "เทคโนโลยีสารสนเทศ"
+    ],
+    "shown_card_ids": [
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A17": {
+    "id": "A17",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "วิทยาศาสตร์เครื่องสำอาง",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3ba89209-e915-4271-be19-36837a292d39",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A18": {
+    "id": "A18",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การประกอบอาหารและการบริการอาหาร",
+      "card_title": "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "card_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     }
+    ]
+   },
+   "A19": {
+    "id": "A19",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "a3fafaf6-98b7-4b16-9820-b317f2df092f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A20": {
+    "id": "A20",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "เทคโนโลยีสารสนเทศ"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_title": "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "card_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A21": {
+    "id": "A21",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "เทคโนโลยีการเกษตรสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "eb3812e5-24ee-42f9-9448-bc538deb207f"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "new": {
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_title": "เทคโนโลยีการเกษตรสมัยใหม่",
+      "card_id": "eb3812e5-24ee-42f9-9448-bc538deb207f",
+      "matched_field": "card_title",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "required",
+      "answer_key_name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_title": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+      "card_id": "a3fafaf6-98b7-4b16-9820-b317f2df092f",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A22": {
+    "id": "A22",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "วิทยาศาสตร์เครื่องสำอาง",
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "shown_card_ids": [
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "3ba89209-e915-4271-be19-36837a292d39",
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_title": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "card_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_title": "วิทยาศาสตร์เครื่องสำอาง",
+      "card_id": "3ba89209-e915-4271-be19-36837a292d39",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "A23": {
+    "id": "A23",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "สาขาวิชาสาธารณสุขศาสตร์",
+     "เทคโนโลยีสารสนเทศ",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "สาธารณสุขศาสตร์",
+      "card_title": "สาขาวิชาสาธารณสุขศาสตร์",
+      "card_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "ชื่อไม่ตรงแต่เป็นสาขาเดียวกัน — ตัววัดเดิมนับว่าผิด"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "การแพทย์แผนไทยประยุกต์",
+      "card_title": "การแพทย์แผนไทยประยุกต์",
+      "card_id": "61dab43c-3bff-44ef-985a-efde94ba24c1",
+      "matched_field": "programme",
+      "displayed": false,
+      "reason": "จับคู่ได้และแสดงได้ แต่อันดับไม่ถึงสามใบ — จัดอันดับไม่ตรงเฉลยจริง"
+     }
+    ]
+   },
+   "A24": {
+    "id": "A24",
+    "status": 200,
+    "has_answer_key": true,
+    "shown_titles": [
+     "เทคโนโลยีสารสนเทศ",
+     "คณิตศาสตร์",
+     "วิทยาการคอมพิวเตอร์"
+    ],
+    "shown_card_ids": [
+     "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+     "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+     "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+    ],
+    "old": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null
+    },
+    "name_audit": [
+     {
+      "role": "acceptable",
+      "answer_key_name": "วิทยาการคอมพิวเตอร์",
+      "card_title": "วิทยาการคอมพิวเตอร์",
+      "card_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "เทคโนโลยีสารสนเทศ",
+      "card_title": "เทคโนโลยีสารสนเทศ",
+      "card_id": "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     },
+     {
+      "role": "acceptable",
+      "answer_key_name": "คณิตศาสตร์",
+      "card_title": "คณิตศาสตร์",
+      "card_id": "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+      "matched_field": "programme",
+      "displayed": true,
+      "reason": "นับตรงอยู่แล้ว (ชื่อเหมือนกันทั้งสองฝั่ง)"
+     }
+    ]
+   },
+   "image": {
+    "id": "image",
+    "status": 200,
+    "has_answer_key": false,
+    "shown_titles": [
+     "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+    ],
+    "shown_card_ids": [
+     "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+     "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+    ],
+    "old": {
+     "top1_acceptable": null,
+     "hit@3": null,
+     "required_all_in_top3": null
+    },
+    "new": {
+     "top1_acceptable": null,
+     "hit@3": null,
+     "required_all_in_top3": null
+    },
+    "name_audit": []
+   }
+  }
+ }
+}
