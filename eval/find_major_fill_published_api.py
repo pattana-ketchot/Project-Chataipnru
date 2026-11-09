@@ -37,6 +37,7 @@ from app.services.program_match import _UNDERGRAD_ONLY, build_match_query
 
 from eval.find_major_fill_published import Embedder, answers_of, card_names, rank
 from eval.find_major_gened_cut import score_pool as pool_with_cut
+from eval.find_major_gened_cut2 import score_pool as pool_v2
 
 HERE = Path(__file__).parent
 CASES_PATH = HERE / "find_major_cases.json"
@@ -172,7 +173,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", required=True,
                     choices=["baseline", "fill_published", "gened_cut",
-                             "fill_published+gened_cut"],
+                             "fill_published+gened_cut", "gened_cut2",
+                             "fill_published+gened_cut2",
+                             "fill_reviewed_only+gened_cut2"],
                     help="ชื่อแขน — ต้องตั้งธง FINDMAJOR_* ของคอนเทนเนอร์ให้ตรงกันเอง")
     # ขั้นเขียนเหตุผลเรียกโมเดลภาษา ผลจึงไม่คงที่ — สังเกตแล้วว่าเคสเดียวกันเคยได้ทั้ง
     # ข้อความจากโมเดลและข้อความสำรอง จึงต้องรายงานเป็นอัตรา ไม่ใช่ผลรันครั้งเดียว
@@ -273,8 +276,14 @@ def main() -> None:
             qtext = build_match_query(answers)
             vec = embed(qtext)
             # กองชิ้นข้อความต้องตรงกับธงที่ตั้งให้คอนเทนเนอร์ ไม่งั้นเทียบกับ API ไม่ได้
-            scored = rank(vec, pool_with_cut(db, vec, "gened_cut" in args.arm,
-                                             "fill_published" in args.arm), titles)
+            # ต้องตรงกับธงที่ตั้งให้คอนเทนเนอร์ ไม่งั้นเทียบกับ API ไม่ได้
+            if "gened_cut2" in args.arm:
+                scored = rank(vec, pool_v2(db, vec, "exp.gened_cut2",
+                                           "reviewed_only" if "reviewed_only" in args.arm
+                                           else ("fill" in args.arm)), titles)
+            else:
+                scored = rank(vec, pool_with_cut(db, vec, "gened_cut" in args.arm,
+                                                 "fill_published" in args.arm), titles)
             offline_order = [shown(s["title"]) for s in scored]
 
             cards = [c for c in [body.get("primary")] + (body.get("alternatives") or [])

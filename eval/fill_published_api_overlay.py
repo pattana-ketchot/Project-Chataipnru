@@ -266,6 +266,10 @@ def _verified_rationales(raw, evidence):                    # noqa: F811
 
 # ── ตัดชิ้นหมวดศึกษาทั่วไปออกจากกองจัดอันดับ (ธงแยกจาก fill) ──────────
 _CUT_ON = _os.getenv("FINDMAJOR_GENED_CUT") == "1"
+# ตารางกฎตัด — รุ่นที่ 2 ตัดเฉพาะชิ้นที่จำแนกได้ว่าศึกษาทั่วไปชัดเจน (ดู find_major_gened_cut2)
+_CUT_TABLE = _os.getenv("FINDMAJOR_CUT_TABLE") or "exp.gened_cut2"
+# ใช้เฉพาะรายการที่มีผู้ตรวจ (human: หรือ auto:) — ไม่ใช้ 5 รายการที่ป้ายไม่เข้ารูปแบบ
+_REVIEWED_ONLY = _os.getenv("FINDMAJOR_FILL_REVIEWED_ONLY") == "1"
 _score_before_cut = score_all_programs          # ตัวที่ผ่านการห่อจับเวลามาแล้ว
 
 
@@ -288,11 +292,13 @@ def _score_with_cut(db, profile_embedding):
                 SELECT ch.course_id, ch.id AS chunk_id, ch.embedding
                   FROM course_chunks ch JOIN courses c ON c.id = ch.course_id
                  WHERE {_UNDERGRAD_ONLY}
-                   AND NOT EXISTS (SELECT 1 FROM exp.gened_cut g
+                   AND NOT EXISTS (SELECT 1 FROM {_CUT_TABLE} g
                                     WHERE g.chunk_id = ch.id AND g.cut)
                 {"UNION ALL SELECT f.course_id, f.chunk_uuid, f.embedding"
                  " FROM exp.fill_published f JOIN courses c ON c.id = f.course_id"
-                 f" WHERE {_UNDERGRAD_ONLY}" if _FILL_ON else ""}
+                 f" WHERE {_UNDERGRAD_ONLY}"
+                 + (" AND (f.reviewed_by LIKE 'human:%' OR f.reviewed_by LIKE 'auto:%')"
+                    if _REVIEWED_ONLY else "") if _FILL_ON else ""}
             ), ranked AS (
                 SELECT pool.course_id, pool.chunk_id,
                        1 - (pool.embedding <=> CAST(:q AS vector)) AS sim,
