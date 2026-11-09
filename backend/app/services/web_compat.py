@@ -231,7 +231,57 @@ def _linked_course_id(db: Session, card_id: str) -> uuid.UUID | None:
     return row[0] if row and row[0] else None
 
 
-def _match_by_link(db: Session, item: dict, latest_by_level: dict, used: set) -> Course | None:
+def _card_degree_levels(db: Session, card_ids: list[str]) -> dict[str, str]:
+    """
+    ระดับปริญญาของการ์ดตามฐานของเซิร์ฟเวอร์ — อ่านจาก `web.site_courses.detail`
+
+    **ไม่อ่านจาก payload** ด้วยเหตุผลเดียวกับ `_linked_course_id()` คือเส้นทางนี้
+    เปิดให้หน้าเว็บสาธารณะเรียก ถ้าเชื่อ `level` ที่ส่งมา ใครก็ประกาศว่าการ์ดปริญญาตรี
+    เป็นปริญญาโทเพื่อให้ระบบหยิบเล่มของอีกระดับมาตอบได้
+
+    ทำไมต้องมีฟังก์ชันนี้ (ตรวจพบ 10 พ.ย. 2569)
+    ------------------------------------------
+    หน้าเว็บส่ง `level` มาเฉพาะเส้นทางเปรียบเทียบ · เส้นทางแนะนำสาขาส่งแถวจาก
+    `/site/courses` ตรง ๆ ซึ่งไม่มีช่องนี้ และ `WebCourse` ก็ไม่มีช่อง `detail`
+    ค่าที่หน้าเว็บมีอยู่จึงถูกทิ้งที่ชั้นตรวจรูปแบบ ผลคือทางสำรองการจับคู่ (ซึ่งบังคับว่า
+    ต้องรู้ระดับปริญญา) **ไม่เคยทำงานในเส้นทางแนะนำสาขาเลย** ทั้งที่ถูกเพิ่มมาเพื่อ
+    เส้นทางนั้น การ์ด "เทคโนโลยีการเกษตรสมัยใหม่" จึงยังถูกข้ามทุกครั้งที่จัดอันดับ
+
+    การ์ดที่ไม่เผยแพร่ ไม่มีรหัสนั้น หรือช่อง `detail.level` ว่าง จะไม่อยู่ในผลที่คืน
+    ผู้เรียกต้องถือว่า "ไม่รู้ระดับของการ์ดใบนั้น" แล้วจึงถอยไปใช้ค่าที่ส่งมา ไม่ใช่เดาให้
+
+    อ่านทีเดียวทุกใบ ไม่ใช่ใบละคิวรี เพราะหน้าเว็บส่งการ์ดมาสิบกว่าใบต่อคำขอ
+    """
+    wanted = []
+    for card_id in card_ids:
+        try:
+            uuid.UUID(card_id)
+        except (ValueError, AttributeError, TypeError):
+            continue
+        wanted.append(card_id)
+    if not wanted:
+        return {}
+    try:
+        # savepoint ด้วยเหตุผลเดียวกับ _linked_course_id() — ดูหมายเหตุที่นั่น
+        with db.begin_nested():
+            rows = db.execute(
+                text("select id::text, detail->>'level' from web.site_courses"
+                     " where id = any(cast(:ids as uuid[])) and is_published"),
+                {"ids": wanted},
+            ).all()
+    except Exception:  # noqa: BLE001 — ไม่มี schema web ก็แค่ไม่รู้ระดับจากฐาน
+        logger.warning("การจับคู่: อ่านระดับปริญญาของการ์ด %d ใบไม่ได้", len(wanted))
+        return {}
+    levels = {}
+    for card_id, raw in rows:
+        level = degree_level_of(raw or "")
+        if level is not None:
+            levels[card_id] = level
+    return levels
+
+
+def _match_by_link(db: Session, item: dict, latest_by_level: dict, used: set,
+                   card_levels: dict[str, str]) -> Course | None:
     """
     ทางสำรองเมื่อเทียบชื่อไม่ได้ — ใช้ความสัมพันธ์ที่ผู้ดูแลผูกไว้แล้ว
 
@@ -276,17 +326,24 @@ def _match_by_link(db: Session, item: dict, latest_by_level: dict, used: set) ->
     level = degree_level_of(degree_of_title(course.title))
     if level is None:
         return None
-    want = degree_level_of(item.get("level") or "") or degree_level_of(title)
+    # ระดับปริญญาต้องมาจากฐานของเซิร์ฟเวอร์ก่อน แล้วจึงถอยไปใช้ค่าที่ผู้เรียกส่งมา
+    #
+    # ถอยได้เฉพาะเมื่อเซิร์ฟเวอร์ไม่มีค่า (เช่นฐานที่ยังไม่มี schema web) เพื่อไม่ให้
+    # ผู้เรียกรุ่นเดิมที่ส่ง level มาเองพัง · เมื่อเซิร์ฟเวอร์มีค่า ค่านั้นชนะเสมอ
+    # ค่า level ปลอมใน payload จึงเปลี่ยนเล่มที่หยิบมาไม่ได้
+    want = (card_levels.get(card_id)
+            or degree_level_of(item.get("level") or "")
+            or degree_level_of(title))
     if want is None:
-        # **การ์ดต้องบอกระดับปริญญามาเสมอจึงจะใช้ทางสำรองได้**
+        # **ต้องรู้ระดับปริญญาเสมอจึงจะใช้ทางสำรองได้**
         #
         # ไม่อนุมานจากการที่ "ตอนนี้คลังมีระดับเดียว" เพราะคลังโตขึ้นเรื่อย ๆ
         # วันที่มีเล่มโทของสาขาเดียวกันเข้ามา การอนุมานเดิมจะกลายเป็นการเดาผิด
         # โดยไม่มีอะไรเปลี่ยนในโค้ดให้ใครสังเกตเห็น
-        logger.warning("ทางสำรองการจับคู่: การ์ด %s ไม่ได้ระบุระดับปริญญา", card_id)
+        logger.warning("ทางสำรองการจับคู่: ไม่รู้ระดับปริญญาของการ์ด %s", card_id)
         return None
     if want != level:
-        logger.warning("ทางสำรองการจับคู่: การ์ด %s ระบุระดับ %s แต่หลักสูตรที่ผูกไว้เป็น %s",
+        logger.warning("ทางสำรองการจับคู่: การ์ด %s อยู่ระดับ %s แต่หลักสูตรที่ผูกไว้เป็น %s",
                        card_id, want, level)
         return None
 
@@ -332,6 +389,10 @@ def match_by_title(db: Session, sent: list[dict]) -> tuple[list[tuple[dict, Cour
     by_edition_level: dict[tuple[str, int, str], Course] = {}
     levels_of_key: dict[str, set[str]] = {}
 
+    # ระดับปริญญาของการ์ดตามฐานของเซิร์ฟเวอร์ — อ่านครั้งเดียวสำหรับทุกรายการที่ส่งมา
+    card_levels = _card_degree_levels(
+        db, [str(item.get("id") or "").strip() for item in sent])
+
     for c in db.scalars(select(Course).where(Course.is_active)).all():
         key = normalise_title(c.title)
         year = _edition_year(c.title)
@@ -354,9 +415,16 @@ def match_by_title(db: Session, sent: list[dict]) -> tuple[list[tuple[dict, Cour
         title = item.get("title", "")
         year = _edition_year(title)
         keys = _keys_for(title)
-        # ระดับที่ผู้เรียกบอก — จากช่อง level ก่อน ถ้าไม่มีจึงอ่านจากชื่อที่ส่งมา
-        # (ชื่อบนหน้าเว็บอาจขึ้นต้นด้วย "(ปริญญาโท)" ซึ่งบอกระดับอยู่ในตัว)
-        want = degree_level_of(item.get("level") or "") or degree_level_of(title)
+        # ระดับปริญญาของรายการนี้ — ฐานของเซิร์ฟเวอร์ชนะก่อน แล้วจึงถอยไปใช้ช่อง level
+        # ที่ผู้เรียกส่งมา และสุดท้ายอ่านจากชื่อที่ส่งมา (ชื่อบนหน้าเว็บอาจขึ้นต้นด้วย
+        # "(ปริญญาโท)" ซึ่งบอกระดับอยู่ในตัว)
+        #
+        # ให้ฐานชนะเพราะเส้นทางนี้เปิดให้หน้าเว็บสาธารณะเรียก · ค่า level ปลอมใน payload
+        # จะทำให้ระบบหยิบเล่มของอีกระดับมาตอบได้ · ผู้เรียกฝั่งเซิร์ฟเวอร์ที่ไม่มีรหัสการ์ด
+        # (เช่น /course-facts ส่ง id ว่าง) ยังใช้ช่อง level ของตัวเองได้เหมือนเดิม
+        want = (card_levels.get(str(item.get("id") or "").strip())
+                or degree_level_of(item.get("level") or "")
+                or degree_level_of(title))
 
         if want is not None:
             if year:
@@ -391,7 +459,7 @@ def match_by_title(db: Session, sent: list[dict]) -> tuple[list[tuple[dict, Cour
         used = {c.id for _, c in matched}
         still: list[dict] = []
         for item in unmatched:
-            hit = _match_by_link(db, item, latest_by_level, used)
+            hit = _match_by_link(db, item, latest_by_level, used, card_levels)
             if hit is None:
                 still.append(item)
                 continue

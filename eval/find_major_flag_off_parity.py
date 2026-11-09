@@ -36,11 +36,30 @@ class CachedConnector:
         return cached(value)
 
 
-def main() -> None:
-    # ธงต้องปิด — ถ้ามีค่าค้างอยู่ การเทียบจะไม่ได้วัดสิ่งที่ตั้งใจวัด
-    if os.getenv("FINDMAJOR_VERIFIED_EDITION"):
-        raise SystemExit("ธง FINDMAJOR_VERIFIED_EDITION ต้องไม่ถูกตั้งค่าในการตรวจนี้")
+def _rank_all(db, cases: list[dict]) -> list[dict]:
+    rows = []
+    for case in cases:
+        matches = pm.match_programs(db, answers_of(case["answers"]), limit=5)
+        rows.append({
+            "id": case["id"],
+            "cards": [{
+                "course_id": str(m.course_id),
+                "title": m.title,
+                "score": m.score,
+                "percent": m.match_percent,
+                "breakdown": m.breakdown,
+                "evidence": m.evidence,
+            } for m in matches],
+        })
+    return rows
 
+
+def _digest(rows: list[dict]) -> str:
+    payload = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def main() -> None:
     cases = [c for c in json.loads(CASES_PATH.read_text(encoding="utf-8"))["cases"]
              if c["set"] == "tune" and c["kind"] == "scored"] + [IMAGE_CASE]
 
@@ -48,34 +67,29 @@ def main() -> None:
     original_rationales = pm._generate_rationales
     pm.get_llm_connector = CachedConnector
     pm._generate_rationales = lambda connector, profile, evidence: {}
-    pm._TITLE_CACHE = None
     try:
         with SessionLocal() as db:
-            rows = []
-            for case in cases:
-                matches = pm.match_programs(db, answers_of(case["answers"]), limit=5)
-                rows.append({
-                    "id": case["id"],
-                    "cards": [{
-                        "course_id": str(m.course_id),
-                        "title": m.title,
-                        "score": m.score,
-                        "percent": m.match_percent,
-                        "breakdown": m.breakdown,
-                        "evidence": m.evidence,
-                    } for m in matches],
-                })
+            os.environ.pop("FINDMAJOR_VERIFIED_EDITION", None)
+            pm._TITLE_CACHE = None
+            without_flag = _rank_all(db, cases)
+
+            # ธงเปิดแต่ผู้เรียกไม่ขอใช้นโยบาย — คือรูปที่เส้นทางแชทเรียก ต้องได้ผลเดิม
+            os.environ["FINDMAJOR_VERIFIED_EDITION"] = "1"
+            pm._TITLE_CACHE = None
+            flag_on_no_optin = _rank_all(db, cases)
     finally:
         pm.get_llm_connector = original_connector
         pm._generate_rationales = original_rationales
+        os.environ.pop("FINDMAJOR_VERIFIED_EDITION", None)
         pm._TITLE_CACHE = None
 
-    payload = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
-    print(f"เคส {len(rows)} · ใบรวม {sum(len(r['cards']) for r in rows)}")
-    print(f"sha256 ของผลทั้งชุด: {digest}")
+    print(f"เคส {len(without_flag)} · ใบรวม {sum(len(r['cards']) for r in without_flag)}")
+    print(f"sha256 ธงปิด                  : {_digest(without_flag)}")
+    print(f"sha256 ธงเปิดแต่ผู้เรียกไม่ขอใช้ : {_digest(flag_on_no_optin)}")
+    print("สองค่าตรงกัน:"
+          f" {'ตรงกัน' if _digest(without_flag) == _digest(flag_on_no_optin) else '** ไม่ตรง **'}")
     print("อันดับ 1 ของสามเคสแรก:",
-          " | ".join(f"{r['id']}={r['cards'][0]['title'][:34]}" for r in rows[:3]))
+          " | ".join(f"{r['id']}={r['cards'][0]['title'][:34]}" for r in without_flag[:3]))
 
 
 if __name__ == "__main__":

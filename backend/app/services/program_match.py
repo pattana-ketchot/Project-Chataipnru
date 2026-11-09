@@ -477,6 +477,7 @@ def match_programs(
     limit: int = MAX_RESULTS,
     relevant_only: bool = False,
     profile_text: str | None = None,
+    use_verified_edition: bool = False,
 ) -> list[ProgramMatch]:
     """
     จัดอันดับหลักสูตรตามความใกล้เคียงกับสิ่งที่ผู้ใช้บอก
@@ -488,6 +489,16 @@ def match_programs(
     profile_text ใช้แทนข้อความที่สร้างจาก answers เฉพาะตอนเขียนเหตุผล การจัดอันดับยังใช้
     answers เสมอ มีไว้ให้รอบตอบคำถามต่อยอดในแชทส่งข้อความเต็มไปได้ (เหตุผลและตัวเลขที่วัด
     อยู่ใน chat._recommendation_reply)
+
+    use_verified_edition=True จำกัดให้คิดคะแนนเฉพาะฉบับที่ตรวจยืนยันไว้
+    (services/program_edition.py) · **ผู้เรียกต้องขอมาเอง** ค่าตั้งต้นคือพฤติกรรมเดิม
+
+    ทำไมต้องให้ผู้เรียกขอ ไม่ใช่อ่านธงที่นี่
+    ------------------------------------
+    ฟังก์ชันนี้มีผู้เรียกสามทาง: หน้าแนะนำสาขา (`/recommend-major`), หน้าทดสอบของ
+    หลังบ้าน (`/match`) และการตอบในแชท (`services/chat.py`) · การอ่านธงที่นี่ทำให้
+    ธงเดียวเปลี่ยนทั้งสามทางพร้อมกัน ซึ่งรวมเส้นทางแชทที่ต้องตอบคำถามอ้างปีหลักสูตร
+    เก่าได้เหมือนเดิม การจำกัดฉบับที่นั่นจะทำให้ถามถึงฉบับเก่าแล้วหาไม่เจอ
     """
     connector = get_llm_connector()
     profile_text = profile_text or build_profile_text(answers)
@@ -499,8 +510,8 @@ def match_programs(
 
     # นโยบาย "ฉบับที่ตรวจยืนยันไว้" — เลือกฉบับ **ก่อน** คิดคะแนน เพื่อไม่ให้ฉบับของสาขา
     # เดียวกันแข่งคะแนนกันเอง แล้วฉบับเก่าชนะเพราะข้อความบังเอิญใกล้คำตอบของผู้ใช้กว่า
-    # ปิดธงแล้วค่า scope เป็น None และทุกอย่างเป็นพฤติกรรมเดิม (services/program_edition.py)
-    scope = recommendation_scope(db) if verified_edition_enabled() else None
+    # ผู้เรียกที่ไม่ขอมา จะได้ scope เป็น None และทุกอย่างเป็นพฤติกรรมเดิม
+    scope = recommendation_scope(db) if use_verified_edition else None
     scored = score_all_programs(
         db, profile_vec, only_course_ids=scope["course_ids"] if scope else None)
 

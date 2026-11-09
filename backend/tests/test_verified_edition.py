@@ -35,6 +35,7 @@ from app.db.session import SessionLocal
 from app.main import app
 from app.services import program_edition as pe
 from app.services import program_match as pm
+from app.services.web_compat import match_by_title
 
 # สาขาที่มีสองฉบับในคลัง และรายการฉบับชี้ไปฉบับใหม่ — ใช้เป็นเคสหลักของชุดนี้
 PROGRAMME = "คณิตศาสตร์"
@@ -139,10 +140,12 @@ def evidence_files(body: dict) -> set[str]:
 
 # ────────────────────────────── รายการฉบับตัวอย่าง ──────────────────────────────
 
-def write_registry(directory: Path, entries: list[dict]) -> Path:
+def write_registry(directory: Path, entries: list[dict], **top) -> Path:
     path = directory / "editions.json"
-    path.write_text(json.dumps({"schema_version": 1, "entries": entries},
-                               ensure_ascii=False), encoding="utf-8")
+    payload: dict | list = {"schema_version": 1, "entries": entries, **top}
+    if top.get("_raw") is not None:
+        payload = top["_raw"]
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     return path
 
 
@@ -165,12 +168,12 @@ def entry(**overrides) -> dict:
     return base
 
 
-def real_entry_for(db, programme: str) -> dict:
+def real_entry_for(db, programme: str, degree_level: str = "bachelor") -> dict:
     """รายการจริงของสาขาหนึ่งจากไฟล์ข้อมูลของระบบ"""
     for item in pe.load_verified_editions(pe._DEFAULT_REGISTRY_PATH):
-        if item["programme"] == programme:
+        if item["programme"] == programme and item["degree_level"] == degree_level:
             return dict(item)
-    raise AssertionError(f"ไฟล์ข้อมูลของระบบไม่มีรายการของ {programme}")
+    raise AssertionError(f"ไฟล์ข้อมูลของระบบไม่มีรายการของ {programme} / {degree_level}")
 
 
 # ────────────────────────────── ข้อตรวจ ──────────────────────────────
@@ -391,16 +394,167 @@ def check_empty_scope_returns_nothing(db) -> None:
 
 
 def check_card_mapping_unchanged(db) -> None:
-    print("\n6) การ์ดที่จับคู่ไม่ได้อยู่แล้ว — นโยบายฉบับไม่ได้แก้และไม่ได้ทำให้แย่ลง")
-    from app.services.web_compat import match_by_title
+    print("\n6) การจับคู่การ์ดในรูปคำขอของหน้าเว็บ (นโยบายฉบับไม่เกี่ยวกับชั้นนี้)")
     cards = site_cards(db)
     _matched, unmatched = match_by_title(db, cards)
     names = {u["title"] for u in unmatched}
-    check("การ์ดเทคโนโลยีการเกษตรสมัยใหม่ยังจับคู่ไม่ได้ในเส้นทางนี้",
-          "เทคโนโลยีการเกษตรสมัยใหม่" in names,
+    # ตั้งแต่แก้ให้อ่านระดับปริญญาจากฐานของเซิร์ฟเวอร์ การ์ดเกษตรก็จับคู่ได้แล้ว
+    # ชุดตรวจเฉพาะของการแก้นั้นอยู่ที่ tests/test_card_link_level.py
+    check("ไม่มีการ์ดใดจับคู่ไม่ได้ในรูปคำขอของหน้าเว็บ", not names,
           f"จับคู่ไม่ได้: {sorted(names)}")
     check("การ์ดวิทยาการคอมพิวเตอร์จับคู่ได้ด้วยชื่อ แม้ไม่ผูก course_id",
           "วิทยาการคอมพิวเตอร์" not in names)
+
+
+def check_registry_completeness(db) -> None:
+    print("\n7) ตัวตรวจไฟล์รายการ — ความครบถ้วนที่เพิ่มมารอบนี้")
+    maths = real_entry_for(db, PROGRAMME)
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+
+        def rejects(label: str, entries: list[dict], **top) -> None:
+            path = write_registry(root, entries, **top)
+            try:
+                pe.load_verified_editions(path)
+                check(label, False, "อ่านผ่านทั้งที่ควรพัง")
+            except pe.EditionRegistryError as exc:
+                check(label, True, str(exc)[:70])
+
+        rejects("ชั้นบนสุดไม่ใช่วัตถุ", [], _raw=[maths])
+        rejects("ไม่มี schema_version", [maths], _raw={"entries": [maths]})
+        rejects("schema_version ไม่ใช่รุ่นที่รู้จัก", [maths], schema_version=99)
+        rejects("สาขาและระดับซ้ำกันสองรายการ", [maths, dict(maths)])
+        rejects("สาขาเดียวกันเลือกสองฉบับขัดกัน",
+                [maths, {**maths, "course_id": str(uuid.uuid4()),
+                         "edition_year_be": 2564}])
+        rejects("ขาดช่องที่ edition_note ใช้ (source_page_url)",
+                [{k: v for k, v in maths.items() if k != "source_page_url"}])
+        rejects("source_page_url ชนิดผิด", [{**maths, "source_page_url": 123}])
+        rejects("editions_in_corpus ไม่ใช่รายการของข้อความ",
+                [{**maths, "editions_in_corpus": [2564, 2569]}])
+        rejects("มี card_id แต่ไม่มี card_title", [{**maths, "card_title": None}])
+        rejects("card_id ไม่ใช่ UUID", [{**maths, "card_id": "การ์ดคณิต"}])
+        rejects("unknown แต่ยังระบุปีไว้",
+                [{**maths, "evidence": pe.EDITION_EVIDENCE_UNKNOWN,
+                  "course_id": None}])
+
+        # รายการที่ครบถ้วนต้องยังอ่านผ่าน — ด่านที่เพิ่มมาต้องไม่กันของที่ถูก
+        try:
+            loaded = pe.load_verified_editions(write_registry(root, [maths]))
+            check("รายการจริงที่ครบถ้วนยังอ่านผ่าน", len(loaded) == 1)
+        except pe.EditionRegistryError as exc:
+            check("รายการจริงที่ครบถ้วนยังอ่านผ่าน", False, str(exc)[:70])
+
+
+def check_scope_identity_checks(db) -> None:
+    print("\n8) ขอบเขต — ตรวจว่าเอกสารเป็นสาขาเดียวกัน และป้าย only_edition จริง")
+    maths = real_entry_for(db, PROGRAMME)
+    it = real_entry_for(db, "เทคโนโลยีสารสนเทศ")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+
+        def reasons(entries: list[dict]) -> list[str]:
+            scope = pe.recommendation_scope(db, write_registry(root, entries))
+            return [gap["reason"] for gap in scope["gaps"]]
+
+        got = reasons([{**maths, "course_id": it["course_id"]}])
+        check("course_id ชี้ไปสาขาอื่น → บอกว่าเป็นเอกสารของสาขาอื่น",
+              got and got[0].startswith(pe.GAP_PROGRAMME_MISMATCH), str(got)[:80])
+
+        got = reasons([{**maths, "evidence": pe.EDITION_EVIDENCE_ONLY_EDITION,
+                        "source_url": None, "checked_on": None}])
+        check("ป้าย only_edition ไม่จริง → ปฏิเสธ ไม่ใช่เชื่อป้ายในไฟล์",
+              got and got[0].startswith(pe.GAP_NOT_ONLY_EDITION), str(got)[:90])
+
+        single = real_entry_for(db, "การจัดการเทคโนโลยีการเกษตรสมัยใหม่")
+        check("ป้าย only_edition ที่จริงตามคลัง → ผ่าน",
+              not reasons([single]), str(reasons([single]))[:80])
+
+
+def check_card_relation_issues(db) -> None:
+    print("\n9) ความสัมพันธ์การ์ด — ตรวจได้ แต่ไม่ทำให้สาขาตกจากการจัดอันดับ")
+    maths = real_entry_for(db, PROGRAMME)
+    it = real_entry_for(db, "เทคโนโลยีสารสนเทศ")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+
+        def scope_of(entries: list[dict]) -> dict:
+            return pe.recommendation_scope(db, write_registry(root, entries))
+
+        base = scope_of([maths])
+        check("รายการจริงไม่มีปัญหาความสัมพันธ์การ์ด", not base["card_issues"],
+              str(base["card_issues"])[:80])
+        check("และยังอยู่ในขอบเขตการจัดอันดับ", len(base["course_ids"]) == 1)
+
+        changed = scope_of([{**maths, "card_title": "ชื่อที่ไม่มีอยู่แล้ว"}])
+        check("ชื่อการ์ดเปลี่ยน → รายงานไว้",
+              any(i["reason"].startswith(pe.CARD_ISSUE_TITLE_CHANGED)
+                  for i in changed["card_issues"]), str(changed["card_issues"])[:80])
+        check("แต่สาขายังอยู่ในขอบเขต (ไม่ลงโทษการจัดอันดับ)",
+              len(changed["course_ids"]) == 1)
+
+        gone = scope_of([{**maths, "card_id": str(uuid.uuid4())}])
+        check("รหัสการ์ดไม่มีอยู่ → รายงานไว้",
+              any(i["reason"].startswith(pe.CARD_ISSUE_MISSING)
+                  for i in gone["card_issues"]), str(gone["card_issues"])[:80])
+
+        wrong = scope_of([{**maths, "card_id": it["card_id"],
+                           "card_title": it["card_title"]}])
+        check("การ์ดผูกไว้กับสาขาอื่น → รายงานไว้",
+              any(i["reason"].startswith(pe.CARD_ISSUE_LINK_ELSEWHERE)
+                  for i in wrong["card_issues"]), str(wrong["card_issues"])[:90])
+
+
+def check_chat_path_untouched(db) -> None:
+    print("\n10) ธงเปิดแล้วเส้นทางแชทต้องไม่ถูกเปลี่ยนตาม")
+    profile_vector, _ = chunk_vector_of_file(db, OLD_EDITION_FILE)
+
+    class FixedConnector:
+        """คืนเวกเตอร์เดียวกันทุกข้อความ — ข้อตรวจนี้สนใจ "ฉบับไหนอยู่ในขอบเขต" ไม่ใช่อันดับ"""
+
+        def embed(self, value: str) -> list[float]:
+            return profile_vector
+
+    stub = FixedConnector()
+    scope_ids = set(pe.recommendation_scope(db)["course_ids"])
+
+    original_connector = pm.get_llm_connector
+    original_rationales = pm._generate_rationales
+    pm.get_llm_connector = lambda: stub
+    pm._generate_rationales = lambda connector, profile, evidence: {}
+    os.environ[pe._ENABLE_FLAG] = "1"
+    pm._TITLE_CACHE = None
+    try:
+        # รูปที่ services/chat.py เรียกจริง — ไม่ขอใช้นโยบาย
+        chat_matches = pm.match_programs(db, {"extra": "ชอบเขียนโปรแกรม"},
+                                         limit=10, relevant_only=False)
+        # รูปที่เส้นทางแนะนำสาขาเรียก — ขอใช้นโยบาย
+        web_matches = pm.match_programs(db, {"extra": "ชอบเขียนโปรแกรม"},
+                                        limit=10, use_verified_edition=True)
+        # เส้นทางที่ผู้ใช้ถามโดยระบุปี ยังต้องได้เล่มปีนั้น
+        pinned, _ = match_by_title(db, [{
+            "id": "", "level": "ปริญญาตรี",
+            "title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2564)"}])
+    finally:
+        pm.get_llm_connector = original_connector
+        pm._generate_rationales = original_rationales
+        os.environ.pop(pe._ENABLE_FLAG, None)
+        pm._TITLE_CACHE = None
+
+    chat_ids = {m.course_id for m in chat_matches}
+    web_ids = {m.course_id for m in web_matches}
+    check("เส้นทางแชทยังเห็นฉบับที่อยู่นอกขอบเขตนโยบาย",
+          bool(chat_ids - scope_ids),
+          f"นอกขอบเขต {len(chat_ids - scope_ids)} ฉบับ จาก {len(chat_ids)}")
+    check("เส้นทางแนะนำสาขาเห็นเฉพาะฉบับในขอบเขต", web_ids <= scope_ids,
+          f"นอกขอบเขต {len(web_ids - scope_ids)} ฉบับ")
+    check("สองเส้นทางให้ผลไม่เหมือนกันจริง (ธงมีผลที่เส้นทางเดียว)",
+          chat_ids != web_ids)
+    check("ไม่มีช่อง edition ในผลของเส้นทางแชท",
+          all("edition" not in m.breakdown for m in chat_matches))
+    check("ถามโดยระบุปี 2564 ยังได้เล่มปี 2564 ขณะธงเปิด",
+          bool(pinned) and "2564" in pinned[0][1].title,
+          pinned[0][1].title[:60] if pinned else "จับคู่ไม่ได้")
 
 
 EMPTY_COURSE_ID = uuid.uuid4()
@@ -417,6 +571,10 @@ def main() -> int:
             check_evidence_matches_scored_edition(db)
             check_empty_scope_returns_nothing(db)
             check_card_mapping_unchanged(db)
+            check_registry_completeness(db)
+            check_scope_identity_checks(db)
+            check_card_relation_issues(db)
+            check_chat_path_untouched(db)
         finally:
             outer.rollback()
             db.rollback()

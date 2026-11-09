@@ -1,0 +1,1983 @@
+{
+ "note": "ความสอดคล้องกับเฉลยร่างของทีมพัฒนา · วัดจากการ์ดที่ผู้ใช้เห็นจริง ผ่าน POST /recommend-major · embedding จากแคช ไม่เรียกโมเดล",
+ "cards_sent": 12,
+ "scope_size": 14,
+ "scope_gaps": [],
+ "card_issues": [],
+ "results": {
+  "before_card_fix": {
+   "unmatched_cards": [
+    "เทคโนโลยีการเกษตรสมัยใหม่"
+   ],
+   "cases": [
+    {
+     "id": "A01",
+     "name": "ชอบคอมพิวเตอร์ อยากเขียนโปรแกรม",
+     "status": 200,
+     "shown": [
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ",
+      "คณิตศาสตร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "cs61.pdf",
+      "it66.pdf",
+      "ma64.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A02",
+     "name": "ชอบคอมพิวเตอร์ แต่เน้นงานระบบและธุรกิจ",
+     "status": 200,
+     "shown": [
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cs61.pdf",
+      "it66.pdf",
+      "it66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A03",
+     "name": "ชอบวาดและงานออกแบบสื่อ",
+     "status": 200,
+     "shown": [
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ",
+      "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "animation64.pdf",
+      "cs61.pdf",
+      "it66.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A04",
+     "name": "ชอบคำนวณและการวิเคราะห์",
+     "status": 200,
+     "shown": [
+      "คณิตศาสตร์",
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "cs61.pdf",
+      "it66.pdf",
+      "ma64.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A05",
+     "name": "อยากดูแลสุขภาพคนในชุมชน",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาสาธารณสุขศาสตร์",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cs61.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "สาธารณสุขศาสตร์"
+     ]
+    },
+    {
+     "id": "A06",
+     "name": "สนใจการแพทย์แผนไทยและสมุนไพร",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "สาขาวิชาสาธารณสุขศาสตร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "food66.pdf",
+      "food66_brief.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การแพทย์แผนไทยประยุกต์"
+     ]
+    },
+    {
+     "id": "A07",
+     "name": "ชอบเคมีและอยากพัฒนาผลิตภัณฑ์ความงาม",
+     "status": 200,
+     "shown": [
+      "วิทยาศาสตร์เครื่องสำอาง",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cosmetic61.pdf",
+      "food66.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A08",
+     "name": "ชอบชีววิทยา อยากต่อยอดเป็นธุรกิจ",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "วิทยาศาสตร์เครื่องสำอาง"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cosmetic61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A09",
+     "name": "สนใจอาหาร อยากเปิดกิจการของตัวเอง",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาศาสตร์เครื่องสำอาง"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cosmetic61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A10",
+     "name": "ชอบทำอาหารและงานบริการ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cook69.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "การประกอบอาหารและการบริการอาหาร"
+     ]
+    },
+    {
+     "id": "A11",
+     "name": "ห่วงเรื่องสิ่งแวดล้อมและชุมชน",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "en65.pdf",
+      "en65_brief.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false,
+     "missing_from_display": []
+    },
+    {
+     "id": "A12",
+     "name": "ชอบงานเกษตรและอยากทำฟาร์มสมัยใหม่",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "en65.pdf",
+      "en65_brief.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "เทคโนโลยีการเกษตรสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A13",
+     "name": "เลือกน้อย: ชอบคอมพิวเตอร์อย่างเดียว",
+     "status": 200,
+     "shown": [
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ",
+      "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "animation64.pdf",
+      "cs61.pdf",
+      "it66.pdf",
+      "it66_brief.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "A14",
+     "name": "เลือกน้อย: ชอบออกแบบ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf",
+      "cs61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+     ]
+    },
+    {
+     "id": "A15",
+     "name": "เลือกน้อย: ชอบเลข",
+     "status": 200,
+     "shown": [
+      "คณิตศาสตร์",
+      "วิทยาการคอมพิวเตอร์",
+      "วิทยาศาสตร์เครื่องสำอาง"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "cos66.pdf",
+      "cos66_brief.pdf",
+      "cs61.pdf",
+      "ma64.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A16",
+     "name": "เลือกน้อย: สนใจสุขภาพ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาสาธารณสุขศาสตร์",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf",
+      "cs61.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การแพทย์แผนไทยประยุกต์",
+      "สาธารณสุขศาสตร์"
+     ]
+    },
+    {
+     "id": "A17",
+     "name": "เลือกน้อย: ชอบทดลองในห้องแล็บ",
+     "status": 200,
+     "shown": [
+      "วิทยาศาสตร์เครื่องสำอาง",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cosmetic61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "A18",
+     "name": "เลือกน้อย: สนใจอาหาร",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cook69.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การประกอบอาหารและการบริการอาหาร",
+      "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A19",
+     "name": "เลือกน้อย: สนใจสิ่งแวดล้อม",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "en65.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "เทคโนโลยีการเกษตรสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A20",
+     "name": "เลือกน้อย: สนใจธุรกิจและการจัดการ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf",
+      "cs61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "เทคโนโลยีสารสนเทศ",
+      "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A21",
+     "name": "เลือกน้อย: ชอบเกษตร",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "en65.pdf",
+      "en65_brief.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "เทคโนโลยีการเกษตรสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A22",
+     "name": "เลือกน้อย: ชอบงานวิจัยด้านชีวภาพ",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาศาสตร์เครื่องสำอาง",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cosmetic61.pdf",
+      "cs61.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "A23",
+     "name": "เลือกน้อย: ชอบสื่อสารและทำงานกับคน",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาสาธารณสุขศาสตร์",
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "cs61.pdf",
+      "it66.pdf",
+      "it66_brief.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การแพทย์แผนไทยประยุกต์",
+      "สาธารณสุขศาสตร์"
+     ]
+    },
+    {
+     "id": "A24",
+     "name": "เลือกน้อย: ชอบคอมพิวเตอร์และงานข้อมูล",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีสารสนเทศ",
+      "คณิตศาสตร์",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "cs61.pdf",
+      "it66.pdf",
+      "ma64.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "image",
+     "name": "เคสจากภาพ: ศิลปะ / ออกแบบ / ทำงานเป็นทีม / ฟรีแลนซ์",
+     "status": 200,
+     "shown": [
+      "วิทยาการคอมพิวเตอร์",
+      "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "animation64.pdf",
+      "cs61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": null,
+     "hit@3": null,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    }
+   ]
+  },
+  "after_card_fix": {
+   "unmatched_cards": [],
+   "cases": [
+    {
+     "id": "A01",
+     "name": "ชอบคอมพิวเตอร์ อยากเขียนโปรแกรม",
+     "status": 200,
+     "shown": [
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ",
+      "คณิตศาสตร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "cs61.pdf",
+      "it66.pdf",
+      "ma64.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A02",
+     "name": "ชอบคอมพิวเตอร์ แต่เน้นงานระบบและธุรกิจ",
+     "status": 200,
+     "shown": [
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cs61.pdf",
+      "it66.pdf",
+      "it66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A03",
+     "name": "ชอบวาดและงานออกแบบสื่อ",
+     "status": 200,
+     "shown": [
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ",
+      "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "animation64.pdf",
+      "cs61.pdf",
+      "it66.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A04",
+     "name": "ชอบคำนวณและการวิเคราะห์",
+     "status": 200,
+     "shown": [
+      "คณิตศาสตร์",
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "cs61.pdf",
+      "it66.pdf",
+      "ma64.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A05",
+     "name": "อยากดูแลสุขภาพคนในชุมชน",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาสาธารณสุขศาสตร์",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cs61.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "สาธารณสุขศาสตร์"
+     ]
+    },
+    {
+     "id": "A06",
+     "name": "สนใจการแพทย์แผนไทยและสมุนไพร",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "สาขาวิชาสาธารณสุขศาสตร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "food66.pdf",
+      "food66_brief.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การแพทย์แผนไทยประยุกต์"
+     ]
+    },
+    {
+     "id": "A07",
+     "name": "ชอบเคมีและอยากพัฒนาผลิตภัณฑ์ความงาม",
+     "status": 200,
+     "shown": [
+      "วิทยาศาสตร์เครื่องสำอาง",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cosmetic61.pdf",
+      "food66.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A08",
+     "name": "ชอบชีววิทยา อยากต่อยอดเป็นธุรกิจ",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "วิทยาศาสตร์เครื่องสำอาง"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cosmetic61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A09",
+     "name": "สนใจอาหาร อยากเปิดกิจการของตัวเอง",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาศาสตร์เครื่องสำอาง"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cosmetic61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A10",
+     "name": "ชอบทำอาหารและงานบริการ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cook69.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "การประกอบอาหารและการบริการอาหาร"
+     ]
+    },
+    {
+     "id": "A11",
+     "name": "ห่วงเรื่องสิ่งแวดล้อมและชุมชน",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "en65.pdf",
+      "en65_brief.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false,
+     "missing_from_display": []
+    },
+    {
+     "id": "A12",
+     "name": "ชอบงานเกษตรและอยากทำฟาร์มสมัยใหม่",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "เทคโนโลยีการเกษตรสมัยใหม่"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "atm.pdf",
+      "bio2568.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false,
+     "missing_from_display": []
+    },
+    {
+     "id": "A13",
+     "name": "เลือกน้อย: ชอบคอมพิวเตอร์อย่างเดียว",
+     "status": 200,
+     "shown": [
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ",
+      "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "animation64.pdf",
+      "cs61.pdf",
+      "it66.pdf",
+      "it66_brief.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "A14",
+     "name": "เลือกน้อย: ชอบออกแบบ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf",
+      "cs61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+     ]
+    },
+    {
+     "id": "A15",
+     "name": "เลือกน้อย: ชอบเลข",
+     "status": 200,
+     "shown": [
+      "คณิตศาสตร์",
+      "วิทยาการคอมพิวเตอร์",
+      "วิทยาศาสตร์เครื่องสำอาง"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "cos66.pdf",
+      "cos66_brief.pdf",
+      "cs61.pdf",
+      "ma64.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A16",
+     "name": "เลือกน้อย: สนใจสุขภาพ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาสาธารณสุขศาสตร์",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf",
+      "cs61.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การแพทย์แผนไทยประยุกต์",
+      "สาธารณสุขศาสตร์"
+     ]
+    },
+    {
+     "id": "A17",
+     "name": "เลือกน้อย: ชอบทดลองในห้องแล็บ",
+     "status": 200,
+     "shown": [
+      "วิทยาศาสตร์เครื่องสำอาง",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cosmetic61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "A18",
+     "name": "เลือกน้อย: สนใจอาหาร",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cook69.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การประกอบอาหารและการบริการอาหาร",
+      "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A19",
+     "name": "เลือกน้อย: สนใจสิ่งแวดล้อม",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "en65.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "เทคโนโลยีการเกษตรสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A20",
+     "name": "เลือกน้อย: สนใจธุรกิจและการจัดการ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf",
+      "cs61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "เทคโนโลยีสารสนเทศ",
+      "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A21",
+     "name": "เลือกน้อย: ชอบเกษตร",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "เทคโนโลยีการเกษตรสมัยใหม่"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "atm.pdf",
+      "bio2568.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false,
+     "missing_from_display": []
+    },
+    {
+     "id": "A22",
+     "name": "เลือกน้อย: ชอบงานวิจัยด้านชีวภาพ",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาศาสตร์เครื่องสำอาง",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cosmetic61.pdf",
+      "cs61.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "A23",
+     "name": "เลือกน้อย: ชอบสื่อสารและทำงานกับคน",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาสาธารณสุขศาสตร์",
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีสารสนเทศ"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "cs61.pdf",
+      "it66.pdf",
+      "it66_brief.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การแพทย์แผนไทยประยุกต์",
+      "สาธารณสุขศาสตร์"
+     ]
+    },
+    {
+     "id": "A24",
+     "name": "เลือกน้อย: ชอบคอมพิวเตอร์และงานข้อมูล",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีสารสนเทศ",
+      "คณิตศาสตร์",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "cs61.pdf",
+      "it66.pdf",
+      "ma64.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "image",
+     "name": "เคสจากภาพ: ศิลปะ / ออกแบบ / ทำงานเป็นทีม / ฟรีแลนซ์",
+     "status": 200,
+     "shown": [
+      "วิทยาการคอมพิวเตอร์",
+      "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ],
+     "editions": [
+      "-",
+      "-",
+      "-"
+     ],
+     "evidence_files": [
+      "animation64.pdf",
+      "cs61.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": null,
+     "hit@3": null,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    }
+   ]
+  },
+  "card_fix+edition": {
+   "unmatched_cards": [],
+   "cases": [
+    {
+     "id": "A01",
+     "name": "ชอบคอมพิวเตอร์ อยากเขียนโปรแกรม",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีสารสนเทศ",
+      "วิทยาการคอมพิวเตอร์",
+      "คณิตศาสตร์"
+     ],
+     "editions": [
+      "2566",
+      "2566",
+      "2569"
+     ],
+     "evidence_files": [
+      "cs66.pdf",
+      "cs66_brief.pdf",
+      "it66.pdf",
+      "ma69.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A02",
+     "name": "ชอบคอมพิวเตอร์ แต่เน้นงานระบบและธุรกิจ",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีสารสนเทศ",
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "2566",
+      "2566",
+      "2568"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cs66.pdf",
+      "cs66_brief.pdf",
+      "it66.pdf",
+      "it66_brief.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A03",
+     "name": "ชอบวาดและงานออกแบบสื่อ",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีสารสนเทศ",
+      "วิทยาการคอมพิวเตอร์",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ],
+     "editions": [
+      "2566",
+      "2566",
+      "2566"
+     ],
+     "evidence_files": [
+      "cs66.pdf",
+      "cs66_brief.pdf",
+      "food66.pdf",
+      "food66_brief.pdf",
+      "it66.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+     ]
+    },
+    {
+     "id": "A04",
+     "name": "ชอบคำนวณและการวิเคราะห์",
+     "status": 200,
+     "shown": [
+      "คณิตศาสตร์",
+      "เทคโนโลยีสารสนเทศ",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "2569",
+      "2566",
+      "2566"
+     ],
+     "evidence_files": [
+      "cs66.pdf",
+      "cs66_brief.pdf",
+      "it66.pdf",
+      "ma69.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A05",
+     "name": "อยากดูแลสุขภาพคนในชุมชน",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาสาธารณสุขศาสตร์",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "2568",
+      "2566"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cs66.pdf",
+      "cs66_brief.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "สาธารณสุขศาสตร์"
+     ]
+    },
+    {
+     "id": "A06",
+     "name": "สนใจการแพทย์แผนไทยและสมุนไพร",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "สาขาวิชาสาธารณสุขศาสตร์"
+     ],
+     "editions": [
+      "2568",
+      "2566",
+      "-"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "food66.pdf",
+      "food66_brief.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การแพทย์แผนไทยประยุกต์"
+     ]
+    },
+    {
+     "id": "A07",
+     "name": "ชอบเคมีและอยากพัฒนาผลิตภัณฑ์ความงาม",
+     "status": 200,
+     "shown": [
+      "วิทยาศาสตร์เครื่องสำอาง",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ],
+     "editions": [
+      "2566",
+      "2568",
+      "2566"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cos66.pdf",
+      "cos66_brief.pdf",
+      "food66.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A08",
+     "name": "ชอบชีววิทยา อยากต่อยอดเป็นธุรกิจ",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "วิทยาศาสตร์เครื่องสำอาง"
+     ],
+     "editions": [
+      "2568",
+      "2566",
+      "2566"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cos66.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A09",
+     "name": "สนใจอาหาร อยากเปิดกิจการของตัวเอง",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาศาสตร์เครื่องสำอาง"
+     ],
+     "editions": [
+      "2566",
+      "2568",
+      "2566"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cos66.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A10",
+     "name": "ชอบทำอาหารและงานบริการ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "2566",
+      "2569",
+      "2568"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cook69.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "การประกอบอาหารและการบริการอาหาร"
+     ]
+    },
+    {
+     "id": "A11",
+     "name": "ห่วงเรื่องสิ่งแวดล้อมและชุมชน",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+     ],
+     "editions": [
+      "2568",
+      "2566",
+      "2565"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "en65.pdf",
+      "en65_brief.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false,
+     "missing_from_display": []
+    },
+    {
+     "id": "A12",
+     "name": "ชอบงานเกษตรและอยากทำฟาร์มสมัยใหม่",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "เทคโนโลยีการเกษตรสมัยใหม่"
+     ],
+     "editions": [
+      "2568",
+      "2566",
+      "2564"
+     ],
+     "evidence_files": [
+      "atm.pdf",
+      "bio2568.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false,
+     "missing_from_display": []
+    },
+    {
+     "id": "A13",
+     "name": "เลือกน้อย: ชอบคอมพิวเตอร์อย่างเดียว",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีสารสนเทศ",
+      "วิทยาการคอมพิวเตอร์",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "2566",
+      "2566",
+      "2568"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cs66.pdf",
+      "cs66_brief.pdf",
+      "it66.pdf",
+      "it66_brief.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "A14",
+     "name": "เลือกน้อย: ชอบออกแบบ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาศาสตร์เครื่องสำอาง"
+     ],
+     "editions": [
+      "2566",
+      "2568",
+      "2566"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf",
+      "cos66.pdf",
+      "cos66_brief.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": false,
+     "missing_from_display": [
+      "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+     ]
+    },
+    {
+     "id": "A15",
+     "name": "เลือกน้อย: ชอบเลข",
+     "status": 200,
+     "shown": [
+      "คณิตศาสตร์",
+      "วิทยาศาสตร์เครื่องสำอาง",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "2569",
+      "2566",
+      "2566"
+     ],
+     "evidence_files": [
+      "cos66.pdf",
+      "cos66_brief.pdf",
+      "cs66.pdf",
+      "cs66_brief.pdf",
+      "ma69.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": true,
+     "missing_from_display": []
+    },
+    {
+     "id": "A16",
+     "name": "เลือกน้อย: สนใจสุขภาพ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาสาธารณสุขศาสตร์",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "เทคโนโลยีสารสนเทศ"
+     ],
+     "editions": [
+      "-",
+      "2568",
+      "2566"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf",
+      "it66.pdf",
+      "it66_brief.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การแพทย์แผนไทยประยุกต์",
+      "สาธารณสุขศาสตร์"
+     ]
+    },
+    {
+     "id": "A17",
+     "name": "เลือกน้อย: ชอบทดลองในห้องแล็บ",
+     "status": 200,
+     "shown": [
+      "วิทยาศาสตร์เครื่องสำอาง",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ],
+     "editions": [
+      "2566",
+      "2568",
+      "2566"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cos66.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "A18",
+     "name": "เลือกน้อย: สนใจอาหาร",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "2566",
+      "2569",
+      "2568"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cook69.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การประกอบอาหารและการบริการอาหาร",
+      "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A19",
+     "name": "เลือกน้อย: สนใจสิ่งแวดล้อม",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+     ],
+     "editions": [
+      "2568",
+      "2566",
+      "2565"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "en65.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "เทคโนโลยีการเกษตรสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A20",
+     "name": "เลือกน้อย: สนใจธุรกิจและการจัดการ",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "เทคโนโลยีสารสนเทศ"
+     ],
+     "editions": [
+      "2566",
+      "2568",
+      "2566"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf",
+      "food66.pdf",
+      "food66_brief.pdf",
+      "it66.pdf",
+      "it66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ]
+    },
+    {
+     "id": "A21",
+     "name": "เลือกน้อย: ชอบเกษตร",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "เทคโนโลยีการเกษตรสมัยใหม่"
+     ],
+     "editions": [
+      "2568",
+      "2566",
+      "2564"
+     ],
+     "evidence_files": [
+      "atm.pdf",
+      "bio2568.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": false,
+     "hit@3": true,
+     "required_all_in_top3": false,
+     "missing_from_display": []
+    },
+    {
+     "id": "A22",
+     "name": "เลือกน้อย: ชอบงานวิจัยด้านชีวภาพ",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+      "วิทยาศาสตร์เครื่องสำอาง",
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+     ],
+     "editions": [
+      "2568",
+      "2566",
+      "2566"
+     ],
+     "evidence_files": [
+      "bio2568.pdf",
+      "cos66.pdf",
+      "food66.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "A23",
+     "name": "เลือกน้อย: ชอบสื่อสารและทำงานกับคน",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาสาธารณสุขศาสตร์",
+      "เทคโนโลยีสารสนเทศ",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "-",
+      "2566",
+      "2566"
+     ],
+     "evidence_files": [
+      "cs66.pdf",
+      "cs66_brief.pdf",
+      "it66.pdf",
+      "it66_brief.pdf",
+      "ph_web.txt"
+     ],
+     "top1_acceptable": false,
+     "hit@3": false,
+     "required_all_in_top3": null,
+     "missing_from_display": [
+      "การแพทย์แผนไทยประยุกต์",
+      "สาธารณสุขศาสตร์"
+     ]
+    },
+    {
+     "id": "A24",
+     "name": "เลือกน้อย: ชอบคอมพิวเตอร์และงานข้อมูล",
+     "status": 200,
+     "shown": [
+      "เทคโนโลยีสารสนเทศ",
+      "คณิตศาสตร์",
+      "วิทยาการคอมพิวเตอร์"
+     ],
+     "editions": [
+      "2566",
+      "2569",
+      "2566"
+     ],
+     "evidence_files": [
+      "cs66.pdf",
+      "cs66_brief.pdf",
+      "it66.pdf",
+      "ma69.pdf"
+     ],
+     "top1_acceptable": true,
+     "hit@3": true,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    },
+    {
+     "id": "image",
+     "name": "เคสจากภาพ: ศิลปะ / ออกแบบ / ทำงานเป็นทีม / ฟรีแลนซ์",
+     "status": 200,
+     "shown": [
+      "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+     ],
+     "editions": [
+      "2566",
+      "2569",
+      "2568"
+     ],
+     "evidence_files": [
+      "animation69.pdf",
+      "bio2568.pdf",
+      "bio2568_brief.pdf",
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "top1_acceptable": null,
+     "hit@3": null,
+     "required_all_in_top3": null,
+     "missing_from_display": []
+    }
+   ]
+  }
+ }
+}

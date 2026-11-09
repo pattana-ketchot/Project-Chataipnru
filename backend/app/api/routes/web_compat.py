@@ -40,6 +40,7 @@ from app.services.curriculum_facts import LIST_FIELDS
 from app.services.program_compare import compare_programs
 from app.services.program_match import (CHUNKS_PER_COURSE, build_match_query, build_profile_text,
                                         confidence_of, match_programs)
+from app.services.program_edition import verified_edition_enabled
 from app.services.program_names import program_about, program_facts
 from app.services.course_scope import degree_level_of, degree_of_title
 from app.services.web_compat import canonical_labels, label_of, match_by_title, normalise_title, shared_user
@@ -768,7 +769,12 @@ def _recommend_major(payload: WebRecommendRequest, db: Session) -> dict:
     }
 
     try:
-        matches = match_programs(db, answers, limit=_MATCH_LIMIT)
+        # เส้นทางนี้เป็น **เส้นทางเดียว** ที่ขอใช้นโยบายฉบับที่ตรวจยืนยันไว้
+        #
+        # สิทธิ์เปิด–ปิดมาจากค่าตั้งของเซิร์ฟเวอร์เท่านั้น (ตัวแปรสภาพแวดล้อม)
+        # ไม่มีช่องใดใน payload ที่ผู้ใช้ส่งมาเปลี่ยนค่านี้ได้
+        matches = match_programs(db, answers, limit=_MATCH_LIMIT,
+                                 use_verified_edition=verified_edition_enabled())
     except LLMConnectionError as e:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
                             _user_message(e)) from e

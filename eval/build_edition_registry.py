@@ -44,6 +44,14 @@ def main() -> None:
     by_sha = {p["sha256"]: p for p in pages["pages"] if p["sha256"]}
 
     with SessionLocal() as db:
+        # การ์ดที่เผยแพร่ พร้อมความสัมพันธ์ที่ผู้ดูแลผูกไว้ — ใช้บันทึกชื่อการ์ดที่ต่างจาก
+        # ชื่อทางการ **โดยอาศัยความสัมพันธ์ที่มีอยู่ ไม่ใช่ความคล้ายของชื่อ**
+        cards = db.execute(text("""
+            select id::text as card_id, title, course_id::text as linked_course_id,
+                   coalesce(detail->>'level', '') as detail_level
+            from web.site_courses where is_published
+        """)).mappings().all()
+
         courses = db.execute(text("""
             select c.id::text as course_id, c.title,
                    (select count(*) from course_chunks ch
@@ -86,9 +94,19 @@ def main() -> None:
             chosen, evidence = None, "unknown"
 
         source = official_by_course.get(chosen["course_id"]) if chosen else None
+        # การ์ดของสาขานี้ — หาจากสองทางที่ตรวจยืนยันได้ ไม่เดาจากความคล้าย
+        #   ก. การ์ดผูก course_id ไว้กับฉบับใดฉบับหนึ่งของสาขาและระดับนี้
+        #   ข. ชื่อการ์ดตัดแล้วตรงกับชื่อทางการตัดแล้ว และระดับในการ์ดตรงกัน
+        member_ids = {m["course_id"] for m in offered}
+        card = next((c for c in cards if c["linked_course_id"] in member_ids), None)
+        if card is None:
+            card = next((c for c in cards if normalise_title(c["title"]) == name
+                         and degree_level_of(c["detail_level"]) == level), None)
         entries.append({
             "programme": name,
             "degree_level": level,
+            "card_id": card["card_id"] if card else None,
+            "card_title": card["title"] if card else None,
             "course_id": chosen["course_id"] if chosen else None,
             "course_title": chosen["title"] if chosen else None,
             "edition_year_be": edition_year_be(chosen["title"]) if chosen else None,
