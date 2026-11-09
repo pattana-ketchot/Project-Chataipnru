@@ -175,7 +175,8 @@ def main() -> None:
                     choices=["baseline", "fill_published", "gened_cut",
                              "fill_published+gened_cut", "gened_cut2",
                              "fill_published+gened_cut2",
-                             "fill_reviewed_only+gened_cut2"],
+                             "fill_reviewed_only+gened_cut2",
+                             "fill_reviewed_only+gened_cut4"],
                     help="ชื่อแขน — ต้องตั้งธง FINDMAJOR_* ของคอนเทนเนอร์ให้ตรงกันเอง")
     # ขั้นเขียนเหตุผลเรียกโมเดลภาษา ผลจึงไม่คงที่ — สังเกตแล้วว่าเคสเดียวกันเคยได้ทั้ง
     # ข้อความจากโมเดลและข้อความสำรอง จึงต้องรายงานเป็นอัตรา ไม่ใช่ผลรันครั้งเดียว
@@ -277,8 +278,8 @@ def main() -> None:
             vec = embed(qtext)
             # กองชิ้นข้อความต้องตรงกับธงที่ตั้งให้คอนเทนเนอร์ ไม่งั้นเทียบกับ API ไม่ได้
             # ต้องตรงกับธงที่ตั้งให้คอนเทนเนอร์ ไม่งั้นเทียบกับ API ไม่ได้
-            if "gened_cut2" in args.arm:
-                scored = rank(vec, pool_v2(db, vec, "exp.gened_cut2",
+            if "gened_cut" in args.arm and args.arm[-1] in "24":
+                scored = rank(vec, pool_v2(db, vec, f"exp.gened_cut{args.arm[-1]}",
                                            "reviewed_only" if "reviewed_only" in args.arm
                                            else ("fill" in args.arm)), titles)
             else:

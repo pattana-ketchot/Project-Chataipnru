@@ -1,0 +1,36 @@
+{
+  "locked_at": "2026-11-09 16:11:55",
+  "commit": "425b368",
+  "branch": "experiment/findmajor-fill-published",
+  "rule_version": "gened_cut4/2569-11-09",
+  "rule_table": "exp.gened_cut4",
+  "rule_rows": 8592,
+  "rule_sha256": "74a996f075d45e7bfeea9f1bfd1ae48656c62234303b7f503c05f7ae35d5a759",
+  "fill_published_used": "เฉพาะ reviewed_by ที่เป็น human: หรือ auto:",
+  "fill_rows": 120,
+  "fill_sha256": "542eb70fba8c19bcd75b60fac91b342abcbe7bc44bd43ad1f5c71edabf290a68",
+  "fill_tiers": {
+    "unknown": 5,
+    "auto": 31,
+    "human": 89
+  },
+  "corpus_rows": 8592,
+  "corpus_sha256": "d08fccf7fd0ff9a0dfe13bcd4938dad5394ba364297b0d8d9e46cf4749802e55",
+  "embedding_model": "bge-m3 (Ollama)",
+  "gemini_calls_planned": 0,
+  "holdout_cases_total": 26,
+  "holdout_scored": 24,
+  "holdout_controls": 2,
+  "holdout_control_ids": [
+    "B25",
+    "B26"
+  ],
+  "criteria": [
+    "hit@3 ของแนวทางที่เลือก ไม่ต่ำกว่า baseline",
+    "required_all_in_top3 ของแนวทางที่เลือก ไม่ต่ำกว่า baseline",
+    "ไม่มีเคสที่ baseline ได้อันดับหนึ่งตรงเฉลยร่าง แล้วแนวทางใหม่เสียผลนั้น",
+    "ทุกสาขาที่เปิดรับยังอยู่ในผู้สมัครจัดอันดับทุกเคส",
+    "ไม่มีหลักฐานข้ามสาขาหรือข้ามระดับปริญญา"
+  ],
+  "note": "commit/branch เติมจากฝั่งโฮสต์ เพราะคอนเทนเนอร์ไม่มี git"
+}

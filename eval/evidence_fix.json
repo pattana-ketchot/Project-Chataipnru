@@ -1,0 +1,704 @@
+{
+ "note": "ตารางหลักฐานรายการ์ดครบทุกใบ · อ่านจากผลที่บันทึกไว้ ไม่เรียกโมเดลใหม่",
+ "arms": {
+  "baseline": {
+   "cards": [
+    {
+     "case_id": "image",
+     "round": 1,
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561)",
+     "edition": "2561",
+     "match_score": 43,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "",
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      31,
+      112,
+      122,
+      112,
+      93
+     ],
+     "model_from_engine": "(ไม่ทราบ)"
+    },
+    {
+     "case_id": "image",
+     "round": 1,
+     "course_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+     "programme": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2564)",
+     "edition": "2564",
+     "match_score": 42,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "",
+     "source_files": [
+      "animation64.pdf"
+     ],
+     "source_pages": [
+      8,
+      176,
+      47,
+      13,
+      130
+     ],
+     "model_from_engine": "(ไม่ทราบ)"
+    },
+    {
+     "case_id": "image",
+     "round": 1,
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566)",
+     "edition": "2566",
+     "match_score": 40,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "",
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      79,
+      35,
+      12,
+      8,
+      39
+     ],
+     "model_from_engine": "(ไม่ทราบ)"
+    },
+    {
+     "case_id": "A14",
+     "round": 1,
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566)",
+     "edition": "2566",
+     "match_score": 41,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "",
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      12,
+      39,
+      79,
+      35,
+      8
+     ],
+     "model_from_engine": "(ไม่ทราบ)"
+    },
+    {
+     "case_id": "A14",
+     "round": 1,
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561)",
+     "edition": "2561",
+     "match_score": 38,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "",
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      31,
+      112,
+      122,
+      112,
+      124
+     ],
+     "model_from_engine": "(ไม่ทราบ)"
+    },
+    {
+     "case_id": "A14",
+     "round": 1,
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)",
+     "edition": "2568",
+     "match_score": 37,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "",
+     "source_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf"
+     ],
+     "source_pages": [
+      179,
+      111,
+      2,
+      18,
+      48
+     ],
+     "model_from_engine": "(ไม่ทราบ)"
+    }
+   ],
+   "mismatch": 0,
+   "requests": 2
+  },
+  "fill_published+gened_cut (กฎรุ่น 1)": {
+   "cards": [
+    {
+     "case_id": "image",
+     "round": 1,
+     "course_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+     "programme": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2569)",
+     "edition": "2569",
+     "match_score": 42,
+     "reason_from_model_flag": true,
+     "no_evidence_flag": false,
+     "response_says_passed": true,
+     "log_confirms_gate": true,
+     "cause_from_log": "ผ่านทั้งสองด่าน",
+     "reason_before_check": "หลักสูตรนี้สอดคล้องกับความสนใจด้านการออกแบบและสื่อสร้างสรรค์ เนื่องจากมุ่งเน้นการสร้างสรรค์สื่อดิจิทัลและการผลิตแอนิเมชันและมัลติมีเดีย นอกจากนี้ยังตรงกับความถนัดในการทำงานเป็นทีมและการประสานงาน",
+     "reason_after_check": "หลักสูตรนี้สอดคล้องกับความสนใจด้านการออกแบบและสื่อสร้างสรรค์ เนื่องจากมุ่งเน้นการสร้างสรรค์สื่อดิจิทัลและการผลิตแอนิเมชันและมัลติมีเดีย นอกจากนี้ยังตรงกับความถนัดในการทำงานเป็นทีมและการประสานงาน",
+     "quote_raw": "มีทักษะในการประยุกต์ความรู้ด้านแอนิเมชัน เกม และมัลติมีเดียในการสร้างสรรค์สื่อดิจิทัล",
+     "source_files": [
+      "animation69.pdf"
+     ],
+     "source_pages": [
+      1,
+      1,
+      1,
+      1,
+      10
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "image",
+     "round": 1,
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561)",
+     "edition": "2561",
+     "match_score": 41,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "ความเข้าใจ เนื้อหา หลักการทางวิทยาการคอมพิวเตอร์ เป็นสิ่งสำคัญในการนำไปใช้พัฒนานวัตกรรมทางซอฟต์แวร์และฮาร์ดแวร์",
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      112,
+      122,
+      112,
+      93,
+      124
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "image",
+     "round": 1,
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)",
+     "edition": "2568",
+     "match_score": 40,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "มุ่งเน้นการผลิตบัณฑิต เรียนรู้คู่การปฏิบัติ บูรณาการงานวิจัยกับการพัฒนาผลิตภัณฑ์ชีวภาพด้วยเทคโนโลยี",
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      9,
+      179,
+      22,
+      111,
+      9
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A14",
+     "round": 1,
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566)",
+     "edition": "2566",
+     "match_score": 40,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "ผลิตบัณฑิตเทคโนโลยีอาหารให้มีความรู้ด้านเทคโนโลยีอาหารที่ทันสมัย สามารถสร้างสรรค์ผลิตภัณฑ์อาหารที่มีคุณภาพ",
+     "source_files": [
+      "food66.pdf"
+     ],
+     "source_pages": [
+      16,
+      79,
+      16,
+      98,
+      103
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A14",
+     "round": 1,
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)",
+     "edition": "2568",
+     "match_score": 39,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "มุ่งเน้นการผลิตบัณฑิต เรียนรู้คู่การปฏิบัติ บูรณาการงานวิจัยกับการพัฒนาผลิตภัณฑ์ชีวภาพด้วยเทคโนโลยี",
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      9,
+      179,
+      9,
+      22,
+      111
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A14",
+     "round": 1,
+     "course_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+     "programme": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2569)",
+     "edition": "2569",
+     "match_score": 38,
+     "reason_from_model_flag": true,
+     "no_evidence_flag": false,
+     "response_says_passed": true,
+     "log_confirms_gate": true,
+     "cause_from_log": "ผ่านทั้งสองด่าน",
+     "reason_before_check": "หลักสูตรนี้ตรงกับความสนใจด้านการออกแบบและสื่อสร้างสรรค์ รวมถึงการคิดไอเดียใหม่ๆ เพื่อสร้างสรรค์ผลงาน โดยเน้นการประยุกต์ความรู้เพื่อสร้างสรรค์สื่อดิจิทัล",
+     "reason_after_check": "หลักสูตรนี้ตรงกับความสนใจด้านการออกแบบและสื่อสร้างสรรค์ รวมถึงการคิดไอเดียใหม่ๆ เพื่อสร้างสรรค์ผลงาน โดยเน้นการประยุกต์ความรู้เพื่อสร้างสรรค์สื่อดิจิทัล",
+     "quote_raw": "มีทักษะในการประยุกต์ความรู้ด้านแอนิเมชัน เกม และมัลติมีเดียในการสร้างสรรค์สื่อดิจิทัลและตอบสนองต่อความต้องการของสังคม",
+     "source_files": [
+      "animation69.pdf"
+     ],
+     "source_pages": [
+      1,
+      1,
+      1,
+      31,
+      10
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    }
+   ],
+   "mismatch": 0,
+   "requests": 2
+  },
+  "fill_reviewed_only+gened_cut2 (กฎรุ่น 2)": {
+   "cards": [
+    {
+     "case_id": "image",
+     "round": 1,
+     "course_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+     "programme": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2569)",
+     "edition": "2569",
+     "match_score": 42,
+     "reason_from_model_flag": true,
+     "no_evidence_flag": false,
+     "response_says_passed": true,
+     "log_confirms_gate": true,
+     "cause_from_log": "ผ่านทั้งสองด่าน",
+     "reason_before_check": "หลักสูตรมุ่งเน้นด้านการสร้างสรรค์สื่อดิจิทัลซึ่งตรงกับความสนใจด้านการออกแบบและสื่อสร้างสรรค์ของนักเรียน และยังสอดคล้องกับทักษะการทำงานร่วมกับผู้อื่นอีกด้วย",
+     "reason_after_check": "หลักสูตรมุ่งเน้นด้านการสร้างสรรค์สื่อดิจิทัลซึ่งตรงกับความสนใจด้านการออกแบบและสื่อสร้างสรรค์ของนักเรียน และยังสอดคล้องกับทักษะการทำงานร่วมกับผู้อื่นอีกด้วย",
+     "quote_raw": "มีทักษะในการประยุกต์ความรู้ด้านแอนิเมชัน เกม และมัลติมีเดียในการสร้างสรรค์สื่อดิจิทัลและ ตอบสนองต่อความต้องการของสังคม",
+     "source_files": [
+      "animation69.pdf"
+     ],
+     "source_pages": [
+      1,
+      1,
+      1,
+      1,
+      10
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "image",
+     "round": 1,
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561)",
+     "edition": "2561",
+     "match_score": 41,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "มคอ.2",
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      112,
+      122,
+      112,
+      93,
+      124
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "image",
+     "round": 1,
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)",
+     "edition": "2568",
+     "match_score": 40,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      9,
+      179,
+      22,
+      111,
+      18
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A14",
+     "round": 1,
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566)",
+     "edition": "2566",
+     "match_score": 40,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      16,
+      79,
+      16,
+      8,
+      98
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A14",
+     "round": 1,
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)",
+     "edition": "2568",
+     "match_score": 39,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      9,
+      179,
+      9,
+      22,
+      111
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A14",
+     "round": 1,
+     "course_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+     "programme": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2569)",
+     "edition": "2569",
+     "match_score": 38,
+     "reason_from_model_flag": true,
+     "no_evidence_flag": false,
+     "response_says_passed": true,
+     "log_confirms_gate": true,
+     "cause_from_log": "ผ่านทั้งสองด่าน",
+     "reason_before_check": "นักเรียนมีความสนใจด้านการออกแบบและสื่อสร้างสรรค์ รวมถึงถนัดการออกแบบสร้างสรรค์ผลงาน ซึ่งตรงกับแก่นของหลักสูตรด้านการประยุกต์ความรู้เพื่อสร้างสรรค์สื่อดิจิทัล",
+     "reason_after_check": "นักเรียนมีความสนใจด้านการออกแบบและสื่อสร้างสรรค์ รวมถึงถนัดการออกแบบสร้างสรรค์ผลงาน ซึ่งตรงกับแก่นของหลักสูตรด้านการประยุกต์ความรู้เพื่อสร้างสรรค์สื่อดิจิทัล",
+     "quote_raw": "มีทักษะในการประยุกต์ความรู้ด้านแอนิเมชัน เกม และมัลติมีเดียในการสร้างสรรค์สื่อดิจิทัลและ",
+     "source_files": [
+      "animation69.pdf"
+     ],
+     "source_pages": [
+      1,
+      1,
+      1,
+      31,
+      10
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A05",
+     "round": 1,
+     "course_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "programme": "สาธารณสุขศาสตร์",
+     "full_title": "",
+     "edition": "ไม่ระบุปี",
+     "match_score": 54,
+     "reason_from_model_flag": true,
+     "no_evidence_flag": false,
+     "response_says_passed": true,
+     "log_confirms_gate": true,
+     "cause_from_log": "ผ่านทั้งสองด่าน",
+     "reason_before_check": "หลักสูตรนี้ตรงกับความสนใจด้านสุขภาพและการแพทย์ รวมถึงเป้าหมายการทำงานเพื่อสังคมของนักเรียน ผ่านการเรียนรู้เพื่อพัฒนาสุขภาพชุมชนและการดูแลสุขภาพแบบองค์รวม",
+     "reason_after_check": "หลักสูตรนี้ตรงกับความสนใจด้านสุขภาพและการแพทย์ รวมถึงเป้าหมายการทำงานเพื่อสังคมของนักเรียน ผ่านการเรียนรู้เพื่อพัฒนาสุขภาพชุมชนและการดูแลสุขภาพแบบองค์รวม",
+     "quote_raw": "ประยุกต์ใช้ความรู้เพื่อพัฒนาสุขภาพชุมชนท้องถิ่นอย่างยั่งยืน",
+     "source_files": [
+      "ph_web.txt"
+     ],
+     "source_pages": [
+      5,
+      7,
+      6,
+      9,
+      4
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A05",
+     "round": 1,
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)",
+     "edition": "2568",
+     "match_score": 49,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "บูรณาการงานวิจัยกับการพัฒนาผลิตภัณฑ์ชีวภาพด้วยเทคโนโลยี",
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      179,
+      22,
+      110,
+      107,
+      179
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A05",
+     "round": 1,
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561)",
+     "edition": "2561",
+     "match_score": 42,
+     "reason_from_model_flag": false,
+     "no_evidence_flag": true,
+     "response_says_passed": false,
+     "log_confirms_gate": true,
+     "cause_from_log": "โมเดลระบุเองว่าไม่มีหลักฐาน",
+     "reason_before_check": "[[ไม่มีข้อมูลรองรับ]]",
+     "reason_after_check": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "quote_raw": "ความเข้าใจเนื้อหาและหลักการทางวิทยาการคอมพิวเตอร์ ทั้งภาคทฤษฏีและภาคปฏิบัติ",
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      112,
+      112,
+      49,
+      122,
+      200
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A09",
+     "round": 1,
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566)",
+     "edition": "2566",
+     "match_score": 62,
+     "reason_from_model_flag": true,
+     "no_evidence_flag": false,
+     "response_says_passed": true,
+     "log_confirms_gate": true,
+     "cause_from_log": "ผ่านทั้งสองด่าน",
+     "reason_before_check": "หลักสูตรนี้ตรงกับความสนใจด้านอาหารและเป้าหมายการเป็นเจ้าของธุรกิจ เนื่องจากเน้นการสร้างบัณฑิตที่มีความสามารถในการเป็นผู้ประกอบการด้านอาหารและประกอบอาชีพผู้ประกอบการธุรกิจอาหาร",
+     "reason_after_check": "หลักสูตรนี้ตรงกับความสนใจด้านอาหารและเป้าหมายการเป็นเจ้าของธุรกิจ เนื่องจากเน้นการสร้างบัณฑิตที่มีความสามารถในการเป็นผู้ประกอบการด้านอาหารและประกอบอาชีพผู้ประกอบการธุรกิจอาหาร",
+     "quote_raw": "มีความสามารถในการเป็นผู้ประกอบการสมัยใหม่ และประยุกต์ความรู้ในการประกอบอาชีพได้อย่างยั่งยืน",
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      16,
+      88,
+      98,
+      17,
+      5
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A09",
+     "round": 1,
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "full_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)",
+     "edition": "2568",
+     "match_score": 59,
+     "reason_from_model_flag": true,
+     "no_evidence_flag": false,
+     "response_says_passed": true,
+     "log_confirms_gate": true,
+     "cause_from_log": "ผ่านทั้งสองด่าน",
+     "reason_before_check": "หลักสูตรนี้สอดคล้องกับความสนใจด้านธุรกิจและการจัดการ รวมถึงเป้าหมายการเป็นเจ้าของธุรกิจ เพราะมุ่งเน้นการพัฒนาผลิตภัณฑ์สู่การประกอบธุรกิจในโลกสมัยใหม่และการเป็นผู้ประกอบการธุรกิจ",
+     "reason_after_check": "หลักสูตรนี้สอดคล้องกับความสนใจด้านธุรกิจและการจัดการ รวมถึงเป้าหมายการเป็นเจ้าของธุรกิจ เพราะมุ่งเน้นการพัฒนาผลิตภัณฑ์สู่การประกอบธุรกิจในโลกสมัยใหม่และการเป็นผู้ประกอบการธุรกิจ",
+     "quote_raw": "บูรณาการงานวิจัยกับการพัฒนาผลิตภัณฑ์ชีวภาพด้วยเทคโนโลยีและนวัตกรรม สู่การประกอบธุรกิจในโลกสมัยใหม่",
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      9,
+      9,
+      107,
+      106,
+      179
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    },
+    {
+     "case_id": "A09",
+     "round": 1,
+     "course_id": "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+     "programme": "การประกอบอาหารและการบริการอาหาร",
+     "full_title": "",
+     "edition": "ไม่ระบุปี",
+     "match_score": 52,
+     "reason_from_model_flag": true,
+     "no_evidence_flag": false,
+     "response_says_passed": true,
+     "log_confirms_gate": true,
+     "cause_from_log": "ผ่านทั้งสองด่าน",
+     "reason_before_check": "หลักสูตรนี้ตรงกับความสนใจด้านอาหารและเป้าหมายการเป็นเจ้าของธุรกิจ โดยมุ่งเน้นการเรียนรู้ด้านการประกอบอาหารและการเป็นผู้ประกอบธุรกิจบริการอาหาร",
+     "reason_after_check": "หลักสูตรนี้ตรงกับความสนใจด้านอาหารและเป้าหมายการเป็นเจ้าของธุรกิจ โดยมุ่งเน้นการเรียนรู้ด้านการประกอบอาหารและการเป็นผู้ประกอบธุรกิจบริการอาหาร",
+     "quote_raw": "ผลิตบัณฑิตให้มีความรู้ และทักษะด้านการประกอบอาหารและการบริการอาหาร",
+     "source_files": [
+      "cook69.pdf"
+     ],
+     "source_pages": [
+      1,
+      1,
+      1,
+      28,
+      1
+     ],
+     "model_from_engine": "gemini-3.5-flash-lite"
+    }
+   ],
+   "mismatch": 0,
+   "requests": 4
+  }
+ },
+ "model_from_engine": {
+  "(ไม่ทราบ)": 2,
+  "gemini-3.5-flash-lite": 6
+ }
+}
