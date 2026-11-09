@@ -1,0 +1,5065 @@
+{
+ "arm": "baseline",
+ "note": "ยิง API จริงบนฐานทดสอบ · response กรองข้อมูลลับแล้ว · เรียกผลว่าความสอดคล้องกับเฉลยร่างของทีมพัฒนา",
+ "stage_timings": [
+  {
+   "fill_published": false,
+   "total": 2.423,
+   "embed": 0.224,
+   "rank": 0.043,
+   "rationale": 2.083,
+   "other": 0.073
+  },
+  {
+   "fill_published": false,
+   "total": 5.235,
+   "embed": 0.221,
+   "rank": 0.034,
+   "rationale": 4.898,
+   "other": 0.082
+  },
+  {
+   "fill_published": false,
+   "total": 2.534,
+   "embed": 0.216,
+   "rank": 0.035,
+   "rationale": 2.209,
+   "other": 0.074
+  },
+  {
+   "fill_published": false,
+   "total": 2.36,
+   "embed": 0.216,
+   "rank": 0.034,
+   "rationale": 2.03,
+   "other": 0.08
+  },
+  {
+   "fill_published": false,
+   "total": 3.355,
+   "embed": 0.212,
+   "rank": 0.034,
+   "rationale": 3.029,
+   "other": 0.08
+  },
+  {
+   "fill_published": false,
+   "total": 3.209,
+   "embed": 0.217,
+   "rank": 0.035,
+   "rationale": 2.878,
+   "other": 0.079
+  },
+  {
+   "fill_published": false,
+   "total": 5.922,
+   "embed": 0.232,
+   "rank": 0.035,
+   "rationale": 5.579,
+   "other": 0.076
+  },
+  {
+   "fill_published": false,
+   "total": 3.586,
+   "embed": 0.231,
+   "rank": 0.036,
+   "rationale": 3.242,
+   "other": 0.077
+  },
+  {
+   "fill_published": false,
+   "total": 3.419,
+   "embed": 0.223,
+   "rank": 0.035,
+   "rationale": 3.086,
+   "other": 0.075
+  },
+  {
+   "fill_published": false,
+   "total": 4.361,
+   "embed": 0.24,
+   "rank": 0.041,
+   "rationale": 4.005,
+   "other": 0.075
+  },
+  {
+   "fill_published": false,
+   "total": 4.458,
+   "embed": 0.239,
+   "rank": 0.035,
+   "rationale": 4.09,
+   "other": 0.094
+  },
+  {
+   "fill_published": false,
+   "total": 5.975,
+   "embed": 0.237,
+   "rank": 0.035,
+   "rationale": 5.627,
+   "other": 0.076
+  }
+ ],
+ "cases": [
+  {
+   "id": "image",
+   "round": 1,
+   "name": "เคสจากภาพ: ศิลปะ / ออกแบบ / ทำงานเป็นทีม / ฟรีแลนซ์",
+   "http_status": 200,
+   "wall_seconds": 2.433,
+   "query_text": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ฟรีแลนซ์",
+   "api_order": [
+    "วิทยาการคอมพิวเตอร์",
+    "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+    "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.5082,
+     "content": 0.6017,
+     "title": 0.4148
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.505,
+     "content": 0.5936,
+     "title": 0.4165
+    },
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.497,
+     "content": 0.5727,
+     "title": 0.4214
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.4923,
+     "content": 0.5865,
+     "title": 0.3981
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.49,
+     "content": 0.5841,
+     "title": 0.3958
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.49,
+     "content": 0.5733,
+     "title": 0.4066
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.4845,
+     "content": 0.5649,
+     "title": 0.404
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4644,
+     "content": 0.5694,
+     "title": 0.3594
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.458,
+     "content": 0.5603,
+     "title": 0.3556
+    },
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.4466,
+     "content": 0.4887,
+     "title": 0.4046
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.4431,
+     "content": 0.5947,
+     "title": 0.2914
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4366,
+     "content": 0.5666,
+     "title": 0.3065
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "match_score": 43,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.6017,
+     "title_similarity": 0.4148,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      31,
+      112,
+      122,
+      112,
+      93
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cs61.pdf น.31",
+      "cs61.pdf น.112",
+      "cs61.pdf น.122",
+      "cs61.pdf น.112",
+      "cs61.pdf น.93"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+     "programme": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "match_score": 42,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5936,
+     "title_similarity": 0.4165,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "animation64.pdf"
+     ],
+     "source_pages": [
+      8,
+      176,
+      47,
+      13,
+      130
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "animation64.pdf น.8",
+      "animation64.pdf น.176",
+      "animation64.pdf น.47",
+      "animation64.pdf น.13",
+      "animation64.pdf น.130"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "match_score": 40,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5727,
+     "title_similarity": 0.4214,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      79,
+      35,
+      12,
+      8,
+      39
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 1,
+     "ngram_overlap": 0.014,
+     "sources_not_from_this_programme": [],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "matchScore": 43,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "why": {
+      "content_similarity": 0.6017,
+      "title_similarity": 0.4148,
+      "title_weight": 0.5,
+      "blended_score": 0.5082,
+      "percent": 43,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "cs61.pdf",
+        "page": 31,
+        "similarity": 0.6319,
+        "excerpt": "motion perception; ability to express oneself creatively in arts, music, and dances for developing emotional, social and intellectual and promoting morals and e…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 112,
+        "similarity": 0.6052,
+        "excerpt": "ัฒนาความรู้ เพื่อพัฒนาตนเอง พัฒนางาน พัฒนาสังคม และดำรงชีวิตอยู่ในโลกได้อย่างมีความสุข 3.89 0.87 มาก 1.9.4 วัตถุประสงค์ของหลักสูตร มีความสามารถในการติดต่อสื่อสา…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 122,
+        "similarity": 0.5979,
+        "excerpt": "1. มีความอดทน ตระหนักในสิ่งที่ทำ มีความพยายาม 2. มีความคิดสร้างสรรค์ แก้ไขปัญหาเฉพาะหน้าได้อย่างดี 3. เข้าใจเร็วคิดอย่างเป็นหลักการ 4. ทำงานได้กับทุกประเภทงาน อ…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 112,
+        "similarity": 0.5963,
+        "excerpt": ".96 0.90 มาก 1.6 อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ได้แก่ นักเขียนโปรแกรม นักวิเคราะห์และออกแบบระบบงานสารสนเทศ นักพัฒนาเว็บไซต์ ผู้ดูแลระบบ เครือข่ายและ…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 93,
+        "similarity": 0.5772,
+        "excerpt": "ั้งประยุกต์ความรู้ ทักษะ และการเลือกใช้เครื่องมือที่ เหมาะสมในการแก้ไขปัญหา 4. มีความรู้ในแนวกว้างของสาขาวิชาที่ศึกษา เห็นการเปลี่ยนแปลง และเข้าใจผลกระทบ ของเทค…"
+       }
+      ],
+      "reason_from_model": false,
+      "no_evidence": true
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matchScore": 42,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.5936,
+       "title_similarity": 0.4165,
+       "title_weight": 0.5,
+       "blended_score": 0.505,
+       "percent": 42,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "animation64.pdf",
+         "page": 8,
+         "similarity": 0.5999,
+         "excerpt": "มคอ. 2 3 8. อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา 8.1 นักผลิตสื่อแอนิเมชันและมัลติมีเดีย 8.2 นักออกแบบและพัฒนาเว็บไซต์ 8.3 นักออกแบบและพัฒนาเกม 8.4 นักออกแบ…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 176,
+         "similarity": 0.5998,
+         "excerpt": "รถทำงานกับ ผู้อื่นได้ 4141101 หลักการทางคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย 4141301 การวาดภาพ 4142401 การวาดและลงสีดิจิทัล 4142404 ความคิดสร้างสรรค์ในการออกแบบ 4…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 47,
+         "similarity": 0.5977,
+         "excerpt": "ยีต่อสังคม บทบาท ของวิชาชีพที่มีต่อสังคมในเชิงจริยธรรม 4141301 การวาดภาพ 3(2-2-5) Drawing การใช้เครื่องมือและอุปกรณ์ในการวาดภาพ การวาดภาพธรรมชาติและสิ่งที่มนุษย…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 13,
+         "similarity": 0.5883,
+         "excerpt": "อย่างต่อเนื่อง มีความสามารถด้านการสื่อสาร เป็นผู้นำทางด้าน แอนิเมชันและมัลติมีเดีย และสามารถทำงานกับผู้อื่นได้ 1.3.4 มีคุณธรรม จริยธรรมวิชาชีพ มีจิตสำนึกและเจตค…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 130,
+         "similarity": 0.5823,
+         "excerpt": "และของกลุ่ม 3.79 0.4258 มาก 6. มีความรับผิดชอบการพัฒนาการเรียนรู้ทั้งของตนเองและ ทางวิชาชีพอย่างต่อเนื่อง 4.00 0.5547 มาก จากตารางที่ 20 พบว่า ความพึงพอใจของอาจ…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     },
+     {
+      "courseId": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matchScore": 40,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.5727,
+       "title_similarity": 0.4214,
+       "title_weight": 0.5,
+       "blended_score": 0.497,
+       "percent": 40,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "food66.pdf",
+         "page": 79,
+         "similarity": 0.5938,
+         "excerpt": "ส่งเสริมให้มีกิจกรรมการเรียนการสอนที่เน้นให้ นักศึกษาฝึกคิด ฝึกแก้ปัญหาโดยอาจารย์ผู้สอนให้ คำปรึกษาผ่านกิจกรรมการเรียนรู้แบบใช้ปัญหาเป็น ฐาน (Problem Based Lear…"
+        },
+        {
+         "file": "food66.pdf",
+         "page": 35,
+         "similarity": 0.5726,
+         "excerpt": "ัฒนาคุณภาพชีวิต การแก้ปัญหาชีวิต ทักษะชีวิตเพื่อสันติสุขและ สันติภาพ แนวทางการประยุกต์ใช้ทักษะชีวิต Meaning and nature of life developing, life skills through s…"
+        },
+        {
+         "file": "food66_brief.pdf",
+         "page": 12,
+         "similarity": 0.5687,
+         "excerpt": "pment of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information values, i…"
+        },
+        {
+         "file": "food66_brief.pdf",
+         "page": 8,
+         "similarity": 0.5655,
+         "excerpt": "kills with communicative competence development: self-directed learning skills, collaboration skills, critical thinking skills, cultural awareness, creativity, …"
+        },
+        {
+         "file": "food66.pdf",
+         "page": 39,
+         "similarity": 0.5627,
+         "excerpt": "development of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information val…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     }
+    ],
+    "summary": "คะแนนของหลายสาขาใกล้เคียงกันมาก แนะนำให้ดูทุกสาขาที่แสดงประกอบกัน ไม่ควรยึดอันดับ 1 อย่างเดียว — ผลนี้คำนวณจากเอกสารหลักสูตรจริงของแต่ละสาขา",
+    "profileText": "เรียนสายศิลป์-คำนวณ ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ฟรีแลนซ์ อยากทำงานแบบ ทำงานที่ไหนก็ได้",
+    "engine": {
+     "explanation": null,
+     "writers": [],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ฟรีแลนซ์",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "ศิลปะ"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "การออกแบบและสื่อสร้างสรรค์"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "ฟรีแลนซ์"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "ศิลป์-คำนวณ"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานที่ไหนก็ได้"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [],
+    "required": []
+   }
+  },
+  {
+   "id": "image",
+   "round": 2,
+   "name": "เคสจากภาพ: ศิลปะ / ออกแบบ / ทำงานเป็นทีม / ฟรีแลนซ์",
+   "http_status": 200,
+   "wall_seconds": 5.245,
+   "query_text": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ฟรีแลนซ์",
+   "api_order": [
+    "วิทยาการคอมพิวเตอร์",
+    "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+    "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.5082,
+     "content": 0.6017,
+     "title": 0.4148
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.505,
+     "content": 0.5936,
+     "title": 0.4165
+    },
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.497,
+     "content": 0.5727,
+     "title": 0.4214
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.4923,
+     "content": 0.5865,
+     "title": 0.3981
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.49,
+     "content": 0.5841,
+     "title": 0.3958
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.49,
+     "content": 0.5733,
+     "title": 0.4066
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.4845,
+     "content": 0.5649,
+     "title": 0.404
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4644,
+     "content": 0.5694,
+     "title": 0.3594
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.458,
+     "content": 0.5603,
+     "title": 0.3556
+    },
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.4466,
+     "content": 0.4887,
+     "title": 0.4046
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.4431,
+     "content": 0.5947,
+     "title": 0.2914
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4366,
+     "content": 0.5666,
+     "title": 0.3065
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "match_score": 43,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.6017,
+     "title_similarity": 0.4148,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      31,
+      112,
+      122,
+      112,
+      93
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cs61.pdf น.31",
+      "cs61.pdf น.112",
+      "cs61.pdf น.122",
+      "cs61.pdf น.112",
+      "cs61.pdf น.93"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+     "programme": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "match_score": 42,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5936,
+     "title_similarity": 0.4165,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "animation64.pdf"
+     ],
+     "source_pages": [
+      8,
+      176,
+      47,
+      13,
+      130
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "animation64.pdf น.8",
+      "animation64.pdf น.176",
+      "animation64.pdf น.47",
+      "animation64.pdf น.13",
+      "animation64.pdf น.130"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "match_score": 40,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5727,
+     "title_similarity": 0.4214,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      79,
+      35,
+      12,
+      8,
+      39
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 1,
+     "ngram_overlap": 0.014,
+     "sources_not_from_this_programme": [],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "matchScore": 43,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "why": {
+      "content_similarity": 0.6017,
+      "title_similarity": 0.4148,
+      "title_weight": 0.5,
+      "blended_score": 0.5082,
+      "percent": 43,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "cs61.pdf",
+        "page": 31,
+        "similarity": 0.6319,
+        "excerpt": "motion perception; ability to express oneself creatively in arts, music, and dances for developing emotional, social and intellectual and promoting morals and e…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 112,
+        "similarity": 0.6052,
+        "excerpt": "ัฒนาความรู้ เพื่อพัฒนาตนเอง พัฒนางาน พัฒนาสังคม และดำรงชีวิตอยู่ในโลกได้อย่างมีความสุข 3.89 0.87 มาก 1.9.4 วัตถุประสงค์ของหลักสูตร มีความสามารถในการติดต่อสื่อสา…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 122,
+        "similarity": 0.5979,
+        "excerpt": "1. มีความอดทน ตระหนักในสิ่งที่ทำ มีความพยายาม 2. มีความคิดสร้างสรรค์ แก้ไขปัญหาเฉพาะหน้าได้อย่างดี 3. เข้าใจเร็วคิดอย่างเป็นหลักการ 4. ทำงานได้กับทุกประเภทงาน อ…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 112,
+        "similarity": 0.5963,
+        "excerpt": ".96 0.90 มาก 1.6 อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ได้แก่ นักเขียนโปรแกรม นักวิเคราะห์และออกแบบระบบงานสารสนเทศ นักพัฒนาเว็บไซต์ ผู้ดูแลระบบ เครือข่ายและ…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 93,
+        "similarity": 0.5772,
+        "excerpt": "ั้งประยุกต์ความรู้ ทักษะ และการเลือกใช้เครื่องมือที่ เหมาะสมในการแก้ไขปัญหา 4. มีความรู้ในแนวกว้างของสาขาวิชาที่ศึกษา เห็นการเปลี่ยนแปลง และเข้าใจผลกระทบ ของเทค…"
+       }
+      ],
+      "reason_from_model": false,
+      "no_evidence": true
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matchScore": 42,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.5936,
+       "title_similarity": 0.4165,
+       "title_weight": 0.5,
+       "blended_score": 0.505,
+       "percent": 42,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "animation64.pdf",
+         "page": 8,
+         "similarity": 0.5999,
+         "excerpt": "มคอ. 2 3 8. อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา 8.1 นักผลิตสื่อแอนิเมชันและมัลติมีเดีย 8.2 นักออกแบบและพัฒนาเว็บไซต์ 8.3 นักออกแบบและพัฒนาเกม 8.4 นักออกแบ…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 176,
+         "similarity": 0.5998,
+         "excerpt": "รถทำงานกับ ผู้อื่นได้ 4141101 หลักการทางคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย 4141301 การวาดภาพ 4142401 การวาดและลงสีดิจิทัล 4142404 ความคิดสร้างสรรค์ในการออกแบบ 4…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 47,
+         "similarity": 0.5977,
+         "excerpt": "ยีต่อสังคม บทบาท ของวิชาชีพที่มีต่อสังคมในเชิงจริยธรรม 4141301 การวาดภาพ 3(2-2-5) Drawing การใช้เครื่องมือและอุปกรณ์ในการวาดภาพ การวาดภาพธรรมชาติและสิ่งที่มนุษย…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 13,
+         "similarity": 0.5883,
+         "excerpt": "อย่างต่อเนื่อง มีความสามารถด้านการสื่อสาร เป็นผู้นำทางด้าน แอนิเมชันและมัลติมีเดีย และสามารถทำงานกับผู้อื่นได้ 1.3.4 มีคุณธรรม จริยธรรมวิชาชีพ มีจิตสำนึกและเจตค…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 130,
+         "similarity": 0.5823,
+         "excerpt": "และของกลุ่ม 3.79 0.4258 มาก 6. มีความรับผิดชอบการพัฒนาการเรียนรู้ทั้งของตนเองและ ทางวิชาชีพอย่างต่อเนื่อง 4.00 0.5547 มาก จากตารางที่ 20 พบว่า ความพึงพอใจของอาจ…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     },
+     {
+      "courseId": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matchScore": 40,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.5727,
+       "title_similarity": 0.4214,
+       "title_weight": 0.5,
+       "blended_score": 0.497,
+       "percent": 40,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "food66.pdf",
+         "page": 79,
+         "similarity": 0.5938,
+         "excerpt": "ส่งเสริมให้มีกิจกรรมการเรียนการสอนที่เน้นให้ นักศึกษาฝึกคิด ฝึกแก้ปัญหาโดยอาจารย์ผู้สอนให้ คำปรึกษาผ่านกิจกรรมการเรียนรู้แบบใช้ปัญหาเป็น ฐาน (Problem Based Lear…"
+        },
+        {
+         "file": "food66.pdf",
+         "page": 35,
+         "similarity": 0.5726,
+         "excerpt": "ัฒนาคุณภาพชีวิต การแก้ปัญหาชีวิต ทักษะชีวิตเพื่อสันติสุขและ สันติภาพ แนวทางการประยุกต์ใช้ทักษะชีวิต Meaning and nature of life developing, life skills through s…"
+        },
+        {
+         "file": "food66_brief.pdf",
+         "page": 12,
+         "similarity": 0.5687,
+         "excerpt": "pment of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information values, i…"
+        },
+        {
+         "file": "food66_brief.pdf",
+         "page": 8,
+         "similarity": 0.5655,
+         "excerpt": "kills with communicative competence development: self-directed learning skills, collaboration skills, critical thinking skills, cultural awareness, creativity, …"
+        },
+        {
+         "file": "food66.pdf",
+         "page": 39,
+         "similarity": 0.5627,
+         "excerpt": "development of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information val…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     }
+    ],
+    "summary": "คะแนนของหลายสาขาใกล้เคียงกันมาก แนะนำให้ดูทุกสาขาที่แสดงประกอบกัน ไม่ควรยึดอันดับ 1 อย่างเดียว — ผลนี้คำนวณจากเอกสารหลักสูตรจริงของแต่ละสาขา",
+    "profileText": "เรียนสายศิลป์-คำนวณ ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ฟรีแลนซ์ อยากทำงานแบบ ทำงานที่ไหนก็ได้",
+    "engine": {
+     "explanation": null,
+     "writers": [],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ฟรีแลนซ์",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "ศิลปะ"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "การออกแบบและสื่อสร้างสรรค์"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "ฟรีแลนซ์"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "ศิลป์-คำนวณ"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานที่ไหนก็ได้"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [],
+    "required": []
+   }
+  },
+  {
+   "id": "image",
+   "round": 3,
+   "name": "เคสจากภาพ: ศิลปะ / ออกแบบ / ทำงานเป็นทีม / ฟรีแลนซ์",
+   "http_status": 200,
+   "wall_seconds": 2.544,
+   "query_text": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ฟรีแลนซ์",
+   "api_order": [
+    "วิทยาการคอมพิวเตอร์",
+    "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+    "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.5082,
+     "content": 0.6017,
+     "title": 0.4148
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.505,
+     "content": 0.5936,
+     "title": 0.4165
+    },
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.497,
+     "content": 0.5727,
+     "title": 0.4214
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.4923,
+     "content": 0.5865,
+     "title": 0.3981
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.49,
+     "content": 0.5841,
+     "title": 0.3958
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.49,
+     "content": 0.5733,
+     "title": 0.4066
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.4845,
+     "content": 0.5649,
+     "title": 0.404
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4644,
+     "content": 0.5694,
+     "title": 0.3594
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.458,
+     "content": 0.5603,
+     "title": 0.3556
+    },
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.4466,
+     "content": 0.4887,
+     "title": 0.4046
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.4431,
+     "content": 0.5947,
+     "title": 0.2914
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4366,
+     "content": 0.5666,
+     "title": 0.3065
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "match_score": 43,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.6017,
+     "title_similarity": 0.4148,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      31,
+      112,
+      122,
+      112,
+      93
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cs61.pdf น.31",
+      "cs61.pdf น.112",
+      "cs61.pdf น.122",
+      "cs61.pdf น.112",
+      "cs61.pdf น.93"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+     "programme": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "match_score": 42,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5936,
+     "title_similarity": 0.4165,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "animation64.pdf"
+     ],
+     "source_pages": [
+      8,
+      176,
+      47,
+      13,
+      130
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "animation64.pdf น.8",
+      "animation64.pdf น.176",
+      "animation64.pdf น.47",
+      "animation64.pdf น.13",
+      "animation64.pdf น.130"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "match_score": 40,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5727,
+     "title_similarity": 0.4214,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      79,
+      35,
+      12,
+      8,
+      39
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 1,
+     "ngram_overlap": 0.014,
+     "sources_not_from_this_programme": [],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "matchScore": 43,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "why": {
+      "content_similarity": 0.6017,
+      "title_similarity": 0.4148,
+      "title_weight": 0.5,
+      "blended_score": 0.5082,
+      "percent": 43,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "cs61.pdf",
+        "page": 31,
+        "similarity": 0.6319,
+        "excerpt": "motion perception; ability to express oneself creatively in arts, music, and dances for developing emotional, social and intellectual and promoting morals and e…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 112,
+        "similarity": 0.6052,
+        "excerpt": "ัฒนาความรู้ เพื่อพัฒนาตนเอง พัฒนางาน พัฒนาสังคม และดำรงชีวิตอยู่ในโลกได้อย่างมีความสุข 3.89 0.87 มาก 1.9.4 วัตถุประสงค์ของหลักสูตร มีความสามารถในการติดต่อสื่อสา…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 122,
+        "similarity": 0.5979,
+        "excerpt": "1. มีความอดทน ตระหนักในสิ่งที่ทำ มีความพยายาม 2. มีความคิดสร้างสรรค์ แก้ไขปัญหาเฉพาะหน้าได้อย่างดี 3. เข้าใจเร็วคิดอย่างเป็นหลักการ 4. ทำงานได้กับทุกประเภทงาน อ…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 112,
+        "similarity": 0.5963,
+        "excerpt": ".96 0.90 มาก 1.6 อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ได้แก่ นักเขียนโปรแกรม นักวิเคราะห์และออกแบบระบบงานสารสนเทศ นักพัฒนาเว็บไซต์ ผู้ดูแลระบบ เครือข่ายและ…"
+       },
+       {
+        "file": "cs61.pdf",
+        "page": 93,
+        "similarity": 0.5772,
+        "excerpt": "ั้งประยุกต์ความรู้ ทักษะ และการเลือกใช้เครื่องมือที่ เหมาะสมในการแก้ไขปัญหา 4. มีความรู้ในแนวกว้างของสาขาวิชาที่ศึกษา เห็นการเปลี่ยนแปลง และเข้าใจผลกระทบ ของเทค…"
+       }
+      ],
+      "reason_from_model": false,
+      "no_evidence": true
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+      "matchScore": 42,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.5936,
+       "title_similarity": 0.4165,
+       "title_weight": 0.5,
+       "blended_score": 0.505,
+       "percent": 42,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "animation64.pdf",
+         "page": 8,
+         "similarity": 0.5999,
+         "excerpt": "มคอ. 2 3 8. อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา 8.1 นักผลิตสื่อแอนิเมชันและมัลติมีเดีย 8.2 นักออกแบบและพัฒนาเว็บไซต์ 8.3 นักออกแบบและพัฒนาเกม 8.4 นักออกแบ…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 176,
+         "similarity": 0.5998,
+         "excerpt": "รถทำงานกับ ผู้อื่นได้ 4141101 หลักการทางคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย 4141301 การวาดภาพ 4142401 การวาดและลงสีดิจิทัล 4142404 ความคิดสร้างสรรค์ในการออกแบบ 4…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 47,
+         "similarity": 0.5977,
+         "excerpt": "ยีต่อสังคม บทบาท ของวิชาชีพที่มีต่อสังคมในเชิงจริยธรรม 4141301 การวาดภาพ 3(2-2-5) Drawing การใช้เครื่องมือและอุปกรณ์ในการวาดภาพ การวาดภาพธรรมชาติและสิ่งที่มนุษย…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 13,
+         "similarity": 0.5883,
+         "excerpt": "อย่างต่อเนื่อง มีความสามารถด้านการสื่อสาร เป็นผู้นำทางด้าน แอนิเมชันและมัลติมีเดีย และสามารถทำงานกับผู้อื่นได้ 1.3.4 มีคุณธรรม จริยธรรมวิชาชีพ มีจิตสำนึกและเจตค…"
+        },
+        {
+         "file": "animation64.pdf",
+         "page": 130,
+         "similarity": 0.5823,
+         "excerpt": "และของกลุ่ม 3.79 0.4258 มาก 6. มีความรับผิดชอบการพัฒนาการเรียนรู้ทั้งของตนเองและ ทางวิชาชีพอย่างต่อเนื่อง 4.00 0.5547 มาก จากตารางที่ 20 พบว่า ความพึงพอใจของอาจ…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     },
+     {
+      "courseId": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+      "matchScore": 40,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.5727,
+       "title_similarity": 0.4214,
+       "title_weight": 0.5,
+       "blended_score": 0.497,
+       "percent": 40,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "food66.pdf",
+         "page": 79,
+         "similarity": 0.5938,
+         "excerpt": "ส่งเสริมให้มีกิจกรรมการเรียนการสอนที่เน้นให้ นักศึกษาฝึกคิด ฝึกแก้ปัญหาโดยอาจารย์ผู้สอนให้ คำปรึกษาผ่านกิจกรรมการเรียนรู้แบบใช้ปัญหาเป็น ฐาน (Problem Based Lear…"
+        },
+        {
+         "file": "food66.pdf",
+         "page": 35,
+         "similarity": 0.5726,
+         "excerpt": "ัฒนาคุณภาพชีวิต การแก้ปัญหาชีวิต ทักษะชีวิตเพื่อสันติสุขและ สันติภาพ แนวทางการประยุกต์ใช้ทักษะชีวิต Meaning and nature of life developing, life skills through s…"
+        },
+        {
+         "file": "food66_brief.pdf",
+         "page": 12,
+         "similarity": 0.5687,
+         "excerpt": "pment of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information values, i…"
+        },
+        {
+         "file": "food66_brief.pdf",
+         "page": 8,
+         "similarity": 0.5655,
+         "excerpt": "kills with communicative competence development: self-directed learning skills, collaboration skills, critical thinking skills, cultural awareness, creativity, …"
+        },
+        {
+         "file": "food66.pdf",
+         "page": 39,
+         "similarity": 0.5627,
+         "excerpt": "development of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information val…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     }
+    ],
+    "summary": "คะแนนของหลายสาขาใกล้เคียงกันมาก แนะนำให้ดูทุกสาขาที่แสดงประกอบกัน ไม่ควรยึดอันดับ 1 อย่างเดียว — ผลนี้คำนวณจากเอกสารหลักสูตรจริงของแต่ละสาขา",
+    "profileText": "เรียนสายศิลป์-คำนวณ ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ฟรีแลนซ์ อยากทำงานแบบ ทำงานที่ไหนก็ได้",
+    "engine": {
+     "explanation": null,
+     "writers": [],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ฟรีแลนซ์",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "ศิลปะ"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "การออกแบบและสื่อสร้างสรรค์"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "ฟรีแลนซ์"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "ศิลป์-คำนวณ"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานที่ไหนก็ได้"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [],
+    "required": []
+   }
+  },
+  {
+   "id": "A14",
+   "round": 1,
+   "name": "เลือกน้อย: ชอบออกแบบ",
+   "http_status": 200,
+   "wall_seconds": 2.369,
+   "query_text": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน เป้าหมายอาชีพคือ ฟรีแลนซ์",
+   "api_order": [
+    "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "วิทยาการคอมพิวเตอร์",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.5019,
+     "content": 0.5594,
+     "title": 0.4444
+    },
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.4901,
+     "content": 0.582,
+     "title": 0.3983
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.4876,
+     "content": 0.5784,
+     "title": 0.3967
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.4873,
+     "content": 0.5625,
+     "title": 0.4121
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.4861,
+     "content": 0.57,
+     "title": 0.4021
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.4765,
+     "content": 0.5686,
+     "title": 0.3844
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.4673,
+     "content": 0.5582,
+     "title": 0.3764
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4509,
+     "content": 0.5532,
+     "title": 0.3487
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.4443,
+     "content": 0.5889,
+     "title": 0.2997
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.4374,
+     "content": 0.5422,
+     "title": 0.3325
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4263,
+     "content": 0.5514,
+     "title": 0.3012
+    },
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.4244,
+     "content": 0.4667,
+     "title": 0.3821
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "match_score": 41,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5594,
+     "title_similarity": 0.4444,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      12,
+      39,
+      79,
+      35,
+      8
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 1,
+     "ngram_overlap": 0.014,
+     "sources_not_from_this_programme": [],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "match_score": 38,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.582,
+     "title_similarity": 0.3983,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      31,
+      112,
+      122,
+      112,
+      124
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cs61.pdf น.31",
+      "cs61.pdf น.112",
+      "cs61.pdf น.122",
+      "cs61.pdf น.112",
+      "cs61.pdf น.124"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "match_score": 37,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5784,
+     "title_similarity": 0.3967,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf"
+     ],
+     "source_pages": [
+      179,
+      111,
+      2,
+      18,
+      48
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 6,
+     "ngram_overlap": 0.083,
+     "sources_not_from_this_programme": [],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "matchScore": 41,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "why": {
+      "content_similarity": 0.5594,
+      "title_similarity": 0.4444,
+      "title_weight": 0.5,
+      "blended_score": 0.5019,
+      "percent": 41,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "food66_brief.pdf",
+        "page": 12,
+        "similarity": 0.571,
+        "excerpt": "pment of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information values, i…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 39,
+        "similarity": 0.5652,
+        "excerpt": "development of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information val…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 79,
+        "similarity": 0.5624,
+        "excerpt": "ส่งเสริมให้มีกิจกรรมการเรียนการสอนที่เน้นให้ นักศึกษาฝึกคิด ฝึกแก้ปัญหาโดยอาจารย์ผู้สอนให้ คำปรึกษาผ่านกิจกรรมการเรียนรู้แบบใช้ปัญหาเป็น ฐาน (Problem Based Lear…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 35,
+        "similarity": 0.5506,
+        "excerpt": "ัฒนาคุณภาพชีวิต การแก้ปัญหาชีวิต ทักษะชีวิตเพื่อสันติสุขและ สันติภาพ แนวทางการประยุกต์ใช้ทักษะชีวิต Meaning and nature of life developing, life skills through s…"
+       },
+       {
+        "file": "food66_brief.pdf",
+        "page": 8,
+        "similarity": 0.5478,
+        "excerpt": "kills with communicative competence development: self-directed learning skills, collaboration skills, critical thinking skills, cultural awareness, creativity, …"
+       }
+      ],
+      "reason_from_model": false,
+      "no_evidence": true
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matchScore": 38,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.582,
+       "title_similarity": 0.3983,
+       "title_weight": 0.5,
+       "blended_score": 0.4901,
+       "percent": 38,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "cs61.pdf",
+         "page": 31,
+         "similarity": 0.616,
+         "excerpt": "motion perception; ability to express oneself creatively in arts, music, and dances for developing emotional, social and intellectual and promoting morals and e…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.5783,
+         "excerpt": ".96 0.90 มาก 1.6 อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ได้แก่ นักเขียนโปรแกรม นักวิเคราะห์และออกแบบระบบงานสารสนเทศ นักพัฒนาเว็บไซต์ ผู้ดูแลระบบ เครือข่ายและ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 122,
+         "similarity": 0.5757,
+         "excerpt": "1. มีความอดทน ตระหนักในสิ่งที่ทำ มีความพยายาม 2. มีความคิดสร้างสรรค์ แก้ไขปัญหาเฉพาะหน้าได้อย่างดี 3. เข้าใจเร็วคิดอย่างเป็นหลักการ 4. ทำงานได้กับทุกประเภทงาน อ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.571,
+         "excerpt": "ัฒนาความรู้ เพื่อพัฒนาตนเอง พัฒนางาน พัฒนาสังคม และดำรงชีวิตอยู่ในโลกได้อย่างมีความสุข 3.89 0.87 มาก 1.9.4 วัตถุประสงค์ของหลักสูตร มีความสามารถในการติดต่อสื่อสา…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 124,
+         "similarity": 0.5689,
+         "excerpt": "ห้เปลี่ยนอุปกรณ์ที่มี ปัญหา เพราะวิชากราฟิกส์ อุปกรณ์เหล่านี้สำคัญมาก 6. ให้ปรับทำเลอาคารใหม่ ให้สามารถรองรับนักศึกษาที่มีจำนวนมากได้ 7. อยากให้มีการสอนแบบปฏิบั…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     },
+     {
+      "courseId": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matchScore": 37,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.5784,
+       "title_similarity": 0.3967,
+       "title_weight": 0.5,
+       "blended_score": 0.4876,
+       "percent": 37,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6001,
+         "excerpt": "ดยมี เหตุผลสูงสุดคือชอบเรียนวิทยาศาสตร์ หมายเหตุ: HPHI = high power and high impact, HPLI = high power and low impact, LPLI = low power and low impact"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 111,
+         "similarity": 0.5753,
+         "excerpt": "105 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 (2) กลุ่มวิชาวัสดุสร้างสรรค์ 4193609 วัสดุชีวภาพเ…"
+        },
+        {
+         "file": "bio2568_brief.pdf",
+         "page": 2,
+         "similarity": 0.5752,
+         "excerpt": "นศาสตร์ต่าง ๆ ตามที่ผู้เรียนสนใจ จำนวนไม่น้อยกว่า 6 หน่วยกิต 0200201 การสร้างรายได้จากของเหลือใช้ Creating Income from Leftovers 2(1-2-3) 0200202 การสร้างสรรค์น…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 18,
+         "similarity": 0.5742,
+         "excerpt": "วยความรู้ที่บัณฑิตสามารถเชื่อมโยงกับการปฏิบัติ จนสามารถบูรณาการกับการทำงาน ได้จริง มีรายวิชาการออกแบบและพัฒนาผลิตภัณฑ์ผ่านการการเรียนการสอนโดยใช้โครงงานเป็นฐาน"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 48,
+         "similarity": 0.5675,
+         "excerpt": "42 Concept of Social Engineer, developing Social Engineer skills, integrating interdisciplinary in Social Engineer process, practicing in target area and applyi…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     }
+    ],
+    "summary": "คะแนนของหลายสาขาใกล้เคียงกันมาก แนะนำให้ดูทุกสาขาที่แสดงประกอบกัน ไม่ควรยึดอันดับ 1 อย่างเดียว — ผลนี้คำนวณจากเอกสารหลักสูตรจริงของแต่ละสาขา",
+    "profileText": "เรียนสายอื่นๆ ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน เป้าหมายอาชีพคือ ฟรีแลนซ์ อยากทำงานแบบ ทำงานที่ไหนก็ได้",
+    "engine": {
+     "explanation": null,
+     "writers": [],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน เป้าหมายอาชีพคือ ฟรีแลนซ์",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "ศิลปะ"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "การออกแบบและสื่อสร้างสรรค์"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "ฟรีแลนซ์"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "อื่นๆ"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานที่ไหนก็ได้"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+    ],
+    "required": [
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+    ]
+   }
+  },
+  {
+   "id": "A14",
+   "round": 2,
+   "name": "เลือกน้อย: ชอบออกแบบ",
+   "http_status": 200,
+   "wall_seconds": 3.365,
+   "query_text": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน เป้าหมายอาชีพคือ ฟรีแลนซ์",
+   "api_order": [
+    "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "วิทยาการคอมพิวเตอร์",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.5019,
+     "content": 0.5594,
+     "title": 0.4444
+    },
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.4901,
+     "content": 0.582,
+     "title": 0.3983
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.4876,
+     "content": 0.5784,
+     "title": 0.3967
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.4873,
+     "content": 0.5625,
+     "title": 0.4121
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.4861,
+     "content": 0.57,
+     "title": 0.4021
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.4765,
+     "content": 0.5686,
+     "title": 0.3844
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.4673,
+     "content": 0.5582,
+     "title": 0.3764
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4509,
+     "content": 0.5532,
+     "title": 0.3487
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.4443,
+     "content": 0.5889,
+     "title": 0.2997
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.4374,
+     "content": 0.5422,
+     "title": 0.3325
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4263,
+     "content": 0.5514,
+     "title": 0.3012
+    },
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.4244,
+     "content": 0.4667,
+     "title": 0.3821
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "match_score": 41,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5594,
+     "title_similarity": 0.4444,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      12,
+      39,
+      79,
+      35,
+      8
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 1,
+     "ngram_overlap": 0.014,
+     "sources_not_from_this_programme": [],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "match_score": 38,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.582,
+     "title_similarity": 0.3983,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      31,
+      112,
+      122,
+      112,
+      124
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cs61.pdf น.31",
+      "cs61.pdf น.112",
+      "cs61.pdf น.122",
+      "cs61.pdf น.112",
+      "cs61.pdf น.124"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "match_score": 37,
+     "reason": "สนใจการออกแบบสร้างสรรค์ผลงานตรงกับหลักสูตรที่มีการเรียนการสอนผ่านการออกแบบและพัฒนาผลิตภัณฑ์",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.5784,
+     "title_similarity": 0.3967,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf"
+     ],
+     "source_pages": [
+      179,
+      111,
+      2,
+      18,
+      48
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 82,
+     "ngram_in_sources": 31,
+     "ngram_overlap": 0.378,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.378 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "matchScore": 41,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "why": {
+      "content_similarity": 0.5594,
+      "title_similarity": 0.4444,
+      "title_weight": 0.5,
+      "blended_score": 0.5019,
+      "percent": 41,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "food66_brief.pdf",
+        "page": 12,
+        "similarity": 0.571,
+        "excerpt": "pment of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information values, i…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 39,
+        "similarity": 0.5652,
+        "excerpt": "development of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information val…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 79,
+        "similarity": 0.5624,
+        "excerpt": "ส่งเสริมให้มีกิจกรรมการเรียนการสอนที่เน้นให้ นักศึกษาฝึกคิด ฝึกแก้ปัญหาโดยอาจารย์ผู้สอนให้ คำปรึกษาผ่านกิจกรรมการเรียนรู้แบบใช้ปัญหาเป็น ฐาน (Problem Based Lear…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 35,
+        "similarity": 0.5506,
+        "excerpt": "ัฒนาคุณภาพชีวิต การแก้ปัญหาชีวิต ทักษะชีวิตเพื่อสันติสุขและ สันติภาพ แนวทางการประยุกต์ใช้ทักษะชีวิต Meaning and nature of life developing, life skills through s…"
+       },
+       {
+        "file": "food66_brief.pdf",
+        "page": 8,
+        "similarity": 0.5478,
+        "excerpt": "kills with communicative competence development: self-directed learning skills, collaboration skills, critical thinking skills, cultural awareness, creativity, …"
+       }
+      ],
+      "reason_from_model": false,
+      "no_evidence": true
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matchScore": 38,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.582,
+       "title_similarity": 0.3983,
+       "title_weight": 0.5,
+       "blended_score": 0.4901,
+       "percent": 38,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "cs61.pdf",
+         "page": 31,
+         "similarity": 0.616,
+         "excerpt": "motion perception; ability to express oneself creatively in arts, music, and dances for developing emotional, social and intellectual and promoting morals and e…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.5783,
+         "excerpt": ".96 0.90 มาก 1.6 อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ได้แก่ นักเขียนโปรแกรม นักวิเคราะห์และออกแบบระบบงานสารสนเทศ นักพัฒนาเว็บไซต์ ผู้ดูแลระบบ เครือข่ายและ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 122,
+         "similarity": 0.5757,
+         "excerpt": "1. มีความอดทน ตระหนักในสิ่งที่ทำ มีความพยายาม 2. มีความคิดสร้างสรรค์ แก้ไขปัญหาเฉพาะหน้าได้อย่างดี 3. เข้าใจเร็วคิดอย่างเป็นหลักการ 4. ทำงานได้กับทุกประเภทงาน อ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.571,
+         "excerpt": "ัฒนาความรู้ เพื่อพัฒนาตนเอง พัฒนางาน พัฒนาสังคม และดำรงชีวิตอยู่ในโลกได้อย่างมีความสุข 3.89 0.87 มาก 1.9.4 วัตถุประสงค์ของหลักสูตร มีความสามารถในการติดต่อสื่อสา…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 124,
+         "similarity": 0.5689,
+         "excerpt": "ห้เปลี่ยนอุปกรณ์ที่มี ปัญหา เพราะวิชากราฟิกส์ อุปกรณ์เหล่านี้สำคัญมาก 6. ให้ปรับทำเลอาคารใหม่ ให้สามารถรองรับนักศึกษาที่มีจำนวนมากได้ 7. อยากให้มีการสอนแบบปฏิบั…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     },
+     {
+      "courseId": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matchScore": 37,
+      "reason": "สนใจการออกแบบสร้างสรรค์ผลงานตรงกับหลักสูตรที่มีการเรียนการสอนผ่านการออกแบบและพัฒนาผลิตภัณฑ์",
+      "why": {
+       "content_similarity": 0.5784,
+       "title_similarity": 0.3967,
+       "title_weight": 0.5,
+       "blended_score": 0.4876,
+       "percent": 37,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6001,
+         "excerpt": "ดยมี เหตุผลสูงสุดคือชอบเรียนวิทยาศาสตร์ หมายเหตุ: HPHI = high power and high impact, HPLI = high power and low impact, LPLI = low power and low impact"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 111,
+         "similarity": 0.5753,
+         "excerpt": "105 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 (2) กลุ่มวิชาวัสดุสร้างสรรค์ 4193609 วัสดุชีวภาพเ…"
+        },
+        {
+         "file": "bio2568_brief.pdf",
+         "page": 2,
+         "similarity": 0.5752,
+         "excerpt": "นศาสตร์ต่าง ๆ ตามที่ผู้เรียนสนใจ จำนวนไม่น้อยกว่า 6 หน่วยกิต 0200201 การสร้างรายได้จากของเหลือใช้ Creating Income from Leftovers 2(1-2-3) 0200202 การสร้างสรรค์น…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 18,
+         "similarity": 0.5742,
+         "excerpt": "วยความรู้ที่บัณฑิตสามารถเชื่อมโยงกับการปฏิบัติ จนสามารถบูรณาการกับการทำงาน ได้จริง มีรายวิชาการออกแบบและพัฒนาผลิตภัณฑ์ผ่านการการเรียนการสอนโดยใช้โครงงานเป็นฐาน"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 48,
+         "similarity": 0.5675,
+         "excerpt": "42 Concept of Social Engineer, developing Social Engineer skills, integrating interdisciplinary in Social Engineer process, practicing in target area and applyi…"
+        }
+       ],
+       "reason_from_model": true,
+       "no_evidence": false
+      }
+     }
+    ],
+    "summary": "คะแนนของหลายสาขาใกล้เคียงกันมาก แนะนำให้ดูทุกสาขาที่แสดงประกอบกัน ไม่ควรยึดอันดับ 1 อย่างเดียว — ผลนี้คำนวณจากเอกสารหลักสูตรจริงของแต่ละสาขา",
+    "profileText": "เรียนสายอื่นๆ ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน เป้าหมายอาชีพคือ ฟรีแลนซ์ อยากทำงานแบบ ทำงานที่ไหนก็ได้",
+    "engine": {
+     "explanation": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     },
+     "writers": [
+      {
+       "provider": "gemini",
+       "model": "gemini-3.5-flash-lite"
+      }
+     ],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน เป้าหมายอาชีพคือ ฟรีแลนซ์",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "ศิลปะ"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "การออกแบบและสื่อสร้างสรรค์"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "ฟรีแลนซ์"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "อื่นๆ"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานที่ไหนก็ได้"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+    ],
+    "required": [
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+    ]
+   }
+  },
+  {
+   "id": "A14",
+   "round": 3,
+   "name": "เลือกน้อย: ชอบออกแบบ",
+   "http_status": 200,
+   "wall_seconds": 3.219,
+   "query_text": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน เป้าหมายอาชีพคือ ฟรีแลนซ์",
+   "api_order": [
+    "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "วิทยาการคอมพิวเตอร์",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.5019,
+     "content": 0.5594,
+     "title": 0.4444
+    },
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.4901,
+     "content": 0.582,
+     "title": 0.3983
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.4876,
+     "content": 0.5784,
+     "title": 0.3967
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.4873,
+     "content": 0.5625,
+     "title": 0.4121
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.4861,
+     "content": 0.57,
+     "title": 0.4021
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.4765,
+     "content": 0.5686,
+     "title": 0.3844
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.4673,
+     "content": 0.5582,
+     "title": 0.3764
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4509,
+     "content": 0.5532,
+     "title": 0.3487
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.4443,
+     "content": 0.5889,
+     "title": 0.2997
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.4374,
+     "content": 0.5422,
+     "title": 0.3325
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4263,
+     "content": 0.5514,
+     "title": 0.3012
+    },
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.4244,
+     "content": 0.4667,
+     "title": 0.3821
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "match_score": 41,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5594,
+     "title_similarity": 0.4444,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      12,
+      39,
+      79,
+      35,
+      8
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 1,
+     "ngram_overlap": 0.014,
+     "sources_not_from_this_programme": [],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "match_score": 38,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.582,
+     "title_similarity": 0.3983,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      31,
+      112,
+      122,
+      112,
+      124
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cs61.pdf น.31",
+      "cs61.pdf น.112",
+      "cs61.pdf น.122",
+      "cs61.pdf น.112",
+      "cs61.pdf น.124"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    },
+    {
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "match_score": 37,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5784,
+     "title_similarity": 0.3967,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "bio2568.pdf",
+      "bio2568_brief.pdf"
+     ],
+     "source_pages": [
+      179,
+      111,
+      2,
+      18,
+      48
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 6,
+     "ngram_overlap": 0.083,
+     "sources_not_from_this_programme": [],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "matchScore": 41,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "why": {
+      "content_similarity": 0.5594,
+      "title_similarity": 0.4444,
+      "title_weight": 0.5,
+      "blended_score": 0.5019,
+      "percent": 41,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "food66_brief.pdf",
+        "page": 12,
+        "similarity": 0.571,
+        "excerpt": "pment of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information values, i…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 39,
+        "similarity": 0.5652,
+        "excerpt": "development of information literacy skill, needs of using information, selecting of sources of information, information searching, evaluation of information val…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 79,
+        "similarity": 0.5624,
+        "excerpt": "ส่งเสริมให้มีกิจกรรมการเรียนการสอนที่เน้นให้ นักศึกษาฝึกคิด ฝึกแก้ปัญหาโดยอาจารย์ผู้สอนให้ คำปรึกษาผ่านกิจกรรมการเรียนรู้แบบใช้ปัญหาเป็น ฐาน (Problem Based Lear…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 35,
+        "similarity": 0.5506,
+        "excerpt": "ัฒนาคุณภาพชีวิต การแก้ปัญหาชีวิต ทักษะชีวิตเพื่อสันติสุขและ สันติภาพ แนวทางการประยุกต์ใช้ทักษะชีวิต Meaning and nature of life developing, life skills through s…"
+       },
+       {
+        "file": "food66_brief.pdf",
+        "page": 8,
+        "similarity": 0.5478,
+        "excerpt": "kills with communicative competence development: self-directed learning skills, collaboration skills, critical thinking skills, cultural awareness, creativity, …"
+       }
+      ],
+      "reason_from_model": false,
+      "no_evidence": true
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matchScore": 38,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.582,
+       "title_similarity": 0.3983,
+       "title_weight": 0.5,
+       "blended_score": 0.4901,
+       "percent": 38,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "cs61.pdf",
+         "page": 31,
+         "similarity": 0.616,
+         "excerpt": "motion perception; ability to express oneself creatively in arts, music, and dances for developing emotional, social and intellectual and promoting morals and e…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.5783,
+         "excerpt": ".96 0.90 มาก 1.6 อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ได้แก่ นักเขียนโปรแกรม นักวิเคราะห์และออกแบบระบบงานสารสนเทศ นักพัฒนาเว็บไซต์ ผู้ดูแลระบบ เครือข่ายและ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 122,
+         "similarity": 0.5757,
+         "excerpt": "1. มีความอดทน ตระหนักในสิ่งที่ทำ มีความพยายาม 2. มีความคิดสร้างสรรค์ แก้ไขปัญหาเฉพาะหน้าได้อย่างดี 3. เข้าใจเร็วคิดอย่างเป็นหลักการ 4. ทำงานได้กับทุกประเภทงาน อ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.571,
+         "excerpt": "ัฒนาความรู้ เพื่อพัฒนาตนเอง พัฒนางาน พัฒนาสังคม และดำรงชีวิตอยู่ในโลกได้อย่างมีความสุข 3.89 0.87 มาก 1.9.4 วัตถุประสงค์ของหลักสูตร มีความสามารถในการติดต่อสื่อสา…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 124,
+         "similarity": 0.5689,
+         "excerpt": "ห้เปลี่ยนอุปกรณ์ที่มี ปัญหา เพราะวิชากราฟิกส์ อุปกรณ์เหล่านี้สำคัญมาก 6. ให้ปรับทำเลอาคารใหม่ ให้สามารถรองรับนักศึกษาที่มีจำนวนมากได้ 7. อยากให้มีการสอนแบบปฏิบั…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     },
+     {
+      "courseId": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matchScore": 37,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.5784,
+       "title_similarity": 0.3967,
+       "title_weight": 0.5,
+       "blended_score": 0.4876,
+       "percent": 37,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6001,
+         "excerpt": "ดยมี เหตุผลสูงสุดคือชอบเรียนวิทยาศาสตร์ หมายเหตุ: HPHI = high power and high impact, HPLI = high power and low impact, LPLI = low power and low impact"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 111,
+         "similarity": 0.5753,
+         "excerpt": "105 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 (2) กลุ่มวิชาวัสดุสร้างสรรค์ 4193609 วัสดุชีวภาพเ…"
+        },
+        {
+         "file": "bio2568_brief.pdf",
+         "page": 2,
+         "similarity": 0.5752,
+         "excerpt": "นศาสตร์ต่าง ๆ ตามที่ผู้เรียนสนใจ จำนวนไม่น้อยกว่า 6 หน่วยกิต 0200201 การสร้างรายได้จากของเหลือใช้ Creating Income from Leftovers 2(1-2-3) 0200202 การสร้างสรรค์น…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 18,
+         "similarity": 0.5742,
+         "excerpt": "วยความรู้ที่บัณฑิตสามารถเชื่อมโยงกับการปฏิบัติ จนสามารถบูรณาการกับการทำงาน ได้จริง มีรายวิชาการออกแบบและพัฒนาผลิตภัณฑ์ผ่านการการเรียนการสอนโดยใช้โครงงานเป็นฐาน"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 48,
+         "similarity": 0.5675,
+         "excerpt": "42 Concept of Social Engineer, developing Social Engineer skills, integrating interdisciplinary in Social Engineer process, practicing in target area and applyi…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     }
+    ],
+    "summary": "คะแนนของหลายสาขาใกล้เคียงกันมาก แนะนำให้ดูทุกสาขาที่แสดงประกอบกัน ไม่ควรยึดอันดับ 1 อย่างเดียว — ผลนี้คำนวณจากเอกสารหลักสูตรจริงของแต่ละสาขา",
+    "profileText": "เรียนสายอื่นๆ ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน เป้าหมายอาชีพคือ ฟรีแลนซ์ อยากทำงานแบบ ทำงานที่ไหนก็ได้",
+    "engine": {
+     "explanation": null,
+     "writers": [],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา ศิลปะ สนใจด้าน การออกแบบและสื่อสร้างสรรค์ ถนัด คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน เป้าหมายอาชีพคือ ฟรีแลนซ์",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "ศิลปะ"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "การออกแบบและสื่อสร้างสรรค์"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "คิดไอเดียใหม่ๆออกแบบสร้างสรรค์ผลงาน"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "ฟรีแลนซ์"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "อื่นๆ"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานที่ไหนก็ได้"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+    ],
+    "required": [
+     "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+    ]
+   }
+  },
+  {
+   "id": "A05",
+   "round": 1,
+   "name": "อยากดูแลสุขภาพคนในชุมชน",
+   "http_status": 200,
+   "wall_seconds": 5.932,
+   "query_text": "ชอบวิชา ชีววิทยา, สุขศึกษา สนใจด้าน สุขภาพและการแพทย์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ทำงานเพื่อสังคม",
+   "api_order": [
+    "สาธารณสุขศาสตร์",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "วิทยาการคอมพิวเตอร์"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.5484,
+     "content": 0.5696,
+     "title": 0.5271
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.5303,
+     "content": 0.6041,
+     "title": 0.4566
+    },
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.5069,
+     "content": 0.5917,
+     "title": 0.4222
+    },
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.4932,
+     "content": 0.5816,
+     "title": 0.4048
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.4932,
+     "content": 0.5782,
+     "title": 0.4082
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.4916,
+     "content": 0.5959,
+     "title": 0.3874
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.4886,
+     "content": 0.569,
+     "title": 0.4082
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.4809,
+     "content": 0.5767,
+     "title": 0.3852
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4764,
+     "content": 0.5957,
+     "title": 0.3571
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4707,
+     "content": 0.5748,
+     "title": 0.3666
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.4572,
+     "content": 0.577,
+     "title": 0.3373
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.4432,
+     "content": 0.5924,
+     "title": 0.2939
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "programme": "สาธารณสุขศาสตร์",
+     "match_score": 54,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านสุขภาพและการแพทย์ และเป้าหมายการทำงานเพื่อสังคม โดยเน้นการพัฒนาสุขภาพของประชาชนในชุมชนและการทำงานภาคสนามเพื่อส่งเสริมและป้องกันโรค",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.5696,
+     "title_similarity": 0.5271,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "ph_web.txt"
+     ],
+     "source_pages": [
+      5,
+      7,
+      6,
+      9,
+      4
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 149,
+     "ngram_in_sources": 38,
+     "ngram_overlap": 0.255,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.255 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "match_score": 49,
+     "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านชีววิทยาและการทำงานร่วมกับชุมชนท้องถิ่น โดยเน้นการวิจัยและพัฒนาผลิตภัณฑ์ชีวภาพเพื่อสังคมและสิ่งแวดล้อม",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.6041,
+     "title_similarity": 0.4566,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      179,
+      110,
+      107,
+      179,
+      120
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 128,
+     "ngram_in_sources": 36,
+     "ngram_overlap": 0.281,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.281 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "match_score": 42,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5917,
+     "title_similarity": 0.4222,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      112,
+      112,
+      49,
+      122,
+      31
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cs61.pdf น.112",
+      "cs61.pdf น.112",
+      "cs61.pdf น.49",
+      "cs61.pdf น.122",
+      "cs61.pdf น.31"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "matchScore": 54,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านสุขภาพและการแพทย์ และเป้าหมายการทำงานเพื่อสังคม โดยเน้นการพัฒนาสุขภาพของประชาชนในชุมชนและการทำงานภาคสนามเพื่อส่งเสริมและป้องกันโรค",
+     "why": {
+      "content_similarity": 0.5696,
+      "title_similarity": 0.5271,
+      "title_weight": 0.5,
+      "blended_score": 0.5484,
+      "percent": 54,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "ph_web.txt",
+        "page": 5,
+        "similarity": 0.6043,
+        "excerpt": "ปรัชญาของหลักสูตร ผลิตบัณฑิตให้มีความรู้และทักษะวิชาชีพสาธารณสุขชุมชน มีเจตคติที่ดีต่อวิชาชีพ ยึดมั่นคุณธรรม จริยธรรมวิชาชีพ และประยุกต์ใช้ความรู้เพื่อพัฒนาสุขภ…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 7,
+        "similarity": 0.5964,
+        "excerpt": "อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ผู้สำเร็จการศึกษาสามารถประกอบอาชีพได้ เช่น - นักสาธารณสุข (Public Health Officer) - นักวิชาการสาธารณสุข (Public Health…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 6,
+        "similarity": 0.5791,
+        "excerpt": "ความสำคัญของหลักสูตร หลักสูตรมีความสำคัญต่อการพัฒนาบุคลากรด้านสาธารณสุขให้สอดคล้องกับการเปลี่ยนแปลงของสังคม โดยเฉพาะการดูแลสุขภาพแบบองค์รวม การเข้าสู่สังคมผู้สู…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 9,
+        "similarity": 0.5419,
+        "excerpt": "อาจารย์ประจำสาขาวิชาสาธารณสุขศาสตร์ - ผศ. ดร. ธนัญญตา ปัวเผื่อน (อีเมล ananya1623@gmail.com) - รศ. ดร. โสภณา ธีรวงศ์กนิษฐ์ ประธานสาขาวิชา (อีเมล sopana2010@gmai…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 4,
+        "similarity": 0.5264,
+        "excerpt": "รายละเอียดหลักสูตร หลักสูตรสาธารณสุขศาสตรบัณฑิต สาขาวิชาสาธารณสุขศาสตร์ เป็นหลักสูตรระดับปริญญาตรี 4 ปี จำนวน 129 หน่วยกิต จัดการเรียนการสอนโดยคณะวิทยาศาสตร์และ…"
+       }
+      ],
+      "reason_from_model": true,
+      "no_evidence": false
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matchScore": 49,
+      "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านชีววิทยาและการทำงานร่วมกับชุมชนท้องถิ่น โดยเน้นการวิจัยและพัฒนาผลิตภัณฑ์ชีวภาพเพื่อสังคมและสิ่งแวดล้อม",
+      "why": {
+       "content_similarity": 0.6041,
+       "title_similarity": 0.4566,
+       "title_weight": 0.5,
+       "blended_score": 0.5303,
+       "percent": 49,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6137,
+         "excerpt": "ดยมี เหตุผลสูงสุดคือชอบเรียนวิทยาศาสตร์ หมายเหตุ: HPHI = high power and high impact, HPLI = high power and low impact, LPLI = low power and low impact"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 110,
+         "similarity": 0.6048,
+         "excerpt": "104 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 (6) กลุ่มวิชาผลิตภัณฑ์สมุนไพรสำหรับสปา 4192901 สม…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 107,
+         "similarity": 0.6047,
+         "excerpt": "101 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 4193407 จุลชีววิทยาทางอุตสาหกรรม ⚫ ⚫  ⚫ ⚫  (2) …"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6034,
+         "excerpt": "2. แบบสอบถาม ผู้ให้ข้อมูลกลุ่มนี้ 20 ราย คุณลักษณะที่ต้องการ 1. กล้าตัดสินใจ สามารถแก้ไขปัญหาเฉพาะหน้าได้ดี กล้า คิด กล้าพูด กล้าแสดงออก 2. ปฏิบัติงานในห้องปฏิบ…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 120,
+         "similarity": 0.5936,
+         "excerpt": "านได้ 2 2.1 สามารถวิเคราะห์ สังเคราะห์ปัญหาการบริหารการผลิต การดำเนินการผลิต การแปรรูป และการควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ 2.2 สามารถออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ…"
+        }
+       ],
+       "reason_from_model": true,
+       "no_evidence": false
+      }
+     },
+     {
+      "courseId": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matchScore": 42,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.5917,
+       "title_similarity": 0.4222,
+       "title_weight": 0.5,
+       "blended_score": 0.5069,
+       "percent": 42,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.6035,
+         "excerpt": "ัฒนาความรู้ เพื่อพัฒนาตนเอง พัฒนางาน พัฒนาสังคม และดำรงชีวิตอยู่ในโลกได้อย่างมีความสุข 3.89 0.87 มาก 1.9.4 วัตถุประสงค์ของหลักสูตร มีความสามารถในการติดต่อสื่อสา…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.6016,
+         "excerpt": ".96 0.90 มาก 1.6 อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ได้แก่ นักเขียนโปรแกรม นักวิเคราะห์และออกแบบระบบงานสารสนเทศ นักพัฒนาเว็บไซต์ ผู้ดูแลระบบ เครือข่ายและ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 49,
+         "similarity": 0.6002,
+         "excerpt": "ชาชีพและสหกิจศึกษา การ พัฒนาบุคลิกภาพเพื่อสังคมการทำงาน เทคนิคการสมัครงานและสัมภาษณ์ให้ได้งาน เทคนิคการ นำเสนอผลงานหรือโครงการ กฎหมายประกันสังคม กฎหมายแรงงาน คว…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 122,
+         "similarity": 0.5765,
+         "excerpt": "1. มีความอดทน ตระหนักในสิ่งที่ทำ มีความพยายาม 2. มีความคิดสร้างสรรค์ แก้ไขปัญหาเฉพาะหน้าได้อย่างดี 3. เข้าใจเร็วคิดอย่างเป็นหลักการ 4. ทำงานได้กับทุกประเภทงาน อ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 31,
+         "similarity": 0.5765,
+         "excerpt": "motion perception; ability to express oneself creatively in arts, music, and dances for developing emotional, social and intellectual and promoting morals and e…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     }
+    ],
+    "summary": "ผลนี้คำนวณจากความใกล้เคียงระหว่างคำตอบของคุณกับเนื้อหาจริงในเอกสารหลักสูตรของแต่ละสาขา",
+    "profileText": "เรียนสายวิทย์-คณิต ชอบวิชา ชีววิทยา, สุขศึกษา สนใจด้าน สุขภาพและการแพทย์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ทำงานเพื่อสังคม อยากทำงานแบบ ทำงานภาคสนาม",
+    "engine": {
+     "explanation": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite"
+     },
+     "writers": [
+      {
+       "provider": "gemini",
+       "model": "gemini-3.1-flash-lite"
+      }
+     ],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา ชีววิทยา, สุขศึกษา สนใจด้าน สุขภาพและการแพทย์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ทำงานเพื่อสังคม",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "ชีววิทยา",
+        "สุขศึกษา"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "สุขภาพและการแพทย์"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "ทำงานเพื่อสังคม"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "วิทย์-คณิต"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานภาคสนาม"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [
+     "สาธารณสุขศาสตร์"
+    ],
+    "required": [
+     "สาธารณสุขศาสตร์",
+     "การแพทย์แผนไทยประยุกต์"
+    ]
+   }
+  },
+  {
+   "id": "A05",
+   "round": 2,
+   "name": "อยากดูแลสุขภาพคนในชุมชน",
+   "http_status": 200,
+   "wall_seconds": 3.595,
+   "query_text": "ชอบวิชา ชีววิทยา, สุขศึกษา สนใจด้าน สุขภาพและการแพทย์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ทำงานเพื่อสังคม",
+   "api_order": [
+    "สาธารณสุขศาสตร์",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "วิทยาการคอมพิวเตอร์"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.5484,
+     "content": 0.5696,
+     "title": 0.5271
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.5303,
+     "content": 0.6041,
+     "title": 0.4566
+    },
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.5069,
+     "content": 0.5917,
+     "title": 0.4222
+    },
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.4932,
+     "content": 0.5816,
+     "title": 0.4048
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.4932,
+     "content": 0.5782,
+     "title": 0.4082
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.4916,
+     "content": 0.5959,
+     "title": 0.3874
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.4886,
+     "content": 0.569,
+     "title": 0.4082
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.4809,
+     "content": 0.5767,
+     "title": 0.3852
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4764,
+     "content": 0.5957,
+     "title": 0.3571
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4707,
+     "content": 0.5748,
+     "title": 0.3666
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.4572,
+     "content": 0.577,
+     "title": 0.3373
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.4432,
+     "content": 0.5924,
+     "title": 0.2939
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "programme": "สาธารณสุขศาสตร์",
+     "match_score": 54,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านสุขภาพและการแพทย์ และเป้าหมายการทำงานเพื่อสังคม โดยเน้นการพัฒนาสุขภาพของประชาชนในชุมชนและการทำงานภาคสนามเพื่อส่งเสริมและป้องกันโรค",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.5696,
+     "title_similarity": 0.5271,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "ph_web.txt"
+     ],
+     "source_pages": [
+      5,
+      7,
+      6,
+      9,
+      4
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 149,
+     "ngram_in_sources": 38,
+     "ngram_overlap": 0.255,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.255 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "match_score": 49,
+     "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านชีววิทยาและการทำงานร่วมกับชุมชนท้องถิ่น โดยเน้นการวิจัยและพัฒนาผลิตภัณฑ์ชีวภาพเพื่อสังคมและสิ่งแวดล้อม",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.6041,
+     "title_similarity": 0.4566,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      179,
+      110,
+      107,
+      179,
+      120
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 128,
+     "ngram_in_sources": 36,
+     "ngram_overlap": 0.281,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.281 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "match_score": 42,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5917,
+     "title_similarity": 0.4222,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      112,
+      112,
+      49,
+      122,
+      31
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cs61.pdf น.112",
+      "cs61.pdf น.112",
+      "cs61.pdf น.49",
+      "cs61.pdf น.122",
+      "cs61.pdf น.31"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "matchScore": 54,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านสุขภาพและการแพทย์ และเป้าหมายการทำงานเพื่อสังคม โดยเน้นการพัฒนาสุขภาพของประชาชนในชุมชนและการทำงานภาคสนามเพื่อส่งเสริมและป้องกันโรค",
+     "why": {
+      "content_similarity": 0.5696,
+      "title_similarity": 0.5271,
+      "title_weight": 0.5,
+      "blended_score": 0.5484,
+      "percent": 54,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "ph_web.txt",
+        "page": 5,
+        "similarity": 0.6043,
+        "excerpt": "ปรัชญาของหลักสูตร ผลิตบัณฑิตให้มีความรู้และทักษะวิชาชีพสาธารณสุขชุมชน มีเจตคติที่ดีต่อวิชาชีพ ยึดมั่นคุณธรรม จริยธรรมวิชาชีพ และประยุกต์ใช้ความรู้เพื่อพัฒนาสุขภ…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 7,
+        "similarity": 0.5964,
+        "excerpt": "อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ผู้สำเร็จการศึกษาสามารถประกอบอาชีพได้ เช่น - นักสาธารณสุข (Public Health Officer) - นักวิชาการสาธารณสุข (Public Health…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 6,
+        "similarity": 0.5791,
+        "excerpt": "ความสำคัญของหลักสูตร หลักสูตรมีความสำคัญต่อการพัฒนาบุคลากรด้านสาธารณสุขให้สอดคล้องกับการเปลี่ยนแปลงของสังคม โดยเฉพาะการดูแลสุขภาพแบบองค์รวม การเข้าสู่สังคมผู้สู…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 9,
+        "similarity": 0.5419,
+        "excerpt": "อาจารย์ประจำสาขาวิชาสาธารณสุขศาสตร์ - ผศ. ดร. ธนัญญตา ปัวเผื่อน (อีเมล ananya1623@gmail.com) - รศ. ดร. โสภณา ธีรวงศ์กนิษฐ์ ประธานสาขาวิชา (อีเมล sopana2010@gmai…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 4,
+        "similarity": 0.5264,
+        "excerpt": "รายละเอียดหลักสูตร หลักสูตรสาธารณสุขศาสตรบัณฑิต สาขาวิชาสาธารณสุขศาสตร์ เป็นหลักสูตรระดับปริญญาตรี 4 ปี จำนวน 129 หน่วยกิต จัดการเรียนการสอนโดยคณะวิทยาศาสตร์และ…"
+       }
+      ],
+      "reason_from_model": true,
+      "no_evidence": false
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matchScore": 49,
+      "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านชีววิทยาและการทำงานร่วมกับชุมชนท้องถิ่น โดยเน้นการวิจัยและพัฒนาผลิตภัณฑ์ชีวภาพเพื่อสังคมและสิ่งแวดล้อม",
+      "why": {
+       "content_similarity": 0.6041,
+       "title_similarity": 0.4566,
+       "title_weight": 0.5,
+       "blended_score": 0.5303,
+       "percent": 49,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6137,
+         "excerpt": "ดยมี เหตุผลสูงสุดคือชอบเรียนวิทยาศาสตร์ หมายเหตุ: HPHI = high power and high impact, HPLI = high power and low impact, LPLI = low power and low impact"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 110,
+         "similarity": 0.6048,
+         "excerpt": "104 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 (6) กลุ่มวิชาผลิตภัณฑ์สมุนไพรสำหรับสปา 4192901 สม…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 107,
+         "similarity": 0.6047,
+         "excerpt": "101 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 4193407 จุลชีววิทยาทางอุตสาหกรรม ⚫ ⚫  ⚫ ⚫  (2) …"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6034,
+         "excerpt": "2. แบบสอบถาม ผู้ให้ข้อมูลกลุ่มนี้ 20 ราย คุณลักษณะที่ต้องการ 1. กล้าตัดสินใจ สามารถแก้ไขปัญหาเฉพาะหน้าได้ดี กล้า คิด กล้าพูด กล้าแสดงออก 2. ปฏิบัติงานในห้องปฏิบ…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 120,
+         "similarity": 0.5936,
+         "excerpt": "านได้ 2 2.1 สามารถวิเคราะห์ สังเคราะห์ปัญหาการบริหารการผลิต การดำเนินการผลิต การแปรรูป และการควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ 2.2 สามารถออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ…"
+        }
+       ],
+       "reason_from_model": true,
+       "no_evidence": false
+      }
+     },
+     {
+      "courseId": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matchScore": 42,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.5917,
+       "title_similarity": 0.4222,
+       "title_weight": 0.5,
+       "blended_score": 0.5069,
+       "percent": 42,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.6035,
+         "excerpt": "ัฒนาความรู้ เพื่อพัฒนาตนเอง พัฒนางาน พัฒนาสังคม และดำรงชีวิตอยู่ในโลกได้อย่างมีความสุข 3.89 0.87 มาก 1.9.4 วัตถุประสงค์ของหลักสูตร มีความสามารถในการติดต่อสื่อสา…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.6016,
+         "excerpt": ".96 0.90 มาก 1.6 อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ได้แก่ นักเขียนโปรแกรม นักวิเคราะห์และออกแบบระบบงานสารสนเทศ นักพัฒนาเว็บไซต์ ผู้ดูแลระบบ เครือข่ายและ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 49,
+         "similarity": 0.6002,
+         "excerpt": "ชาชีพและสหกิจศึกษา การ พัฒนาบุคลิกภาพเพื่อสังคมการทำงาน เทคนิคการสมัครงานและสัมภาษณ์ให้ได้งาน เทคนิคการ นำเสนอผลงานหรือโครงการ กฎหมายประกันสังคม กฎหมายแรงงาน คว…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 122,
+         "similarity": 0.5765,
+         "excerpt": "1. มีความอดทน ตระหนักในสิ่งที่ทำ มีความพยายาม 2. มีความคิดสร้างสรรค์ แก้ไขปัญหาเฉพาะหน้าได้อย่างดี 3. เข้าใจเร็วคิดอย่างเป็นหลักการ 4. ทำงานได้กับทุกประเภทงาน อ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 31,
+         "similarity": 0.5765,
+         "excerpt": "motion perception; ability to express oneself creatively in arts, music, and dances for developing emotional, social and intellectual and promoting morals and e…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     }
+    ],
+    "summary": "ผลนี้คำนวณจากความใกล้เคียงระหว่างคำตอบของคุณกับเนื้อหาจริงในเอกสารหลักสูตรของแต่ละสาขา",
+    "profileText": "เรียนสายวิทย์-คณิต ชอบวิชา ชีววิทยา, สุขศึกษา สนใจด้าน สุขภาพและการแพทย์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ทำงานเพื่อสังคม อยากทำงานแบบ ทำงานภาคสนาม",
+    "engine": {
+     "explanation": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite"
+     },
+     "writers": [
+      {
+       "provider": "gemini",
+       "model": "gemini-3.1-flash-lite"
+      }
+     ],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา ชีววิทยา, สุขศึกษา สนใจด้าน สุขภาพและการแพทย์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ทำงานเพื่อสังคม",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "ชีววิทยา",
+        "สุขศึกษา"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "สุขภาพและการแพทย์"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "ทำงานเพื่อสังคม"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "วิทย์-คณิต"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานภาคสนาม"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [
+     "สาธารณสุขศาสตร์"
+    ],
+    "required": [
+     "สาธารณสุขศาสตร์",
+     "การแพทย์แผนไทยประยุกต์"
+    ]
+   }
+  },
+  {
+   "id": "A05",
+   "round": 3,
+   "name": "อยากดูแลสุขภาพคนในชุมชน",
+   "http_status": 200,
+   "wall_seconds": 3.428,
+   "query_text": "ชอบวิชา ชีววิทยา, สุขศึกษา สนใจด้าน สุขภาพและการแพทย์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ทำงานเพื่อสังคม",
+   "api_order": [
+    "สาธารณสุขศาสตร์",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "วิทยาการคอมพิวเตอร์"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.5484,
+     "content": 0.5696,
+     "title": 0.5271
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.5303,
+     "content": 0.6041,
+     "title": 0.4566
+    },
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.5069,
+     "content": 0.5917,
+     "title": 0.4222
+    },
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.4932,
+     "content": 0.5816,
+     "title": 0.4048
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.4932,
+     "content": 0.5782,
+     "title": 0.4082
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.4916,
+     "content": 0.5959,
+     "title": 0.3874
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.4886,
+     "content": 0.569,
+     "title": 0.4082
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.4809,
+     "content": 0.5767,
+     "title": 0.3852
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4764,
+     "content": 0.5957,
+     "title": 0.3571
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4707,
+     "content": 0.5748,
+     "title": 0.3666
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.4572,
+     "content": 0.577,
+     "title": 0.3373
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.4432,
+     "content": 0.5924,
+     "title": 0.2939
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "programme": "สาธารณสุขศาสตร์",
+     "match_score": 54,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านสุขภาพและการแพทย์ และเป้าหมายการทำงานเพื่อสังคม โดยเน้นการพัฒนาสุขภาพของประชาชนในชุมชนและการทำงานภาคสนามเพื่อส่งเสริมและป้องกันโรค",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.5696,
+     "title_similarity": 0.5271,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "ph_web.txt"
+     ],
+     "source_pages": [
+      5,
+      7,
+      6,
+      9,
+      4
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 149,
+     "ngram_in_sources": 38,
+     "ngram_overlap": 0.255,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.255 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "match_score": 49,
+     "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านชีววิทยาและการทำงานร่วมกับชุมชนท้องถิ่น โดยเน้นการวิจัยและพัฒนาผลิตภัณฑ์ชีวภาพเพื่อสังคมและสิ่งแวดล้อม",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.6041,
+     "title_similarity": 0.4566,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      179,
+      110,
+      107,
+      179,
+      120
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 128,
+     "ngram_in_sources": 36,
+     "ngram_overlap": 0.281,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.281 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+     "programme": "วิทยาการคอมพิวเตอร์",
+     "match_score": 42,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.5917,
+     "title_similarity": 0.4222,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cs61.pdf"
+     ],
+     "source_pages": [
+      112,
+      112,
+      49,
+      122,
+      31
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cs61.pdf น.112",
+      "cs61.pdf น.112",
+      "cs61.pdf น.49",
+      "cs61.pdf น.122",
+      "cs61.pdf น.31"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+     "matchScore": 54,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านสุขภาพและการแพทย์ และเป้าหมายการทำงานเพื่อสังคม โดยเน้นการพัฒนาสุขภาพของประชาชนในชุมชนและการทำงานภาคสนามเพื่อส่งเสริมและป้องกันโรค",
+     "why": {
+      "content_similarity": 0.5696,
+      "title_similarity": 0.5271,
+      "title_weight": 0.5,
+      "blended_score": 0.5484,
+      "percent": 54,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "ph_web.txt",
+        "page": 5,
+        "similarity": 0.6043,
+        "excerpt": "ปรัชญาของหลักสูตร ผลิตบัณฑิตให้มีความรู้และทักษะวิชาชีพสาธารณสุขชุมชน มีเจตคติที่ดีต่อวิชาชีพ ยึดมั่นคุณธรรม จริยธรรมวิชาชีพ และประยุกต์ใช้ความรู้เพื่อพัฒนาสุขภ…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 7,
+        "similarity": 0.5964,
+        "excerpt": "อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ผู้สำเร็จการศึกษาสามารถประกอบอาชีพได้ เช่น - นักสาธารณสุข (Public Health Officer) - นักวิชาการสาธารณสุข (Public Health…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 6,
+        "similarity": 0.5791,
+        "excerpt": "ความสำคัญของหลักสูตร หลักสูตรมีความสำคัญต่อการพัฒนาบุคลากรด้านสาธารณสุขให้สอดคล้องกับการเปลี่ยนแปลงของสังคม โดยเฉพาะการดูแลสุขภาพแบบองค์รวม การเข้าสู่สังคมผู้สู…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 9,
+        "similarity": 0.5419,
+        "excerpt": "อาจารย์ประจำสาขาวิชาสาธารณสุขศาสตร์ - ผศ. ดร. ธนัญญตา ปัวเผื่อน (อีเมล ananya1623@gmail.com) - รศ. ดร. โสภณา ธีรวงศ์กนิษฐ์ ประธานสาขาวิชา (อีเมล sopana2010@gmai…"
+       },
+       {
+        "file": "ph_web.txt",
+        "page": 4,
+        "similarity": 0.5264,
+        "excerpt": "รายละเอียดหลักสูตร หลักสูตรสาธารณสุขศาสตรบัณฑิต สาขาวิชาสาธารณสุขศาสตร์ เป็นหลักสูตรระดับปริญญาตรี 4 ปี จำนวน 129 หน่วยกิต จัดการเรียนการสอนโดยคณะวิทยาศาสตร์และ…"
+       }
+      ],
+      "reason_from_model": true,
+      "no_evidence": false
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matchScore": 49,
+      "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านชีววิทยาและการทำงานร่วมกับชุมชนท้องถิ่น โดยเน้นการวิจัยและพัฒนาผลิตภัณฑ์ชีวภาพเพื่อสังคมและสิ่งแวดล้อม",
+      "why": {
+       "content_similarity": 0.6041,
+       "title_similarity": 0.4566,
+       "title_weight": 0.5,
+       "blended_score": 0.5303,
+       "percent": 49,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6137,
+         "excerpt": "ดยมี เหตุผลสูงสุดคือชอบเรียนวิทยาศาสตร์ หมายเหตุ: HPHI = high power and high impact, HPLI = high power and low impact, LPLI = low power and low impact"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 110,
+         "similarity": 0.6048,
+         "excerpt": "104 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 (6) กลุ่มวิชาผลิตภัณฑ์สมุนไพรสำหรับสปา 4192901 สม…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 107,
+         "similarity": 0.6047,
+         "excerpt": "101 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 4193407 จุลชีววิทยาทางอุตสาหกรรม ⚫ ⚫  ⚫ ⚫  (2) …"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6034,
+         "excerpt": "2. แบบสอบถาม ผู้ให้ข้อมูลกลุ่มนี้ 20 ราย คุณลักษณะที่ต้องการ 1. กล้าตัดสินใจ สามารถแก้ไขปัญหาเฉพาะหน้าได้ดี กล้า คิด กล้าพูด กล้าแสดงออก 2. ปฏิบัติงานในห้องปฏิบ…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 120,
+         "similarity": 0.5936,
+         "excerpt": "านได้ 2 2.1 สามารถวิเคราะห์ สังเคราะห์ปัญหาการบริหารการผลิต การดำเนินการผลิต การแปรรูป และการควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ 2.2 สามารถออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ…"
+        }
+       ],
+       "reason_from_model": true,
+       "no_evidence": false
+      }
+     },
+     {
+      "courseId": "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+      "matchScore": 42,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.5917,
+       "title_similarity": 0.4222,
+       "title_weight": 0.5,
+       "blended_score": 0.5069,
+       "percent": 42,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.6035,
+         "excerpt": "ัฒนาความรู้ เพื่อพัฒนาตนเอง พัฒนางาน พัฒนาสังคม และดำรงชีวิตอยู่ในโลกได้อย่างมีความสุข 3.89 0.87 มาก 1.9.4 วัตถุประสงค์ของหลักสูตร มีความสามารถในการติดต่อสื่อสา…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 112,
+         "similarity": 0.6016,
+         "excerpt": ".96 0.90 มาก 1.6 อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ได้แก่ นักเขียนโปรแกรม นักวิเคราะห์และออกแบบระบบงานสารสนเทศ นักพัฒนาเว็บไซต์ ผู้ดูแลระบบ เครือข่ายและ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 49,
+         "similarity": 0.6002,
+         "excerpt": "ชาชีพและสหกิจศึกษา การ พัฒนาบุคลิกภาพเพื่อสังคมการทำงาน เทคนิคการสมัครงานและสัมภาษณ์ให้ได้งาน เทคนิคการ นำเสนอผลงานหรือโครงการ กฎหมายประกันสังคม กฎหมายแรงงาน คว…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 122,
+         "similarity": 0.5765,
+         "excerpt": "1. มีความอดทน ตระหนักในสิ่งที่ทำ มีความพยายาม 2. มีความคิดสร้างสรรค์ แก้ไขปัญหาเฉพาะหน้าได้อย่างดี 3. เข้าใจเร็วคิดอย่างเป็นหลักการ 4. ทำงานได้กับทุกประเภทงาน อ…"
+        },
+        {
+         "file": "cs61.pdf",
+         "page": 31,
+         "similarity": 0.5765,
+         "excerpt": "motion perception; ability to express oneself creatively in arts, music, and dances for developing emotional, social and intellectual and promoting morals and e…"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     }
+    ],
+    "summary": "ผลนี้คำนวณจากความใกล้เคียงระหว่างคำตอบของคุณกับเนื้อหาจริงในเอกสารหลักสูตรของแต่ละสาขา",
+    "profileText": "เรียนสายวิทย์-คณิต ชอบวิชา ชีววิทยา, สุขศึกษา สนใจด้าน สุขภาพและการแพทย์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ทำงานเพื่อสังคม อยากทำงานแบบ ทำงานภาคสนาม",
+    "engine": {
+     "explanation": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite"
+     },
+     "writers": [
+      {
+       "provider": "gemini",
+       "model": "gemini-3.1-flash-lite"
+      }
+     ],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา ชีววิทยา, สุขศึกษา สนใจด้าน สุขภาพและการแพทย์ ถนัด การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น เป้าหมายอาชีพคือ ทำงานเพื่อสังคม",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "ชีววิทยา",
+        "สุขศึกษา"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "สุขภาพและการแพทย์"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "การทำงานเป็นทีม ประสานงานและช่วยเหลือผู้อื่น"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "ทำงานเพื่อสังคม"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "วิทย์-คณิต"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานภาคสนาม"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [
+     "สาธารณสุขศาสตร์"
+    ],
+    "required": [
+     "สาธารณสุขศาสตร์",
+     "การแพทย์แผนไทยประยุกต์"
+    ]
+   }
+  },
+  {
+   "id": "A09",
+   "round": 1,
+   "name": "สนใจอาหาร อยากเปิดกิจการของตัวเอง",
+   "http_status": 200,
+   "wall_seconds": 4.371,
+   "query_text": "ชอบวิชา คหกรรม, เคมี สนใจด้าน ธุรกิจและการจัดการ, อาหารและโภชนาการ ถนัด ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง เป้าหมายอาชีพคือ เป็นเจ้าของธุรกิจ",
+   "api_order": [
+    "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "วิทยาศาสตร์เครื่องสำอาง"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.5761,
+     "content": 0.621,
+     "title": 0.5313
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.5627,
+     "content": 0.6206,
+     "title": 0.5049
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.54,
+     "content": 0.6071,
+     "title": 0.473
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.5239,
+     "content": 0.5838,
+     "title": 0.4639
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.5034,
+     "content": 0.6335,
+     "title": 0.3734
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.4967,
+     "content": 0.5859,
+     "title": 0.4076
+    },
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.4868,
+     "content": 0.5897,
+     "title": 0.3838
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4844,
+     "content": 0.5825,
+     "title": 0.3864
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.4803,
+     "content": 0.5804,
+     "title": 0.3801
+    },
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.4704,
+     "content": 0.5041,
+     "title": 0.4367
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.4625,
+     "content": 0.5731,
+     "title": 0.352
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4544,
+     "content": 0.5773,
+     "title": 0.3314
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "match_score": 61,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านอาหารและโภชนาการ รวมถึงเป้าหมายการเป็นเจ้าของธุรกิจ โดยเน้นการสร้างบัณฑิตที่มีความรู้ด้านเทคโนโลยีอาหารและทักษะการเป็นผู้ประกอบการ",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.621,
+     "title_similarity": 0.5313,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      88,
+      98,
+      5,
+      16,
+      12
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 149,
+     "ngram_in_sources": 67,
+     "ngram_overlap": 0.45,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.45 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "match_score": 57,
+     "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านเคมีและการเป็นผู้ประกอบการ โดยเน้นการบูรณาการงานวิจัยเพื่อพัฒนาผลิตภัณฑ์ชีวภาพสู่การประกอบธุรกิจ",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.6206,
+     "title_similarity": 0.5049,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      107,
+      106,
+      179,
+      120,
+      110
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 122,
+     "ngram_in_sources": 39,
+     "ngram_overlap": 0.32,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.32 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "3ba89209-e915-4271-be19-36837a292d39",
+     "programme": "วิทยาศาสตร์เครื่องสำอาง",
+     "match_score": 51,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.6071,
+     "title_similarity": 0.473,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cosmetic61.pdf"
+     ],
+     "source_pages": [
+      91,
+      110,
+      137,
+      133,
+      77
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cosmetic61.pdf น.91",
+      "cosmetic61.pdf น.110",
+      "cosmetic61.pdf น.137",
+      "cosmetic61.pdf น.133",
+      "cosmetic61.pdf น.77"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "matchScore": 61,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านอาหารและโภชนาการ รวมถึงเป้าหมายการเป็นเจ้าของธุรกิจ โดยเน้นการสร้างบัณฑิตที่มีความรู้ด้านเทคโนโลยีอาหารและทักษะการเป็นผู้ประกอบการ",
+     "why": {
+      "content_similarity": 0.621,
+      "title_similarity": 0.5313,
+      "title_weight": 0.5,
+      "blended_score": 0.5761,
+      "percent": 61,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "food66.pdf",
+        "page": 88,
+        "similarity": 0.6321,
+        "excerpt": "81 ความรู้ความเข้าใจด้านเคมีอาหาร จุลชีววิทยาทางอาหาร การแปรรูปอาหาร วิศวกรรมอาหาร การประกัน คุณภาพและสุขาภิบาล และการทำวิจัย (2) มีความรู้ในหลักการและทฤษฎีของว…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 98,
+        "similarity": 0.6296,
+        "excerpt": "ภาพ จุลินทรีย์ และการประเมินคุณภาพทาง ประสาทสัมผัสของอาหาร การบริหารจัดการห่วงโซ่อุปทานอุตสาหกรรมเพื่อใช้ในการประกอบ อาชีพ อาทิเช่น ผู้ประกอบการธุรกิจอิสระ ธุรก…"
+       },
+       {
+        "file": "food66_brief.pdf",
+        "page": 5,
+        "similarity": 0.6167,
+        "excerpt": "3(2-3-5) Franchise and Start Up in Food 5074304 การพัฒนาผลิตภัณฑ์อาหาร 3(2-3-5) Food Product Development 5074902 โครงการวิจัยทางเทคโนโลยีอาหารและความเป็นผู้ประก…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 16,
+        "similarity": 0.6161,
+        "excerpt": "้อขายสินค้ากันอย่างรวดเร็ว อีกทั้งการ ปฏิวัติดิจิทัล ทำให้รูปแบบการทำธุรกิจหลายอย่างเปลี่ยนไปจากเดิมโดยสิ้นเชิง การสื่อสารที่รวดเร็วในวงกว้าง ทำให้ใช้เงินทุนไม่…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 12,
+        "similarity": 0.6104,
+        "excerpt": "วัตกรรมอาหารและการตลาด 2(1-3-3) 5073701 เคมีอาหาร 3(2-3-5) 5073702 หลักการวิเคราะห์อาหาร 3(2-3-5) 5073901 สัมมนาทางเทคโนโลยีอาหารและ 1(1-0-2) ความเป็นผู้ประกอบก…"
+       }
+      ],
+      "reason_from_model": true,
+      "no_evidence": false
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matchScore": 57,
+      "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านเคมีและการเป็นผู้ประกอบการ โดยเน้นการบูรณาการงานวิจัยเพื่อพัฒนาผลิตภัณฑ์ชีวภาพสู่การประกอบธุรกิจ",
+      "why": {
+       "content_similarity": 0.6206,
+       "title_similarity": 0.5049,
+       "title_weight": 0.5,
+       "blended_score": 0.5627,
+       "percent": 57,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "bio2568.pdf",
+         "page": 107,
+         "similarity": 0.6256,
+         "excerpt": "101 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 4193407 จุลชีววิทยาทางอุตสาหกรรม ⚫ ⚫  ⚫ ⚫  (2) …"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 106,
+         "similarity": 0.625,
+         "excerpt": "100 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 4192401 เทคโนโลยีและการแปรรูปผลิตภัณฑ์ชีวภาพ ⚫ ⚫ …"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6225,
+         "excerpt": "ดยมี เหตุผลสูงสุดคือชอบเรียนวิทยาศาสตร์ หมายเหตุ: HPHI = high power and high impact, HPLI = high power and low impact, LPLI = low power and low impact"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 120,
+         "similarity": 0.615,
+         "excerpt": "านได้ 2 2.1 สามารถวิเคราะห์ สังเคราะห์ปัญหาการบริหารการผลิต การดำเนินการผลิต การแปรรูป และการควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ 2.2 สามารถออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 110,
+         "similarity": 0.6147,
+         "excerpt": "104 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 (6) กลุ่มวิชาผลิตภัณฑ์สมุนไพรสำหรับสปา 4192901 สม…"
+        }
+       ],
+       "reason_from_model": true,
+       "no_evidence": false
+      }
+     },
+     {
+      "courseId": "3ba89209-e915-4271-be19-36837a292d39",
+      "matchScore": 51,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.6071,
+       "title_similarity": 0.473,
+       "title_weight": 0.5,
+       "blended_score": 0.54,
+       "percent": 51,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "cosmetic61.pdf",
+         "page": 91,
+         "similarity": 0.6281,
+         "excerpt": "ักสูตรที่สามารถทำให้ผู้เรียนเข้าถึงหลักวิทยาศาสตร์ทางเคมีเครื่องสำอาง สามารถผลิต เครื่องสำอางได้ และในเนื้อหาผู้เรียนสามารถฝึกปฏิบัติได้ในสถานการณ์จริงโดยเครื่อ…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 110,
+         "similarity": 0.6263,
+         "excerpt": "การทำงานที่เกี่ยวข้องกับ วิชาชีพได้เป็นอย่างดี 0.00 87.5 12.50 0.00 0.00 4.00 0.53 มาก 4.00 0.50 มาก ตอนที่ 5.3 ข้อเสนอแนะ ควรเพิ่มกิจกรรมการฝึกใช้เครื่องแก้ว เ…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 137,
+         "similarity": 0.5963,
+         "excerpt": "งานร่วมกับผู้อื่นได้ อย่างมีประสิทธิภาพ 3. วัตถุประสงค์ของหลักสูตร 3.1 มีความรู้ความสามารถด้านวิทยาศาสตร์ เครื่องสำอาง 3.2 มีความรับผิดชอบและมีเจตคติที่ดีต่อวิช…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 133,
+         "similarity": 0.5947,
+         "excerpt": "านบังคับให้มีชัดเจนตามกลุ่มของ ผลิตภัณฑ์เครื่องสำอางได้แก่ เครื่องสำอางสำหรับ ผิวหนัง ให้แยกออกจากรายวิชาเครื่องสำอางเกี่ยวกับ ผมและเล็บ 1.3 พัฒนา/ปรับปรุงโครงส…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 77,
+         "similarity": 0.5899,
+         "excerpt": "ความรู้ให้แก่ผู้อื่นอย่างมีหลักการ - มีทักษะเบื้องต้นในการทำวิจัยทางวิทยาศาสตร์เครื่องสำอาง - มีทักษะเบื้องต้นในการประกอบอาชีพทางวิทยาศาตร์เครื่องสำอาง"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     }
+    ],
+    "summary": "ผลนี้คำนวณจากความใกล้เคียงระหว่างคำตอบของคุณกับเนื้อหาจริงในเอกสารหลักสูตรของแต่ละสาขา",
+    "profileText": "เรียนสายวิทย์-คณิต ชอบวิชา คหกรรม, เคมี สนใจด้าน ธุรกิจและการจัดการ, อาหารและโภชนาการ ถนัด ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง เป้าหมายอาชีพคือ เป็นเจ้าของธุรกิจ อยากทำงานแบบ ทำงานเป็นทีม",
+    "engine": {
+     "explanation": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite"
+     },
+     "writers": [
+      {
+       "provider": "gemini",
+       "model": "gemini-3.1-flash-lite"
+      }
+     ],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา คหกรรม, เคมี สนใจด้าน ธุรกิจและการจัดการ, อาหารและโภชนาการ ถนัด ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง เป้าหมายอาชีพคือ เป็นเจ้าของธุรกิจ",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "คหกรรม",
+        "เคมี"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "ธุรกิจและการจัดการ",
+        "อาหารและโภชนาการ"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "เป็นเจ้าของธุรกิจ"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "วิทย์-คณิต"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานเป็นทีม"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [
+     "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "required": [
+     "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "การประกอบอาหารและการบริการอาหาร"
+    ]
+   }
+  },
+  {
+   "id": "A09",
+   "round": 2,
+   "name": "สนใจอาหาร อยากเปิดกิจการของตัวเอง",
+   "http_status": 200,
+   "wall_seconds": 4.467,
+   "query_text": "ชอบวิชา คหกรรม, เคมี สนใจด้าน ธุรกิจและการจัดการ, อาหารและโภชนาการ ถนัด ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง เป้าหมายอาชีพคือ เป็นเจ้าของธุรกิจ",
+   "api_order": [
+    "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "วิทยาศาสตร์เครื่องสำอาง"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.5761,
+     "content": 0.621,
+     "title": 0.5313
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.5627,
+     "content": 0.6206,
+     "title": 0.5049
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.54,
+     "content": 0.6071,
+     "title": 0.473
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.5239,
+     "content": 0.5838,
+     "title": 0.4639
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.5034,
+     "content": 0.6335,
+     "title": 0.3734
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.4967,
+     "content": 0.5859,
+     "title": 0.4076
+    },
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.4868,
+     "content": 0.5897,
+     "title": 0.3838
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4844,
+     "content": 0.5825,
+     "title": 0.3864
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.4803,
+     "content": 0.5804,
+     "title": 0.3801
+    },
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.4704,
+     "content": 0.5041,
+     "title": 0.4367
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.4625,
+     "content": 0.5731,
+     "title": 0.352
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4544,
+     "content": 0.5773,
+     "title": 0.3314
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "match_score": 61,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านอาหารและโภชนาการ รวมถึงเป้าหมายการเป็นเจ้าของธุรกิจ โดยเน้นการสร้างบัณฑิตที่มีความรู้ด้านเทคโนโลยีอาหารและทักษะการเป็นผู้ประกอบการ",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.621,
+     "title_similarity": 0.5313,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      88,
+      98,
+      5,
+      16,
+      12
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 149,
+     "ngram_in_sources": 67,
+     "ngram_overlap": 0.45,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.45 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "match_score": 57,
+     "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านเคมีและการเป็นผู้ประกอบการ โดยเน้นการบูรณาการงานวิจัยเพื่อพัฒนาผลิตภัณฑ์ชีวภาพสู่การประกอบธุรกิจ",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.6206,
+     "title_similarity": 0.5049,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      107,
+      106,
+      179,
+      120,
+      110
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 122,
+     "ngram_in_sources": 39,
+     "ngram_overlap": 0.32,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.32 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "3ba89209-e915-4271-be19-36837a292d39",
+     "programme": "วิทยาศาสตร์เครื่องสำอาง",
+     "match_score": 51,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.6071,
+     "title_similarity": 0.473,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cosmetic61.pdf"
+     ],
+     "source_pages": [
+      91,
+      110,
+      137,
+      133,
+      77
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cosmetic61.pdf น.91",
+      "cosmetic61.pdf น.110",
+      "cosmetic61.pdf น.137",
+      "cosmetic61.pdf น.133",
+      "cosmetic61.pdf น.77"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "matchScore": 61,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านอาหารและโภชนาการ รวมถึงเป้าหมายการเป็นเจ้าของธุรกิจ โดยเน้นการสร้างบัณฑิตที่มีความรู้ด้านเทคโนโลยีอาหารและทักษะการเป็นผู้ประกอบการ",
+     "why": {
+      "content_similarity": 0.621,
+      "title_similarity": 0.5313,
+      "title_weight": 0.5,
+      "blended_score": 0.5761,
+      "percent": 61,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "food66.pdf",
+        "page": 88,
+        "similarity": 0.6321,
+        "excerpt": "81 ความรู้ความเข้าใจด้านเคมีอาหาร จุลชีววิทยาทางอาหาร การแปรรูปอาหาร วิศวกรรมอาหาร การประกัน คุณภาพและสุขาภิบาล และการทำวิจัย (2) มีความรู้ในหลักการและทฤษฎีของว…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 98,
+        "similarity": 0.6296,
+        "excerpt": "ภาพ จุลินทรีย์ และการประเมินคุณภาพทาง ประสาทสัมผัสของอาหาร การบริหารจัดการห่วงโซ่อุปทานอุตสาหกรรมเพื่อใช้ในการประกอบ อาชีพ อาทิเช่น ผู้ประกอบการธุรกิจอิสระ ธุรก…"
+       },
+       {
+        "file": "food66_brief.pdf",
+        "page": 5,
+        "similarity": 0.6167,
+        "excerpt": "3(2-3-5) Franchise and Start Up in Food 5074304 การพัฒนาผลิตภัณฑ์อาหาร 3(2-3-5) Food Product Development 5074902 โครงการวิจัยทางเทคโนโลยีอาหารและความเป็นผู้ประก…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 16,
+        "similarity": 0.6161,
+        "excerpt": "้อขายสินค้ากันอย่างรวดเร็ว อีกทั้งการ ปฏิวัติดิจิทัล ทำให้รูปแบบการทำธุรกิจหลายอย่างเปลี่ยนไปจากเดิมโดยสิ้นเชิง การสื่อสารที่รวดเร็วในวงกว้าง ทำให้ใช้เงินทุนไม่…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 12,
+        "similarity": 0.6104,
+        "excerpt": "วัตกรรมอาหารและการตลาด 2(1-3-3) 5073701 เคมีอาหาร 3(2-3-5) 5073702 หลักการวิเคราะห์อาหาร 3(2-3-5) 5073901 สัมมนาทางเทคโนโลยีอาหารและ 1(1-0-2) ความเป็นผู้ประกอบก…"
+       }
+      ],
+      "reason_from_model": true,
+      "no_evidence": false
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matchScore": 57,
+      "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านเคมีและการเป็นผู้ประกอบการ โดยเน้นการบูรณาการงานวิจัยเพื่อพัฒนาผลิตภัณฑ์ชีวภาพสู่การประกอบธุรกิจ",
+      "why": {
+       "content_similarity": 0.6206,
+       "title_similarity": 0.5049,
+       "title_weight": 0.5,
+       "blended_score": 0.5627,
+       "percent": 57,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "bio2568.pdf",
+         "page": 107,
+         "similarity": 0.6256,
+         "excerpt": "101 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 4193407 จุลชีววิทยาทางอุตสาหกรรม ⚫ ⚫  ⚫ ⚫  (2) …"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 106,
+         "similarity": 0.625,
+         "excerpt": "100 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 4192401 เทคโนโลยีและการแปรรูปผลิตภัณฑ์ชีวภาพ ⚫ ⚫ …"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6225,
+         "excerpt": "ดยมี เหตุผลสูงสุดคือชอบเรียนวิทยาศาสตร์ หมายเหตุ: HPHI = high power and high impact, HPLI = high power and low impact, LPLI = low power and low impact"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 120,
+         "similarity": 0.615,
+         "excerpt": "านได้ 2 2.1 สามารถวิเคราะห์ สังเคราะห์ปัญหาการบริหารการผลิต การดำเนินการผลิต การแปรรูป และการควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ 2.2 สามารถออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 110,
+         "similarity": 0.6147,
+         "excerpt": "104 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 (6) กลุ่มวิชาผลิตภัณฑ์สมุนไพรสำหรับสปา 4192901 สม…"
+        }
+       ],
+       "reason_from_model": true,
+       "no_evidence": false
+      }
+     },
+     {
+      "courseId": "3ba89209-e915-4271-be19-36837a292d39",
+      "matchScore": 51,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.6071,
+       "title_similarity": 0.473,
+       "title_weight": 0.5,
+       "blended_score": 0.54,
+       "percent": 51,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "cosmetic61.pdf",
+         "page": 91,
+         "similarity": 0.6281,
+         "excerpt": "ักสูตรที่สามารถทำให้ผู้เรียนเข้าถึงหลักวิทยาศาสตร์ทางเคมีเครื่องสำอาง สามารถผลิต เครื่องสำอางได้ และในเนื้อหาผู้เรียนสามารถฝึกปฏิบัติได้ในสถานการณ์จริงโดยเครื่อ…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 110,
+         "similarity": 0.6263,
+         "excerpt": "การทำงานที่เกี่ยวข้องกับ วิชาชีพได้เป็นอย่างดี 0.00 87.5 12.50 0.00 0.00 4.00 0.53 มาก 4.00 0.50 มาก ตอนที่ 5.3 ข้อเสนอแนะ ควรเพิ่มกิจกรรมการฝึกใช้เครื่องแก้ว เ…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 137,
+         "similarity": 0.5963,
+         "excerpt": "งานร่วมกับผู้อื่นได้ อย่างมีประสิทธิภาพ 3. วัตถุประสงค์ของหลักสูตร 3.1 มีความรู้ความสามารถด้านวิทยาศาสตร์ เครื่องสำอาง 3.2 มีความรับผิดชอบและมีเจตคติที่ดีต่อวิช…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 133,
+         "similarity": 0.5947,
+         "excerpt": "านบังคับให้มีชัดเจนตามกลุ่มของ ผลิตภัณฑ์เครื่องสำอางได้แก่ เครื่องสำอางสำหรับ ผิวหนัง ให้แยกออกจากรายวิชาเครื่องสำอางเกี่ยวกับ ผมและเล็บ 1.3 พัฒนา/ปรับปรุงโครงส…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 77,
+         "similarity": 0.5899,
+         "excerpt": "ความรู้ให้แก่ผู้อื่นอย่างมีหลักการ - มีทักษะเบื้องต้นในการทำวิจัยทางวิทยาศาสตร์เครื่องสำอาง - มีทักษะเบื้องต้นในการประกอบอาชีพทางวิทยาศาตร์เครื่องสำอาง"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     }
+    ],
+    "summary": "ผลนี้คำนวณจากความใกล้เคียงระหว่างคำตอบของคุณกับเนื้อหาจริงในเอกสารหลักสูตรของแต่ละสาขา",
+    "profileText": "เรียนสายวิทย์-คณิต ชอบวิชา คหกรรม, เคมี สนใจด้าน ธุรกิจและการจัดการ, อาหารและโภชนาการ ถนัด ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง เป้าหมายอาชีพคือ เป็นเจ้าของธุรกิจ อยากทำงานแบบ ทำงานเป็นทีม",
+    "engine": {
+     "explanation": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite"
+     },
+     "writers": [
+      {
+       "provider": "gemini",
+       "model": "gemini-3.1-flash-lite"
+      }
+     ],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา คหกรรม, เคมี สนใจด้าน ธุรกิจและการจัดการ, อาหารและโภชนาการ ถนัด ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง เป้าหมายอาชีพคือ เป็นเจ้าของธุรกิจ",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "คหกรรม",
+        "เคมี"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "ธุรกิจและการจัดการ",
+        "อาหารและโภชนาการ"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "เป็นเจ้าของธุรกิจ"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "วิทย์-คณิต"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานเป็นทีม"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [
+     "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "required": [
+     "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "การประกอบอาหารและการบริการอาหาร"
+    ]
+   }
+  },
+  {
+   "id": "A09",
+   "round": 3,
+   "name": "สนใจอาหาร อยากเปิดกิจการของตัวเอง",
+   "http_status": 200,
+   "wall_seconds": 5.984,
+   "query_text": "ชอบวิชา คหกรรม, เคมี สนใจด้าน ธุรกิจและการจัดการ, อาหารและโภชนาการ ถนัด ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง เป้าหมายอาชีพคือ เป็นเจ้าของธุรกิจ",
+   "api_order": [
+    "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "วิทยาศาสตร์เครื่องสำอาง"
+   ],
+   "offline_all_scores": [
+    {
+     "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "score": 0.5761,
+     "content": 0.621,
+     "title": 0.5313
+    },
+    {
+     "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "score": 0.5627,
+     "content": 0.6206,
+     "title": 0.5049
+    },
+    {
+     "name": "วิทยาศาสตร์เครื่องสำอาง",
+     "score": 0.54,
+     "content": 0.6071,
+     "title": 0.473
+    },
+    {
+     "name": "การประกอบอาหารและการบริการอาหาร",
+     "score": 0.5239,
+     "content": 0.5838,
+     "title": 0.4639
+    },
+    {
+     "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+     "score": 0.5034,
+     "content": 0.6335,
+     "title": 0.3734
+    },
+    {
+     "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+     "score": 0.4967,
+     "content": 0.5859,
+     "title": 0.4076
+    },
+    {
+     "name": "วิทยาการคอมพิวเตอร์",
+     "score": 0.4868,
+     "content": 0.5897,
+     "title": 0.3838
+    },
+    {
+     "name": "คณิตศาสตร์",
+     "score": 0.4844,
+     "content": 0.5825,
+     "title": 0.3864
+    },
+    {
+     "name": "เทคโนโลยีสารสนเทศ",
+     "score": 0.4803,
+     "content": 0.5804,
+     "title": 0.3801
+    },
+    {
+     "name": "สาธารณสุขศาสตร์",
+     "score": 0.4704,
+     "content": 0.5041,
+     "title": 0.4367
+    },
+    {
+     "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+     "score": 0.4625,
+     "content": 0.5731,
+     "title": 0.352
+    },
+    {
+     "name": "การแพทย์แผนไทยประยุกต์",
+     "score": 0.4544,
+     "content": 0.5773,
+     "title": 0.3314
+    }
+   ],
+   "offline_top3_matches_api": true,
+   "reason_checks": [
+    {
+     "course_id": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "programme": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "match_score": 61,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านอาหารและโภชนาการ รวมถึงเป้าหมายการเป็นเจ้าของธุรกิจ โดยเน้นการสร้างบัณฑิตที่มีความรู้ด้านเทคโนโลยีอาหารและทักษะการเป็นผู้ประกอบการ",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.621,
+     "title_similarity": 0.5313,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "food66.pdf",
+      "food66_brief.pdf"
+     ],
+     "source_pages": [
+      88,
+      98,
+      5,
+      16,
+      12
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 149,
+     "ngram_in_sources": 67,
+     "ngram_overlap": 0.45,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.45 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+     "programme": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+     "match_score": 57,
+     "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านเคมีและการเป็นผู้ประกอบการ โดยเน้นการบูรณาการงานวิจัยเพื่อพัฒนาผลิตภัณฑ์ชีวภาพสู่การประกอบธุรกิจ",
+     "reason_from_model": true,
+     "no_evidence": false,
+     "content_similarity": 0.6206,
+     "title_similarity": 0.5049,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "bio2568.pdf"
+     ],
+     "source_pages": [
+      107,
+      106,
+      179,
+      120,
+      110
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 122,
+     "ngram_in_sources": 39,
+     "ngram_overlap": 0.32,
+     "sources_not_from_this_programme": [],
+     "note": "โมเดลเขียนเอง · ที่มาเป็นเอกสารของหลักสูตรนี้ทั้งหมด · n-gram ที่พบในข้อความต้นทางเต็ม 0.32 (เป็นสัญญาณ ไม่ใช่คำตัดสิน — โมเดลเรียบเรียงใหม่ได้โดยไม่ผิด)"
+    },
+    {
+     "course_id": "3ba89209-e915-4271-be19-36837a292d39",
+     "programme": "วิทยาศาสตร์เครื่องสำอาง",
+     "match_score": 51,
+     "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+     "reason_from_model": false,
+     "no_evidence": true,
+     "content_similarity": 0.6071,
+     "title_similarity": 0.473,
+     "chunks_used": 5,
+     "n_sources": 5,
+     "source_files": [
+      "cosmetic61.pdf"
+     ],
+     "source_pages": [
+      91,
+      110,
+      137,
+      133,
+      77
+     ],
+     "published_layer_sources": [],
+     "quotes_found": 0,
+     "quotes_supported": 0,
+     "ngram_total": 72,
+     "ngram_in_sources": 0,
+     "ngram_overlap": 0.0,
+     "sources_not_from_this_programme": [
+      "cosmetic61.pdf น.91",
+      "cosmetic61.pdf น.110",
+      "cosmetic61.pdf น.137",
+      "cosmetic61.pdf น.133",
+      "cosmetic61.pdf น.77"
+     ],
+     "note": "ระบบใช้ข้อความสำรองเพราะตรวจแล้วไม่มีหลักฐานรองรับ — เป็นผลของขั้นตรวจคำอธิบาย ไม่ใช่ข้อผิดพลาดการจัดอันดับ"
+    }
+   ],
+   "response": {
+    "primary": {
+     "courseId": "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+     "matchScore": 61,
+     "reason": "หลักสูตรนี้ตรงกับความสนใจด้านอาหารและโภชนาการ รวมถึงเป้าหมายการเป็นเจ้าของธุรกิจ โดยเน้นการสร้างบัณฑิตที่มีความรู้ด้านเทคโนโลยีอาหารและทักษะการเป็นผู้ประกอบการ",
+     "why": {
+      "content_similarity": 0.621,
+      "title_similarity": 0.5313,
+      "title_weight": 0.5,
+      "blended_score": 0.5761,
+      "percent": 61,
+      "percent_floor": 0.35,
+      "percent_ceiling": 0.72,
+      "chunks_used": 5,
+      "evidence": [
+       {
+        "file": "food66.pdf",
+        "page": 88,
+        "similarity": 0.6321,
+        "excerpt": "81 ความรู้ความเข้าใจด้านเคมีอาหาร จุลชีววิทยาทางอาหาร การแปรรูปอาหาร วิศวกรรมอาหาร การประกัน คุณภาพและสุขาภิบาล และการทำวิจัย (2) มีความรู้ในหลักการและทฤษฎีของว…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 98,
+        "similarity": 0.6296,
+        "excerpt": "ภาพ จุลินทรีย์ และการประเมินคุณภาพทาง ประสาทสัมผัสของอาหาร การบริหารจัดการห่วงโซ่อุปทานอุตสาหกรรมเพื่อใช้ในการประกอบ อาชีพ อาทิเช่น ผู้ประกอบการธุรกิจอิสระ ธุรก…"
+       },
+       {
+        "file": "food66_brief.pdf",
+        "page": 5,
+        "similarity": 0.6167,
+        "excerpt": "3(2-3-5) Franchise and Start Up in Food 5074304 การพัฒนาผลิตภัณฑ์อาหาร 3(2-3-5) Food Product Development 5074902 โครงการวิจัยทางเทคโนโลยีอาหารและความเป็นผู้ประก…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 16,
+        "similarity": 0.6161,
+        "excerpt": "้อขายสินค้ากันอย่างรวดเร็ว อีกทั้งการ ปฏิวัติดิจิทัล ทำให้รูปแบบการทำธุรกิจหลายอย่างเปลี่ยนไปจากเดิมโดยสิ้นเชิง การสื่อสารที่รวดเร็วในวงกว้าง ทำให้ใช้เงินทุนไม่…"
+       },
+       {
+        "file": "food66.pdf",
+        "page": 12,
+        "similarity": 0.6104,
+        "excerpt": "วัตกรรมอาหารและการตลาด 2(1-3-3) 5073701 เคมีอาหาร 3(2-3-5) 5073702 หลักการวิเคราะห์อาหาร 3(2-3-5) 5073901 สัมมนาทางเทคโนโลยีอาหารและ 1(1-0-2) ความเป็นผู้ประกอบก…"
+       }
+      ],
+      "reason_from_model": true,
+      "no_evidence": false
+     }
+    },
+    "alternatives": [
+     {
+      "courseId": "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+      "matchScore": 57,
+      "reason": "หลักสูตรนี้สอดคล้องกับความสนใจด้านเคมีและการเป็นผู้ประกอบการ โดยเน้นการบูรณาการงานวิจัยเพื่อพัฒนาผลิตภัณฑ์ชีวภาพสู่การประกอบธุรกิจ",
+      "why": {
+       "content_similarity": 0.6206,
+       "title_similarity": 0.5049,
+       "title_weight": 0.5,
+       "blended_score": 0.5627,
+       "percent": 57,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "bio2568.pdf",
+         "page": 107,
+         "similarity": 0.6256,
+         "excerpt": "101 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 4193407 จุลชีววิทยาทางอุตสาหกรรม ⚫ ⚫  ⚫ ⚫  (2) …"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 106,
+         "similarity": 0.625,
+         "excerpt": "100 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 4192401 เทคโนโลยีและการแปรรูปผลิตภัณฑ์ชีวภาพ ⚫ ⚫ …"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 179,
+         "similarity": 0.6225,
+         "excerpt": "ดยมี เหตุผลสูงสุดคือชอบเรียนวิทยาศาสตร์ หมายเหตุ: HPHI = high power and high impact, HPLI = high power and low impact, LPLI = low power and low impact"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 120,
+         "similarity": 0.615,
+         "excerpt": "านได้ 2 2.1 สามารถวิเคราะห์ สังเคราะห์ปัญหาการบริหารการผลิต การดำเนินการผลิต การแปรรูป และการควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ 2.2 สามารถออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ…"
+        },
+        {
+         "file": "bio2568.pdf",
+         "page": 110,
+         "similarity": 0.6147,
+         "excerpt": "104 ผลการเรียนรู้ ด้านความรู้ ด้านทักษะ ด้านจริยธรรม ด้านลักษณะบุคคล รายวิชา 1 2 3 4 1 2 3 4 5 6 1 2 3 1 2 3 4 (6) กลุ่มวิชาผลิตภัณฑ์สมุนไพรสำหรับสปา 4192901 สม…"
+        }
+       ],
+       "reason_from_model": true,
+       "no_evidence": false
+      }
+     },
+     {
+      "courseId": "3ba89209-e915-4271-be19-36837a292d39",
+      "matchScore": 51,
+      "reason": "เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุข้อมูลที่เชื่อมโยงกับสิ่งที่คุณเลือกไว้โดยตรง",
+      "why": {
+       "content_similarity": 0.6071,
+       "title_similarity": 0.473,
+       "title_weight": 0.5,
+       "blended_score": 0.54,
+       "percent": 51,
+       "percent_floor": 0.35,
+       "percent_ceiling": 0.72,
+       "chunks_used": 5,
+       "evidence": [
+        {
+         "file": "cosmetic61.pdf",
+         "page": 91,
+         "similarity": 0.6281,
+         "excerpt": "ักสูตรที่สามารถทำให้ผู้เรียนเข้าถึงหลักวิทยาศาสตร์ทางเคมีเครื่องสำอาง สามารถผลิต เครื่องสำอางได้ และในเนื้อหาผู้เรียนสามารถฝึกปฏิบัติได้ในสถานการณ์จริงโดยเครื่อ…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 110,
+         "similarity": 0.6263,
+         "excerpt": "การทำงานที่เกี่ยวข้องกับ วิชาชีพได้เป็นอย่างดี 0.00 87.5 12.50 0.00 0.00 4.00 0.53 มาก 4.00 0.50 มาก ตอนที่ 5.3 ข้อเสนอแนะ ควรเพิ่มกิจกรรมการฝึกใช้เครื่องแก้ว เ…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 137,
+         "similarity": 0.5963,
+         "excerpt": "งานร่วมกับผู้อื่นได้ อย่างมีประสิทธิภาพ 3. วัตถุประสงค์ของหลักสูตร 3.1 มีความรู้ความสามารถด้านวิทยาศาสตร์ เครื่องสำอาง 3.2 มีความรับผิดชอบและมีเจตคติที่ดีต่อวิช…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 133,
+         "similarity": 0.5947,
+         "excerpt": "านบังคับให้มีชัดเจนตามกลุ่มของ ผลิตภัณฑ์เครื่องสำอางได้แก่ เครื่องสำอางสำหรับ ผิวหนัง ให้แยกออกจากรายวิชาเครื่องสำอางเกี่ยวกับ ผมและเล็บ 1.3 พัฒนา/ปรับปรุงโครงส…"
+        },
+        {
+         "file": "cosmetic61.pdf",
+         "page": 77,
+         "similarity": 0.5899,
+         "excerpt": "ความรู้ให้แก่ผู้อื่นอย่างมีหลักการ - มีทักษะเบื้องต้นในการทำวิจัยทางวิทยาศาสตร์เครื่องสำอาง - มีทักษะเบื้องต้นในการประกอบอาชีพทางวิทยาศาตร์เครื่องสำอาง"
+        }
+       ],
+       "reason_from_model": false,
+       "no_evidence": true
+      }
+     }
+    ],
+    "summary": "ผลนี้คำนวณจากความใกล้เคียงระหว่างคำตอบของคุณกับเนื้อหาจริงในเอกสารหลักสูตรของแต่ละสาขา",
+    "profileText": "เรียนสายวิทย์-คณิต ชอบวิชา คหกรรม, เคมี สนใจด้าน ธุรกิจและการจัดการ, อาหารและโภชนาการ ถนัด ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง เป้าหมายอาชีพคือ เป็นเจ้าของธุรกิจ อยากทำงานแบบ ทำงานเป็นทีม",
+    "engine": {
+     "explanation": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite"
+     },
+     "writers": [
+      {
+       "provider": "gemini",
+       "model": "gemini-3.1-flash-lite"
+      }
+     ],
+     "scoring": "embedding_and_rules",
+     "embedding": {
+      "provider": "ollama",
+      "model": "bge-m3"
+     }
+    },
+    "scoringDetail": {
+     "queryText": "ชอบวิชา คหกรรม, เคมี สนใจด้าน ธุรกิจและการจัดการ, อาหารและโภชนาการ ถนัด ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง เป้าหมายอาชีพคือ เป็นเจ้าของธุรกิจ",
+     "answersUsed": [
+      {
+       "field": "favorite_subjects",
+       "label": "วิชาที่ชอบ",
+       "values": [
+        "คหกรรม",
+        "เคมี"
+       ]
+      },
+      {
+       "field": "interests",
+       "label": "ความสนใจ",
+       "values": [
+        "ธุรกิจและการจัดการ",
+        "อาหารและโภชนาการ"
+       ]
+      },
+      {
+       "field": "aptitudes",
+       "label": "ความถนัด",
+       "values": [
+        "ทดลอง สังเกตและค้นหาคำตอบด้วยตัวเอง"
+       ]
+      },
+      {
+       "field": "career_goal",
+       "label": "เป้าหมายอาชีพ",
+       "values": [
+        "เป็นเจ้าของธุรกิจ"
+       ]
+      }
+     ],
+     "answersNotScored": [
+      {
+       "field": "study_track",
+       "label": "สายการเรียน",
+       "values": [
+        "วิทย์-คณิต"
+       ]
+      },
+      {
+       "field": "work_environment",
+       "label": "สภาพแวดล้อมการทำงาน",
+       "values": [
+        "ทำงานเป็นทีม"
+       ]
+      }
+     ],
+     "chunksPerCourse": 5
+    }
+   },
+   "expect_draft": {
+    "acceptable": [
+     "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+    ],
+    "required": [
+     "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+     "การประกอบอาหารและการบริการอาหาร"
+    ]
+   }
+  }
+ ]
+}
