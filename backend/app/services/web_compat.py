@@ -26,6 +26,7 @@ import logging
 import uuid
 
 from sqlalchemy import select, text
+from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
@@ -195,6 +196,54 @@ def _keys_for(title: str) -> list[str]:
     return list(dict.fromkeys(keys))
 
 
+# SQLSTATE ที่ยอมให้ถอยไปใช้พฤติกรรมเดิม — คือ "ฐานนี้ยังไม่มีตารางการ์ดของเว็บ"
+#
+# ฐานทดสอบและฐานรุ่นเดิมบางชุดไม่มี schema `web` การอ่านเสริมสองฟังก์ชันข้างล่าง
+# จึงต้องยอมให้ล้มได้โดยไม่ทำให้คำขอทั้งคำขอพัง · แต่ยอมได้เฉพาะสามรหัสนี้
+# ข้อผิดพลาดอื่น — SQL เขียนผิด สิทธิ์ไม่พอ การเชื่อมต่อขัดข้อง ชนิดข้อมูลไม่ตรง —
+# **ต้องโยนต่อ** ไม่ใช่กลบเป็น "ไม่พบข้อมูล" เพราะสองอย่างนั้นแก้ด้วยวิธีคนละแบบ
+# และการกลบทำให้ระบบตอบผิดเงียบ ๆ โดยไม่มีใครรู้ว่าเสีย
+_MISSING_WEB_SCHEMA_SQLSTATES = frozenset({
+    "3F000",  # invalid_schema_name — ยังไม่มี schema web
+    "42P01",  # undefined_table — ไม่มีตาราง web.site_courses
+    "42703",  # undefined_column — ตารางมีแต่ยังไม่มีคอลัมน์ที่ใช้
+})
+
+
+def _sqlstate_of(error: Exception) -> str | None:
+    """
+    รหัส SQLSTATE จากข้อผิดพลาดของไดรเวอร์ · คืน None ถ้าอ่านไม่ได้
+
+    psycopg 3 เก็บไว้ที่ `sqlstate` ส่วน psycopg 2 ใช้ชื่อ `pgcode`
+    อ่านทั้งสองชื่อเพื่อไม่ให้ผูกกับรุ่นของไดรเวอร์
+    """
+    driver_error = getattr(error, "orig", None)
+    for attribute in ("sqlstate", "pgcode"):
+        code = getattr(driver_error, attribute, None)
+        if code:
+            return str(code)
+    return None
+
+
+def _is_missing_web_schema(error: ProgrammingError) -> bool:
+    """ข้อผิดพลาดนี้คือ "ฐานนี้ยังไม่มีตารางหรือคอลัมน์การ์ดของเว็บ" ใช่หรือไม่"""
+    return _sqlstate_of(error) in _MISSING_WEB_SCHEMA_SQLSTATES
+
+
+def _log_unexpected_card_read(event: str, error: ProgrammingError, scope: str) -> None:
+    """
+    บันทึกข้อผิดพลาดที่ไม่ได้ตั้งใจรองรับ ก่อนผู้เรียกโยนต่อ
+
+    log เฉพาะ **ชื่อเหตุการณ์ ชนิดข้อผิดพลาด และ SQLSTATE** กับขอบเขตที่อ่าน
+    (จำนวนการ์ด) ไม่ใส่คำสั่ง SQL ค่าพารามิเตอร์ สายเชื่อมต่อ หรือค่าลับใด ๆ
+    เพราะ log ของเส้นทางสาธารณะนี้ถูกอ่านโดยคนที่ไม่ควรเห็นค่าเหล่านั้น
+    """
+    driver_error = getattr(error, "orig", None)
+    logger.error("%s: อ่านตารางการ์ดของเว็บไม่สำเร็จ · ชนิด %s · SQLSTATE %s · %s",
+                 event, type(driver_error or error).__name__,
+                 _sqlstate_of(error) or "ไม่ทราบ", scope)
+
+
 def _linked_course_id(db: Session, card_id: str) -> uuid.UUID | None:
     """
     รหัสหลักสูตรที่ "เซิร์ฟเวอร์" ผูกไว้กับการ์ดใบนี้ — อ่านจาก web.site_courses เอง
@@ -202,8 +251,13 @@ def _linked_course_id(db: Session, card_id: str) -> uuid.UUID | None:
     **ไม่อ่านจาก payload ที่ผู้เรียกส่งมา** เพราะเส้นทางนี้เปิดให้หน้าเว็บสาธารณะเรียกได้
     ถ้าเชื่อ course_id ที่ส่งมา ใครก็บังคับให้ระบบหยิบเอกสารของหลักสูตรอื่นมาตอบได้
 
-    คืน None เงียบ ๆ เมื่ออ่านไม่ได้ (เช่นฐานทดสอบที่ยังไม่มี schema web) เพื่อให้
-    พฤติกรรมเดิมคือ "จับคู่ไม่ได้" ไม่ใช่ทำให้ทั้งคำขอล้ม
+    คืน None เมื่อการ์ดไม่มีรหัสที่ใช้ได้ ไม่พบแถวที่เผยแพร่ หรือแถวนั้นไม่ได้ผูก
+    หลักสูตรไว้ · และคืน None เมื่อ **ฐานนี้ไม่มีตารางการ์ดของเว็บ** (SQLSTATE
+    3F000 / 42P01 / 42703 — เช่นฐานรุ่นเดิมที่ยังไม่มี schema web) ซึ่งเป็นกรณีที่
+    ตกลงให้ใช้พฤติกรรมเดิมคือ "จับคู่ไม่ได้" ต่อไปได้
+
+    **ข้อผิดพลาดอื่นถูกโยนต่อ** ไม่กลบเป็น "ไม่พบข้อมูล" — SQL เขียนผิด สิทธิ์ไม่พอ
+    หรือการเชื่อมต่อขัดข้อง เป็นความเสียหายที่ต้องเห็น ไม่ใช่ผลลัพธ์ที่ใช้งานต่อได้
 
     **ต้องครอบด้วย savepoint** เพราะเมื่อคำสั่ง SQL ล้มใน PostgreSQL ทรานแซกชันทั้งก้อน
     จะเข้าสถานะ aborted คำสั่งถัดไปทุกคำสั่งในเซสชันเดียวกันจะล้มตามด้วย
@@ -225,8 +279,13 @@ def _linked_course_id(db: Session, card_id: str) -> uuid.UUID | None:
                 text("select course_id from web.site_courses where id = :i and is_published"),
                 {"i": card_id},
             ).first()
-    except Exception:  # noqa: BLE001 — ไม่มี schema web ก็แค่ไม่มีทางสำรอง
-        logger.warning("ทางสำรองการจับคู่: อ่านความสัมพันธ์ของการ์ด %s ไม่ได้", card_id)
+    except ProgrammingError as error:
+        event = "ทางสำรองการจับคู่"
+        if not _is_missing_web_schema(error):
+            _log_unexpected_card_read(event, error, "อ่านความสัมพันธ์ของการ์ด 1 ใบ")
+            raise
+        logger.warning("%s: ฐานนี้ยังไม่มีตารางหรือคอลัมน์การ์ดของเว็บ (SQLSTATE %s)"
+                       " จึงไม่มีทางสำรองให้ใช้", event, _sqlstate_of(error))
         return None
     return row[0] if row and row[0] else None
 
@@ -250,6 +309,10 @@ def _card_degree_levels(db: Session, card_ids: list[str]) -> dict[str, str]:
     การ์ดที่ไม่เผยแพร่ ไม่มีรหัสนั้น หรือช่อง `detail.level` ว่าง จะไม่อยู่ในผลที่คืน
     ผู้เรียกต้องถือว่า "ไม่รู้ระดับของการ์ดใบนั้น" แล้วจึงถอยไปใช้ค่าที่ส่งมา ไม่ใช่เดาให้
 
+    คืนตารางว่างเมื่อ **ฐานนี้ไม่มีตารางการ์ดของเว็บ** (SQLSTATE 3F000 / 42P01 / 42703)
+    ซึ่งเป็นกรณีที่ตกลงให้ใช้พฤติกรรมเดิมต่อได้ · **ข้อผิดพลาดอื่นถูกโยนต่อ**
+    ด้วยเหตุผลเดียวกับ `_linked_course_id()`
+
     อ่านทีเดียวทุกใบ ไม่ใช่ใบละคิวรี เพราะหน้าเว็บส่งการ์ดมาสิบกว่าใบต่อคำขอ
     """
     wanted = []
@@ -269,8 +332,15 @@ def _card_degree_levels(db: Session, card_ids: list[str]) -> dict[str, str]:
                      " where id = any(cast(:ids as uuid[])) and is_published"),
                 {"ids": wanted},
             ).all()
-    except Exception:  # noqa: BLE001 — ไม่มี schema web ก็แค่ไม่รู้ระดับจากฐาน
-        logger.warning("การจับคู่: อ่านระดับปริญญาของการ์ด %d ใบไม่ได้", len(wanted))
+    except ProgrammingError as error:
+        event = "การจับคู่"
+        if not _is_missing_web_schema(error):
+            _log_unexpected_card_read(event, error,
+                                      f"อ่านระดับปริญญาของการ์ด {len(wanted)} ใบ")
+            raise
+        logger.warning("%s: ฐานนี้ยังไม่มีตารางหรือคอลัมน์การ์ดของเว็บ (SQLSTATE %s)"
+                       " จึงไม่รู้ระดับปริญญาของการ์ด %d ใบ",
+                       event, _sqlstate_of(error), len(wanted))
         return {}
     levels = {}
     for card_id, raw in rows:
