@@ -141,12 +141,36 @@ def main(argv=None) -> int:
         _, missed = run(db, [{"id": "", "title": CARD, "level": "ปริญญาตรี"}])
         check("การ์ดที่ไม่มีรหัส ไม่ผ่านทางสำรอง", missed == {""})
 
-        _, missed = run(db, [{**agri, "level": "ปริญญาโท"}])
-        check("ระดับปริญญาไม่ตรงกับเล่มที่ผูกไว้ ไม่ผ่านทางสำรอง", missed == {agri["id"]})
+        # ── ระดับปริญญา: ฐานของเซิร์ฟเวอร์ชนะค่าใน payload (แก้ข้อคาดหมาย 10 พ.ย. 2569) ──
+        #
+        # ข้อตรวจเดิมสองข้อตรงนี้คาดว่า `level` ใน payload เป็นตัวตัดสิน ซึ่งเป็นสภาพ
+        # ก่อนที่การจับคู่จะอ่านระดับปริญญาจาก web.site_courses.detail ของการ์ดเอง
+        # ตอนนี้ค่าจากฐานชนะเสมอ — ค่าปลอมหรือค่าว่างใน payload จึงเปลี่ยนเล่มที่
+        # หยิบมาไม่ได้ ซึ่งเป็น**จุดประสงค์**ของการแก้ ไม่ใช่การถดถอย
+        # ส่วนกรณี "ระดับในฐานไม่ตรงกับเล่มที่ผูกไว้ ต้องไม่จับคู่" ตรวจไว้ใน
+        # tests/test_card_link_level.py ซึ่งแก้ค่า detail.level ในฐานจริงใน savepoint
+        picked, missed = run(db, [{**agri, "level": "ปริญญาโท"}])
+        got = picked.get(agri["id"])
+        check("ระดับปริญญาปลอมใน payload ไม่มีผล — ฐานของเซิร์ฟเวอร์ชนะ",
+              got is not None and DOC in got.title and not missed,
+              got.title if got else "จับคู่ไม่ได้")
 
-        _, missed = run(db, [{**agri, "level": ""}])
-        check("ไม่ระบุระดับปริญญาเลย ไม่ผ่านทางสำรอง (ไม่อนุมานจากคลัง)",
-              missed == {agri["id"]}, "ต้องระบุระดับมาเสมอ")
+        picked, missed = run(db, [{**agri, "level": ""}])
+        got = picked.get(agri["id"])
+        check("ไม่ส่ง level มาเลย (รูปคำขอของหน้าแนะนำสาขา) ยังจับคู่ได้",
+              got is not None and DOC in got.title and not missed,
+              got.title if got else "จับคู่ไม่ได้")
+
+        # ด่าน "ต้องรู้ระดับปริญญาเสมอ" ยังอยู่ — ตรวจด้วยกรณีที่**ฐานก็ไม่รู้**
+        # (เช่นฐานที่ยังไม่มี schema web) แล้ว payload ก็ไม่ได้บอกมา
+        original_levels = wc._card_degree_levels
+        wc._card_degree_levels = lambda db_, card_ids: {}
+        try:
+            _, missed = run(db, [{**agri, "level": ""}])
+        finally:
+            wc._card_degree_levels = original_levels
+        check("ไม่รู้ระดับปริญญาจากทั้งฐานและ payload ไม่ผ่านทางสำรอง (ไม่อนุมานจากคลัง)",
+              missed == {agri["id"]}, "ต้องรู้ระดับเสมอ")
 
         _, missed = run(db, [{**agri, "title": f"{CARD} (พ.ศ. 2500)"}])
         check("ระบุปีหลักสูตรมาแล้วไม่มีเล่มปีนั้น ไม่ถอยมาใช้ทางสำรอง", missed == {agri["id"]})

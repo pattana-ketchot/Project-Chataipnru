@@ -1,0 +1,434 @@
+{
+ "arm": "after_card_fix",
+ "note": "ความสอดคล้องกับเฉลยร่างของทีมพัฒนา · วัดจากการ์ดที่ผู้ใช้เห็นจริง ผ่าน POST /recommend-major · นับด้วยรหัสการ์ด · ไม่เรียกโมเดล",
+ "cards_sent": 12,
+ "unmatched_cards": [],
+ "web_compat_sha256": "3fd036ff09bd6f0dff968350bca024062e041069e90f94dec5d6a12a5f01f1ab",
+ "cases": [
+  {
+   "id": "A01",
+   "status": 200,
+   "shown": [
+    "วิทยาการคอมพิวเตอร์",
+    "เทคโนโลยีสารสนเทศ",
+    "คณิตศาสตร์"
+   ],
+   "shown_card_ids": [
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+    "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+    "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": true
+  },
+  {
+   "id": "A02",
+   "status": 200,
+   "shown": [
+    "วิทยาการคอมพิวเตอร์",
+    "เทคโนโลยีสารสนเทศ",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+   ],
+   "shown_card_ids": [
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+    "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+   ],
+   "top1_acceptable": false,
+   "hit@3": true,
+   "required_all_in_top3": true
+  },
+  {
+   "id": "A03",
+   "status": 200,
+   "shown": [
+    "วิทยาการคอมพิวเตอร์",
+    "เทคโนโลยีสารสนเทศ",
+    "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+   ],
+   "shown_card_ids": [
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+    "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+    "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b"
+   ],
+   "top1_acceptable": false,
+   "hit@3": true,
+   "required_all_in_top3": true
+  },
+  {
+   "id": "A04",
+   "status": 200,
+   "shown": [
+    "คณิตศาสตร์",
+    "วิทยาการคอมพิวเตอร์",
+    "เทคโนโลยีสารสนเทศ"
+   ],
+   "shown_card_ids": [
+    "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+    "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": true
+  },
+  {
+   "id": "A05",
+   "status": 200,
+   "shown": [
+    "สาขาวิชาสาธารณสุขศาสตร์",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "วิทยาการคอมพิวเตอร์"
+   ],
+   "shown_card_ids": [
+    "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": false
+  },
+  {
+   "id": "A06",
+   "status": 200,
+   "shown": [
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "สาขาวิชาสาธารณสุขศาสตร์"
+   ],
+   "shown_card_ids": [
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+    "b64e613b-f14a-4bfd-8bf3-c047848dfeb2"
+   ],
+   "top1_acceptable": false,
+   "hit@3": false,
+   "required_all_in_top3": null
+  },
+  {
+   "id": "A07",
+   "status": 200,
+   "shown": [
+    "วิทยาศาสตร์เครื่องสำอาง",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+   ],
+   "shown_card_ids": [
+    "3ba89209-e915-4271-be19-36837a292d39",
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": true
+  },
+  {
+   "id": "A08",
+   "status": 200,
+   "shown": [
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "วิทยาศาสตร์เครื่องสำอาง"
+   ],
+   "shown_card_ids": [
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+    "3ba89209-e915-4271-be19-36837a292d39"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": true
+  },
+  {
+   "id": "A09",
+   "status": 200,
+   "shown": [
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "วิทยาศาสตร์เครื่องสำอาง"
+   ],
+   "shown_card_ids": [
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "3ba89209-e915-4271-be19-36837a292d39"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": false
+  },
+  {
+   "id": "A10",
+   "status": 200,
+   "shown": [
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+   ],
+   "shown_card_ids": [
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+    "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+   ],
+   "top1_acceptable": false,
+   "hit@3": true,
+   "required_all_in_top3": true
+  },
+  {
+   "id": "A11",
+   "status": 200,
+   "shown": [
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+   ],
+   "shown_card_ids": [
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+    "a3fafaf6-98b7-4b16-9820-b317f2df092f"
+   ],
+   "top1_acceptable": false,
+   "hit@3": true,
+   "required_all_in_top3": false
+  },
+  {
+   "id": "A12",
+   "status": 200,
+   "shown": [
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "เทคโนโลยีการเกษตรสมัยใหม่"
+   ],
+   "shown_card_ids": [
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+    "eb3812e5-24ee-42f9-9448-bc538deb207f"
+   ],
+   "top1_acceptable": false,
+   "hit@3": true,
+   "required_all_in_top3": false
+  },
+  {
+   "id": "A13",
+   "status": 200,
+   "shown": [
+    "วิทยาการคอมพิวเตอร์",
+    "เทคโนโลยีสารสนเทศ",
+    "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
+   ],
+   "shown_card_ids": [
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+    "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+    "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": null
+  },
+  {
+   "id": "A14",
+   "status": 200,
+   "shown": [
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "วิทยาการคอมพิวเตอร์",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+   ],
+   "shown_card_ids": [
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+   ],
+   "top1_acceptable": false,
+   "hit@3": false,
+   "required_all_in_top3": false
+  },
+  {
+   "id": "A15",
+   "status": 200,
+   "shown": [
+    "คณิตศาสตร์",
+    "วิทยาการคอมพิวเตอร์",
+    "วิทยาศาสตร์เครื่องสำอาง"
+   ],
+   "shown_card_ids": [
+    "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+    "3ba89209-e915-4271-be19-36837a292d39"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": true
+  },
+  {
+   "id": "A16",
+   "status": 200,
+   "shown": [
+    "สาขาวิชาสาธารณสุขศาสตร์",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "วิทยาการคอมพิวเตอร์"
+   ],
+   "shown_card_ids": [
+    "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": null
+  },
+  {
+   "id": "A17",
+   "status": 200,
+   "shown": [
+    "วิทยาศาสตร์เครื่องสำอาง",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+   ],
+   "shown_card_ids": [
+    "3ba89209-e915-4271-be19-36837a292d39",
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": null
+  },
+  {
+   "id": "A18",
+   "status": 200,
+   "shown": [
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "สาขาวิชาการประกอบอาหารและการบริการอาหาร",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+   ],
+   "shown_card_ids": [
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+    "1bda2d03-402a-4f64-b5b7-1291a9ea9cf7",
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": null
+  },
+  {
+   "id": "A19",
+   "status": 200,
+   "shown": [
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ"
+   ],
+   "shown_card_ids": [
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+    "a3fafaf6-98b7-4b16-9820-b317f2df092f"
+   ],
+   "top1_acceptable": false,
+   "hit@3": true,
+   "required_all_in_top3": null
+  },
+  {
+   "id": "A20",
+   "status": 200,
+   "shown": [
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "วิทยาการคอมพิวเตอร์"
+   ],
+   "shown_card_ids": [
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": null
+  },
+  {
+   "id": "A21",
+   "status": 200,
+   "shown": [
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+    "เทคโนโลยีการเกษตรสมัยใหม่"
+   ],
+   "shown_card_ids": [
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "7a7e017a-e1bc-4722-bf88-6d070e3a09f5",
+    "eb3812e5-24ee-42f9-9448-bc538deb207f"
+   ],
+   "top1_acceptable": false,
+   "hit@3": true,
+   "required_all_in_top3": false
+  },
+  {
+   "id": "A22",
+   "status": 200,
+   "shown": [
+    "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
+    "วิทยาศาสตร์เครื่องสำอาง",
+    "วิทยาการคอมพิวเตอร์"
+   ],
+   "shown_card_ids": [
+    "3aaea8f8-977f-4341-bdc1-7a0827f3ecb3",
+    "3ba89209-e915-4271-be19-36837a292d39",
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": null
+  },
+  {
+   "id": "A23",
+   "status": 200,
+   "shown": [
+    "สาขาวิชาสาธารณสุขศาสตร์",
+    "วิทยาการคอมพิวเตอร์",
+    "เทคโนโลยีสารสนเทศ"
+   ],
+   "shown_card_ids": [
+    "b64e613b-f14a-4bfd-8bf3-c047848dfeb2",
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+    "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": null
+  },
+  {
+   "id": "A24",
+   "status": 200,
+   "shown": [
+    "เทคโนโลยีสารสนเทศ",
+    "คณิตศาสตร์",
+    "วิทยาการคอมพิวเตอร์"
+   ],
+   "shown_card_ids": [
+    "3a6e8085-6bcd-45a7-a6c5-5d6d0206dcd7",
+    "3b104f6a-7d4b-4ec3-9b0b-c71316c78c37",
+    "20c3ca9c-ff08-4e0a-8685-f782fafdc580"
+   ],
+   "top1_acceptable": true,
+   "hit@3": true,
+   "required_all_in_top3": null
+  }
+ ],
+ "image_case": {
+  "id": "image",
+  "status": 200,
+  "shown": [
+   "วิทยาการคอมพิวเตอร์",
+   "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+   "สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+  ],
+  "shown_card_ids": [
+   "20c3ca9c-ff08-4e0a-8685-f782fafdc580",
+   "f1ba7709-2c8b-489a-ad6a-8c9ea10e5c5b",
+   "7a7e017a-e1bc-4722-bf88-6d070e3a09f5"
+  ],
+  "top1_acceptable": null,
+  "hit@3": null,
+  "required_all_in_top3": null
+ }
+}
