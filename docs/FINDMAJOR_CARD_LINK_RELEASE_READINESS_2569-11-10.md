@@ -3,6 +3,10 @@
 ต่อจาก [FINDMAJOR_MEASURE_COUNT_FIX_2569-11-10.md](FINDMAJOR_MEASURE_COUNT_FIX_2569-11-10.md)
 **สถานะ: รออนุมัติ · ยังไม่ merge ยังไม่ deploy ยังไม่เปลี่ยนอะไรบน production**
 
+> **ฉบับนี้ถูกแทนที่แล้ว (10 พ.ย. 2569)** — ข้อค้างสองข้อ (จัดการข้อผิดพลาดให้เจาะจง
+> และ health check แบบรอระบบพร้อม) ปิดในคอมมิต `42a8ee1` · อ่านฉบับสุดท้ายที่
+> [FINDMAJOR_CARD_LINK_RELEASE_READINESS_FINAL_2569-11-10.md](FINDMAJOR_CARD_LINK_RELEASE_READINESS_FINAL_2569-11-10.md)
+
 | | |
 |---|---|
 | branch ชุดปล่อย | `release/findmajor-card-link-2569-11-10` |
