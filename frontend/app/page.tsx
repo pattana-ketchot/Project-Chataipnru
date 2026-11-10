@@ -1,7 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, BookOpen, Calculator, Check, ChefHat, ChevronLeft, ChevronRight, Clapperboard, Cpu, FlaskConical, HeartPulse, Leaf, LogOut, MessageCircle, Microscope, Search, Server, Sparkles, Sprout, Stethoscope, UserRound, Utensils } from "lucide-react";
+import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, LogOut, MessageCircle, Search, Sparkles, UserRound } from "lucide-react";
+import { CourseCard } from "@/components/course-card";
+import { Empty, Loading } from "@/components/feedback";
+import { Field } from "@/components/field";
+import { programIcon } from "@/components/program-icon";
 import { SiteNav } from "@/components/site-nav";
+import { translateError } from "@/lib/errors";
 import { api, ApiError, chatStream, type ChatMeta } from "@/lib/api";
 import { latestEditions, shortTitle } from "@/lib/programs";
 import type { ChatTurn, Course, Profile, Recommendation, User } from "@/lib/types";
@@ -167,27 +172,6 @@ function Chat({token,name}:{token:string;name:string}){
 }
 
 /**
- * ไอคอนประจำหลักสูตร เลือกจากคำในชื่อ
- *
- * เว็บของคณะใช้โลโก้ที่แต่ละสาขาออกแบบเอง ซึ่งเราไม่มีไฟล์และไม่ควรหยิบของเขามาใช้
- * จึงใช้ไอคอนกลางๆ ที่สื่อความหมายแทน ได้ผลใกล้เคียงกันคือแยกใบการ์ดออกจากกันได้
- * ตั้งแต่ยังไม่ทันอ่านชื่อ
- *
- * เรียงจากคำเฉพาะไปคำกว้าง เพราะชื่อหลายหลักสูตรมีคำกว้างปนอยู่ด้วย เช่น
- * "เทคโนโลยีสารสนเทศ" มีคำว่า "เทคโนโลยี" ที่หลักสูตรอื่นก็มี
- */
-const PROGRAM_ICONS: [string, typeof Cpu][] = [
-  ["แอนิเมชัน", Clapperboard], ["สารสนเทศ", Server], ["คอมพิวเตอร์", Cpu],
-  ["คณิตศาสตร์", Calculator], ["เครื่องสำอาง", FlaskConical], ["แพทย์", Stethoscope],
-  ["สุขภาพ", HeartPulse], ["อาหาร", Utensils], ["คหกรรม", ChefHat],
-  ["เกษตร", Sprout], ["สิ่งแวดล้อม", Leaf], ["ชีวภาพ", Microscope],
-];
-
-function programIcon(title: string) {
-  return PROGRAM_ICONS.find(([word]) => title.includes(word))?.[1] ?? BookOpen;
-}
-
-/**
  * แถบเลื่อนหลักสูตรที่เปิดสอน
  *
  * เลื่อนด้วย scrollBy ตามความกว้างของกรอบ ไม่ได้เก็บ index ของการ์ดปัจจุบันไว้ เพราะ
@@ -230,9 +214,3 @@ function ProgramCarousel({ onSeeAll }: { onSeeAll(): void }) {
         </div>}
   </section>;
 }
-
-function Field({label,children}:{label:string;children:React.ReactNode}){return <label><span className="label">{label}</span>{children}</label>}
-function Loading(){return <div role="status" className="grid min-h-64 place-items-center text-sm text-ink/50">กำลังโหลด…</div>}
-function Empty({text}:{text:string}){return <div className="panel mt-8 grid min-h-64 place-items-center p-8 text-center text-ink/55">{text}</div>}
-function CourseCard({course:c}:{course:Course}){return <article className="panel flex flex-col p-6"><div className="flex justify-between"><span className="text-xs font-black text-sage">{c.code??"COURSE"}</span><BookOpen size={19}/></div><h2 className="mt-4 text-xl font-black">{c.title}</h2><p className="mt-1 text-sm text-ink/50">{c.provider??"ไม่ระบุผู้ให้บริการ"}</p><p className="mt-4 line-clamp-3 text-sm leading-6 text-ink/65">{c.summary??"ดูรายละเอียดหลักสูตรเพื่อเรียนรู้เพิ่มเติม"}</p><div className="mt-auto flex flex-wrap gap-2 pt-5">{c.mode&&<span className="rounded-full bg-cream px-3 py-1 text-xs">{c.mode}</span>}{c.duration_weeks&&<span className="rounded-full bg-cream px-3 py-1 text-xs">{c.duration_weeks} สัปดาห์</span>}{c.price!=null&&<span className="rounded-full bg-cream px-3 py-1 text-xs">{c.price.toLocaleString()} {c.currency}</span>}</div></article>}
-function translateError(e:ApiError){if(e.status===401)return "อีเมลหรือรหัสผ่านไม่ถูกต้อง";if(e.status===409)return "อีเมลนี้ถูกใช้งานแล้ว";if(e.status===429)return "ส่งคำขอบ่อยเกินไป กรุณารอสักครู่";return e.message}
