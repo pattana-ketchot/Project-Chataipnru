@@ -22,9 +22,10 @@
 """
 from __future__ import annotations
 
+import logging
 import uuid
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
@@ -33,7 +34,10 @@ from app.models.user import User
 # ใช้ตัวย่อชื่อตัวเดียวกับที่ตารางค่าเทอมใช้ เพื่อให้การเทียบชื่อสาขาทั้งระบบให้ผล
 # เหมือนกัน รวมถึงกรณีที่ชื่อสาขาเป็นคำเดียวกับชื่อปริญญา (การแพทย์แผนไทยประยุกต์)
 from app.services.course_scope import degree_level_of, degree_of_title
+from app.services.offered import is_offered
 from app.services.tuition import _normalise as normalise_title
+
+logger = logging.getLogger("course_advisor")
 
 # อีเมลของบัญชีกลาง ไม่ได้ใช้ส่งอีเมลจริง เป็นเพียงคีย์ที่หาแถวเดิมเจอทุกครั้ง
 SHARED_USER_EMAIL = "public-web@stpnru.local"
@@ -191,6 +195,168 @@ def _keys_for(title: str) -> list[str]:
     return list(dict.fromkeys(keys))
 
 
+def _linked_course_id(db: Session, card_id: str) -> uuid.UUID | None:
+    """
+    รหัสหลักสูตรที่ "เซิร์ฟเวอร์" ผูกไว้กับการ์ดใบนี้ — อ่านจาก web.site_courses เอง
+
+    **ไม่อ่านจาก payload ที่ผู้เรียกส่งมา** เพราะเส้นทางนี้เปิดให้หน้าเว็บสาธารณะเรียกได้
+    ถ้าเชื่อ course_id ที่ส่งมา ใครก็บังคับให้ระบบหยิบเอกสารของหลักสูตรอื่นมาตอบได้
+
+    คืน None เงียบ ๆ เมื่ออ่านไม่ได้ (เช่นฐานทดสอบที่ยังไม่มี schema web) เพื่อให้
+    พฤติกรรมเดิมคือ "จับคู่ไม่ได้" ไม่ใช่ทำให้ทั้งคำขอล้ม
+
+    **ต้องครอบด้วย savepoint** เพราะเมื่อคำสั่ง SQL ล้มใน PostgreSQL ทรานแซกชันทั้งก้อน
+    จะเข้าสถานะ aborted คำสั่งถัดไปทุกคำสั่งในเซสชันเดียวกันจะล้มตามด้วย
+    `InFailedSqlTransaction` ถ้าจับข้อผิดพลาดแล้วคืน None เฉย ๆ ผู้เรียกจะพังทีหลัง
+    ในจุดที่ไม่เกี่ยวข้องกันเลย และหาสาเหตุยากมาก
+
+    ใช้ savepoint แทนการ rollback ทั้งก้อน เพราะฟังก์ชันนี้เป็นเพียงการอ่านเสริม
+    **ไม่มีสิทธิ์ทิ้งงานที่ผู้เรียกทำค้างไว้**
+    """
+    try:
+        uuid.UUID(card_id)
+    except (ValueError, AttributeError, TypeError):
+        return None
+    try:
+        # begin_nested() = SAVEPOINT · ล้มแล้วย้อนกลับแค่ถึงจุดนี้
+        # ทรานแซกชันของผู้เรียกยังใช้ต่อได้ตามปกติ
+        with db.begin_nested():
+            row = db.execute(
+                text("select course_id from web.site_courses where id = :i and is_published"),
+                {"i": card_id},
+            ).first()
+    except Exception:  # noqa: BLE001 — ไม่มี schema web ก็แค่ไม่มีทางสำรอง
+        logger.warning("ทางสำรองการจับคู่: อ่านความสัมพันธ์ของการ์ด %s ไม่ได้", card_id)
+        return None
+    return row[0] if row and row[0] else None
+
+
+def _card_degree_levels(db: Session, card_ids: list[str]) -> dict[str, str]:
+    """
+    ระดับปริญญาของการ์ดตามฐานของเซิร์ฟเวอร์ — อ่านจาก `web.site_courses.detail`
+
+    **ไม่อ่านจาก payload** ด้วยเหตุผลเดียวกับ `_linked_course_id()` คือเส้นทางนี้
+    เปิดให้หน้าเว็บสาธารณะเรียก ถ้าเชื่อ `level` ที่ส่งมา ใครก็ประกาศว่าการ์ดปริญญาตรี
+    เป็นปริญญาโทเพื่อให้ระบบหยิบเล่มของอีกระดับมาตอบได้
+
+    ทำไมต้องมีฟังก์ชันนี้ (ตรวจพบ 10 พ.ย. 2569)
+    ------------------------------------------
+    หน้าเว็บส่ง `level` มาเฉพาะเส้นทางเปรียบเทียบ · เส้นทางแนะนำสาขาส่งแถวจาก
+    `/site/courses` ตรง ๆ ซึ่งไม่มีช่องนี้ และ `WebCourse` ก็ไม่มีช่อง `detail`
+    ค่าที่หน้าเว็บมีอยู่จึงถูกทิ้งที่ชั้นตรวจรูปแบบ ผลคือทางสำรองการจับคู่ (ซึ่งบังคับว่า
+    ต้องรู้ระดับปริญญา) **ไม่เคยทำงานในเส้นทางแนะนำสาขาเลย** ทั้งที่ถูกเพิ่มมาเพื่อ
+    เส้นทางนั้น การ์ด "เทคโนโลยีการเกษตรสมัยใหม่" จึงยังถูกข้ามทุกครั้งที่จัดอันดับ
+
+    การ์ดที่ไม่เผยแพร่ ไม่มีรหัสนั้น หรือช่อง `detail.level` ว่าง จะไม่อยู่ในผลที่คืน
+    ผู้เรียกต้องถือว่า "ไม่รู้ระดับของการ์ดใบนั้น" แล้วจึงถอยไปใช้ค่าที่ส่งมา ไม่ใช่เดาให้
+
+    อ่านทีเดียวทุกใบ ไม่ใช่ใบละคิวรี เพราะหน้าเว็บส่งการ์ดมาสิบกว่าใบต่อคำขอ
+    """
+    wanted = []
+    for card_id in card_ids:
+        try:
+            uuid.UUID(card_id)
+        except (ValueError, AttributeError, TypeError):
+            continue
+        wanted.append(card_id)
+    if not wanted:
+        return {}
+    try:
+        # savepoint ด้วยเหตุผลเดียวกับ _linked_course_id() — ดูหมายเหตุที่นั่น
+        with db.begin_nested():
+            rows = db.execute(
+                text("select id::text, detail->>'level' from web.site_courses"
+                     " where id = any(cast(:ids as uuid[])) and is_published"),
+                {"ids": wanted},
+            ).all()
+    except Exception:  # noqa: BLE001 — ไม่มี schema web ก็แค่ไม่รู้ระดับจากฐาน
+        logger.warning("การจับคู่: อ่านระดับปริญญาของการ์ด %d ใบไม่ได้", len(wanted))
+        return {}
+    levels = {}
+    for card_id, raw in rows:
+        level = degree_level_of(raw or "")
+        if level is not None:
+            levels[card_id] = level
+    return levels
+
+
+def _match_by_link(db: Session, item: dict, latest_by_level: dict, used: set,
+                   card_levels: dict[str, str]) -> Course | None:
+    """
+    ทางสำรองเมื่อเทียบชื่อไม่ได้ — ใช้ความสัมพันธ์ที่ผู้ดูแลผูกไว้แล้ว
+
+    ทำไมต้องมี
+    ---------
+    ชื่อบนการ์ดกับชื่อในเล่ม มคอ.2 ไม่จำเป็นต้องตรงกัน การ์ด "เทคโนโลยีการเกษตรสมัยใหม่"
+    คู่กับเล่ม "…สาขาวิชา**การจัดการ**เทคโนโลยีการเกษตรสมัยใหม่…" ซึ่งเทียบชื่อแล้วคนละคีย์
+    ผลคือสาขานี้ถูกข้ามทุกครั้งที่จัดอันดับ ไม่ว่าคะแนนจะสูงแค่ไหน (ตรวจพบ 7 พ.ย. 2569
+    จากชุดทดสอบ 26 โปรไฟล์ ที่สาขานี้ไม่ติด 3 อันดับแรกเลยสักเคส)
+
+    **ไม่ใช้การเทียบชื่อแบบหลวมหรือการตัดคำ** เพราะคลังนี้มี "การจัดการเทคโนโลยีการเกษตร
+    และบริหารทรัพยากรชุมชน" ระดับโทและเอกอยู่ด้วย การตัดคำว่า "การจัดการ" ทิ้งจะทำให้
+    สองสาขาที่คนละเรื่องกันชนกันทันที
+
+    ด่านที่ต้องผ่านครบ ไม่งั้นถือว่าจับคู่ไม่ได้เหมือนเดิม
+        1. การ์ดต้องมีรหัส และต้องไม่ระบุปีหลักสูตรมาในชื่อ (ระบุปี = ต้องได้เล่มปีนั้น)
+        2. ความสัมพันธ์ต้องอ่านจากฐานของเซิร์ฟเวอร์ ไม่ใช่จาก payload
+        3. หลักสูตรปลายทางต้องมีอยู่จริง ใช้งานอยู่ และอยู่ในรายการที่คณะเปิดรับ
+        4. การ์ดต้องระบุระดับปริญญามา และต้องตรงกับหลักสูตรปลายทาง (ไม่ระบุ = จับคู่ไม่ได้)
+        5. ต้องไม่ไปชนกับหลักสูตรที่การ์ดใบอื่นจับคู่ไปแล้ว
+    ผ่านแล้วจึงเลือกฉบับด้วย **กติกาเดิม** คือฉบับล่าสุดของสาขาและระดับเดียวกันนั้น
+    ไม่ยึดฉบับที่ลิงก์ชี้ตรง ๆ เพราะลิงก์ไม่ได้อัปเดตเองเมื่อมีเล่มปรับปรุงใหม่
+    """
+    card_id = str(item.get("id") or "").strip()
+    title = str(item.get("title") or "")
+    if not card_id or _edition_year(title):
+        return None
+
+    course_id = _linked_course_id(db, card_id)
+    if course_id is None:
+        return None
+    course = db.get(Course, course_id)
+    if course is None:
+        logger.warning("ทางสำรองการจับคู่: การ์ด %s ผูกไว้กับหลักสูตรที่ไม่มีอยู่แล้ว", card_id)
+        return None
+    if not course.is_active or not is_offered(course.title):
+        logger.warning("ทางสำรองการจับคู่: การ์ด %s ผูกไว้กับหลักสูตรที่ไม่ได้เปิดเสนอ (%s)",
+                       card_id, course.title[:60])
+        return None
+
+    key = normalise_title(course.title)
+    level = degree_level_of(degree_of_title(course.title))
+    if level is None:
+        return None
+    # ระดับปริญญาต้องมาจากฐานของเซิร์ฟเวอร์ก่อน แล้วจึงถอยไปใช้ค่าที่ผู้เรียกส่งมา
+    #
+    # ถอยได้เฉพาะเมื่อเซิร์ฟเวอร์ไม่มีค่า (เช่นฐานที่ยังไม่มี schema web) เพื่อไม่ให้
+    # ผู้เรียกรุ่นเดิมที่ส่ง level มาเองพัง · เมื่อเซิร์ฟเวอร์มีค่า ค่านั้นชนะเสมอ
+    # ค่า level ปลอมใน payload จึงเปลี่ยนเล่มที่หยิบมาไม่ได้
+    want = (card_levels.get(card_id)
+            or degree_level_of(item.get("level") or "")
+            or degree_level_of(title))
+    if want is None:
+        # **ต้องรู้ระดับปริญญาเสมอจึงจะใช้ทางสำรองได้**
+        #
+        # ไม่อนุมานจากการที่ "ตอนนี้คลังมีระดับเดียว" เพราะคลังโตขึ้นเรื่อย ๆ
+        # วันที่มีเล่มโทของสาขาเดียวกันเข้ามา การอนุมานเดิมจะกลายเป็นการเดาผิด
+        # โดยไม่มีอะไรเปลี่ยนในโค้ดให้ใครสังเกตเห็น
+        logger.warning("ทางสำรองการจับคู่: ไม่รู้ระดับปริญญาของการ์ด %s", card_id)
+        return None
+    if want != level:
+        logger.warning("ทางสำรองการจับคู่: การ์ด %s อยู่ระดับ %s แต่หลักสูตรที่ผูกไว้เป็น %s",
+                       card_id, want, level)
+        return None
+
+    chosen = latest_by_level.get((key, level), course)
+    if chosen.id in used:
+        logger.warning("ทางสำรองการจับคู่: การ์ด %s ชี้ไปหลักสูตรที่การ์ดใบอื่นจับคู่ไปแล้ว",
+                       card_id)
+        return None
+    logger.info("ทางสำรองการจับคู่: การ์ด %s (%s) -> %s",
+                card_id, title[:40], chosen.title[:60])
+    return chosen
+
+
 def match_by_title(db: Session, sent: list[dict]) -> tuple[list[tuple[dict, Course]], list[dict]]:
     """
     จับคู่สาขาที่หน้าเว็บส่งมากับหลักสูตรในคลังเอกสาร โดยเทียบจากชื่อ
@@ -223,6 +389,10 @@ def match_by_title(db: Session, sent: list[dict]) -> tuple[list[tuple[dict, Cour
     by_edition_level: dict[tuple[str, int, str], Course] = {}
     levels_of_key: dict[str, set[str]] = {}
 
+    # ระดับปริญญาของการ์ดตามฐานของเซิร์ฟเวอร์ — อ่านครั้งเดียวสำหรับทุกรายการที่ส่งมา
+    card_levels = _card_degree_levels(
+        db, [str(item.get("id") or "").strip() for item in sent])
+
     for c in db.scalars(select(Course).where(Course.is_active)).all():
         key = normalise_title(c.title)
         year = _edition_year(c.title)
@@ -245,9 +415,16 @@ def match_by_title(db: Session, sent: list[dict]) -> tuple[list[tuple[dict, Cour
         title = item.get("title", "")
         year = _edition_year(title)
         keys = _keys_for(title)
-        # ระดับที่ผู้เรียกบอก — จากช่อง level ก่อน ถ้าไม่มีจึงอ่านจากชื่อที่ส่งมา
-        # (ชื่อบนหน้าเว็บอาจขึ้นต้นด้วย "(ปริญญาโท)" ซึ่งบอกระดับอยู่ในตัว)
-        want = degree_level_of(item.get("level") or "") or degree_level_of(title)
+        # ระดับปริญญาของรายการนี้ — ฐานของเซิร์ฟเวอร์ชนะก่อน แล้วจึงถอยไปใช้ช่อง level
+        # ที่ผู้เรียกส่งมา และสุดท้ายอ่านจากชื่อที่ส่งมา (ชื่อบนหน้าเว็บอาจขึ้นต้นด้วย
+        # "(ปริญญาโท)" ซึ่งบอกระดับอยู่ในตัว)
+        #
+        # ให้ฐานชนะเพราะเส้นทางนี้เปิดให้หน้าเว็บสาธารณะเรียก · ค่า level ปลอมใน payload
+        # จะทำให้ระบบหยิบเล่มของอีกระดับมาตอบได้ · ผู้เรียกฝั่งเซิร์ฟเวอร์ที่ไม่มีรหัสการ์ด
+        # (เช่น /course-facts ส่ง id ว่าง) ยังใช้ช่อง level ของตัวเองได้เหมือนเดิม
+        want = (card_levels.get(str(item.get("id") or "").strip())
+                or degree_level_of(item.get("level") or "")
+                or degree_level_of(title))
 
         if want is not None:
             if year:
@@ -274,4 +451,26 @@ def match_by_title(db: Session, sent: list[dict]) -> tuple[list[tuple[dict, Cour
             matched.append((item, hit))
         else:
             unmatched.append(item)
+
+    # ── ทางสำรอง: ใช้ความสัมพันธ์ที่ผูกไว้ เมื่อเทียบชื่อไม่ได้เท่านั้น ──
+    #
+    # วางไว้หลังลูปหลักโดยตั้งใจ การ์ดที่เทียบชื่อได้อยู่แล้วจึงได้ผลเหมือนเดิมทุกใบ
+    if unmatched:
+        used = {c.id for _, c in matched}
+        still: list[dict] = []
+        for item in unmatched:
+            hit = _match_by_link(db, item, latest_by_level, used, card_levels)
+            if hit is None:
+                still.append(item)
+                continue
+            used.add(hit.id)
+            matched.append((item, hit))
+        unmatched = still
+
+    if unmatched:
+        # ปัญหานี้ซ่อนอยู่ได้นานเพราะไม่มีใครเห็น — เส้นทางแนะนำสาขาทิ้ง unmatched ไปเฉย ๆ
+        # บันทึกเฉพาะรหัสและชื่อสาขา ซึ่งเป็นข้อมูลสาธารณะบนหน้าเว็บ ไม่มีคำตอบของผู้ใช้
+        logger.warning("จับคู่สาขากับเอกสารไม่ได้ %d รายการ: %s", len(unmatched),
+                       ", ".join(str(u.get("title") or u.get("id") or "?")[:40]
+                                 for u in unmatched))
     return matched, unmatched
