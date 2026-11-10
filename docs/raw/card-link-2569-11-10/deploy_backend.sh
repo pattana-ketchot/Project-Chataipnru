@@ -30,6 +30,9 @@ die() { echo "** ล้มเหลว: $* **" >&2; exit 1; }
 [ -f "$STAGED_FILE" ]   || die "ไม่พบไฟล์ที่จะซ้อน $STAGED_FILE"
 [ -f "$REL/Dockerfile" ] || die "ไม่พบ $REL/Dockerfile"
 [ -f "$REL/compose-args.txt" ] || die "ไม่พบ $REL/compose-args.txt"
+for helper in verify_image_files.sh healthcheck.sh rollback_backend.sh; do
+  [ -x "$HERE/$helper" ] || die "ไม่พบหรือรันไม่ได้: $HERE/$helper"
+done
 mkdir -p "$OUT"
 STATUS="$OUT/health-status.txt"
 echo "บันทึกผลของรอบนี้ไว้ที่ $OUT"
@@ -37,8 +40,11 @@ echo "บันทึกผลของรอบนี้ไว้ที่ $OUT
 # ── 0. ไฟล์ในชุดต้องตรงกับที่ตรวจไว้ ───────────────────────────────────
 echo
 echo "[0/7] ตรวจไฟล์ในชุดด้วย SHA-256"
-( cd "$REL" && sha256sum -c SHA256SUMS ) | tee "$OUT/files-verify.txt"
+# `|| true` เพราะ sha256sum -c คืนสถานะไม่ใช่ศูนย์เมื่อมีไฟล์ไม่ตรง
+# ซึ่งใต้ set -e จะทำให้สคริปต์จบทันทีโดยไม่มีข้อความบอกว่าเกิดอะไรขึ้น
+( cd "$REL" && sha256sum -c SHA256SUMS ) | tee "$OUT/files-verify.txt" || true
 grep -q 'FAILED' "$OUT/files-verify.txt" && die "ไฟล์ในชุดไม่ตรงกับที่บันทึกไว้"
+grep -q 'OK' "$OUT/files-verify.txt" || die "อ่านผล sha256sum -c ไม่ได้"
 
 # ── 1. อิมเมจฐานต้องเป็นตัวที่รันอยู่จริง ───────────────────────────────
 echo
@@ -53,7 +59,9 @@ docker inspect "$BASE_IMAGE" --format '{{.Id}}' | tee "$OUT/base-image-id.txt"
 # ── 2. build อิมเมจใหม่ ────────────────────────────────────────────────
 echo
 echo "[2/7] build อิมเมจ $NEW_IMAGE"
-docker build -t "$NEW_IMAGE" "$REL" 2>&1 | tail -5 | tee "$OUT/build.log"
+if ! docker build -t "$NEW_IMAGE" "$REL" 2>&1 | tail -5 | tee "$OUT/build.log"; then
+  die "build อิมเมจไม่สำเร็จ — ดู $OUT/build.log"
+fi
 docker inspect "$NEW_IMAGE" --format '{{.Id}}' | tee "$OUT/new-image-id.txt"
 
 # ── 3. ไฟล์ในอิมเมจใหม่ต้องเป็นไฟล์ของชุดนี้ และไฟล์อื่นต้องไม่เปลี่ยน ──
@@ -72,16 +80,21 @@ list_app_hashes() {  # list_app_hashes <อิมเมจ>
 }
 list_app_hashes "$BASE_IMAGE" > "$OUT/hashes-base.txt"
 list_app_hashes "$NEW_IMAGE"  > "$OUT/hashes-new.txt"
-changed=$(diff "$OUT/hashes-base.txt" "$OUT/hashes-new.txt" | grep -c '^>' || true)
-echo "  ไฟล์ที่ต่างจากอิมเมจฐาน: $changed"
-[ "$changed" = "1" ] || die "ควรต่างไฟล์เดียว แต่ต่าง $changed ไฟล์ — ดู $OUT/hashes-*.txt"
-diff "$OUT/hashes-base.txt" "$OUT/hashes-new.txt" | grep '^>' | grep -q 'app/services/web_compat.py' \
-  || die "ไฟล์ที่ต่างไม่ใช่ app/services/web_compat.py"
+
+# ด่านนี้แยกไปอยู่ verify_image_files.sh เพราะ `diff` คืนสถานะ 1 เมื่อ "พบความต่าง"
+# ซึ่งที่นี่คือผลที่คาดไว้ ไม่ใช่ความล้มเหลว · การต่อ diff เข้า pipeline ใต้
+# set -euo pipefail ทำให้ด่านนี้ล้มทั้งที่ไฟล์ถูกต้องทุกไบต์ (แก้ 10 พ.ย. 2569)
+# สคริปต์นั้นรับผลกับ exit status แยกกัน และมีชุดตรวจของตัวเองที่
+# verify_image_files_check.sh
+"$HERE/verify_image_files.sh" "$OUT/hashes-base.txt" "$OUT/hashes-new.txt" \
+  app/services/web_compat.py "$OUT/hashes-diff.txt" \
+  || die "ไฟล์ในอิมเมจใหม่ไม่เป็นไปตามที่ตั้งใจ — ดู $OUT/hashes-diff.txt"
 
 # ── 4. ชุดทดสอบในอิมเมจใหม่ บนฐานทดสอบ ก่อนแตะ production ──────────────
 echo
 echo "[4/7] รันชุดทดสอบในอิมเมจใหม่ (ฐานทดสอบ)"
 URL=$(grep -E "^DATABASE_URL=" "$PROJ/.env" | head -1 | cut -d= -f2-)
+[ -n "$URL" ] || die "อ่าน DATABASE_URL จาก $PROJ/.env ไม่ได้"
 TESTURL=${URL%/course_advisor}/course_advisor_test
 for t in test_match_by_link test_card_link_level; do
   echo "  --- $t ---"
@@ -106,9 +119,11 @@ ARGS=$(cat "$REL/compose-args.txt")
 UPARGS="up -d --no-build --no-deps backend"   # --no-deps = แตะเฉพาะ backend
 
 echo "  --- dry-run: ดูว่าจะแตะบริการใดบ้าง ---"
+dry_run_ok=0
 # shellcheck disable=SC2086
 docker compose $ARGS -f "$REL/compose.pin-backend-cardlink.yml" $UPARGS --dry-run 2>&1 \
-  | tee "$OUT/compose-dryrun.log"
+  | tee "$OUT/compose-dryrun.log" || dry_run_ok=$?
+[ "$dry_run_ok" = "0" ] || die "compose --dry-run ไม่สำเร็จ — ดู $OUT/compose-dryrun.log"
 for other in postgres ollama caddy frontend webapi; do
   grep -qiE "course-advisor-system-${other}-1" "$OUT/compose-dryrun.log" \
     && die "dry-run บอกว่าจะแตะบริการ $other ด้วย — หยุดก่อน"
@@ -117,7 +132,8 @@ echo "  dry-run: ไม่แตะบริการอื่น"
 
 # shellcheck disable=SC2086
 docker compose $ARGS -f "$REL/compose.pin-backend-cardlink.yml" $UPARGS 2>&1 \
-  | tee "$OUT/compose-up.log"
+  | tee "$OUT/compose-up.log" || up_status=$?
+[ "${up_status:-0}" = "0" ] || die "สลับอิมเมจไม่สำเร็จ — ดู $OUT/compose-up.log"
 
 # ── 6. คอนเทนเนอร์ที่รันอยู่ต้องได้ไฟล์ใหม่จริง ─────────────────────────
 echo
