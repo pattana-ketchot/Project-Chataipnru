@@ -7,6 +7,7 @@
  */
 import { useEffect, useState } from "react";
 import { SiteNav } from "@/components/site-nav";
+import { createTrialToken } from "@/lib/trial-session";
 
 type Course = { id: string; title: string };
 type Row = { dimension: string; values: string[] };
@@ -42,12 +43,7 @@ export default function CompareTestPage() {
       try {
         setCourses(await (await fetch("/api/courses")).json());
         // บัญชีชั่วคราว — หน้านี้มีไว้ทดสอบ ไม่ควรต้องสมัครก่อนทุกครั้ง
-        const email = `try-${Math.random().toString(36).slice(2, 8)}@example.com`;
-        const body = JSON.stringify({ email, password: "password123" });
-        const h = { "Content-Type": "application/json" };
-        await fetch("/api/auth/register", { method: "POST", headers: h, body });
-        const r = await fetch("/api/auth/login", { method: "POST", headers: h, body });
-        setToken((await r.json()).access_token);
+        setToken(await createTrialToken());
       } catch {
         setError("เชื่อมต่อระบบไม่ได้");
       }

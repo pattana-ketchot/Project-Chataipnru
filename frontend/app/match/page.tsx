@@ -10,6 +10,7 @@
  */
 import { useEffect, useState } from "react";
 import { SiteNav } from "@/components/site-nav";
+import { createTrialToken } from "@/lib/trial-session";
 
 const OPTIONS = {
   study_track: ["วิทย์-คณิต", "ศิลป์-คำนวณ", "ศิลป์-ภาษา", "ปวช.-ปวส.", "อื่นๆ"],
@@ -73,13 +74,8 @@ export default function MatchTestPage() {
   // สร้างบัญชีชั่วคราวให้อัตโนมัติ เพราะหน้านี้มีไว้ทดสอบ ไม่ควรให้ต้องสมัครก่อนทุกครั้ง
   useEffect(() => {
     (async () => {
-      const email = `try-${Math.random().toString(36).slice(2, 8)}@example.com`;
-      const body = JSON.stringify({ email, password: "password123" });
-      const h = { "Content-Type": "application/json" };
       try {
-        await fetch("/api/auth/register", { method: "POST", headers: h, body });
-        const r = await fetch("/api/auth/login", { method: "POST", headers: h, body });
-        setToken((await r.json()).access_token);
+        setToken(await createTrialToken());
       } catch {
         setError("เชื่อมต่อระบบไม่ได้");
       }
