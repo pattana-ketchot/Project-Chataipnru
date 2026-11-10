@@ -15,8 +15,13 @@ type Result = { programs: { course_id: string; title: string }[]; rows: Row[]; s
 
 const MAX_PICK = 4;
 
-/** ตัดชื่อเต็มให้เหลือชื่อสาขา แต่คงปีการศึกษาไว้ เพราะบางสาขามีสองฉบับให้เลือก */
-function shortTitle(title: string) {
+/**
+ * ป้ายชื่อสาขาของหน้านี้ — คงปีการศึกษาไว้ เพราะบางสาขามีสองฉบับให้เลือก
+ *
+ * **ไม่ใช่ตัวเดียวกับตัวตัดชื่อใน lib/programs.ts** ซึ่งตัดปีทิ้ง ที่นี่ต้องมีปี ไม่งั้น
+ * สองฉบับของสาขาเดียวกันจะเป็นปุ่มสองใบที่เขียนเหมือนกันทุกตัวอักษร
+ */
+function programLabelWithYear(title: string) {
   const name = title.split("สาขาวิชา").pop()!.replace(/^หลักสูตร/, "");
   const year = title.match(/25\d{2}/)?.[0];
   return `${name.split("(")[0].trim()}${year ? ` (${year})` : ""}`;
@@ -71,7 +76,7 @@ export default function CompareTestPage() {
   }
 
   if (result) {
-    const names = result.programs.map((p) => shortTitle(p.title));
+    const names = result.programs.map((p) => programLabelWithYear(p.title));
     return (
       <><SiteNav active="/compare"/><main className="mx-auto max-w-6xl px-5 py-10">
         <span className="inline-flex rounded-full bg-lime px-3 py-1 text-xs font-black">หน้าทดลองระบบ</span>
@@ -139,7 +144,7 @@ export default function CompareTestPage() {
                   on ? "border-sage bg-sage text-white"
                      : full ? "border-ink/10 bg-white text-ink/30"
                             : "border-ink/15 bg-white hover:border-sage"}`}>
-                {shortTitle(c.title)}
+                {programLabelWithYear(c.title)}
               </button>
             );
           })}

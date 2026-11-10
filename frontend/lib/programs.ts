@@ -13,6 +13,10 @@ import type { Course } from "@/lib/types";
  * ไม่มีช่องว่างระหว่างคำ \S* จึงกลืนไปทั้งชื่อจนเหลือสตริงว่าง — "หลักสูตรการแพทย์
  * แผนไทยประยุกต์บัณฑิต" หายทั้งชื่อ (ฝั่ง backend เคยเจอปัญหาเดียวกันใน
  * services/tuition.py)
+ *
+ * หน้า /match กับ /compare มีตัวตัดชื่อของตัวเอง (`programLabel` และ
+ * `programLabelWithYear`) ซึ่งให้ผลต่างจากที่นี่โดยตั้งใจ — อย่ายุบรวมกันเพราะเห็นว่า
+ * ชื่อคล้ายกัน ข้อความที่ผู้ใช้เห็นจะเปลี่ยน
  */
 export function shortTitle(fullTitle: string): string {
   const noYear = fullTitle.replace(/\s*\(พ\.ศ\.\s*\d{4}\)\s*/g, "").trim();

@@ -36,8 +36,15 @@ type Match = {
 };
 type Result = { profile_text: string; model_used: string; confidence: string; matches: Match[] };
 
-/** ตัดชื่อเต็มให้เหลือชื่อสาขา เพื่อให้การ์ดอ่านง่าย */
-function shortTitle(title: string) {
+/**
+ * ป้ายชื่อสาขาบนการ์ดผลลัพธ์ของหน้านี้
+ *
+ * **ไม่ใช่ตัวเดียวกับตัวตัดชื่อใน lib/programs.ts** และยุบรวมกันไม่ได้ ทั้งสองให้ผล
+ * ต่างกันกับชื่อที่ไม่มีคำว่า "สาขาวิชา" เช่น "หลักสูตรการแพทย์แผนไทยประยุกต์บัณฑิต"
+ * ที่นี่ได้ชื่อเต็มทั้งบรรทัด ส่วนของ lib ได้ "การแพทย์แผนไทยประยุกต์"
+ * การเปลี่ยนมาใช้ตัวใดตัวหนึ่งจะเปลี่ยนข้อความที่ผู้ใช้เห็น
+ */
+function programLabel(title: string) {
   return title.split("สาขาวิชา").pop()!.split("(")[0].trim();
 }
 
@@ -150,7 +157,7 @@ export default function MatchTestPage() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-black text-sage">อันดับ {i + 1}</p>
-                  <h3 className="mt-1 text-lg font-black">{shortTitle(m.title)}</h3>
+                  <h3 className="mt-1 text-lg font-black">{programLabel(m.title)}</h3>
                 </div>
                 <div className="shrink-0 text-right">
                   <div className="text-2xl font-black">{m.match_percent}%</div>
