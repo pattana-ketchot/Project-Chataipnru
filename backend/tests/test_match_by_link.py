@@ -19,12 +19,14 @@
 """
 from __future__ import annotations
 
+import logging
 import sys
 import uuid
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from sqlalchemy import text
+from sqlalchemy.exc import DataError, ProgrammingError
 
 from app.api.routes import web_compat as route
 from app.api.routes.web_compat import _BEST_FOR_ROW, _PROS_ROWS, _rank_key
@@ -51,6 +53,34 @@ def check(label: str, ok: bool, detail: str = "") -> None:
     else:
         FAILURES.append(f"{label} — {detail}")
         print(f"  [ตก]  {label} — {detail}")
+
+
+class CapturedLogs(logging.Handler):
+    """เก็บข้อความ log ของช่วงที่กำลังตรวจ เพื่อดูว่าบันทึกอะไรและ**ไม่ได้**บันทึกอะไร"""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.messages: list[str] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        self.messages.append(record.getMessage())
+
+
+def capture_logs():
+    """ใช้เป็น context manager — คืนตัวเก็บข้อความของ logger ของระบบ"""
+    from contextlib import contextmanager
+
+    @contextmanager
+    def _capture():
+        handler = CapturedLogs()
+        target = logging.getLogger("course_advisor")
+        target.addHandler(handler)
+        try:
+            yield handler
+        finally:
+            target.removeHandler(handler)
+
+    return _capture()
 
 
 def cards(db) -> list[dict]:
@@ -274,6 +304,110 @@ def main(argv=None) -> int:
               f"จับคู่ได้ {len(picked)} ใบ")
         check("เซสชันยังใช้ต่อได้หลังจับคู่ทั้งชุด",
               db.execute(text("select count(*) from web.site_courses")).scalar() > 0)
+
+        # ── 6.1 แยกข้อผิดพลาดที่ตั้งใจรองรับ ออกจากข้อผิดพลาดอื่น ─────
+        print()
+        print("6.1 ข้อผิดพลาดที่ตั้งใจรองรับ (ฐานไม่มีตารางการ์ดของเว็บ)")
+
+        def with_sql(mangle):
+            """เรียกฟังก์ชันจริงโดยบิดคำสั่ง SQL ชั่วคราว — savepoint ข้างในยังของจริง"""
+            def wrapper(call):
+                wc.text = lambda q: original_text(mangle(q))
+                try:
+                    return call()
+                finally:
+                    wc.text = original_text
+            return wrapper
+
+        link_call = lambda: wc._linked_course_id(db, agri["id"])
+        levels_call = lambda: wc._card_degree_levels(db, [agri["id"]])
+
+        # ตารางไม่มี (42P01) และคอลัมน์ไม่มี (42703) — สองรหัสที่ตกลงให้ถอยไปใช้
+        # พฤติกรรมเดิมได้ · บิดคำสั่งของคิวรีจริงเพื่อให้ฐานโยนรหัสนั้นออกมาเอง
+        no_table = with_sql(lambda q: q.replace("web.site_courses", "web.ตารางที่ไม่มีอยู่"))
+        no_column = with_sql(lambda q: q.replace("course_id", "ไม่มีคอลัมน์นี้")
+                             .replace("detail->>'level'", "ไม่มีคอลัมน์นี้"))
+
+        for name, run_with, sqlstate in (("ไม่มีตาราง", no_table, "42P01"),
+                                         ("ไม่มีคอลัมน์", no_column, "42703")):
+            with capture_logs() as logs:
+                got_id = run_with(link_call)
+                got_levels = run_with(levels_call)
+            check(f"{name}: _linked_course_id คืน None", got_id is None)
+            check(f"{name}: _card_degree_levels คืนตารางว่าง", got_levels == {})
+            check(f"{name}: เซสชันของผู้เรียกยังใช้ต่อได้",
+                  db.execute(text("select 1")).scalar() == 1)
+            check(f"{name}: log บอก SQLSTATE {sqlstate}",
+                  any(sqlstate in message for message in logs.messages),
+                  " | ".join(logs.messages)[:110])
+            check(f"{name}: log ไม่มีคำสั่ง SQL ค่าพารามิเตอร์ หรือค่าลับ",
+                  not any(unwanted in message for message in logs.messages
+                          for unwanted in ("select", "site_courses", agri["id"],
+                                           "password", "postgres://")),
+                  " | ".join(logs.messages)[:110])
+
+        # รายการ SQLSTATE ที่ยอมรับ ตรวจตรง ๆ ด้วย — รหัส 3F000 (ไม่มี schema)
+        # สร้างจากคิวรีจริงได้ยาก เพราะชื่อ schema ที่ไม่มีในตำแหน่งตาราง ฐานตอบ 42P01
+        class StubError:
+            def __init__(self, sqlstate: str) -> None:
+                self.orig = type("DriverError", (), {"sqlstate": sqlstate})()
+
+        for sqlstate, tolerated in (("3F000", True), ("42P01", True), ("42703", True),
+                                    ("42601", False), ("42501", False), ("08006", False)):
+            got = wc._is_missing_web_schema(StubError(sqlstate))
+            check(f"SQLSTATE {sqlstate} → {'รองรับ' if tolerated else 'ไม่รองรับ'}",
+                  got is tolerated)
+        check("อ่าน SQLSTATE ไม่ได้ → ไม่ถือว่าเป็นกรณีที่รองรับ",
+              wc._is_missing_web_schema(RuntimeError("ไม่มี orig")) is False)
+
+        print()
+        print("6.2 ข้อผิดพลาดที่ต้องไม่ถูกกลบ")
+        bad_syntax = with_sql(lambda q: q.replace("select", "select from", 1))
+        bad_value = with_sql(lambda q: q.replace("where", "where 'ไม่ใช่เลข'::int = 1 and", 1))
+
+        for name, run_with, expected, sqlstate, logged in (
+                ("SQL เขียนผิด", bad_syntax, ProgrammingError, "42601", True),
+                ("ชนิดข้อมูลไม่ตรง", bad_value, DataError, "22P02", False)):
+            for label, call in (("_linked_course_id", link_call),
+                                ("_card_degree_levels", levels_call)):
+                raised = None
+                with capture_logs() as logs:
+                    try:
+                        run_with(call)
+                    except Exception as error:  # noqa: BLE001 — ต้องดูว่าโยนอะไรออกมา
+                        raised = error
+                check(f"{name}: {label} โยนต่อ ไม่กลบเป็นไม่พบข้อมูล",
+                      isinstance(raised, expected),
+                      type(raised).__name__ if raised else "ไม่โยนอะไรเลย")
+                check(f"{name}: {label} SQLSTATE ที่ได้คือ {sqlstate}",
+                      raised is not None and wc._sqlstate_of(raised) == sqlstate,
+                      str(raised is not None and wc._sqlstate_of(raised)))
+                check(f"{name}: {label} เซสชันของผู้เรียกยังใช้ต่อได้หลังโยน",
+                      db.execute(text("select 1")).scalar() == 1)
+                if logged:
+                    # ProgrammingError ที่ไม่อยู่ในรายการที่รองรับ ต้องถูกบันทึกก่อนโยนต่อ
+                    # ส่วน DataError ไม่ได้ถูกจับเลย จึงไม่มี log ของฟังก์ชันนี้ และไม่ควรมี
+                    check(f"{name}: {label} บันทึก log พร้อม SQLSTATE ก่อนโยนต่อ",
+                          any("SQLSTATE" in message for message in logs.messages),
+                          " | ".join(logs.messages)[:110])
+                    check(f"{name}: {label} log ไม่มีคำสั่ง SQL หรือค่าลับ",
+                          not any(unwanted in message for message in logs.messages
+                                  for unwanted in ("select", "site_courses", agri["id"],
+                                                   "password", "postgres://")),
+                          " | ".join(logs.messages)[:110])
+                else:
+                    check(f"{name}: {label} ไม่ถูกจับไว้เลย จึงไม่มี log ของฟังก์ชันนี้",
+                          not logs.messages, " | ".join(logs.messages)[:110])
+
+        raised = None
+        try:
+            bad_syntax(lambda: run(db, site))
+        except ProgrammingError as error:
+            raised = error
+        check("match_by_title ทั้งชุด: SQL ผิดแล้วโยนต่อ ไม่ตอบว่าจับคู่ไม่ได้",
+              raised is not None, type(raised).__name__ if raised else "ไม่โยนอะไรเลย")
+        check("match_by_title ทั้งชุด: เซสชันยังใช้ต่อได้หลังโยน",
+              db.execute(text("select 1")).scalar() == 1)
 
         # ── 7. ยิงผ่าน endpoint จริง ─────────────────────────────────
         print()
