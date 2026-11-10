@@ -347,6 +347,8 @@ sudo docker compose $ARGS \
 
 ### branch ทดลอง (เครื่องมือวัดและรายงาน ไม่ได้ deploy)
 
+คอมมิต `05c9123` (รายงาน ตัววัด และผลดิบ) บน `experiment/findmajor-fill-published`
+
 | ไฟล์ | บทบาท |
 |---|---|
 | [`eval/find_major_card_fix_measure.py`](../eval/find_major_card_fix_measure.py) | วัดสองแขน หนึ่งแขนต่อหนึ่งคอนเทนเนอร์ · นับด้วยรหัสการ์ด |
