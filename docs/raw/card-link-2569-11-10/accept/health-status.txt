@@ -1,0 +1,1 @@
+2026-11-10T03:25:26+00:00 after-deploy ผ่าน ครั้งที่ 2 · HTTP 200 · body บอก status=ok (url=https://stpnru-advisor.duckdns.org/api/health deadline=30s)

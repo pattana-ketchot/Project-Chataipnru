@@ -1,0 +1,74 @@
+บันทึกผลของรอบนี้ไว้ที่ /home/ubuntu/release-card-link-2569-11-10/deploy-20261110-032517
+
+[0/7] ตรวจไฟล์ในชุดด้วย SHA-256
+Dockerfile: OK
+compose.pin-backend-cardlink.yml: OK
+compose.rollback-backend-tuition-compare.yml: OK
+compose-args.txt: OK
+healthcheck.sh: OK
+deploy_backend.sh: OK
+rollback_backend.sh: OK
+verify_image_files.sh: OK
+verify_image_files_check.sh: OK
+verify_set_check.sh: OK
+stage/backend/app/services/web_compat.py: OK
+tests/test_card_link_level.py: OK
+tests/test_match_by_link.py: OK
+
+[1/7] ตรวจอิมเมจฐาน
+  อิมเมจที่รันอยู่      : course-advisor-system-backend:tuition-compare-2569-11-03
+  อิมเมจฐานที่จะซ้อนทับ : course-advisor-system-backend:tuition-compare-2569-11-03
+sha256:30f0f80c27dc6087abc1406d60fcf4cc28f1f2e85c83a8a096464e447e29a51f
+
+[2/7] build อิมเมจ course-advisor-system-backend:cardlink-2569-11-10
+#7 exporting attestation manifest sha256:92ac4d11ce888619d8d8e9b2b72620e2afab96b3deac4bbd804dec51304c77b0 done
+#7 exporting manifest list sha256:48acbe0f70c18a46c900577b9db25608c70d328134e2126d79a4c9903bc0725c done
+#7 naming to docker.io/library/course-advisor-system-backend:cardlink-2569-11-10 done
+#7 unpacking to docker.io/library/course-advisor-system-backend:cardlink-2569-11-10 0.0s done
+#7 DONE 0.1s
+sha256:48acbe0f70c18a46c900577b9db25608c70d328134e2126d79a4c9903bc0725c
+
+[3/7] ตรวจไฟล์ในอิมเมจใหม่
+  /app/backend/app/services/web_compat.py
+     คาด 2fc5f3ca0873043b121b3a396f871dc205eb6e28712f6e7dfc69d12f39b6e2f0
+     ได้  2fc5f3ca0873043b121b3a396f871dc205eb6e28712f6e7dfc69d12f39b6e2f0
+  ไฟล์ที่ hash ต่างจากอิมเมจฐาน: 1 ไฟล์
+     app/services/web_compat.py
+  ผ่าน: ต่างเฉพาะ app/services/web_compat.py
+
+[4/7] รันชุดทดสอบในอิมเมจใหม่ (ฐานทดสอบ)
+  --- test_match_by_link ---
+ตรวจทั้งหมด 70 ข้อ
+ผ่านทุกข้อ
+  --- test_card_link_level ---
+
+ตรวจ 26 ข้อ · ตก 0 ข้อ
+
+[5/7] สลับอิมเมจของ production
+*** กำลังจะ restart backend ของ production ***
+พิมพ์ YES เพื่อยืนยัน:   --- dry-run: ดูว่าจะแตะบริการใดบ้าง ---
+ Container course-advisor-system-backend-1 Recreate 
+ Container course-advisor-system-backend-1 Recreated 
+ Container 1c8937767be1_course-advisor-system-backend-1 Starting 
+ Container 1c8937767be1_course-advisor-system-backend-1 Started 
+  dry-run: ไม่แตะบริการอื่น
+ Container course-advisor-system-backend-1 Recreate 
+ Container course-advisor-system-backend-1 Recreated 
+ Container course-advisor-system-backend-1 Starting 
+ Container course-advisor-system-backend-1 Started 
+
+[6/7] ตรวจในคอนเทนเนอร์ที่รันจริง
+  อิมเมจที่รันอยู่ : course-advisor-system-backend:cardlink-2569-11-10
+  /app/backend/app/services/web_compat.py ในคอนเทนเนอร์: 2fc5f3ca0873043b121b3a396f871dc205eb6e28712f6e7dfc69d12f39b6e2f0
+
+[7/7] รอให้ระบบพร้อม (ไม่เกิน 30s) แล้วตรวจ status=ok
+  after-deploy: ยังไม่พร้อม (ครั้งที่ 1 · HTTP 502 · body ) รออีก 2s
+  after-deploy ผ่าน ครั้งที่ 2 · HTTP 200 · body บอก status=ok (url=https://stpnru-advisor.duckdns.org/api/health deadline=30s)
+
+สำเร็จ · สถานะ health อยู่ใน /home/ubuntu/release-card-link-2569-11-10/deploy-20261110-032517/health-status.txt
+ขั้นถัดไป (ตรวจรับด้วยคนบนเว็บจริง):
+  1. หน้าแนะนำสาขา ตอบชุดเกษตร (A12) → ต้องเห็นการ์ด 'เทคโนโลยีการเกษตรสมัยใหม่'
+  2. docker logs --since 10m course-advisor-system-backend-1 | grep 'ทางสำรองการจับคู่'
+  3. คุมกลุ่ม: ตอบชุดคอมพิวเตอร์ (A01) → ต้องได้ วิทคอม > ไอที > คณิตศาสตร์
+  4. หน้าเปรียบเทียบ และคำถามค่าเทอมในแชท ต้องเหมือนก่อนปล่อย
+  ถ้าข้อใดไม่ผ่าน ย้อนกลับด้วย ./rollback_backend.sh
