@@ -7,13 +7,13 @@
 | | |
 |---|---|
 | branch ชุดปล่อย | `release/findmajor-card-link-2569-11-10` |
-| คอมมิต | `667d307` (การจับคู่) + **`42a8ee1`** (ปิดข้อค้างสองข้อ) |
+| คอมมิต | `667d307` + `42a8ee1` + **`4d70236`** (แก้ด่านตรวจไฟล์ในอิมเมจ) |
 | ฐานที่แตกออกมา | `5d20ddf` — คอมมิตที่ production รีวิวและปล่อยล่าสุด |
 | ไฟล์โค้ดที่เปลี่ยน | `backend/app/services/web_compat.py` **ไฟล์เดียว** |
 | ไฟล์ทดสอบ | `backend/tests/test_match_by_link.py` · `backend/tests/test_card_link_level.py` |
-| สคริปต์ปล่อย | `docs/raw/card-link-2569-11-10/` 3 ไฟล์ (ไม่เข้าอิมเมจของบริการ) |
+| สคริปต์ปล่อย | `docs/raw/card-link-2569-11-10/` 5 ไฟล์ (ไม่เข้าอิมเมจของบริการ) |
 | อิมเมจ | `course-advisor-system-backend:cardlink-2569-11-10` · `sha256:7ce68ad9149a836acf68a50e142a453393968bf8e92f3306f2491b8cbf5b5cf5` |
-| ผลทดสอบ | `test_match_by_link` **70/70** · `test_card_link_level` **26/26** (ในอิมเมจชุดปล่อย) |
+| ผลทดสอบ | `test_match_by_link` **70/70** · `test_card_link_level` **26/26** (ในอิมเมจชุดปล่อย) · ด่านตรวจไฟล์ในอิมเมจ **8/8** |
 | ผลวัด tune | ไม่วัดซ้ำรอบนี้ — ตัวเลขของ `667d307` ยังใช้ได้ (ดูหัวข้อ 5) |
 | ฐานข้อมูล · หน้าเว็บ | **ไม่แตะ** ไม่มี migration ไม่มีงาน frontend |
 
@@ -81,12 +81,44 @@ _MISSING_WEB_SCHEMA_SQLSTATES = frozenset({
 | ทำไมไม่ดูแค่ exit code ของ curl | ระหว่างที่ backend เพิ่งเริ่ม Caddy ตอบ 502 กลับมาโดย curl ยัง exit 0 — เช็ค exit code อย่างเดียวจึง "ผ่าน" ทั้งที่ระบบยังตอบงานจริงไม่ได้ |
 | บันทึกสถานะ | ทุกผลลัพธ์ต่อท้ายไฟล์สถานะพร้อมเวลา (`after-deploy ผ่าน ...` / `after-deploy ไม่ผ่าน ...`) |
 
+### `verify_image_files.sh` — ด่านตรวจว่าอิมเมจต่างเฉพาะไฟล์ที่ตั้งใจแก้
+
+แยกออกมาจากขั้น [3/7] ของ `deploy_backend.sh` เพราะรุ่นแรกมีข้อผิดพลาดที่ทำให้
+**ด่านล้มทุกครั้งที่ปล่อยจริง** (แก้ในคอมมิต `4d70236`)
+
+```bash
+# รุ่นแรก — ล้มทั้งที่ไฟล์ถูกต้องทุกไบต์
+changed=$(diff base new | grep -c '^>' || true)
+diff base new | grep '^>' | grep -q 'app/services/web_compat.py' || die "..."
+```
+
+`diff` คืนสถานะ **1 เมื่อพบความต่าง** ซึ่งที่นี่คือผลที่คาดไว้ ไม่ใช่ความล้มเหลว ·
+เมื่อต่อเข้า pipeline ใต้ `set -euo pipefail` ตัว `pipefail` หยิบสถานะ 1 ของ `diff`
+มาเป็นสถานะของทั้ง pipeline แม้ `grep -q` จะเจอบรรทัดที่ต้องการ แล้ว `|| die`
+ก็ทำงาน — ด่านจึงไม่ผ่านทั้งที่ไฟล์ในอิมเมจถูกต้อง
+
+| ด่านใหม่ | รายละเอียด |
+|---|---|
+| รับ exit status แยกจากผล | `0` = ไม่ต่างเลย → **ไม่ผ่าน** (ไฟล์ของชุดปล่อยไม่ได้ถูกซ้อนลงไป) · `1` = มีความต่าง → ตรวจต่อ · มากกว่า 1 = คำสั่ง `diff` ผิดพลาดจริง → ไม่ผ่าน |
+| รายชื่อไฟล์ต้องตรงกัน | เทียบชุดพาธของสองอิมเมจ · มีไฟล์เพิ่มหรือหายไป = ไม่ผ่าน พร้อมบอกว่าไฟล์ไหน |
+| ไฟล์ที่ hash ต่าง | ต้องมีพาธเดียว และต้องเป็น `app/services/web_compat.py` |
+| ไฟล์รายการ hash ไม่มีหรือว่าง | ไม่ผ่าน — ไม่ใช่ "ผ่านเพราะไม่มีอะไรให้เทียบ" |
+
+### จุดอื่นในสคริปต์ที่เป็นอาการเดียวกัน (แก้ในคอมมิตเดียวกัน)
+
+`sha256sum -c` · `docker build` · `compose --dry-run` · `compose up` ล้วนอยู่ใน
+pipeline ที่ต่อ `tee` · เมื่อคำสั่งต้นทางล้ม `set -e` จบสคริปต์ทันที **โดยไม่มี
+ข้อความบอกว่าเกิดอะไรขึ้น** (หยุดถูกแล้ว แต่คนที่รันไม่รู้สาเหตุ) · ตอนนี้ทุกจุด
+แยกสถานะแล้วแจ้งเหตุผลและชี้ไฟล์ log ที่ต้องดู · เพิ่มด่านว่าอ่าน `DATABASE_URL`
+จาก `.env` ได้จริงก่อนใช้ประกอบชื่อฐานทดสอบ และด่านว่าสคริปต์ช่วยทั้งสามไฟล์
+มีอยู่และรันได้ก่อนเริ่มขั้นแรก
+
 ### `deploy_backend.sh` — เจ็ดขั้น หยุดทันทีเมื่อด่านใดไม่ผ่าน
 
 1. `sha256sum -c SHA256SUMS` ของชุดทั้งชุด
 2. อิมเมจที่รันอยู่ต้องเป็น `tuition-compare-2569-11-03` (ฐานที่ชุดนี้ซ้อนทับ)
 3. build อิมเมจใหม่
-4. ไฟล์ในอิมเมจต้องมี hash ตรงกับ `stage/` **และไฟล์ `.py`/`.json` ใน `app` ต้องต่างจากอิมเมจฐานเพียงพาธเดียว** คือ `app/services/web_compat.py`
+4. ไฟล์ในอิมเมจต้องมี hash ตรงกับ `stage/` แล้วเรียก `verify_image_files.sh` ตรวจว่าไฟล์ `.py`/`.json` ใน `app` **ต่างจากอิมเมจฐานเพียงพาธเดียว** คือ `app/services/web_compat.py`
 5. รันชุดทดสอบทั้งสองชุดในอิมเมจใหม่บนฐานทดสอบ **ก่อน** แตะ production
 6. ถาม `YES` → `compose --dry-run` ต้องไม่แตะบริการอื่น → `up -d --no-deps backend`
    → ตรวจอิมเมจและ hash ของไฟล์ในคอนเทนเนอร์ที่รันจริง
@@ -114,6 +146,8 @@ _MISSING_WEB_SCHEMA_SQLSTATES = frozenset({
 | `test_match_by_link` | **70 ข้อ ผ่านทั้งหมด** (เดิม 37 ข้อ · เพิ่มกลุ่ม 6.1 และ 6.2) |
 | `test_card_link_level` | **26 ข้อ ผ่านทั้งหมด** |
 | `/health` ในคอนเทนเนอร์ชุดปล่อย | `{"status":"ok"}` |
+| `verify_image_files_check.sh` | **8 ข้อ ผ่านทั้งหมด** (ข้อมูลสมมติ ไม่ต้องมี docker) |
+| ด่านเดียวกันกับอิมเมจจริงสองตัว | **ผ่าน** — 76 ไฟล์ ต่างพาธเดียวคือ `app/services/web_compat.py` · และ **หยุด** เมื่อแก้ hash ของ `app/main.py` ให้ต่างเพิ่มอีกไฟล์ |
 
 ### กลุ่ม 6.1 — กรณีที่ตั้งใจรองรับ
 
@@ -148,6 +182,9 @@ _MISSING_WEB_SCHEMA_SQLSTATES = frozenset({
 | `web_compat.py` ใน **คอมมิต `42a8ee1`** | `2fc5f3ca0873043b121b3a396f871dc205eb6e28712f6e7dfc69d12f39b6e2f0` |
 | ไฟล์ที่อัปโหลดไว้ใน `~/release-card-link-2569-11-10/stage/` | `2fc5f3ca…` ตรงกัน |
 | ไฟล์ **ในอิมเมจที่ build แล้ว** | `2fc5f3ca…` ตรงกัน |
+| `deploy_backend.sh` ในคอมมิต / บนเซิร์ฟเวอร์ | `9cea833ab09ceb55…` ตรงกัน |
+| `verify_image_files.sh` ในคอมมิต / บนเซิร์ฟเวอร์ | `26ce8e8666551613…` ตรงกัน |
+| `verify_image_files_check.sh` ในคอมมิต / บนเซิร์ฟเวอร์ | `990aa19d05179d98…` ตรงกัน |
 
 | | |
 |---|---|
@@ -161,21 +198,25 @@ _MISSING_WEB_SCHEMA_SQLSTATES = frozenset({
 อิมเมจเดิมที่ build จาก `667d307` ถูกแทนที่ด้วยตัวนี้ (แท็กเดียวกัน) · แท็กนี้
 ยังไม่ถูกใช้โดยคอนเทนเนอร์ใด
 
-`SHA256SUMS` ของชุดปล่อยครอบ 10 ไฟล์: `Dockerfile` · compose pin/rollback ·
-`compose-args.txt` · สคริปต์สามไฟล์ · `stage/` · ชุดทดสอบสองไฟล์
+`SHA256SUMS` ของชุดปล่อยครอบ **12 ไฟล์**: `Dockerfile` · compose pin/rollback ·
+`compose-args.txt` · สคริปต์ห้าไฟล์ · `stage/` · ชุดทดสอบสองไฟล์ · ตรวจด้วย
+`sha256sum -c` แล้วตรงครบ 12 ไฟล์ · **อิมเมจไม่เปลี่ยนจากรอบก่อน** เพราะรอบนี้
+ไม่ได้แก้ `Dockerfile` หรือไฟล์ใน `stage/`
 
 ---
 
 ## 5. net diff เทียบ production
 
 ```
-backend/app/services/web_compat.py                | 277 ++++++++++-   (M)
-backend/tests/test_card_link_level.py             | 334 ++++++++++++  (A)
-backend/tests/test_match_by_link.py               | 507 ++++++++++++  (A)
-docs/raw/card-link-2569-11-10/deploy_backend.sh   | 152 ++++++++++++  (A)
-docs/raw/card-link-2569-11-10/healthcheck.sh      |  56 ++++++++++++  (A)
-docs/raw/card-link-2569-11-10/rollback_backend.sh |  56 ++++++++++++  (A)
-6 files changed, 1378 insertions(+), 4 deletions(-)
+backend/app/services/web_compat.py                        | 277 +++++++- (M)
+backend/tests/test_card_link_level.py                     | 334 +++++++++ (A)
+backend/tests/test_match_by_link.py                       | 507 +++++++++ (A)
+docs/raw/card-link-2569-11-10/deploy_backend.sh           | 168 +++++++++ (A)
+docs/raw/card-link-2569-11-10/healthcheck.sh              |  56 +++++++++ (A)
+docs/raw/card-link-2569-11-10/rollback_backend.sh         |  56 +++++++++ (A)
+docs/raw/card-link-2569-11-10/verify_image_files.sh       |  65 +++++++++ (A)
+docs/raw/card-link-2569-11-10/verify_image_files_check.sh |  89 +++++++++ (A)
+8 files changed, 1548 insertions(+), 4 deletions(-)
 ```
 
 | ไฟล์ | เหตุผล |
@@ -183,7 +224,7 @@ docs/raw/card-link-2569-11-10/rollback_backend.sh |  56 ++++++++++++  (A)
 | `backend/app/services/web_compat.py` | ไฟล์บริการไฟล์เดียวของรอบนี้ — การจับคู่อ่านระดับปริญญาและความสัมพันธ์จากฐาน และจัดการข้อผิดพลาดให้เจาะจง |
 | `backend/tests/test_match_by_link.py` | ด่านของทางสำรองแปดกลุ่ม + กรณีข้อผิดพลาดที่รองรับ/ไม่รองรับ |
 | `backend/tests/test_card_link_level.py` | อ่านจากฐาน ไม่เชื่อ payload · ปลอมค่า · การ์ดไม่เผยแพร่ · ต่างระดับ |
-| `docs/raw/card-link-2569-11-10/*.sh` | ขั้น deploy / health check / rollback ที่ตรวจรับได้ · อยู่ใน `docs/raw` ตามแบบของรอบปล่อยก่อน ๆ และ **ไม่เข้าอิมเมจของบริการ** |
+| `docs/raw/card-link-2569-11-10/*.sh` | ขั้น deploy · health check · rollback · ด่านตรวจไฟล์ในอิมเมจ และชุดตรวจของด่านนั้น · อยู่ใน `docs/raw` ตามแบบของรอบปล่อยก่อน ๆ และ **ไม่เข้าอิมเมจของบริการ** |
 
 **ไม่มีงานทดลองหรือค่าลับปน** — สแกน diff ด้วย `program_edition` · `FINDMAJOR` ·
 `gened_cut` · `fill_published` · `verified_edition` · `_TITLE_WEIGHT` ·
@@ -258,8 +299,10 @@ cd /home/ubuntu/release-card-link-2569-11-10 && ./rollback_backend.sh
 6. **งานอื่นที่ยังค้างไม่ถูกพาขึ้นไปด้วย** — header `X-Sources` (`efeb1f1`) ·
    ลำดับคิว Site Sync (`e3953b0`) · router `crawl_review` ·
    `_narrow_to_latest_edition` · `_is_group_question` ยังไม่ได้ปล่อยเหมือนเดิม
-7. สคริปต์ deploy/rollback **ยังไม่ได้รันจริง** รอบนี้ตรวจแค่ `bash -n` และอ่านทบทวน
-   — การรันครั้งแรกคือตอนปล่อยที่ได้รับอนุมัติ
+7. สคริปต์ deploy/rollback **ยังไม่ได้รันแบบจบกระบวน** — ด่านตรวจไฟล์ในอิมเมจรันจริง
+   แล้วทั้งกับข้อมูลสมมติ 8 กรณีและกับอิมเมจจริงสองตัว ส่วนขั้นสลับอิมเมจ ขั้น health
+   check และขั้น rollback ตรวจด้วย `bash -n` กับการอ่านทบทวนเท่านั้น
+   การรันครั้งแรกคือตอนปล่อยที่ได้รับอนุมัติ
 
 ---
 
@@ -270,9 +313,9 @@ cd /home/ubuntu/release-card-link-2569-11-10 && ./rollback_backend.sh
 | | |
 |---|---|
 | branch | `release/findmajor-card-link-2569-11-10` |
-| คอมมิต | `667d307` → **`42a8ee1`** · ฐาน `5d20ddf` |
+| คอมมิต | `667d307` → `42a8ee1` → **`4d70236`** · ฐาน `5d20ddf` |
 | ดู diff ทั้งชุด | `git diff 5d20ddf release/findmajor-card-link-2569-11-10` |
-| ดูเฉพาะรอบนี้ | `git diff 667d307 release/findmajor-card-link-2569-11-10` |
+| ดูเฉพาะรอบล่าสุด | `git diff 42a8ee1 release/findmajor-card-link-2569-11-10` |
 
 ### branch ทดลอง (รายงานและเครื่องมือวัด ไม่ได้ deploy)
 
