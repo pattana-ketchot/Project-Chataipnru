@@ -100,8 +100,9 @@ def test_payload_drops_extra_fields() -> None:
         {"helpful": True, "cited": False, "question": "ค่าเทอมเท่าไหร่", "ip": "1.2.3.4"}
     )
     fields = set(payload.model_dump().keys())
-    check("เหลือแค่ helpful กับ cited", fields == {"helpful", "cited"}, f"ได้ {fields}")
+    check("เหลือแค่ helpful cited และ reason", fields == {"helpful", "cited", "reason"}, f"ได้ {fields}")
     check("ไม่มีช่องคำถามติดมา", not hasattr(payload, "question"))
+    check("ไม่ส่งเหตุผลมา = ไม่มีเหตุผล", payload.reason is None, f"ได้ {payload.reason}")
 
     check("cited ไม่ส่งมาถือว่าไม่อ้างเอกสาร", site.AnswerFeedbackIn(helpful=True).cited is False)
 
@@ -201,6 +202,41 @@ def test_reachable_through_the_app() -> None:
         llm_usage.record = original
 
 
+def test_reason_events() -> None:
+    print("\nเหตุผลที่เลือกหลังกดว่าไม่ช่วย")
+    recorded: list[str] = []
+    original = site.llm_usage.record
+    site.llm_usage.record = recorded.append
+    try:
+        site.record_answer_feedback(site.AnswerFeedbackIn(helpful=False, cited=False, reason="no_source"), None)
+        check("นับเหตุผลด้วยชื่อของเราเอง", recorded == ["feedback:why_no_source"], f"ได้ {recorded}")
+        check(
+            "**ไม่นับยอดไม่ช่วยซ้ำ** ตอนส่งเหตุผล",
+            "feedback:down_uncited" not in recorded,
+            "การกดครั้งเดียวต้องนับครั้งเดียว ไม่งั้นสัดส่วนที่ช่วยได้จะต่ำกว่าความจริง",
+        )
+
+        recorded.clear()
+        # ข้อความที่ผู้ใช้พิมพ์เองต้องไม่กลายเป็นชื่อเหตุการณ์ ไม่ว่าจะด้วยวิธีใด
+        site.record_answer_feedback(
+            site.AnswerFeedbackIn(helpful=False, cited=True, reason="ตอบผิดเรื่องค่าเทอม"), None)
+        check("เหตุผลที่ไม่รู้จักไม่ถูกนับเลย", recorded == [], f"ได้ {recorded}")
+
+        recorded.clear()
+        out = site.record_answer_feedback(
+            site.AnswerFeedbackIn(helpful=False, cited=True, reason="ไม่รู้จัก"), None)
+        check("เหตุผลที่ไม่รู้จักยังตอบ 204 ไม่ใช่ข้อผิดพลาด", out.status_code == 204, f"ได้ {out.status_code}")
+
+        recorded.clear()
+        for reason in site._FEEDBACK_REASONS:
+            site.record_answer_feedback(site.AnswerFeedbackIn(helpful=False, reason=reason), None)
+        check("ครบทั้งห้าเหตุผล", len(recorded) == 5, f"ได้ {recorded}")
+        check("ทุกชื่อขึ้นต้นด้วย feedback:why_", all(e.startswith("feedback:why_") for e in recorded))
+        check("ชื่อไม่ยาวเกินเพดานของตัวนับ", all(len(e) <= 60 for e in recorded))
+    finally:
+        site.llm_usage.record = original
+
+
 class _FakeResult:
     def __init__(self, rows):
         self._rows = rows
@@ -255,8 +291,39 @@ def test_feedback_summary() -> None:
     first = out["daily"][0]
     check("รวมยอดรายวันให้แล้ว", first["up"] == 5 and first["down"] == 2, f"ได้ {first}")
 
-    check("ส่งชื่อเหตุการณ์ครบสี่ค่าเข้า query", sorted(db.params["events"]) == sorted(site_admin._FEEDBACK_EVENTS),
+    expected_events = sorted(site_admin._FEEDBACK_EVENTS + site_admin._FEEDBACK_REASON_EVENTS)
+    check("ส่งชื่อเหตุการณ์ทั้งยอดกดและเหตุผลเข้า query", sorted(db.params["events"]) == expected_events,
           f"ได้ {db.params}")
+
+
+def test_reason_summary() -> None:
+    print("\nสรุปเหตุผลสำหรับหน้าแอดมิน")
+    from datetime import date
+
+    from app.api.routes import site_admin
+
+    rows = [
+        {"day": date(2026, 11, 10), "event": "feedback:down_uncited", "n": 10},
+        {"day": date(2026, 11, 10), "event": "feedback:why_no_source", "n": 3},
+        {"day": date(2026, 11, 9), "event": "feedback:why_no_source", "n": 1},
+        {"day": date(2026, 11, 9), "event": "feedback:why_wrong", "n": 2},
+        {"day": date(2026, 11, 9), "event": "feedback:why_ที่ผู้ใช้พิมพ์เอง", "n": 5},
+    ]
+    out = site_admin.answer_feedback(days=30, _a=None, db=_FakeDb(rows))
+
+    items = {i["key"]: i["n"] for i in out["reasons"]["items"]}
+    check("รวมเหตุผลข้ามวันถูก", items.get("no_source") == 4, f"ได้ {items}")
+    check("เหตุผลที่ไม่รู้จักไม่ถูกนับ", "ที่ผู้ใช้พิมพ์เอง" not in items, f"ได้ {items}")
+    check("จำนวนครั้งที่เลือกเหตุผลคือผลรวมของเหตุผลเท่านั้น", out["reasons"]["answered"] == 6,
+          f"ได้ {out['reasons']['answered']}")
+    check("เรียงจากมากไปน้อย", [i["key"] for i in out["reasons"]["items"]][:2] == ["no_source", "wrong"],
+          f"ได้ {out['reasons']['items']}")
+    check("เหตุผลที่ยังไม่มีใครเลือกยังอยู่ในรายการด้วยค่า 0", items.get("unclear") == 0, f"ได้ {items}")
+
+    # ข้อสำคัญ: เหตุผลต้องไม่ไปโผล่ในยอดกดและตารางรายวัน
+    check("ยอดไม่ช่วยไม่ถูกบวกด้วยเหตุผล", out["total"]["down"] == 10, f"ได้ {out['total']}")
+    check("ตารางรายวันมีเฉพาะวันที่มีการกด", [d["day"] for d in out["daily"]] == ["2026-11-10"],
+          f"ได้ {out['daily']}")
 
 
 def test_feedback_summary_edges() -> None:
@@ -286,12 +353,14 @@ def main() -> int:
     for fn in (
         test_event_names,
         test_records_only_the_event,
+        test_reason_events,
         test_payload_drops_extra_fields,
         test_rate_limit_is_separate_bucket,
         test_rate_limit_blocks_flooding,
         test_route_is_registered,
         test_reachable_through_the_app,
         test_feedback_summary,
+        test_reason_summary,
         test_feedback_summary_edges,
     ):
         try:

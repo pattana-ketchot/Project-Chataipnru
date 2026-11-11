@@ -563,6 +563,16 @@ _FEEDBACK_EVENTS = (
     "feedback:down_uncited",
 )
 
+# เหตุผลที่ผู้ใช้เลือกหลังกดว่าไม่ช่วย — นับแยกจากยอดกด เพราะการเลือกเหตุผลไม่บังคับ
+# ผลรวมของเหตุผลจึงน้อยกว่ายอด "ไม่ช่วย" เสมอ และ **ห้ามเอามารวมเป็นตัวหารเดียวกัน**
+_FEEDBACK_REASON_EVENTS = (
+    "feedback:why_off_topic",
+    "feedback:why_wrong",
+    "feedback:why_no_source",
+    "feedback:why_unclear",
+    "feedback:why_other",
+)
+
 _FEEDBACK_SQL = """
     select day, event, n
       from public.llm_usage_daily
@@ -582,7 +592,10 @@ def answer_feedback(
     window = max(1, min(int(days), 365))
 
     try:
-        rows = _rows(db, _FEEDBACK_SQL, {"days": window, "events": list(_FEEDBACK_EVENTS)})
+        rows = _rows(db, _FEEDBACK_SQL, {
+            "days": window,
+            "events": list(_FEEDBACK_EVENTS) + list(_FEEDBACK_REASON_EVENTS),
+        })
     except Exception:
         logger.exception("อ่านตัวนับคะแนนคำตอบไม่สำเร็จ")
         raise HTTPException(
@@ -591,13 +604,21 @@ def answer_feedback(
         ) from None
 
     buckets = {"up_cited": 0, "up_uncited": 0, "down_cited": 0, "down_uncited": 0}
+    reasons = {e.split("why_", 1)[1]: 0 for e in _FEEDBACK_REASON_EVENTS}
     daily: dict[str, dict[str, int]] = {}
 
     for row in rows:
         key = str(row["event"]).split(":", 1)[1] if ":" in str(row["event"]) else ""
+        count = int(row["n"] or 0)
+
+        if key.startswith("why_"):
+            reason = key.split("why_", 1)[1]
+            if reason in reasons:
+                reasons[reason] += count
+            continue  # เหตุผลไม่เข้าตารางรายวัน — ตารางนั้นเป็นยอดกด ไม่ใช่ยอดเหตุผล
+
         if key not in buckets:
             continue  # เหตุการณ์ที่ไม่รู้จัก (เช่นของรุ่นเก่า) ข้ามไป ไม่ทำให้ทั้งหน้าพัง
-        count = int(row["n"] or 0)
         buckets[key] += count
         day = row["day"].isoformat() if hasattr(row["day"], "isoformat") else str(row["day"])
         daily.setdefault(day, dict.fromkeys(buckets, 0))[key] += count
@@ -629,4 +650,14 @@ def answer_feedback(
              "down": counts["down_cited"] + counts["down_uncited"]}
             for day, counts in sorted(daily.items(), reverse=True)
         ],
+        # เหตุผลเรียงจากมากไปน้อย · `answered` คือจำนวนครั้งที่เลือกเหตุผล ซึ่งน้อยกว่า
+        # total.down เสมอเพราะการเลือกไม่บังคับ — หน้าเว็บต้องใช้ตัวนี้เป็นตัวหาร
+        # ไม่ใช่ total.down ไม่งั้นสัดส่วนจะต่ำกว่าความจริงทุกข้อ
+        "reasons": {
+            "answered": sum(reasons.values()),
+            "items": [
+                {"key": key, "n": n}
+                for key, n in sorted(reasons.items(), key=lambda kv: (-kv[1], kv[0]))
+            ],
+        },
     }
