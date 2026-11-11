@@ -8,7 +8,7 @@
 | ชุดหน้าเว็บ | `release/answer-feedback-2569-11-11` ถึง **`ee1d52b`** (คลัง `LastProject`) |
 | ฐานของ backend | `891a55f` = อิมเมจ `course-advisor-system-backend:cardlink-2569-11-10` ที่ production ใช้อยู่ |
 | ฐานของหน้าเว็บ | `268535d` = บันเดิล `index-C0CYtAiC.js` + `index-CH6zx3xe.css` ที่เว็บเสิร์ฟอยู่ |
-| ไฟล์ชุดปล่อย | [`docs/raw/answer-feedback-2569-11-11/`](raw/answer-feedback-2569-11-11/) (35 ไฟล์ · 2.1 MB) |
+| ไฟล์ชุดปล่อย | [`docs/raw/answer-feedback-2569-11-11/`](raw/answer-feedback-2569-11-11/) (35 ไฟล์ · 2.1 MB บนดิสก์ · ใน git 18 ไฟล์ เพราะ `web-release/assets/` ไม่ได้ track ตามแบบแผนเดิมของทุกชุดปล่อย) |
 | migration | **ไม่มี** — นับลงตารางเดิมของ migration 008 |
 | ลำดับปล่อย | backend ก่อน แล้วหน้าเว็บ |
 

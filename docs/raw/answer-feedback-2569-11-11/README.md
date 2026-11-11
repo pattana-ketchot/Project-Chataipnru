@@ -20,6 +20,12 @@
 
 วางชุดนี้ไว้ที่ `/home/ubuntu/release-answer-feedback-2569-11-11/`
 
+> **ไฟล์ `web-release/assets/` ไม่ได้ถูก track ใน git โดยตั้งใจ** (`.gitignore` บรรทัด 57
+> ครอบทุกชุดปล่อย — ไฟล์ที่ build แล้วมีขนาดใหญ่และสร้างใหม่ได้เสมอ) เวลาส่งขึ้นเครื่อง
+> ให้ **tar ทั้งโฟลเดอร์จากเครื่องที่เตรียมชุด** ไม่ใช่ clone แล้วใช้ ไม่งั้นจะไม่มีบันเดิล
+> ถ้าต้อง build ใหม่: `git checkout release/answer-feedback-2569-11-11 && npm ci && npm run build`
+> ในคลังหน้าเว็บ แล้วเทียบ `dist/` กับ `web-release/SHA256SUMS` ก่อนใช้
+
 ## ไฟล์ในชุด
 
 ```
