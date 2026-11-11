@@ -23,11 +23,14 @@ policy ของต้นทางเปิดให้ทุกคนอ่า�
 import logging
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
+from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from app.api.deps import feedback_rate_limiter
 from app.db.session import get_db
+from app.services import llm_usage
 
 router = APIRouter(prefix="/site", tags=["site"])
 logger = logging.getLogger("course_advisor")
@@ -176,3 +179,84 @@ def _external_row(row) -> dict:
     item = dict(row)
     item["published_at"] = item["published_at"].isoformat() if item["published_at"] else None
     return item
+
+
+# =====================================================================
+# ผู้ใช้ให้คะแนนคำตอบของหน้าแชต — POST /site/answer-feedback
+#
+# ทำไมต้องมี
+# ---------
+# ทุกวันนี้เรารู้ว่าระบบตอบดีแค่ไหนจากชุดประเมินที่เราเขียนเองเท่านั้น (eval/) ซึ่งวัด
+# คำถามที่ "เราคิดว่าเด็กจะถาม" ไม่ใช่คำถามที่เด็กถามจริง · ปุ่มสองปุ่มในหน้าแชตคือ
+# ทางเดียวที่ผู้ใช้บอกเราได้โดยไม่ต้องพิมพ์อะไรเลย
+#
+# สิ่งที่เส้นทางนี้ไม่เก็บ
+# ---------------------
+# ไม่เก็บคำถาม ไม่เก็บคำตอบ ไม่เก็บว่าใครกด ไม่เก็บ IP ไม่เก็บเวลาที่ละเอียดกว่าระดับวัน
+# เก็บแค่ (วัน, ชื่อเหตุการณ์, จำนวนครั้ง) จึงไม่มีข้อมูลส่วนบุคคลเลย — หลักเดียวกับ
+# ตัวนับที่มีอยู่แล้ว (db/migrations/008_llm_usage_counter.sql)
+#
+# ทำไมใช้ตารางนับเดิม ไม่สร้างตารางใหม่
+# -----------------------------------
+# ตัวนับเดิมมีทุกอย่างที่ต้องใช้อยู่แล้ว — คีย์เป็น (วัน, เหตุการณ์) เขียนแบบ UPSERT
+# จากเธรดเบื้องหลัง ไม่เขียนฐานข้อมูลในเส้นทางที่ผู้ใช้กำลังรอ และกลืนข้อผิดพลาด
+# ของตัวเองทั้งหมด · การเพิ่มเหตุการณ์ชุดใหม่จึง **ไม่ต้องรัน migration เลย**
+# ซึ่งแปลว่าการปล่อยไม่ต้องแตะฐานข้อมูลของ production
+#
+# ราคาที่จ่าย: ตาราง llm_usage_daily ไม่ได้มีแต่เรื่องโมเดลอีกแล้ว คนอ่านตัวเลข
+# ต้องกรองด้วยชื่อเหตุการณ์ (ซึ่งเอกสารของตัวนับก็บอกไว้แล้วว่าห้ามรวมทุกเหตุการณ์)
+# ถ้าวันหนึ่งอยากแยกตามสาขาหรืออยากเก็บข้อความคำถามที่ถูกกดว่าไม่ช่วย ต้องมีตารางของ
+# ตัวเอง (migration ใหม่) ไม่ควรดันต่อในตารางนี้
+#
+# ชื่อเหตุการณ์ที่นับ — ชุดปิด สี่ค่า ไม่มีค่าจากผู้ใช้ปนอยู่ในชื่อเลย
+#
+#     feedback:up_cited     กดว่าช่วยได้   · คำตอบนั้นอ้างเอกสาร
+#     feedback:up_uncited   กดว่าช่วยได้   · คำตอบนั้นไม่มีเอกสารอ้าง
+#     feedback:down_cited   กดว่าไม่ช่วย   · คำตอบนั้นอ้างเอกสาร
+#     feedback:down_uncited กดว่าไม่ช่วย   · คำตอบนั้นไม่มีเอกสารอ้าง
+#
+# ที่แยก cited/uncited เพราะสองกรณีนี้นำไปสู่คนละข้อสรุป — คำตอบที่อ้างเอกสารแล้ว
+# ยังถูกกดว่าไม่ช่วย คือปัญหาที่การเติมเอกสารแก้ไม่ได้ ต้องไปดูวิธีเรียบเรียงคำตอบ
+# ส่วนคำตอบที่ไม่มีเอกสารอ้างแล้วถูกกดว่าไม่ช่วย คือช่องว่างของคลังความรู้
+#
+# ชื่อเหล่านี้ถูกล็อกด้วยชุดทดสอบ (backend/tests/test_answer_feedback.py) เพราะถ้า
+# เปลี่ยนชื่อแล้วลืมแก้ query ที่ใช้อ่าน ตัวเลขจะดูเหมือนตกเป็นศูนย์ทั้งที่ยังมีคนกด
+# =====================================================================
+_FEEDBACK_EVENTS = {
+    (True, True): "feedback:up_cited",
+    (True, False): "feedback:up_uncited",
+    (False, True): "feedback:down_cited",
+    (False, False): "feedback:down_uncited",
+}
+
+
+def feedback_event(helpful: bool, cited: bool) -> str:
+    """ชื่อเหตุการณ์ของการกดหนึ่งครั้ง — แยกออกมาเพื่อให้ชุดทดสอบตรวจได้ไม่ต้องยิง HTTP"""
+    return _FEEDBACK_EVENTS[(bool(helpful), bool(cited))]
+
+
+class AnswerFeedbackIn(BaseModel):
+    """
+    helpful: กดนิ้วโป้งขึ้นหรือลง · cited: คำตอบใบนั้นอ้างเอกสารหรือไม่
+
+    ไม่มีช่องสำหรับข้อความ และไม่รับช่องเกินมาเป็นข้อมูลแถม — pydantic ตัดช่องที่
+    ไม่ได้ประกาศทิ้งอยู่แล้ว ถ้าฝั่งหน้าเว็บเผลอส่งคำถามมาด้วย มันจะไม่ถูกบันทึกที่ใดเลย
+    """
+
+    helpful: bool
+    cited: bool = False
+
+
+@router.post("/answer-feedback", status_code=status.HTTP_204_NO_CONTENT)
+def record_answer_feedback(
+    payload: AnswerFeedbackIn,
+    _: None = Depends(feedback_rate_limiter),
+) -> Response:
+    """
+    รับคะแนนหนึ่งครั้ง — ไม่ต้องเข้าสู่ระบบ เพราะหน้าแชตเปิดให้นักเรียนทั่วไปใช้อยู่แล้ว
+
+    คืน 204 ไม่มีเนื้อหา เพราะฝั่งหน้าเว็บขึ้นคำขอบคุณทันทีที่กดโดยไม่รอผล
+    และ llm_usage.record() เป็นการบวกเลขในหน่วยความจำ ไม่ได้เขียนฐานข้อมูลตรงนี้
+    """
+    llm_usage.record(feedback_event(payload.helpful, payload.cited))
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
