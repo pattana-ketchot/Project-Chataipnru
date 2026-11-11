@@ -201,6 +201,84 @@ def test_reachable_through_the_app() -> None:
         llm_usage.record = original
 
 
+class _FakeResult:
+    def __init__(self, rows):
+        self._rows = rows
+
+    def mappings(self):
+        return self
+
+    def all(self):
+        return self._rows
+
+
+class _FakeDb:
+    """ฐานข้อมูลจำลองเท่าที่ _rows() ใช้ — เก็บพารามิเตอร์ไว้ให้ตรวจด้วย"""
+
+    def __init__(self, rows):
+        self._rows = rows
+        self.params = None
+
+    def execute(self, _sql, params=None):
+        self.params = params
+        return _FakeResult(self._rows)
+
+
+def test_feedback_summary() -> None:
+    print("\nสรุปคะแนนสำหรับหน้าแอดมิน")
+    from datetime import date
+
+    from app.api.routes import site_admin
+
+    rows = [
+        {"day": date(2026, 11, 10), "event": "feedback:up_cited", "n": 5},
+        {"day": date(2026, 11, 10), "event": "feedback:down_uncited", "n": 2},
+        {"day": date(2026, 11, 9), "event": "feedback:up_uncited", "n": 1},
+        {"day": date(2026, 11, 9), "event": "feedback:down_cited", "n": 2},
+        # เหตุการณ์ของโมเดลที่หลุดเข้ามา ต้องถูกข้าม ไม่ใช่ทำให้ทั้งหน้าพัง
+        {"day": date(2026, 11, 9), "event": "gemini_ok", "n": 99},
+    ]
+    db = _FakeDb(rows)
+    out = site_admin.answer_feedback(days=30, _a=None, db=db)
+
+    check("นับฝั่งช่วยได้ถูก", out["total"]["up"] == 6, f"ได้ {out['total']['up']}")
+    check("นับฝั่งไม่ช่วยถูก", out["total"]["down"] == 4, f"ได้ {out['total']['down']}")
+    check("เหตุการณ์ของโมเดลไม่ถูกนับปน", out["total"]["all"] == 10, f"ได้ {out['total']['all']}")
+    check("สัดส่วนรวมถูก", out["total"]["helpful_rate"] == 0.6, f"ได้ {out['total']['helpful_rate']}")
+    check("แยกกลุ่มมีเอกสารอ้างถูก", out["cited"] == {"up": 5, "down": 2, "helpful_rate": round(5 / 7, 4)},
+          f"ได้ {out['cited']}")
+    check("แยกกลุ่มไม่มีเอกสารถูก", out["uncited"] == {"up": 1, "down": 2, "helpful_rate": round(1 / 3, 4)},
+          f"ได้ {out['uncited']}")
+
+    days = [d["day"] for d in out["daily"]]
+    check("รายวันเรียงใหม่ไปเก่า และเป็นข้อความ ISO", days == ["2026-11-10", "2026-11-09"], f"ได้ {days}")
+    first = out["daily"][0]
+    check("รวมยอดรายวันให้แล้ว", first["up"] == 5 and first["down"] == 2, f"ได้ {first}")
+
+    check("ส่งชื่อเหตุการณ์ครบสี่ค่าเข้า query", sorted(db.params["events"]) == sorted(site_admin._FEEDBACK_EVENTS),
+          f"ได้ {db.params}")
+
+
+def test_feedback_summary_edges() -> None:
+    print("\nกรณีไม่มีข้อมูลและช่วงเวลาที่ผิดปกติ")
+    from app.api.routes import site_admin
+
+    empty = site_admin.answer_feedback(days=30, _a=None, db=_FakeDb([]))
+    check("ไม่มีใครกด -> สัดส่วนเป็น null ไม่ใช่ 0", empty["total"]["helpful_rate"] is None,
+          f"ได้ {empty['total']['helpful_rate']}")
+    check("ไม่มีใครกด -> รายวันว่าง", empty["daily"] == [])
+    check("กลุ่มย่อยก็เป็น null เช่นกัน", empty["cited"]["helpful_rate"] is None)
+
+    db = _FakeDb([])
+    site_admin.answer_feedback(days=0, _a=None, db=db)
+    check("days=0 ถูกดันขึ้นเป็นอย่างน้อย 1 วัน", db.params["days"] == 1, f"ได้ {db.params}")
+
+    db2 = _FakeDb([])
+    out = site_admin.answer_feedback(days=9999, _a=None, db=db2)
+    check("days ที่ใหญ่เกินถูกจำกัดที่ 365", db2.params["days"] == 365 and out["days"] == 365,
+          f"ได้ {db2.params}")
+
+
 def main() -> int:
     print("=" * 70)
     print("ปุ่มให้คะแนนคำตอบของหน้าแชต")
@@ -213,6 +291,8 @@ def main() -> int:
         test_rate_limit_blocks_flooding,
         test_route_is_registered,
         test_reachable_through_the_app,
+        test_feedback_summary,
+        test_feedback_summary_edges,
     ):
         try:
             fn()

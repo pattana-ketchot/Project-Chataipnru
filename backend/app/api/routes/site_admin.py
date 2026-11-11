@@ -538,3 +538,95 @@ def sync_news(_s: User = Depends(require_staff), db: Session = Depends(get_db)) 
 
     return {"parsed": len(parsed), "already_existed": len(existing),
             "inserted": inserted, "deleted": deleted, "total_in_table": total - deleted}
+
+
+# ── คะแนนที่ผู้ใช้กดใต้คำตอบของหน้าแชต ───────────────────────────────
+#
+# อ่านจากตัวนับเดิม (public.llm_usage_daily) เฉพาะเหตุการณ์ที่ขึ้นต้นด้วย feedback:
+# ซึ่ง POST /site/answer-feedback เป็นคนนับไว้ (ดูหัวข้อในไฟล์นั้นว่าทำไมใช้ตารางเดิม)
+#
+# ให้ require_staff ไม่ใช่ require_admin_role เพราะตัวเลขชุดนี้ไม่มีข้อมูลส่วนบุคคล
+# และคนที่ควรเห็นที่สุดคือคนที่ดูแลเนื้อหา ซึ่งเป็น editor ได้
+#
+# สิ่งที่ตัวเลขนี้ "ไม่ได้" บอก — เขียนไว้ให้ชัดเพราะมันถูกอ่านผิดได้ง่าย
+#   - ไม่ใช่จำนวนคำถาม คนส่วนใหญ่ไม่กดปุ่มเลย
+#   - ไม่ใช่ผลโหวตที่กันการปั่น คนเดียวกดจากหลายเครือข่ายได้
+#   - คำตอบที่ผู้ใช้ปิดหน้าไปเฉย ๆ ไม่ถูกนับทั้งสองทาง
+# ใช้ดูแนวโน้มและเทียบ "มีเอกสารอ้าง" กับ "ไม่มี" เท่านั้น
+# ระบุชื่อเหตุการณ์ตรง ๆ ไม่ใช้ LIKE 'feedback:%' โดยตั้งใจ — เครื่องหมาย % ในข้อความ
+# SQL ดิบต้องถูก escape ต่างกันไปตามไดรเวอร์ ถ้าทำผิดจะได้ผลลัพธ์ว่างเงียบ ๆ โดยไม่มี
+# ข้อผิดพลาดให้เห็น · ชื่อทั้งสี่เป็นชุดปิดอยู่แล้ว (ดู routes/site.py) การไล่ชื่อจึงไม่เสียอะไร
+_FEEDBACK_EVENTS = (
+    "feedback:up_cited",
+    "feedback:up_uncited",
+    "feedback:down_cited",
+    "feedback:down_uncited",
+)
+
+_FEEDBACK_SQL = """
+    select day, event, n
+      from public.llm_usage_daily
+     where event = any(:events)
+       and day >= current_date - cast(:days as integer)
+     order by day desc
+"""
+
+
+@router.get("/answer-feedback")
+def answer_feedback(
+    days: int = 30,
+    _a: User = Depends(require_staff),
+    db: Session = Depends(get_db),
+) -> dict:
+    """สรุปคะแนนคำตอบย้อนหลัง N วัน — รวมทั้งช่วง และแยกรายวัน"""
+    window = max(1, min(int(days), 365))
+
+    try:
+        rows = _rows(db, _FEEDBACK_SQL, {"days": window, "events": list(_FEEDBACK_EVENTS)})
+    except Exception:
+        logger.exception("อ่านตัวนับคะแนนคำตอบไม่สำเร็จ")
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "ยังอ่านตัวเลขคะแนนไม่ได้ในขณะนี้",
+        ) from None
+
+    buckets = {"up_cited": 0, "up_uncited": 0, "down_cited": 0, "down_uncited": 0}
+    daily: dict[str, dict[str, int]] = {}
+
+    for row in rows:
+        key = str(row["event"]).split(":", 1)[1] if ":" in str(row["event"]) else ""
+        if key not in buckets:
+            continue  # เหตุการณ์ที่ไม่รู้จัก (เช่นของรุ่นเก่า) ข้ามไป ไม่ทำให้ทั้งหน้าพัง
+        count = int(row["n"] or 0)
+        buckets[key] += count
+        day = row["day"].isoformat() if hasattr(row["day"], "isoformat") else str(row["day"])
+        daily.setdefault(day, dict.fromkeys(buckets, 0))[key] += count
+
+    up = buckets["up_cited"] + buckets["up_uncited"]
+    down = buckets["down_cited"] + buckets["down_uncited"]
+
+    def rate(good: int, bad: int) -> float | None:
+        # ไม่มีใครกดเลย = ไม่มีสัดส่วน ไม่ใช่ 0% · คืน null เพื่อให้หน้าเว็บขึ้นขีดกลาง
+        total = good + bad
+        return round(good / total, 4) if total else None
+
+    return {
+        "days": window,
+        "total": {"up": up, "down": down, "all": up + down, "helpful_rate": rate(up, down)},
+        "cited": {
+            "up": buckets["up_cited"],
+            "down": buckets["down_cited"],
+            "helpful_rate": rate(buckets["up_cited"], buckets["down_cited"]),
+        },
+        "uncited": {
+            "up": buckets["up_uncited"],
+            "down": buckets["down_uncited"],
+            "helpful_rate": rate(buckets["up_uncited"], buckets["down_uncited"]),
+        },
+        "daily": [
+            {"day": day, **counts,
+             "up": counts["up_cited"] + counts["up_uncited"],
+             "down": counts["down_cited"] + counts["down_uncited"]}
+            for day, counts in sorted(daily.items(), reverse=True)
+        ],
+    }
