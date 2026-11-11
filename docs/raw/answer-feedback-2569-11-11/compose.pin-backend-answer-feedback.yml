@@ -1,0 +1,4 @@
+# ตรึงอิมเมจของ backend ไว้ที่ชุดนี้ · วางต่อท้าย -f ตัวอื่นเสมอ (ตัวท้ายชนะ)
+services:
+  backend:
+    image: course-advisor-system-backend:answer-feedback-2569-11-11

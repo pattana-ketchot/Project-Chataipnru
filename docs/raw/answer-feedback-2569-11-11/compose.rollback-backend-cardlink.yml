@@ -1,0 +1,4 @@
+# ย้อน backend กลับไปอิมเมจที่ production ใช้อยู่ก่อนรอบนี้
+services:
+  backend:
+    image: course-advisor-system-backend:cardlink-2569-11-10
