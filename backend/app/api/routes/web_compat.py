@@ -31,7 +31,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.api.deps import web_rate_limiter
-from app.db.session import get_db
+from app.db.session import SessionLocal, get_db
 from app.services.chat import PriorTurn, stream_answer
 from app.services import ai_settings
 from app.services.llm_client import (chat_model_used, chat_models_used, connector_for,
@@ -107,6 +107,12 @@ class WebChatRequest(BaseModel):
     # รับเป็น "id" ไม่ใช่ชื่อรุ่น เพราะชื่อรุ่นที่รับจากหน้าเว็บตรง ๆ แปลว่าใครก็สั่ง
     # ให้เซิร์ฟเวอร์ไปเรียกรุ่นไหนก็ได้ · ค่าว่างหรือ id ที่ไม่รู้จัก = ใช้ค่าที่ผู้ดูแลตั้งไว้
     model_choice: str = ""
+    # ขอรายการที่มาแบบมีโครงสร้างต่อท้ายสตรีม (ดู _SOURCES_TRAILER)
+    #
+    # **ต้องขอเข้ามาเท่านั้น ไม่ส่งให้เองทุกคำขอ** เพราะหน้าเว็บรุ่นที่ยังค้างอยู่ใน
+    # เบราว์เซอร์ของผู้ใช้จะเอาท้ายสตรีมไปแสดงเป็นข้อความให้ผู้ใช้อ่าน
+    # ผู้เรียกรุ่นเก่าที่ไม่ส่งช่องนี้จึงได้สตรีมเหมือนเดิมทุกตัวอักษร
+    want_sources: bool = False
 
 
 class WebCourse(BaseModel):
@@ -257,6 +263,118 @@ def _source_headers(db: Session, source: dict | None,
     return headers
 
 
+# ────────────────────────────────────────────────────────────────────
+# ที่มาแบบมีโครงสร้างที่ส่งต่อท้ายสตรีม
+#
+# ทำไมต้องต่อท้าย ไม่ใช่ใส่ header
+# -------------------------------
+# header ออกไปพร้อมไบต์แรกของคำตอบ แต่ "ที่มาที่รองรับคำตอบ" รู้ได้ก็ต่อเมื่อโมเดล
+# เขียนคำตอบจบแล้ว (services/chat.py::_with_rag_sources คัดหน้าที่รองรับจากข้อความ
+# คำตอบทั้งก้อน) ของสองอย่างนี้จึงสวนทางกันโดยธรรมชาติ
+#
+# ผลที่เกิดจริงก่อนแก้: คำตอบที่มาจากการค้นเอกสารมีบรรทัด "ที่มา: cs61.pdf หน้า 129"
+# อยู่ในข้อความ แต่ไม่มี header เลย หน้าเว็บจึงไม่มีปุ่มเปิดเอกสารให้กด และนับเป็น
+# cited=false ทั้งที่หลังบ้านรู้ document_id จริง ๆ (ตรวจพบบนเว็บจริง 11 พ.ย. 2569)
+#
+# ทางแก้ที่ไม่แตะ retrieval และไม่ต้องมี migration คือส่งรายการเดียวกันนั้นต่อท้าย
+# สตรีมเป็นบรรทัดสุดท้าย ให้หน้าเว็บตัดออกก่อนแสดง
+#
+# **ไม่ได้สร้าง citation จากข้อความที่ AI เขียน** รายการนี้มาจากเหตุการณ์ sources ของ
+# หลังบ้าน ซึ่งผูกกับ chunk ที่การค้นหยิบมาจริงและมี document_id จากฐานข้อมูล
+_SOURCES_TRAILER = "<<<SCI_SOURCES:"
+_MAX_TRAILER_SOURCES = 6
+
+
+def _document_origins(db: Session, document_ids: list[str]) -> dict[str, dict]:
+    """
+    ที่อยู่ต้นทางของไฟล์เอกสาร (ถ้าระบบเคยบันทึกไว้ตอน crawl)
+
+    `mko.crawl_sources` เก็บไว้อยู่แล้วตั้งแต่ migration 003 — `source_url` คือ URL ของ
+    ไฟล์ PDF และ `page_url` คือหน้าที่พบลิงก์นั้น (เช่น หน้ารวมหลักสูตรของระบบสารสนเทศคณะ)
+    จึง **ใช้ของเดิม ไม่เพิ่มคอลัมน์ใหม่**
+
+    ค่านี้เป็น "ที่เผยแพร่ไฟล์" ไม่ใช่ "แหล่งของเนื้อหาที่ตอบ" — ผู้เรียกต้องไม่เอาไปแสดง
+    แทนที่มาแบบเอกสาร (ดูเหตุผลใน docs/ANSWER_SOURCE_DOCUMENT_WEB_REVIEW_2569-11-11.md)
+
+    อ่านไม่ได้ (ไม่มีตาราง/ไม่มีสิทธิ์) ต้องไม่ทำให้คำตอบพัง — คืนว่างแล้วไปต่อ
+    """
+    ids = [i for i in dict.fromkeys(document_ids) if i]
+    if not ids:
+        return {}
+    try:
+        rows = db.execute(
+            text(
+                "SELECT document_id, source_url, page_url "
+                "  FROM mko.crawl_sources "
+                " WHERE document_id = ANY(:ids)"
+            ),
+            {"ids": ids},
+        ).mappings().all()
+    except Exception:  # noqa: BLE001
+        logger.exception("อ่านที่อยู่ต้นทางของเอกสารไม่สำเร็จ")
+        return {}
+    out: dict[str, dict] = {}
+    for r in rows:
+        key = str(r["document_id"])
+        if key in out:
+            continue
+        out[key] = {
+            "origin_url": (r["source_url"] or "").strip() or None,
+            "origin_page_url": (r["page_url"] or "").strip() or None,
+        }
+    return out
+
+
+def _trailer_items(db: Session, sources: list | tuple | None) -> list[dict]:
+    """
+    แปลงรายการที่มาของหลังบ้านเป็นรูปที่หน้าเว็บใช้ทำปุ่มได้
+
+    เงื่อนไขเดียวที่ยอมให้ผ่าน: **ต้องมี document_id จริง** ไม่มีรหัส = เปิดเอกสารไม่ได้
+    = ไม่ใช่ที่มาที่ยืนยันได้ จึงตัดทิ้ง ไม่เดาจากชื่อไฟล์ในข้อความ
+    """
+    if not isinstance(sources, (list, tuple)):
+        return []
+    items: list[dict] = []
+    seen: set[tuple] = set()
+    for s in sources:
+        if not isinstance(s, dict):
+            continue
+        document_id = str(s.get("document_id") or "").strip()
+        if not document_id:
+            continue
+        page = s.get("page_start")
+        page = page if isinstance(page, int) and page > 0 else None
+        key = (document_id, page)
+        if key in seen:
+            continue
+        seen.add(key)
+        item = {"type": "document", "id": document_id}
+        if page:
+            item["page"] = page
+        if (file := str(s.get("file") or "").strip()):
+            item["file"] = file
+        if (programme := str(s.get("course_title") or "").strip()):
+            item["programme"] = programme
+        items.append(item)
+        if len(items) >= _MAX_TRAILER_SOURCES:
+            break
+
+    origins = _document_origins(db, [i["id"] for i in items])
+    for item in items:
+        if (origin := origins.get(item["id"])):
+            item.update({k: v for k, v in origin.items() if v})
+    return items
+
+
+def _sources_trailer(db: Session, sources: list | tuple | None) -> str:
+    """บรรทัดสุดท้ายของสตรีมที่หน้าเว็บตัดออกก่อนแสดง — ว่าง = ไม่มีที่มาที่ยืนยันได้"""
+    items = _trailer_items(db, sources)
+    if not items:
+        return ""
+    payload = json.dumps({"sources": items}, ensure_ascii=False, separators=(",", ":"))
+    return f"\n{_SOURCES_TRAILER}{_b64(payload)}>>>"
+
+
 @router.get("/ai-options")
 def ai_options() -> dict:
     """
@@ -310,6 +428,7 @@ def chat_web(payload: WebChatRequest, db: Session = Depends(get_db)) -> Streamin
     # ข้อผิดพลาดระหว่างดึง meta ต้องยังตอบเป็นข้อความสถานะ 200 เหมือนเดิม ไม่ใช่ 500
     # เพราะหน้าเว็บอ่านสตรีมเป็นข้อความล้วนแล้วแสดงให้ผู้ใช้ตรงๆ
     source_headers: dict[str, str] = {}
+    meta_sources_seed: list = []
     prelude: str | None = None
     stream = iter(())
     try:
@@ -322,6 +441,8 @@ def chat_web(payload: WebChatRequest, db: Session = Depends(get_db)) -> Streamin
         kind, parsed = _parse_event(next(stream, ""))
         if kind == "meta" and parsed:
             source_headers = _source_headers(db, parsed.get("source"), parsed.get("sources"))
+            if isinstance(parsed.get("sources"), list):
+                meta_sources_seed = parsed["sources"]
     except LLMConnectionError as e:
         # ส่งต่อเฉพาะข้อความที่ "เขียนไว้ให้ผู้ใช้" ไม่ใช่ str(exc) ซึ่งมีรายละเอียด
         # วินิจฉัยและอาจพาเนื้อหาจากปลายทางออกมา (ดู LLMConnectionError.user_text)
@@ -330,10 +451,15 @@ def chat_web(payload: WebChatRequest, db: Session = Depends(get_db)) -> Streamin
         logger.exception("chat-web ล้มตั้งแต่ก่อนเริ่มสตรีม")
         prelude = BUSY
 
+    # ที่มาที่รู้ตั้งแต่ meta (คำตอบจากฐานข้อมูลหลักสูตร) — คำตอบจากการค้นเอกสารจะมา
+    # ทีหลังในเหตุการณ์ sources และถูกเก็บทับค่านี้ตอนสตรีม
+    meta_sources: list = list(meta_sources_seed)
+
     def text_only():
         if prelude is not None:
             yield prelude
             return
+        final_sources = meta_sources
         try:
             for event in stream:
                 kind, parsed = _parse_event(event)
@@ -341,6 +467,11 @@ def chat_web(payload: WebChatRequest, db: Session = Depends(get_db)) -> Streamin
                     continue
                 if kind == "token" and parsed.get("t"):
                     yield parsed["t"]
+                elif kind == "sources":
+                    # ที่มาที่รองรับคำตอบ คัดหลังโมเดลเขียนจบ (ดู _with_rag_sources)
+                    # เดิมเหตุการณ์นี้ถูกทิ้งทั้งก้อนตรงนี้ หน้าเว็บจึงไม่เคยได้รหัสเอกสาร
+                    if isinstance(parsed.get("sources"), list):
+                        final_sources = parsed["sources"]
                 elif kind == "error":
                     # ส่งเป็นตัวอักษรต่อท้าย เพราะสถานะ HTTP ถูกส่งไปตั้งแต่ตัวอักษรแรกแล้ว
                     yield "\n\n" + parsed.get("detail", BUSY)
@@ -353,6 +484,25 @@ def chat_web(payload: WebChatRequest, db: Session = Depends(get_db)) -> Streamin
         except Exception:
             logger.exception("chat-web ล้มกลางคัน")
             yield "\n\n" + BUSY
+            return
+
+        # ต่อท้ายเฉพาะเมื่อผู้เรียกขอ และเฉพาะเมื่อมีที่มาที่ยืนยันได้จริง
+        #
+        # อยู่นอก try ของสตรีมโดยตั้งใจ — ถ้าคำตอบล้มกลางคัน ผู้ใช้ได้ข้อความแจ้งเหตุแล้ว
+        # การต่อท้ายรายการที่มาเข้าไปอีกไม่ได้ช่วยอะไร และเสี่ยงส่งรายการที่ไม่ตรงกับ
+        # คำตอบที่ผู้ใช้เห็นจริง
+        if payload.want_sources:
+            try:
+                # **เปิด session ใหม่** ไม่ใช้ตัวที่รับมาทาง dependency — FastAPI ปิดตัวนั้น
+                # ตั้งแต่ตอน route คืนค่า ซึ่งเกิดก่อน generator นี้ทำงานจบ (หลักเดียวกับ
+                # services/chat.py ที่เปิด SessionLocal ใหม่ตอนบันทึกบทสนทนา)
+                with SessionLocal() as fresh:
+                    trailer = _sources_trailer(fresh, final_sources)
+                if trailer:
+                    yield trailer
+            except Exception:  # noqa: BLE001
+                # ของเสริมล้วน — ล้มแล้วต้องเงียบ ไม่ทำให้คำตอบที่ส่งไปแล้วเสียหาย
+                logger.exception("ต่อท้ายรายการที่มาไม่สำเร็จ")
 
     return StreamingResponse(
         text_only(),
