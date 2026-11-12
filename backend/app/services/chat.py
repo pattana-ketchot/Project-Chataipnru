@@ -1604,6 +1604,10 @@ def prepare_answer(
             # จึงคืนค่าสูงสุดของชิ้นที่เก็บไว้ ความหมายเดิม ไม่ได้เปลี่ยนนิยามของค่านี้
             best_score=round(max((float(c.get("score") or 0.0) for c in hit["citations"]), default=0.0), 4),
             citations=[ChatCitation(**c) for c in hit["citations"]],
+            # ที่มาที่ยืนยันแล้วตอนคำตอบนี้ถูกสร้างครั้งแรก — คำตอบจากแคชไม่มีชิ้นเอกสาร
+            # ให้คิดที่มาใหม่ได้ ถ้าไม่หยิบของที่เก็บไว้มาใช้ ผู้ใช้จะไม่มีปุ่มเปิดเอกสาร
+            # แถวที่เก็บไว้ก่อนการแก้นี้ได้รายการว่าง และต้องไม่เดาย้อนหลัง
+            sources=list(hit.get("sources") or []),
             canned=hit["reply"],
             messages=[],
             cacheable=False,  # หยิบมาจากแคชอยู่แล้ว ไม่ต้องเขียนกลับ
@@ -2181,6 +2185,7 @@ def answer_question(
             cache_store(
                 db, message, p.corpus_version, p.status, reply_text,
                 [c.model_dump(mode="json") for c in p.citations],
+                rag_sources,
             )
         outer.mark("persist")
     except BaseException as exc:  # noqa: BLE001 — บันทึกเวลาแล้วโยนต่อตามเดิม
@@ -2350,6 +2355,7 @@ def _stream_answer_events(
                 cache_store(
                     fresh, message, p.corpus_version, p.status, reply_text,
                     [c.model_dump(mode="json") for c in p.citations],
+                    rag_sources,
                 )
         outer.mark("persist")
     except BaseException as exc:  # noqa: BLE001 — บันทึกเวลาแล้วโยนต่อตามเดิม
