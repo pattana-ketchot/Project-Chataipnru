@@ -49,6 +49,15 @@ def check(label: str, ok: bool, detail: str = "") -> None:
         FAILURES.append(label)
 
 
+def decode_trailer(text: str) -> dict:
+    """แกะ JSON ออกจากท้ายสตรีมที่ _sources_trailer ประกอบขึ้น"""
+    import base64
+
+    at = text.index(wc._SOURCES_TRAILER) + len(wc._SOURCES_TRAILER)
+    body = text[at:text.index(">>>", at)]
+    return json.loads(base64.b64decode(body).decode("utf-8"))
+
+
 VERIFIED_SOURCES = [
     {"file": "cs61.pdf", "page_start": 129, "page_end": 129, "document_id": "doc-1",
      "course_title": "หลักสูตร…วิทยาการคอมพิวเตอร์ (พ.ศ. 2561)", "answer_coverage": 0.42},
@@ -222,6 +231,144 @@ def test_cached_answer_uses_stored_sources_not_parsed_line() -> None:
           wc._trailer_items(_FakeDbForOrigins(), old_sources) == [])
 
 
+def test_psycopg_jsonb_loader() -> None:
+    """
+    ตัวถอด jsonb ของ psycopg เอง — ใช้ของจริงจากไลบรารี ไม่ต้องมีเซิร์ฟเวอร์
+
+    นี่คือโค้ดเส้นเดียวกับที่ psycopg ใช้แปลงค่าในคอลัมน์ jsonb เป็นออบเจกต์ Python
+    ตอนอ่านแถวจริง · ตรวจทั้งรูปเก่า (อาร์เรย์) และรูปใหม่ (ออบเจกต์) ทั้งโหมดข้อความ
+    และโหมดไบนารี
+
+    **ไม่ได้แปลว่าทดสอบกับ PostgreSQL จริงแล้ว** — ส่วนที่ยังไม่ได้พิสูจน์คือฝั่ง
+    เซิร์ฟเวอร์รับค่าและเก็บลงคอลัมน์ (ดูข้อจำกัดในรายงาน)
+    """
+    print("\nตัวถอด jsonb ของ psycopg (ออฟไลน์)")
+    from psycopg import pq
+    from psycopg.adapt import Transformer
+
+    JSONB_OID = 3802
+    tx = Transformer()
+    old_raw = b'[{"chunk_id":"chunk-1","score":0.9}]'
+    new_raw = (b'{"citations":[{"chunk_id":"chunk-1","score":0.9}],'
+               b'"sources":[{"document_id":"doc-1","file":"cs61.pdf",'
+               b'"page_start":129,"page_end":129}]}')
+
+    for fmt_name, fmt, prefix in (("ข้อความ", pq.Format.TEXT, b""), ("ไบนารี", pq.Format.BINARY, b"\x01")):
+        loader = tx.get_loader(JSONB_OID, fmt)
+        old = loader.load(prefix + old_raw)
+        new = loader.load(prefix + new_raw)
+        check(f"[{fmt_name}] รูปเก่าถอดเป็น list", isinstance(old, list), f"ได้ {type(old).__name__}")
+        check(f"[{fmt_name}] รูปใหม่ถอดเป็น dict", isinstance(new, dict), f"ได้ {type(new).__name__}")
+        # ต่อเข้ากับตัวแกะของเราเลย
+        c_old, s_old = ac._unpack(old)
+        c_new, s_new = ac._unpack(new)
+        check(f"[{fmt_name}] รูปเก่า -> citations มี sources ว่าง", c_old and s_old == [])
+        check(f"[{fmt_name}] รูปใหม่ -> ได้ทั้งสองช่อง",
+              c_new and [s["document_id"] for s in s_new] == ["doc-1"])
+
+
+def test_end_to_end_cache_round_trip() -> None:
+    """
+    จำลองทั้งเส้นทาง: เขียนแคช → ค่าที่ลงฐาน → อ่านกลับ → Prepared → ที่มา → รายการของหน้าเว็บ
+
+    จุดที่ต้องพิสูจน์คือ **ไม่มีช่องไหนหายระหว่างทาง** โดยเฉพาะ document_id · file ·
+    page_start · course_title และที่อยู่ต้นทางของไฟล์
+    """
+    print("\nเส้นทางครบวงจรของคำตอบจากแคช")
+    from app.services import chat as chat_service
+
+    # 1) คำตอบ RAG ใหม่ เขียนลงแคช
+    writer = _FakeDb()
+    ac.store(writer, "เรียนกี่ปี", "v1", "answered", REPLY, CITATIONS, VERIFIED_SOURCES)
+    stored_param = writer.params[-1]["citations"]
+    check("ค่าที่ส่งเข้าฐานเป็นข้อความ (ฝั่ง SQL cast เป็น jsonb เอง)", isinstance(stored_param, str))
+
+    # 2) จำลองสิ่งที่ PostgreSQL+psycopg คืนกลับมา (ถอดด้วยตัวถอดของ psycopg เอง)
+    from psycopg import pq
+    from psycopg.adapt import Transformer
+    returned = Transformer().get_loader(3802, pq.Format.TEXT).load(stored_param.encode("utf-8"))
+
+    # 3) อ่านกลับผ่าน lookup จริง
+    hit = ac.lookup(_FakeDb(_Row("answered", REPLY, returned)), "เรียนกี่ปี", "v1")
+
+    # 4) เข้า Prepared แบบเดียวกับ prepare_answer (ใช้ .get เหมือนโค้ดจริง)
+    class _P:
+        status = "answered"
+        retrieved = ()
+        search_query = ""
+
+        def __init__(self, hit):
+            self.sources = list(hit.get("sources") or [])
+            self.citations = hit["citations"]
+
+    p = _P(hit)
+
+    # 5) ที่มาของคำตอบ (เส้นทางแคชไม่คิดใหม่ ใช้ของที่เก็บไว้)
+    _, sources = chat_service._with_rag_sources(None, p, REPLY)
+
+    # 6) รายการที่หน้าเว็บจะได้ พร้อมที่อยู่ต้นทางของไฟล์
+    origins = _FakeDbForOrigins([{"document_id": "doc-1",
+                                  "source_url": "https://www.scipnru.com/upload/cs61.pdf",
+                                  "page_url": "https://www.scipnru.com/bachelor.php"}])
+    items = wc._trailer_items(origins, sources)
+    trailer = wc._sources_trailer(origins, sources)
+
+    check("ครบสองฉบับ", [i["id"] for i in items] == ["doc-1", "doc-2"], f"ได้ {items}")
+    first = items[0]
+    for field, want in (("page", 129), ("file", "cs61.pdf")):
+        check(f"ช่อง {field} ไม่หายระหว่างทาง", first.get(field) == want, f"ได้ {first}")
+    check("ชื่อหลักสูตรไม่หาย", first.get("programme", "").startswith("หลักสูตร"), f"ได้ {first}")
+    check("origin_url ไม่หาย", first.get("origin_url", "").endswith("cs61.pdf"))
+    check("origin_page_url ไม่หาย", first.get("origin_page_url", "").endswith("bachelor.php"))
+    check("ยังเป็นที่มาแบบเอกสาร", all(i["type"] == "document" for i in items))
+
+    # 7) ท้ายสตรีมที่หน้าเว็บจะได้รับ — ต้องถอดกลับเป็นรูปที่ answerSources.js รออยู่
+    payload = decode_trailer(trailer)
+    keys = set(payload["sources"][0])
+    check("รูปของรายการตรงกับที่หน้าเว็บอ่าน",
+          {"type", "id", "page", "file", "programme", "origin_url", "origin_page_url"} >= keys
+          and {"id", "page", "file"} <= keys, f"ได้ {sorted(keys)}")
+
+    # 8) คำตอบสดกับคำตอบจากแคชต้องให้รายการเดียวกัน
+    fresh_items = wc._trailer_items(origins, VERIFIED_SOURCES)
+    check("คำตอบจากแคชได้รายการเท่ากับคำตอบสด", items == fresh_items, f"แคช {items} · สด {fresh_items}")
+
+
+def test_out_of_scope_cache() -> None:
+    print("\nแคชของคำตอบนอกขอบเขต")
+    db = _FakeDb()
+    ac.store(db, "วันนี้อากาศเป็นไง", "v1", "out_of_scope", "ตอบเรื่องนี้ไม่ได้ครับ", [], [])
+    stored = json.loads(db.params[-1]["citations"])
+    check("เก็บได้ตามปกติ ไม่มีที่มา", stored == {"citations": [], "sources": []}, f"ได้ {stored}")
+    hit = ac.lookup(_FakeDb(_Row("out_of_scope", "ตอบเรื่องนี้ไม่ได้ครับ", stored)), "x", "v1")
+    check("อ่านกลับแล้วไม่มีที่มา -> ไม่มีปุ่ม", wc._trailer_items(_FakeDbForOrigins(), hit["sources"]) == [])
+
+
+def test_call_sites_pass_verified_sources() -> None:
+    """
+    ทั้ง /chat และ /chat-web ต้องส่งที่มาที่ผ่านการตรวจหลักฐานแล้วเข้าแคช
+    ตรวจที่ตัวซอร์สโดยตรง เพราะสองจุดนี้ต้องใช้ตัวแปรเดียวกับที่ _with_rag_sources คืนมา
+    """
+    print("\nจุดที่เรียก cache_store ทั้งสองเส้นทาง")
+    import inspect
+
+    from app.services import chat as chat_service
+
+    src = inspect.getsource(chat_service)
+    import re
+
+    blocks = re.findall(r"cache_store\((?:[^()]|\([^()]*\))*\)", src, re.S)
+    check("มีจุดเรียกสองจุดตามที่รายงานไว้", len(blocks) == 2, f"ได้ {len(blocks)}")
+    check("ทุกจุดส่งที่มาที่ผ่านการตรวจหลักฐานแล้ว (rag_sources) เข้าไป",
+          all("rag_sources" in b for b in blocks),
+          f"ได้ {[b.replace(chr(10), ' ')[:70] for b in blocks]}")
+    check("ที่มาเป็นอาร์กิวเมนต์ตัวสุดท้าย ไม่สลับตำแหน่ง",
+          all(b.rstrip().rstrip(")").rstrip().endswith("rag_sources,") for b in blocks),
+          f"ได้ {[b.strip()[-40:] for b in blocks]}")
+    check("ไม่มีการสร้างที่มาจากข้อความคำตอบในเส้นทางแคช",
+          "_sources_from_line(reply_text)" not in src)
+
+
 def test_no_new_table_or_column() -> None:
     print("\nยืนยันว่าไม่ได้เพิ่มตาราง/คอลัมน์ใหม่")
     db = _FakeDb()
@@ -240,6 +387,8 @@ def main() -> int:
                test_old_cache_has_no_sources, test_multiple_documents_no_duplicate,
                test_origin_metadata_survives_cache,
                test_cached_answer_uses_stored_sources_not_parsed_line,
+               test_psycopg_jsonb_loader, test_end_to_end_cache_round_trip,
+               test_out_of_scope_cache, test_call_sites_pass_verified_sources,
                test_no_new_table_or_column):
         try:
             fn()
