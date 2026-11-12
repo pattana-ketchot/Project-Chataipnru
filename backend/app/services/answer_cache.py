@@ -106,8 +106,39 @@ def corpus_version(db: Session, top_k: int, answer_model: str = "") -> str:
     return f"{row[0]}@{row[1].isoformat()}/k{top_k}/v{_LOGIC_VERSION}{model_part}"
 
 
+def _unpack(stored) -> tuple[list, list]:
+    """
+    แกะช่อง citations ของแถวแคชออกเป็น (citations, sources)
+
+    ช่องนี้เคยเก็บเป็น "อาร์เรย์ของ citations" อย่างเดียว ตอนนี้เก็บเป็นออบเจกต์ที่มีทั้ง
+    citations และ sources (ที่มาที่ยืนยันแล้ว พร้อม document_id) · **รับทั้งสองรูป**
+    เพราะแถวที่เขียนไว้ก่อนการแก้นี้ยังอยู่ในตารางและยังใช้ตอบได้ตามปกติ
+
+    แถวรูปเก่าคืน sources ว่าง — ไม่เดาที่มาย้อนหลังจากข้อความที่เก็บไว้ เพราะที่มาที่
+    เดาเอาไม่มี document_id กดเปิดเอกสารไม่ได้ และกลายเป็นการอ้างอิงที่ยืนยันไม่ได้
+
+    psycopg คืน jsonb เป็นโครงสร้าง Python อยู่แล้ว แต่ไดรเวอร์บางตัวคืนเป็นข้อความ
+    รับทั้งสองแบบเพื่อไม่ให้ผูกกับไดรเวอร์
+    """
+    try:
+        value = json.loads(stored) if isinstance(stored, str) else stored
+    except (TypeError, ValueError):
+        return [], []
+    if isinstance(value, dict):
+        citations = value.get("citations")
+        sources = value.get("sources")
+        return (citations if isinstance(citations, list) else [],
+                sources if isinstance(sources, list) else [])
+    return (value if isinstance(value, list) else []), []
+
+
 def lookup(db: Session, question: str, version: str) -> dict | None:
-    """คำตอบที่เก็บไว้สำหรับคำถามนี้ คืน None ถ้าไม่มีหรือเป็นของคลังรุ่นเก่า"""
+    """
+    คำตอบที่เก็บไว้สำหรับคำถามนี้ คืน None ถ้าไม่มีหรือเป็นของคลังรุ่นเก่า
+
+    คืนช่อง `sources` มาด้วย — ที่มาที่ยืนยันแล้วตอนที่คำตอบนี้ถูกสร้างครั้งแรก
+    แถวที่เก็บไว้ก่อนการแก้นี้ได้รายการว่าง (ดู _unpack)
+    """
     key = question_key(question)
     if not key:
         return None
@@ -126,14 +157,9 @@ def lookup(db: Session, question: str, version: str) -> dict | None:
         return None
     db.commit()
     logger.info("ใช้คำตอบจากแคช")
-    citations = row.citations
-    return {
-        "status": row.status,
-        "reply": row.reply,
-        # psycopg คืน jsonb เป็นโครงสร้าง Python อยู่แล้ว แต่ไดรเวอร์บางตัวคืนเป็น
-        # ข้อความ รับทั้งสองแบบเพื่อไม่ให้ผูกกับไดรเวอร์
-        "citations": json.loads(citations) if isinstance(citations, str) else citations,
-    }
+    citations, sources = _unpack(row.citations)
+    return {"status": row.status, "reply": row.reply,
+            "citations": citations, "sources": sources}
 
 
 # สถานะที่ยอมเก็บลงแคช
@@ -148,12 +174,22 @@ def lookup(db: Session, question: str, version: str) -> dict | None:
 _CACHEABLE_STATUS = ("answered", "out_of_scope")
 
 
-def store(db: Session, question: str, version: str, status: str, reply: str, citations: list) -> None:
+def store(db: Session, question: str, version: str, status: str, reply: str,
+          citations: list, sources: list | None = None) -> None:
     """
     เก็บคำตอบไว้ใช้ซ้ำ ล้มเหลวเงียบๆ ได้
 
     แคชเป็นของเสริมเพื่อความเร็วและโควตา ไม่ใช่ส่วนที่คำตอบต้องพึ่ง ถ้าเขียนไม่สำเร็จ
     ผู้ใช้ต้องได้คำตอบของเขาไปตามปกติ ไม่ใช่เห็นข้อผิดพลาดเพราะระบบเก็บของไม่ได้
+
+    `sources` คือที่มาที่ยืนยันแล้วของคำตอบนี้ (ผลของ _with_rag_sources ซึ่งมี
+    document_id จากฐานข้อมูล) เก็บไว้ในช่อง jsonb เดิมคู่กับ citations
+    **ไม่ได้เพิ่มคอลัมน์และไม่มี migration** — ช่องนั้นเป็น jsonb อยู่แล้วจึงเก็บ
+    ออบเจกต์ได้ ส่วนผู้อ่านรับได้ทั้งรูปเก่าและรูปใหม่ (ดู _unpack)
+
+    ที่ต้องเก็บคู่กันเพราะคำตอบที่หยิบจากแคชไม่มีชิ้นเอกสารให้คิดที่มาใหม่ได้ ถ้าไม่เก็บไว้
+    ผู้ใช้ที่ได้คำตอบจากแคชจะไม่มีปุ่มเปิดเอกสาร ทั้งที่ตอนคำตอบนี้ถูกสร้างครั้งแรก
+    ระบบยืนยันที่มาไว้เรียบร้อยแล้ว
     """
     key = question_key(question)
     if not key or not reply.strip() or status not in _CACHEABLE_STATUS:
@@ -179,7 +215,10 @@ def store(db: Session, question: str, version: str, status: str, reply: str, cit
                 "version": version,
                 "status": status,
                 "reply": reply,
-                "citations": json.dumps(citations, ensure_ascii=False),
+                "citations": json.dumps(
+                    {"citations": citations, "sources": list(sources or [])},
+                    ensure_ascii=False,
+                ),
             },
         )
         db.commit()
