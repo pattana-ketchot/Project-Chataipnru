@@ -49,6 +49,19 @@ def check(label: str, ok: bool, detail: str = "") -> None:
         FAILURES.append(label)
 
 
+
+# งานท้ายสตรีม (_trailer_items/_sources_trailer) ยังไม่ได้ปล่อยขึ้น production
+# ชุดนี้จึงต้องรันได้ทั้งบนฐานที่มีและไม่มีมัน — ข้อที่พึ่งมันจะถูกข้ามอย่างชัดเจน
+HAS_TRAILER = hasattr(wc, "_trailer_items")
+
+
+def skip_without_trailer(label: str) -> bool:
+    if HAS_TRAILER:
+        return False
+    print(f"  [ข้าม] {label} — ฐานนี้ยังไม่มีงานท้ายสตรีม")
+    return True
+
+
 def decode_trailer(text: str) -> dict:
     """แกะ JSON ออกจากท้ายสตรีมที่ _sources_trailer ประกอบขึ้น"""
     import base64
@@ -142,8 +155,9 @@ def test_old_cache_has_no_sources() -> None:
     check("ที่มาเป็นรายการว่าง ไม่ใช่ที่มาที่เดาจากข้อความ", old["sources"] == [], f"ได้ {old['sources']}")
 
     # แปลงต่อเป็นรายการที่หน้าเว็บใช้ -> ต้องไม่มีปุ่ม (ไม่มี document_id)
-    items = wc._trailer_items(_FakeDbForOrigins(), old["sources"])
-    check("ไม่มีปุ่มเอกสาร -> cited=false", items == [], f"ได้ {items}")
+    if HAS_TRAILER:
+        items = wc._trailer_items(_FakeDbForOrigins(), old["sources"])
+        check("ไม่มีปุ่มเอกสาร -> cited=false", items == [], f"ได้ {items}")
 
     # รูปเก่าแบบที่เก็บเป็นออบเจกต์แต่ sources เพี้ยน
     weird = ac.lookup(_FakeDb(_Row("answered", REPLY, json.dumps({"citations": CITATIONS, "sources": "cs61.pdf"}))),
@@ -177,6 +191,8 @@ class _FakeDbForOrigins:
 # ── Test 5 — หลายฉบับ ไม่ซ้ำ ─────────────────────────────────────────
 def test_multiple_documents_no_duplicate() -> None:
     print("\nTest 5 · แคชที่มีหลายฉบับต้องแสดงครบและไม่ซ้ำ")
+    if skip_without_trailer("Test 5 หลายฉบับ"):
+        return
     packed = json.dumps({"citations": CITATIONS, "sources": VERIFIED_SOURCES + VERIFIED_SOURCES})
     hit = ac.lookup(_FakeDb(_Row("answered", REPLY, packed)), "x", "v1")
     items = wc._trailer_items(_FakeDbForOrigins(), hit["sources"])
@@ -187,6 +203,8 @@ def test_multiple_documents_no_duplicate() -> None:
 # ── Test 6 — ที่อยู่ต้นทางของไฟล์ยังอยู่ ─────────────────────────────
 def test_origin_metadata_survives_cache() -> None:
     print("\nTest 6 · ที่อยู่ต้นทางของไฟล์ต้องยังอยู่ และยังเป็นที่มาแบบเอกสาร")
+    if skip_without_trailer("Test 6 ที่อยู่ต้นทาง"):
+        return
     packed = json.dumps({"citations": CITATIONS, "sources": VERIFIED_SOURCES})
     hit = ac.lookup(_FakeDb(_Row("answered", REPLY, packed)), "x", "v1")
     db = _FakeDbForOrigins([{"document_id": "doc-1",
@@ -227,8 +245,9 @@ def test_cached_answer_uses_stored_sources_not_parsed_line() -> None:
     _, old_sources = chat_service._with_rag_sources(None, _P([], CITATIONS), REPLY)
     has_id = [s for s in old_sources if s.get("document_id")]
     check("แถวเก่าไม่ได้ document_id มาแบบเดา", has_id == [], f"ได้ {old_sources}")
-    check("แถวเก่าจึงไม่มีปุ่มเอกสาร",
-          wc._trailer_items(_FakeDbForOrigins(), old_sources) == [])
+    if HAS_TRAILER:
+        check("แถวเก่าจึงไม่มีปุ่มเอกสาร",
+              wc._trailer_items(_FakeDbForOrigins(), old_sources) == [])
 
 
 def test_psycopg_jsonb_loader() -> None:
@@ -274,6 +293,8 @@ def test_end_to_end_cache_round_trip() -> None:
     จุดที่ต้องพิสูจน์คือ **ไม่มีช่องไหนหายระหว่างทาง** โดยเฉพาะ document_id · file ·
     page_start · course_title และที่อยู่ต้นทางของไฟล์
     """
+    if skip_without_trailer("เส้นทางครบวงจร"):
+        return
     print("\nเส้นทางครบวงจรของคำตอบจากแคช")
     from app.services import chat as chat_service
 
@@ -341,7 +362,9 @@ def test_out_of_scope_cache() -> None:
     stored = json.loads(db.params[-1]["citations"])
     check("เก็บได้ตามปกติ ไม่มีที่มา", stored == {"citations": [], "sources": []}, f"ได้ {stored}")
     hit = ac.lookup(_FakeDb(_Row("out_of_scope", "ตอบเรื่องนี้ไม่ได้ครับ", stored)), "x", "v1")
-    check("อ่านกลับแล้วไม่มีที่มา -> ไม่มีปุ่ม", wc._trailer_items(_FakeDbForOrigins(), hit["sources"]) == [])
+    if HAS_TRAILER:
+        check("อ่านกลับแล้วไม่มีที่มา -> ไม่มีปุ่ม",
+              wc._trailer_items(_FakeDbForOrigins(), hit["sources"]) == [])
 
 
 def test_call_sites_pass_verified_sources() -> None:
@@ -369,6 +392,33 @@ def test_call_sites_pass_verified_sources() -> None:
           "_sources_from_line(reply_text)" not in src)
 
 
+def test_cache_hit_produces_document_header() -> None:
+    """
+    ข้อที่พิสูจน์ผลลัพธ์ที่ผู้ใช้เห็นบนฐานที่ production ใช้อยู่
+
+    /chat-web อ่านช่อง `source` (เอกพจน์) จาก meta ไปทำ header ของปุ่มเปิดเอกสาร
+    ถ้าคำตอบจากแคชไม่ตั้งช่องนี้ ที่มาที่เก็บไว้จะไปไม่ถึงหน้าเว็บ แล้วผู้ใช้ก็ยังไม่มีปุ่ม
+    """
+    print("\nคำตอบจากแคชต้องได้ header ของปุ่มเปิดเอกสาร")
+    packed = json.dumps({"citations": CITATIONS, "sources": VERIFIED_SOURCES}, ensure_ascii=False)
+    hit = ac.lookup(_FakeDb(_Row("answered", REPLY, packed)), "เรียนกี่ปี", "v1")
+
+    # ประกอบ Prepared แบบเดียวกับ prepare_answer (รวมบรรทัดที่เติมเข้ามา)
+    source = (list(hit.get("sources") or []) or [None])[0]
+    check("คำตอบจากแคชมีช่อง source", isinstance(source, dict), f"ได้ {source}")
+    check("ช่อง source คือฉบับแรกของที่มาที่เก็บไว้", source.get("document_id") == "doc-1")
+
+    headers = wc._source_headers(_FakeDbForOrigins(), source)
+    check("ได้ header ของเอกสาร", headers.get("X-Source-Document") == "doc-1", f"ได้ {headers}")
+    check("ได้เลขหน้า", headers.get("X-Source-Page") == "129", f"ได้ {headers}")
+
+    # แถวเก่าที่ไม่มีที่มา ต้องไม่ได้ header และต้องไม่พัง
+    old = ac.lookup(_FakeDb(_Row("answered", REPLY, json.dumps(CITATIONS))), "x", "v1")
+    old_source = (list(old.get("sources") or []) or [None])[0]
+    check("แถวเก่าไม่มีช่อง source", old_source is None)
+    check("แถวเก่าจึงไม่มี header", wc._source_headers(_FakeDbForOrigins(), old_source) == {})
+
+
 def test_no_new_table_or_column() -> None:
     print("\nยืนยันว่าไม่ได้เพิ่มตาราง/คอลัมน์ใหม่")
     db = _FakeDb()
@@ -389,6 +439,7 @@ def main() -> int:
                test_cached_answer_uses_stored_sources_not_parsed_line,
                test_psycopg_jsonb_loader, test_end_to_end_cache_round_trip,
                test_out_of_scope_cache, test_call_sites_pass_verified_sources,
+               test_cache_hit_produces_document_header,
                test_no_new_table_or_column):
         try:
             fn()
