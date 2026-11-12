@@ -1,16 +1,16 @@
-# ปล่อย Cache Source Fix — หยุดก่อนปล่อย
+# ปล่อย Cache Source Fix — ปิดงาน
 
-## CACHE SOURCE DEPLOY BLOCKED
+## CACHE SOURCE DEPLOY SUCCESS
 
-**หยุดที่ขั้นก่อน build ยังไม่ได้ deploy อะไรเลย** · production ไม่ถูกแตะ ·
-ไม่ได้ build image ใหม่ · ไม่ได้ push ไม่ได้ merge · ไม่ได้รัน migration
+ปล่อย **เฉพาะ backend** สำเร็จ · ตรวจ Fresh RAG → Cache Hit บน production จริงแล้ว ·
+**ไม่ได้ rollback**
 
-**เหตุผลที่หยุด:** ชุดแก้ที่อนุมัติ (`601a992` + `81eb6ef`) เมื่อวางบน **ฐานที่ production
-ใช้อยู่จริง** แล้ว **จะไม่มีผลที่ผู้ใช้เห็นเลย** เพราะชิ้นส่วนที่พาที่มาจากหลังบ้านไปถึง
-ปุ่มในหน้าเว็บ **ยังไม่ได้ปล่อย** และด่านตรวจรับหลัก (Test B: cache hit ต้องมีปุ่ม PDF)
-จะไม่ผ่านแน่นอน · รายละเอียดอยู่ในหัวข้อ 3
+> **ข้อที่ต้องอ่านคู่กันเสมอ:** เป้าหมาย "คำตอบจากแคชมีปุ่มเปิดเอกสาร" **สำเร็จ** แต่
+> **คำตอบสดจาก RAG บน production ยังไม่มีปุ่ม** เพราะชิ้นส่วนที่แก้เรื่องนั้น (ที่มา
+> ท้ายสตรีม) ยังไม่ได้ปล่อย — เป็นพฤติกรรมเดิมของ production ไม่ใช่ของใหม่จากรอบนี้
+> รายละเอียดในหัวข้อ 8 และ 18
 
-**12 พ.ย. 2569** · ตรวจโดยไม่แตะ production
+**12 พ.ย. 2569 · 15:37 น.** (08:37 UTC)
 
 ---
 
@@ -18,141 +18,176 @@
 
 | | |
 |---|---|
-| อิมเมจที่รันอยู่ | `course-advisor-system-backend:answer-feedback-2569-11-11` · `sha256:44ffef9a652d7d18a57a51517eafe44d79c4681c8bbf64e2023de5055da6720b` |
+| อิมเมจก่อน deploy | `course-advisor-system-backend:answer-feedback-2569-11-11` · `sha256:44ffef9a65…` |
+| ฐานของซอร์ส | branch `release/answer-feedback-2569-11-11` (`048251b`) |
 | `/api/health` ก่อนเริ่ม | `{"status":"ok"}` |
-| ฐานของซอร์ส | branch `release/answer-feedback-2569-11-11` (คอมมิต `048251b` · โค้ด `edae293`) ซึ่งซ้อนบน `cardlink-2569-11-10` อีกชั้น |
-| บันเดิลหน้าเว็บที่เสิร์ฟอยู่ | `index-zbprvlSq.js` (ไม่ได้แตะในรอบนี้) |
 
-ตรวจจากเครื่องจริงด้วย `docker inspect` ไม่ได้เดา
+ตรวจจากเครื่องจริงด้วย `docker inspect` ก่อนเริ่มทุกครั้ง ไม่ได้เดา
 
 ## 2. Cache Source Fix commits
 
-ตรวจก่อน cherry-pick
-
-```
-601a992  fix(cache): เก็บที่มาที่ยืนยันแล้วไปกับคำตอบในแคช
-         backend/app/services/answer_cache.py | 61 +++--
-         backend/app/services/chat.py         |  6 +
-         backend/tests/test_cache_source.py   | 257 +++++
-81eb6ef  test(cache): ตรวจความเข้ากันได้เพิ่ม
-         backend/tests/test_cache_source.py   | 149 +++++
-```
-
-สร้าง `release/cache-source-2569-11-12` จากฐาน production แล้ว cherry-pick สองคอมมิตนี้
-ได้ `7dd182c` + `9d57ce8` · **cherry-pick สะอาด ไม่มี conflict**
-
-### git diff เทียบฐาน production
-
-```
-backend/app/services/answer_cache.py |  61 +++-
-backend/app/services/chat.py         |   6 +
-backend/tests/test_cache_source.py   | 406 +++++
-3 files changed, 462 insertions(+), 11 deletions(-)
-```
-
-**ไม่มีไฟล์ต้องห้ามปนเลย** — ไม่มี frontend · `src/` · migration · schema · docker compose ·
-Caddyfile · `program_match.py` · `program_edition.py` · `site.py` · `site_admin.py` ·
-`web_compat.py` · LLM/embedding/retrieval config
-
-diff ของ `chat.py` มีสามก้อน: ใส่ `sources` ให้ `Prepared` ตอน cache hit และส่ง
-`rag_sources` เข้า `cache_store` ที่ `/chat` กับ `/chat-web` — ตรงกับที่อนุมัติทุกบรรทัด
-
-## 3. **เหตุผลที่หยุด** — ฐาน production ยังไม่มีชิ้นส่วนที่พาที่มาไปถึงหน้าเว็บ
-
-ไล่ของจริงบนฐาน production (ไม่ใช่สายพัฒนา)
-
-| ชิ้นส่วน | อยู่บน production แล้วหรือยัง | หลักฐาน |
-|---|---|---|
-| `_source_headers(db, source)` รับ **ที่มาเดียว** | มี | ลายเซ็นบนฐานคือ `def _source_headers(db, source)` — **สองอาร์กิวเมนต์** |
-| `_all_sources_header()` + header `X-Sources` (หลายฉบับ) | **ยังไม่มี** | ไม่มีฟังก์ชันนี้ในฐาน · อยู่ในคอมมิต `efeb1f1` ที่ยังไม่ได้ปล่อย |
-| `/chat-web` อ่าน `sources` จาก meta | **ยังไม่มี** | ฐานเรียก `_source_headers(db, parsed.get("source"))` — อ่านเฉพาะช่อง `source` (เอกพจน์) |
-| ท้ายสตรีม (`want_sources` / `SCI_SOURCES`) | **ยังไม่มี** | อยู่ในคอมมิต `f50c345` ที่ยังไม่ได้ปล่อย |
-| หน้าเว็บอ่าน `X-Sources` | **ยังไม่มี** | ค้นในบันเดิลที่เสิร์ฟจริง `index-zbprvlSq.js`: `X-Sources` **0 ครั้ง** · `SCI_SOURCES` **0** · `want_sources` **0** · มีแต่ `X-Source-Document` 1 ครั้ง |
-
-**ผลที่ตามมา**
-
-```
-คำตอบจากแคช (หลังแก้)
-   p.sources = [ {document_id …} ]   ← ของที่คอมมิตนี้เพิ่มให้
-   p.source  = None                  ← ไม่ได้ตั้ง และฐาน production อ่านช่องนี้เท่านั้น
-        ↓
-meta: {"source": null, "sources": [...] }
-        ↓
-/chat-web ของฐาน production อ่านแค่ parsed.get("source") → None
-        ↓
-ไม่มี header ที่มา → หน้าเว็บไม่มีปุ่ม → cited=false  (เหมือนเดิมทุกประการ)
-```
-
-กล่าวคือ ถ้าปล่อยชุดนี้ตามที่อนุมัติ **พฤติกรรมที่ผู้ใช้เห็นจะไม่เปลี่ยนเลย** และ
-**Test B ของขั้นตอนที่ 8 (cache hit ต้องมีปุ่มเปิดเอกสาร) จะ FAIL แน่นอน** ซึ่งตามข้อ 11
-ต้อง rollback ทันที — เท่ากับปล่อยไปเพื่อย้อนกลับ
-
-> สิ่งที่คอมมิตนี้ทำได้จริงคือ **เก็บที่มาลงแคชให้ถูกต้อง** ซึ่งมีค่าในวันที่ชิ้นส่วนที่เหลือ
-> ถูกปล่อย แต่ตัวมันเองไม่พอที่จะทำให้ปุ่มขึ้น
-
-## 4. Test results (บน release branch ที่ cherry-pick แล้ว)
-
-| ชุด | ผลบนฐาน production | หมายเหตุ |
-|---|---|---|
-| `test_cache_source.py` | **31 ข้อ · ไม่ผ่าน 6** | 6 ข้อที่ล้มคือข้อที่เรียก `wc._trailer_items` ซึ่ง **ยังไม่มีบนฐานนี้** (`AttributeError`) · ส่วนที่เป็นแกนของแคชผ่านครบ |
-| `test_answer_source_trailer.py` | **ไม่มีไฟล์นี้บนฐาน** | มากับงานท้ายสตรีมที่ยังไม่ปล่อย |
-| `test_source_headers.py` | **ไม่มีไฟล์นี้บนฐาน** | มากับงาน header หลายฉบับที่ยังไม่ปล่อย |
-| `test_answer_feedback.py` | **ผ่านทั้งหมด** | |
-| `test_llm_usage_counter.py` | **ผ่านทั้งหมด** | |
-| frontend | **ไม่ได้รัน** | รอบนี้ไม่ปล่อยหน้าเว็บ และไม่มีไฟล์หน้าเว็บเปลี่ยน |
-
-ตัวเลขที่คาดไว้ในโจทย์ (50/50 · 22/22) เป็นผลของ **สายพัฒนา** ซึ่งมีงานท้ายสตรีมอยู่ด้วย
-บนฐาน production จึงเป็นไปไม่ได้ · นี่เป็นอีกสัญญาณว่าชุดนี้ไม่ได้ยืนด้วยตัวเองบนฐานปัจจุบัน
-
-## 5–13. ขั้นตอนที่ยังไม่ได้ทำ
-
-| ขั้น | สถานะ |
+| คอมมิตบน release branch | ที่มา |
 |---|---|
-| 5. Build backend image | **ไม่ได้ทำ** — ไม่มีอิมเมจใหม่ ไม่มี tag ใหม่ |
-| 6. Pre-deploy verification | ทำถึงขั้นเทียบ base/diff แล้วหยุด |
-| 7. Deploy backend | **ไม่ได้ทำ** — อิมเมจที่รันอยู่ยังเป็น `answer-feedback-2569-11-11` ตัวเดิม |
-| 8. Production verification (Fresh RAG / Cache Hit) | **ไม่ได้ทำ** — ยังไม่มีอะไรให้ทดสอบ |
-| 9. Backend log | **ไม่ได้ตรวจ** — ไม่มี deploy |
-| 10. Migration | **ไม่มี และไม่ได้รัน** — ชุดนี้ไม่มี migration ตั้งแต่ต้น |
-| 11. Rollback | **ไม่ได้ใช้** — ไม่มีอะไรให้ย้อน |
-| 12. ข้อห้าม | ไม่ได้ละเมิดข้อใด |
-| 13. Git | release branch มีเฉพาะสองคอมมิตที่อนุมัติ ต่อจากฐาน production · **ไม่ได้ push ไม่ได้ merge** |
+| `7dd182c` | cherry-pick ของ **`601a992`** (อนุมัติแล้ว) |
+| `9d57ce8` | cherry-pick ของ **`81eb6ef`** (อนุมัติแล้ว) |
+| `3467a2e` | **เพิ่มในรอบนี้ตามที่ผู้อนุมัติเลือกทาง A** — ใส่ช่อง `source` ให้คำตอบจากแคช + ปรับชุดทดสอบ |
 
-### ผลแยกตามที่โจทย์กำหนด
+release branch: **`release/cache-source-2569-11-12`** สร้างจากฐาน production
+**ไม่ได้ build จากสายพัฒนา**
+
+### ทำไมต้องมีคอมมิตที่สาม
+
+ตรวจก่อน build แล้วพบว่า **ชุดที่อนุมัติสองคอมมิตเดียว จะไม่มีผลที่ผู้ใช้เห็นเลย**
+บนฐานปัจจุบัน เพราะ `/chat-web` ของฐานนี้อ่าน **ช่อง `source` (เอกพจน์)** ไปทำ header
+ของปุ่มเอกสาร ส่วนงานที่อ่านช่อง `sources` (พหูพจน์) และท้ายสตรีม **ยังไม่ได้ปล่อย**
+
+จึงหยุดก่อน build แล้วรายงาน → ผู้อนุมัติเลือก **ทาง A** → เติมหนึ่งบรรทัด
+`source=(list(hit.get("sources") or []) or [None])[0]` ซึ่งเป็นการเติมช่องที่ฐานอ่านอยู่แล้ว
+ไม่ได้เพิ่มกลไกใหม่ และแถวแคชเก่าที่ไม่มีที่มายังได้ `None` เหมือนเดิม (ไม่เดาอะไรเพิ่ม)
+
+## 3. Backend image ก่อน deploy
+
+`course-advisor-system-backend:answer-feedback-2569-11-11` · `sha256:44ffef9a652d7d18a57a51517eafe44d79c4681c8bbf64e2023de5055da6720b`
+
+## 4. Backend image หลัง deploy
+
+**`course-advisor-system-backend:cache-source-2569-11-12`** — build แบบ **ซ้อนทับ**
+อิมเมจเดิม (ไม่ได้ build จากซอร์สทั้งก้อน) · ไม่ได้ทับ tag เดิม อิมเมจเก่ายังอยู่ครบ
+
+## 5. Git diff summary
 
 ```
-Fresh RAG:        ไม่ได้ทดสอบ (ไม่ได้ deploy)
-Cache Hit:        ไม่ได้ทดสอบ (ไม่ได้ deploy)
-Document button:  ไม่ได้ทดสอบ — และคาดว่าจะ FAIL ถ้าปล่อยชุดนี้เดี่ยว ๆ (หัวข้อ 3)
-document_id:      PASS ในระดับข้อมูล (เก็บ/อ่านกลับได้ถูก) แต่ไปไม่ถึงหน้าเว็บบนฐานปัจจุบัน
-cited:            ไม่ได้ทดสอบ — คาดว่ายังเป็น false ด้วยเหตุผลเดียวกัน
-Cache write:      ไม่ได้ทดสอบบน production
-Backend health:   PASS ก่อนเริ่ม ({"status":"ok"}) · ไม่ได้แตะอะไรต่อ
+$ git diff --stat release/answer-feedback-2569-11-11 HEAD
+ backend/app/services/answer_cache.py   |  61 ++++-
+ backend/app/services/chat.py           |  14 +
+ backend/tests/test_cache_source.py     | 457 +++++++++++++++++++++++++++
+ docs/CACHE_SOURCE_DEPLOY_2569-11-12.md | (เอกสารรอบนี้)
 ```
 
-## 14. ทางเลือกที่เสนอ (ต้องให้ผู้อนุมัติเลือกก่อน)
+**ไฟล์โค้ดที่เปลี่ยนมีสองไฟล์** · ไม่มี frontend · ไม่มี `src/` · ไม่มี migration ·
+ไม่มี schema · ไม่มี docker-compose · ไม่มี Caddyfile · ไม่มี LLM/embedding/retrieval config ·
+ไม่มี `program_match.py` · `program_edition.py` · `site.py` · `site_admin.py` · `web_compat.py`
 
-| ทาง | ทำอะไร | ได้ปุ่มบนคำตอบจากแคชไหม | ขอบเขตที่เพิ่มจากที่อนุมัติ |
-|---|---|---|---|
-| **A** | ชุดนี้ + ตั้ง `Prepared.source` = ฉบับแรกของที่มาที่เก็บไว้ ตอน cache hit | **ได้ หนึ่งปุ่ม** (ฉบับแรก) ผ่าน header เดิมที่ production มีอยู่แล้ว | แก้เพิ่ม **1 บรรทัด** ใน `chat.py` · backend อย่างเดียว · ไม่แตะหน้าเว็บ |
-| **B** | ชุดนี้ + `efeb1f1` (header `X-Sources` หลายฉบับ) + ส่วนของหน้าเว็บที่อ่าน `X-Sources` | ได้ครบทุกฉบับ | ต้องปล่อยหน้าเว็บด้วย · แตะ `web_compat.py` |
-| **C** | ชุดนี้ + งานท้ายสตรีมทั้งชุด (`f50c345` + `7b1668d`) | ได้ครบ และตรงกับดีไซน์ที่ตรวจไว้รอบก่อน | ต้องปล่อยหน้าเว็บด้วย · ขอบเขตใหญ่สุด |
-| **D** | ยังไม่ปล่อย รอปล่อยพร้อมงานที่มาคำตอบรอบหน้า | — | ไม่ต้องทำอะไรตอนนี้ |
+## 6. Test results
 
-**ที่ผมแนะนำคือ A** ถ้าต้องการเห็นผลเร็วและคงขอบเขต backend-only ตามที่อนุมัติ —
-เป็นการเติมช่องที่ฐาน production อ่านอยู่แล้ว ไม่ได้เพิ่มกลไกใหม่ และ Test A/B ของ
-ขั้นตอนที่ 8 จะตรวจได้จริง · แต่ **ไม่ได้ทำไปเอง** เพราะเกินสิ่งที่อนุมัติไว้
+| ชุด | ผล |
+|---|---|
+| `test_cache_source.py` (ในชุดปล่อย) | **38/38 ผ่าน** |
+| `test_cache_source.py` (รันใน **อิมเมจจริง** ขั้นที่ 5 ของสคริปต์) | **38/38 ผ่าน** |
+| `test_answer_feedback.py` | ผ่านทั้งหมด |
+| `test_llm_usage_counter.py` | ผ่านทั้งหมด |
+| `test_answer_source_trailer.py` · `test_source_headers.py` | **ไม่มีบนฐาน production** — มากับงานที่ยังไม่ปล่อย (ตัวเลข 22/22 ในโจทย์เป็นของสายพัฒนา) |
+| frontend | **ไม่ได้รัน** — รอบนี้ไม่แตะหน้าเว็บ |
 
-## 15. สิ่งที่ไม่ได้เปลี่ยน
+ข้อที่พึ่งงานท้ายสตรีมในชุดทดสอบถูกทำให้ **ข้ามอย่างชัดเจน** บนฐานที่ยังไม่มีของนั้น
+(พิมพ์ `[ข้าม] … ฐานนี้ยังไม่มีงานท้ายสตรีม`) แทนที่จะล้ม
 
-production database · migration · `_LOGIC_VERSION` · แคชที่มีอยู่ · LLM · Gemini · Ollama ·
-embedding · pgvector · retrieval · recommendation/scoring · feedback · Admin Feedback UI ·
-frontend (ไม่ได้ build ไม่ได้ deploy) · Caddy · environment variables · webapi · Supabase
+## 7. Health check
 
-## 16. Remaining limitations
+```
+[2/8] health ก่อนปล่อย      ผ่านครั้งแรก · HTTP 200 · status=ok
+[7/8] health หลังสลับ        ครั้งที่ 1 HTTP 502 (คอนเทนเนอร์เพิ่งเริ่ม) · ครั้งที่ 2 HTTP 200 status=ok
+[8/8] เส้นทางอ่านอย่างเดียว   GET /api/site/answer-feedback -> 405 · /api/site-admin/answer-feedback -> 401
+หลังตรวจรับเสร็จ            /api/health = {"status":"ok"}
+```
 
-1. ยังไม่ได้ทดสอบกับ PostgreSQL runtime จริง (ข้อจำกัดเดิมจากรายงานความเข้ากันได้)
-2. ยังไม่ได้พิสูจน์ Fresh RAG → Cache Hit บน production เพราะยังไม่ได้ปล่อย
-3. ชุดทดสอบของคอมมิตที่อนุมัติอ้างถึงฟังก์ชันที่ยังไม่ปล่อย ทำให้รันบนฐาน production
-   ได้ไม่ครบ (6 ข้อ) — ถ้าเลือกทาง A หรือ D ควรแยกชุดทดสอบส่วนนั้นออกจากชุดปล่อย
-   เพื่อให้ด่าน "รันชุดทดสอบในอิมเมจ" ของสคริปต์ปล่อยผ่านได้
+ช่วงที่เว็บล่ม: **ไม่มี** — 502 ครั้งเดียวตอนคอนเทนเนอร์เพิ่งเริ่ม แล้วผ่านภายใน 2 วินาที
+
+## 8. Fresh RAG test (Test A)
+
+คำถาม: **"วิชาฝึกประสบการณ์วิชาชีพของสาขาวิทยาการคอมพิวเตอร์กำหนดไว้กี่หน่วยกิต"**
+(เลือกคำถามที่ต้องตอบจากเอกสาร ไม่ใช่ทางเร็วของฐานข้อมูลหลักสูตร)
+
+| ข้อตรวจ | ผล |
+|---|---|
+| ได้คำตอบ | **PASS** — ตอบว่าไม่น้อยกว่า 7 หน่วยกิต · log: `source=rag status=answered total=3632ms` |
+| มีที่มาในข้อความ | **PASS** — `ที่มา: cs61.pdf หน้า 189` |
+| มี header ที่มา / ปุ่มเปิดเอกสาร | **ไม่มี** — ดูคำอธิบายด้านล่าง |
+| feedback ทำงาน | **PASS** |
+| error | **ไม่มี** |
+
+**ทำไมคำตอบสดยังไม่มีปุ่ม** — header ของคำตอบออกไปพร้อมไบต์แรก แต่หลังบ้านรู้ว่า
+"หน้าไหนรองรับคำตอบ" หลังโมเดลเขียนจบ · งานที่แก้เรื่องนี้คือการส่งที่มาต่อท้ายสตรีม
+(`f50c345` + หน้าเว็บ `7b1668d`) ซึ่ง **ยังไม่ได้ปล่อย** และอยู่นอกขอบเขตที่อนุมัติรอบนี้
+**เป็นพฤติกรรมเดิมของ production ไม่ใช่ของใหม่หรือการถดถอยจากรอบนี้**
+
+## 9. Cache Hit test (Test B) — **ข้อหลักของ release นี้**
+
+ถามข้อความเดิมทุกตัวอักษรในหน้าใหม่ (ไม่มีประวัติ จึงเข้าเงื่อนไขแคช)
+
+| ข้อตรวจ | ผล |
+|---|---|
+| เป็นคำตอบจากแคชจริง | **PASS** — log: `ใช้คำตอบจากแคช` · `cache_hit=7ms` · `total=19ms` (เทียบกับ 3,632 ms ตอนตอบสด) |
+| คำตอบเหมือนเดิม | **PASS** — ข้อความและบรรทัดที่มาตรงกัน |
+| source ยังอยู่ | **PASS** |
+| `document_id` ยังอยู่ | **PASS** — `X-Source-Document: 3f1b27df-5b16-443a-92be-6a23b9e658f9` |
+| ปุ่มเปิดเอกสารขึ้น | **PASS** — `ดูเอกสารหลักสูตร · cs61.pdf · หน้า 189` |
+| เปิดเอกสารได้ | **PASS** — `GET /api/documents/3f1b27df…/pdf` → **200** · `application/pdf` · 2,757,531 ไบต์ · ขึ้นต้นด้วย `%PDF-` |
+| หน้า PDF ถูกต้อง | **PASS** — ลิงก์ชี้ `#page=189` ตรงกับ `X-Source-Page: 189` และบรรทัดที่มา |
+| ชื่อไฟล์/หลักสูตรถูก | **PASS** — `cs61.pdf` · `หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561)` |
+| `cited=true` | **PASS** — กดปุ่มให้คะแนนแล้วส่ง `{"helpful":true,"cited":true}` |
+| feedback ทำงาน | **PASS** — ขึ้นคำขอบคุณตามปกติ |
+
+## 10–13. ผลแยกตามที่โจทย์กำหนด
+
+```
+Fresh RAG:        PASS (ตอบได้ มีที่มาในข้อความ) · แต่ยังไม่มีปุ่ม — ข้อจำกัดเดิมของ production
+Cache Hit:        PASS
+Document button:  PASS (บนคำตอบจากแคช)
+document_id:      PASS
+cited:            PASS (true)
+Cache write:      PASS (ไม่มีข้อความ "เก็บคำตอบลงแคชไม่สำเร็จ" และคำตอบถูกหยิบกลับมาใช้ได้จริง)
+Backend health:   PASS
+```
+
+**Backend log verification** — ค้นคำว่า `แคช` · `cache` · `citations` · `jsonb` · `psycopg` ·
+`Traceback` · `ERROR` · `WARNING` ใน 10 นาทีหลัง deploy พบเพียง
+
+```
+INFO:course_advisor:ใช้คำตอบจากแคช
+INFO:course_advisor:timing /chat-web … cache_hit=7ms … source=rag status=answered outcome=ok
+```
+
+**ไม่พบ error ของการเขียนแคชเลย** — และการที่คำตอบถูกหยิบกลับมาพร้อมที่มาครบ
+พิสูจน์ว่า PostgreSQL รับค่า jsonb รูปออบเจกต์และคืนกลับได้จริง (ปิดข้อจำกัดที่ค้างมา
+จากรายงานความเข้ากันได้)
+
+## 14. Rollback result
+
+**ไม่ได้ rollback** — ทุกด่านผ่าน
+
+ถ้าต้องย้อน: `cd /home/ubuntu/release-cache-source-2569-11-12 && ./rollback_backend.sh`
+(กลับไป `answer-feedback-2569-11-11` ซึ่งยังอยู่บนเครื่อง) · ไม่ต้องย้อนฐานข้อมูล
+เพราะรอบนี้ไม่มี migration และแถวแคชรูปใหม่ยังอ่านได้ด้วยโค้ดเก่า **ยกเว้น** ที่มา
+จะถูกมองข้ามไป (โค้ดเก่าอ่านช่องนั้นเป็นอาร์เรย์) — คำตอบยังตอบได้ตามปกติ
+
+## 15. Frontend ไม่ได้ deploy
+
+**ยืนยัน** — บันเดิลที่เสิร์ฟยังเป็น `index-zbprvlSq.js` ตัวเดิม ไม่ได้ build ไม่ได้วางไฟล์ใด
+
+## 16. Database migration ไม่ได้รัน
+
+**ยืนยัน** — ชุดนี้ไม่มี migration · ไม่มี `ALTER TABLE` / `CREATE TABLE` ·
+ไม่ได้แตะ schema · ไม่ได้ล้างแคช · ไม่ได้เพิ่ม `_LOGIC_VERSION`
+
+## 17. สิ่งที่ไม่ได้เปลี่ยน
+
+LLM · Gemini · Ollama · embedding · pgvector · retrieval · recommendation/scoring ·
+feedback · Admin Feedback UI · frontend · Website Source · crawler · ingestion ·
+`sci.pnru.ac.th` · `scipnru.com` · environment variables · Caddy · webapi · Supabase ·
+production database schema
+
+**ไม่ได้ push และไม่ได้ merge** — release branch อยู่ในเครื่องเท่านั้น และมีเฉพาะสาม
+คอมมิตข้างต้นต่อจากฐาน production
+
+## 18. Remaining limitations
+
+1. **คำตอบสดจาก RAG ยังไม่มีปุ่มเปิดเอกสาร** (หัวข้อ 8) — ต้องปล่อยงานที่มาท้ายสตรีม
+   (`f50c345` + `7b1668d`) จึงจะครบ · ตอนนี้จึงเป็นสภาพที่ **คำตอบจากแคชมีปุ่ม แต่
+   คำตอบสดยังไม่มี** ซึ่งกลับด้านกับที่คาดไว้ตอนเขียนโจทย์
+2. คำตอบที่มาจาก **ทางเร็วของฐานข้อมูลหลักสูตร** (`source=structured`) ยังไม่มีปุ่ม
+   เพราะที่มาของมันไม่มี `document_id` — เป็นพฤติกรรมเดิม ไม่ได้แตะในรอบนี้
+3. แถวแคชเก่าที่เขียนไว้ก่อนรอบนี้ยังไม่มีที่มา จึงยังไม่มีปุ่ม จนกว่าจะถูกแทนที่
+   ตามธรรมชาติเมื่อ `corpus_version` เปลี่ยน (ตามที่ตกลงไว้ ไม่ล้างแคช)
+4. ตรวจรับทำกับคำถามเดียว (หนึ่งรอบ Fresh + หนึ่งรอบ Cache) — เรียกโมเดลไปหนึ่งครั้ง
+   และตัวนับคะแนนเพิ่มหนึ่งครั้งจากการกดปุ่มตรวจ `{"helpful":true,"cited":true}`
