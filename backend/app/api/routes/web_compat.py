@@ -33,7 +33,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import web_rate_limiter
 from app.db.session import SessionLocal, get_db
 from app.services.chat import PriorTurn, stream_answer
-from app.services import ai_settings
+from app.services import ai_settings, missed_questions
 from app.services.llm_client import (chat_model_used, chat_models_used, connector_for,
                                      embed_model_used, reset_chat_model)
 from app.services.curriculum_facts import LIST_FIELDS
@@ -389,6 +389,9 @@ def chat_web(payload: WebChatRequest, db: Session = Depends(get_db)) -> Streamin
             source_headers = _source_headers(db, parsed.get("source"))
             if isinstance(parsed.get("sources"), list):
                 meta_sources_seed = parsed["sources"]
+            # ระบบตอบเองว่าไม่พบข้อมูล — เก็บคำถามไว้ให้ผู้ดูแลรู้ว่าคลังความรู้ขาดเรื่องอะไร
+            if parsed.get("status") == "not_found":
+                missed_questions.record("not_found", message)
     except LLMConnectionError as e:
         # ส่งต่อเฉพาะข้อความที่ "เขียนไว้ให้ผู้ใช้" ไม่ใช่ str(exc) ซึ่งมีรายละเอียด
         # วินิจฉัยและอาจพาเนื้อหาจากปลายทางออกมา (ดู LLMConnectionError.user_text)

@@ -30,7 +30,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import feedback_rate_limiter
 from app.db.session import get_db
-from app.services import llm_usage
+from app.services import llm_usage, missed_questions
 
 router = APIRouter(prefix="/site", tags=["site"])
 logger = logging.getLogger("course_advisor")
@@ -192,7 +192,8 @@ def _external_row(row) -> dict:
 #
 # สิ่งที่เส้นทางนี้ไม่เก็บ
 # ---------------------
-# ไม่เก็บคำถาม ไม่เก็บคำตอบ ไม่เก็บว่าใครกด ไม่เก็บ IP ไม่เก็บเวลาที่ละเอียดกว่าระดับวัน
+# ไม่เก็บคำตอบ ไม่เก็บว่าใครกด ไม่เก็บ IP ไม่เก็บเวลาที่ละเอียดกว่าระดับวัน
+# ข้อความคำถามเก็บเฉพาะเมื่อผู้ใช้กดว่าไม่ช่วย ลงตารางแยก (services/missed_questions.py)
 # เก็บแค่ (วัน, ชื่อเหตุการณ์, จำนวนครั้ง) จึงไม่มีข้อมูลส่วนบุคคลเลย — หลักเดียวกับ
 # ตัวนับที่มีอยู่แล้ว (db/migrations/008_llm_usage_counter.sql)
 #
@@ -263,6 +264,8 @@ class AnswerFeedbackIn(BaseModel):
     helpful: bool
     cited: bool = False
     reason: str | None = None
+    # คำถามที่นำไปสู่คำตอบนี้ — ใช้เฉพาะตอนกดว่าไม่ช่วย เพื่อให้ผู้ดูแลรู้ว่าพลาดเรื่องอะไร
+    question: str | None = None
 
 
 @router.post("/answer-feedback", status_code=status.HTTP_204_NO_CONTENT)
@@ -289,4 +292,6 @@ def record_answer_feedback(
         return Response(status_code=status.HTTP_204_NO_CONTENT)
 
     llm_usage.record(feedback_event(payload.helpful, payload.cited))
+    if not payload.helpful:
+        missed_questions.record("thumbs_down", payload.question)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

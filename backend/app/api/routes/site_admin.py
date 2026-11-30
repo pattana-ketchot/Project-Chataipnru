@@ -36,7 +36,7 @@ from app.api.deps import require_admin_role, require_staff
 from app.core.config import get_settings
 from app.db.session import get_db
 from app.models.user import User
-from app.services import ai_settings, llm_client
+from app.services import ai_settings, llm_client, missed_questions
 
 router = APIRouter(prefix="/site-admin", tags=["site-admin"])
 logger = logging.getLogger("course_advisor")
@@ -661,3 +661,21 @@ def answer_feedback(
             ],
         },
     }
+
+
+@router.get("/missed-questions")
+def missed_questions_list(
+    days: int = 30,
+    _a: User = Depends(require_staff),
+    db: Session = Depends(get_db),
+) -> dict:
+    """คำถามที่ระบบตอบพลาดย้อนหลัง N วัน (ไม่เกินอายุข้อมูล 90 วัน) — ใหม่สุดก่อน"""
+    window = max(1, min(int(days), missed_questions.RETENTION_DAYS))
+    try:
+        items = missed_questions.recent(db, window)
+    except Exception:
+        # ตารางยังไม่มี (ยังไม่ได้รัน migration 013) ต้องไม่ทำให้หน้าแอดมินพัง
+        logger.exception("อ่านคำถามที่ตอบพลาดไม่สำเร็จ")
+        db.rollback()
+        return {"days": window, "available": False, "items": []}
+    return {"days": window, "available": True, "items": items}

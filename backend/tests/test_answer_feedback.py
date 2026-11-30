@@ -95,13 +95,14 @@ def test_records_only_the_event() -> None:
 
 def test_payload_drops_extra_fields() -> None:
     print("\nช่องเกินที่ส่งมาต้องไม่ถูกเก็บ")
-    # ถ้าฝั่งหน้าเว็บเผลอส่งคำถามมาด้วย ต้องไม่มีที่เก็บมันในระบบเลย
+    # ช่องคำถามมีได้ตั้งแต่ migration 013 — ใช้เฉพาะตอนกดว่าไม่ช่วย (ดู test_missed_questions.py)
+    # ช่องอื่นที่ระบุตัวผู้ใช้ เช่น ip ต้องไม่มีที่เก็บในระบบเลย
     payload = site.AnswerFeedbackIn.model_validate(
         {"helpful": True, "cited": False, "question": "ค่าเทอมเท่าไหร่", "ip": "1.2.3.4"}
     )
     fields = set(payload.model_dump().keys())
-    check("เหลือแค่ helpful cited และ reason", fields == {"helpful", "cited", "reason"}, f"ได้ {fields}")
-    check("ไม่มีช่องคำถามติดมา", not hasattr(payload, "question"))
+    check("เหลือแค่ helpful cited reason และ question", fields == {"helpful", "cited", "reason", "question"}, f"ได้ {fields}")
+    check("ไม่มีช่อง ip ติดมา", not hasattr(payload, "ip"))
     check("ไม่ส่งเหตุผลมา = ไม่มีเหตุผล", payload.reason is None, f"ได้ {payload.reason}")
 
     check("cited ไม่ส่งมาถือว่าไม่อ้างเอกสาร", site.AnswerFeedbackIn(helpful=True).cited is False)
