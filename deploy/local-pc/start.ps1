@@ -11,8 +11,11 @@ $cloudflared = "C:\Program Files (x86)\cloudflared\cloudflared.exe"
 
 Write-Host "1/5 เปิดฐานข้อมูลและโมเดลในเครื่อง"
 Push-Location "D:\workspace\course-advisor-system"
-docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d postgres ollama
+# ไฟล์ที่สามปิดการเปิดพอร์ต 11434 ที่เครื่อง ซึ่งชนกับแอป Ollama ของ Windows (ดูเหตุผลในไฟล์นั้น)
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml -f (Join-Path $here "ollama-no-host-port.yml") up -d postgres ollama
+$infraOk = ($LASTEXITCODE -eq 0)
 Pop-Location
+if (-not $infraOk) { throw "เปิดฐานข้อมูลหรือโมเดลไม่สำเร็จ ดูข้อความด้านบน (ถ้าโมเดลไม่ขึ้น แชตจะค้นเอกสารไม่ได้)" }
 
 Write-Host "2/5 เปิด backend หน้าเว็บ และตัวกลางรับคำขอ"
 Push-Location $here

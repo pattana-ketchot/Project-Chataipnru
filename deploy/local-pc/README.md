@@ -7,6 +7,7 @@
 | `compose.yml` | backend + webapi + Caddy ต่อเข้ากับ postgres/ollama ของโปรเจกต์ `course-advisor-system` |
 | `Caddyfile` | เส้นทางเดียวกับ production ฟังที่พอร์ต 80 แบบ http |
 | `start.ps1` | เปิดทุกอย่างและเปิด Cloudflare quick tunnel แล้วพิมพ์ลิงก์สาธารณะ |
+| `ollama-no-host-port.yml` | ซ้อนตอนเปิด ollama ไม่ให้เปิดพอร์ต 11434 ที่เครื่อง เพราะชนกับแอป Ollama ของ Windows แล้วคอนเทนเนอร์เปิดไม่ขึ้น |
 
 ไฟล์ที่ **ไม่ได้เก็บไว้ที่นี่โดยเจตนา**: `.env` (รหัสผ่านฐานข้อมูล, JWT secret, คีย์ Gemini), `test-admin.txt`, `backups/`
 
