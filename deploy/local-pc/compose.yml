@@ -28,6 +28,8 @@ services:
       EMBED_MODEL: bge-m3
       EMBED_DIM: "1024"
       STRUCTURED_ANSWERS: ${STRUCTURED_ANSWERS:-off}
+      # ให้แชตค้นข่าวของคณะจากหน้าเว็บ (ต้องรัน migration 014 และกดดึงข่าวก่อน) — off/on
+      WEB_SOURCES: ${WEB_SOURCES:-off}
       DOCUMENTS_DIR: /srv/documents
       UPLOADS_DIR: /srv/uploads
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}

@@ -67,13 +67,15 @@ from app.services.structured_shadow import (SERVED_RAG, SERVED_STRUCTURED, admis
 from app.services.subjects import answer_subject_question
 from app.services.structured_shadow import submit as shadow_submit
 from app.services.tuition import answer as tuition_answer, find_program as find_tuition_program, is_tuition_question
-from app.services.vector_search import search_similar_chunks
+from app.services import web_chunks
+from app.services.vector_search import search_similar_chunks, search_web_chunks
 
 from llm.connector import (ChatMessage as LLMMessage, LLMConnectionError,  # noqa: E402
                            apply_budget, reset_budget,
                            start_budget)  # (sys.path ตั้งโดย llm_client)
 from llm.prompts import (  # noqa: E402
     CHAT_COMPARISON_RULES,
+    CHAT_FACULTY_NEWS_NOTE,
     CHAT_SYSTEM_PROMPT,
     CONDENSE_SYSTEM_PROMPT,
     GROUNDING_CHECK_SYSTEM_PROMPT,
@@ -84,6 +86,7 @@ from llm.prompts import (  # noqa: E402
     OUT_OF_SCOPE_REPLY,
     OUT_OF_SCOPE_REPLY_EN,
     RECOMMEND_INTENT_SYSTEM_PROMPT,
+    SCOPE_CHECK_FACULTY_NEWS_NOTE,
     SCOPE_CHECK_SYSTEM_PROMPT,
     build_chat_prompt,
     build_recommend_intent_prompt,
@@ -256,6 +259,11 @@ def _condense(
     return rewritten
 
 
+def _is_web(chunk) -> bool:
+    """ชิ้นนี้มาจากหน้าเว็บคณะ (vector_search.WebChunk) ไม่ใช่จากเล่มเอกสารหลักสูตร"""
+    return bool(getattr(chunk, "is_web", False))
+
+
 def _format_chunks(chunks) -> str:
     """
     จัดเนื้อหาที่ค้นเจอให้โมเดลอ่าน พร้อมกำกับชื่อภาษาอังกฤษของหลักสูตรไว้ในหัวข้อ
@@ -265,6 +273,13 @@ def _format_chunks(chunks) -> str:
     """
     parts = []
     for c in chunks:
+        if _is_web(c):
+            # ชิ้นจากหน้าเว็บคณะไม่มีหลักสูตรและไม่มีเลขหน้า — ติดป้ายตามจริง ไม่ปลอมเป็นหน้าเอกสาร
+            head = f"[เว็บไซต์คณะ: {c.course_title}"
+            if c.published_text:
+                head += f" | เผยแพร่ {c.published_text}"
+            parts.append(f"{head}]\n{c.content}")
+            continue
         en = english_name(c.course_title)
         head = f"[หลักสูตร: {c.course_title}"
         if en:
@@ -319,7 +334,15 @@ def _retrieve(db: Session, connector, question: str):
         return chunks
     scope = resolve_scope(db, question)
     if scope is None:
-        return search_similar_chunks(db, connector.embed(expand_query(question)), top_k=TOP_K_CHUNKS)
+        vector = connector.embed(expand_query(question))
+        chunks = search_similar_chunks(db, vector, top_k=TOP_K_CHUNKS)
+        # ข่าวของคณะจากหน้าเว็บ — เฉพาะคำถามที่ระบุสาขาไม่ได้ และเฉพาะเมื่อเปิดสวิตช์
+        # (ปิดอยู่ = ไม่ query เพิ่ม ผลเท่าเดิมทุกชิ้น) ใช้เวกเตอร์ตัวเดียวกับที่ค้นเอกสาร
+        # รวมแล้วเรียงตามคะแนนและตัดที่จำนวนเดิม ชิ้นแรกจึงเป็นคะแนนสูงสุดของทั้งสองแหล่ง
+        # ซึ่งผู้เรียกใช้เป็น best_score (chunks[0].score) ของด่านขอบเขต
+        if web_chunks.enabled() and (web := search_web_chunks(db, vector, top_k=TOP_K_CHUNKS)):
+            chunks = sorted([*chunks, *web], key=lambda c: c.score, reverse=True)[:TOP_K_CHUNKS]
+        return chunks
     return search_similar_chunks(
         db,
         connector.embed(scope.search_text),
@@ -349,9 +372,12 @@ def _ask_json_flag(connector, system: str, user: str, key: str) -> bool:
 
 def _is_about_scope(connector, question: str) -> bool:
     """คำถามนี้เป็นเรื่องของมหาวิทยาลัยหรือไม่ (ไม่เกี่ยวกับว่าเอกสารมีคำตอบไหม)"""
-    return _ask_json_flag(
-        connector, SCOPE_CHECK_SYSTEM_PROMPT, build_scope_check_prompt(question), "about_scope"
-    )
+    # ข่าวและประกาศของคณะนับว่าอยู่ในเรื่องเฉพาะเมื่อระบบมีข่าวให้ค้น (WEB_SOURCES=on)
+    # ปิดสวิตช์แล้วพรอมต์เท่าเดิมทุกตัวอักษร
+    system = SCOPE_CHECK_SYSTEM_PROMPT
+    if web_chunks.enabled():
+        system += SCOPE_CHECK_FACULTY_NEWS_NOTE
+    return _ask_json_flag(connector, system, build_scope_check_prompt(question), "about_scope")
 
 
 # ชื่อเฉพาะของหลักสูตรทุกเล่มในคลัง อ่านครั้งเดียวต่อโปรเซส
@@ -1366,6 +1392,9 @@ def prepare_answer(
 
     # ผูกแคชไว้กับโมเดลที่จะเขียนคำตอบ ไม่งั้นสลับโมเดลแล้วคำถามเดิมได้คำตอบเดิม
     version = corpus_version(db, TOP_K_CHUNKS, answer_model_label(connector))
+    if web_chunks.enabled():
+        # ข่าวเข้า/ออกต้องทำให้คำตอบที่เก็บไว้หมดอายุ (ดู web_chunks.version_part)
+        version += web_chunks.version_part(db)
     stages.mark("corpus_version")
 
     # --- 0. คำทักทาย/ขอบคุณ/ถามตัวตน -> ตอบทันทีโดยไม่ค้นเอกสารและไม่เรียก LLM ---
@@ -1396,6 +1425,21 @@ def prepare_answer(
             canned=listing,
             messages=[],
             cacheable=False,  # ประกอบจากฐานข้อมูลตรงๆ เร็วอยู่แล้วและเปลี่ยนตามคลังทันที
+        )
+
+    # --- 0.45 คำถามว่าคณะมีข่าวอะไรบ้าง -> ตอบจากรายการข่าวในฐานข้อมูล (เฉพาะ WEB_SOURCES=on) ---
+    if (web_chunks.enabled() and written_in_thai(message) and web_chunks.asks_for_news_list(message)
+            and (news := web_chunks.news_list_answer(db))):
+        return Prepared(
+            session_id=session.id,
+            status="answered",
+            search_query=message,
+            best_score=0.0,
+            citations=[],
+            canned=news[0],
+            messages=[],
+            cacheable=False,  # รายการข่าวเปลี่ยนทุกครั้งที่ดึงข่าว
+            sources=news[1],
         )
 
     # --- 0.5 คำถามค่าเทอม -> ตอบจากตารางประกาศของคณะ ไม่ค้นเอกสาร มคอ.2 ---
@@ -1810,11 +1854,15 @@ def prepare_answer(
 
     # ด่านตัดสินนี้รวมขั้นที่เรียกโมเดลไว้สองตัว (_is_about_scope และ _can_answer_from)
     stages.mark("decide")
+    # ผลค้นรอบนี้มีชิ้นจากหน้าเว็บคณะหรือไม่ (เป็นจริงได้เฉพาะเมื่อ WEB_SOURCES=on)
+    has_web = any(_is_web(c) for c in chunks)
 
     messages: list[LLMMessage] = []
     if status == "answered":
         reply_text = None
         system_prompt = f"{CHAT_SYSTEM_PROMPT}\n\n{CHAT_COMPARISON_RULES}" if comparison else CHAT_SYSTEM_PROMPT
+        if has_web:
+            system_prompt = f"{system_prompt}\n\n{CHAT_FACULTY_NEWS_NOTE}"
         messages = [LLMMessage(role="system", content=system_prompt)]
         for m in history:
             messages.append(LLMMessage(role=m.role, content=m.content))
@@ -1830,7 +1878,8 @@ def prepare_answer(
                 page_number=c.page_number,
                 score=c.score,
             )
-            for c in chunks
+            # citations เป็นของเล่มเอกสารเท่านั้น (course_id บังคับ) ชิ้นจากหน้าเว็บไม่เข้ารายการนี้
+            for c in chunks if not _is_web(c)
         ]
 
     return Prepared(
@@ -1844,7 +1893,9 @@ def prepare_answer(
         messages=messages,
         # คำตอบที่อ้างอิงเอกสารห้ามตกไปใช้โมเดลสำรอง ดูเหตุผลใน _asks_for_a_number()
         allow_fallback=status != "answered",
-        cacheable=not history,
+        # คำตอบที่ผลค้นมีชิ้นจากหน้าเว็บไม่เก็บแคช ทุกสถานะ — หน้าเว็บเปลี่ยนได้ และที่มา
+        # ชนิดเว็บต้องคัดจากชิ้นที่ค้นได้ของคำถามนั้นจริงทุกครั้ง ไม่อ่านกลับจากข้อความที่เก็บไว้
+        cacheable=not history and not has_web,
         corpus_version=version,
         stages=stages,
         interpreted=interpreted,
@@ -1961,6 +2012,79 @@ def _retrieved_page_units(db: Session, retrieved) -> list:
     return units
 
 
+def _drop_stray_kind(picked, web_ids: set[str]) -> tuple:
+    """
+    ตัดที่มาที่ติดมาเพราะคำซ้ำบังเอิญ เมื่อผลค้นมีทั้งเล่มเอกสารและหน้าเว็บ
+
+    วัดจริง 1 ธ.ค. 2569: ถามข่าวรับสมัครนักกีฬา คำตอบมาจากข่าว (ครอบคลุม 0.43) แต่บรรทัดที่มา
+    มี bio2568.pdf หน้า 159 (ครอบคลุม 0.06) ติดมาด้วย — ผู้อ่านจะเข้าใจว่าเล่มหลักสูตรพูดเรื่องนี้
+
+    ชนิดของชิ้นที่ครอบคลุมคำตอบมากที่สุดคือชนิดหลัก ชิ้นอีกชนิดอยู่ต่อได้เมื่อครอบคลุม
+    อย่างน้อยครึ่งหนึ่งของชิ้นนั้น · ฟังก์ชันนี้ตัดออกอย่างเดียว ไม่เติมและไม่สลับลำดับ
+    """
+    if not picked:
+        return tuple(picked)
+    top = max(picked, key=lambda s: s.coverage or 0)
+    top_is_web = str(top.chunk_id) in web_ids
+    floor = (top.coverage or 0) / 2
+    return tuple(
+        s for s in picked
+        if (str(s.chunk_id) in web_ids) == top_is_web or (s.coverage or 0) >= floor
+    )
+
+
+def _web_sources(db: Session, retrieved, picked) -> tuple[list[dict], list[str]]:
+    """
+    ที่มาชนิดหน้าเว็บของคำตอบ — คืน (รายการที่มา, ข้อความของชิ้นนั้นไว้ให้ชั้นตรวจข้ออ้าง)
+
+    ผู้เรียกส่ง `picked` มาเฉพาะชิ้นที่ (1) อยู่ในผลค้นของคำถามนี้ และ (2)
+    answer_evidence.supporting() คัดว่ารองรับข้อความคำตอบ · ที่นี่ทำข้อ (3): URL ชื่อหน้า
+    และวันที่ **อ่านจากแถวของ web.page_chunks ด้วยรหัสชิ้นเท่านั้น** ไม่อ่านจากข้อความที่
+    AI เขียน และไม่ใช้ค่าที่ติดมากับผลค้น · หาแถวไม่เจอ = ไม่แสดงเป็นที่มา ไม่เดา
+    """
+    if not picked:
+        return [], []
+    try:
+        # SAVEPOINT เหตุผลเดียวกับ vector_search.search_web_chunks
+        with db.begin_nested():
+            rows = db.execute(
+                text("""
+                    SELECT id, source_url, page_title, published_text, fetched_at
+                      FROM web.page_chunks
+                     WHERE id = ANY(:ids) AND is_active
+                """),
+                {"ids": [str(s.chunk_id) for s in picked]},
+            ).mappings().all()
+    except Exception:  # noqa: BLE001 — ที่มาเป็นของเสริม อ่านไม่ได้ต้องไม่พาคำตอบล้ม
+        logger.warning("อ่านที่มาจาก web.page_chunks ไม่สำเร็จ", exc_info=True)
+        return [], []
+    by_id = {str(r["id"]): r for r in rows}
+    content = {str(c.chunk_id): c.content for c in retrieved}
+    sources: list[dict] = []
+    units: list[str] = []
+    seen: set = set()
+    for s in picked:
+        row = by_id.get(str(s.chunk_id))
+        url = (row["source_url"] or "").strip() if row else ""
+        if not url.startswith(web_chunks.FACULTY_URL_PREFIX):
+            continue
+        units.append((content.get(str(s.chunk_id)) or "") + " · " + (row["page_title"] or ""))
+        if url in seen:
+            continue
+        seen.add(url)
+        fetched = row["fetched_at"]
+        sources.append({
+            "type": "web",
+            "url": url,
+            "title": row["page_title"],
+            "published_text": row["published_text"],
+            "fetched_at": fetched.isoformat() if hasattr(fetched, "isoformat") else fetched,
+            "answer_coverage": s.coverage,
+            "document_id": None,
+        })
+    return sources, units
+
+
 def _with_rag_sources(db: Session, p: "Prepared", reply: str) -> tuple[str, list[dict]]:
     """
     เติมบรรทัดที่มาให้คำตอบที่มาจากการค้นเอกสาร และคืนรายการที่มาแบบมีโครงสร้าง
@@ -1985,12 +2109,22 @@ def _with_rag_sources(db: Session, p: "Prepared", reply: str) -> tuple[str, list
     items = list_items(reply)
     units = p.retrieved
     if len(items) >= 2 and (pages := _retrieved_page_units(db, p.retrieved)):
-        units = pages
+        # ชิ้นจากหน้าเว็บไม่มีเลขหน้า จึงไม่ถูกรวมเป็นหน่วยหน้า — คงไว้เป็นชิ้นเดิมให้คัดได้
+        units = pages + [c for c in p.retrieved if _is_web(c)]
     # เพดานจำนวนหน้าในบรรทัดที่มา — ใช้ค่าเดียวกับขั้นเลือกหน้า บวกอีกหนึ่งหน้าสำหรับ
     # หน้าที่ถูกเติมเพราะยืนยันข้ออ้างที่ค้าง (ชั้น 2.5) เพื่อไม่ให้บรรทัดที่มายาวเกินอ่าน
     _MAX_EVIDENCE_PAGES = MAX_SOURCES + 1
     units_all = units
     picked = supporting(reply, units, p.search_query or "", items=items)
+    # ชิ้นจากหน้าเว็บที่ถูกคัดแยกออกไปทำที่มาชนิดเว็บ (ดู _web_sources) ส่วนที่เหลือของฟังก์ชัน
+    # ซึ่งผูกกับ "เล่ม + เลขหน้า" ทุกชั้น จึงเห็นเฉพาะชิ้นของเอกสารเหมือนเดิม
+    web_sources: list[dict] = []
+    web_units: list[str] = []
+    if (web_ids := {str(c.chunk_id) for c in p.retrieved if _is_web(c)}):
+        picked = _drop_stray_kind(picked, web_ids)
+        web_sources, web_units = _web_sources(
+            db, p.retrieved, [s for s in picked if str(s.chunk_id) in web_ids])
+        picked = tuple(s for s in picked if str(s.chunk_id) not in web_ids)
     files = _evidence_filenames(db, [s.chunk_id for s in picked])
     sources: list[dict] = []
     seen: set = set()
@@ -2011,7 +2145,7 @@ def _with_rag_sources(db: Session, p: "Prepared", reply: str) -> tuple[str, list
             # สัดส่วนของข้อความคำตอบที่หน้านี้ครอบได้ ไม่ใช่คะแนนการค้นและไม่ใช่ความมั่นใจว่าคำตอบถูก
             "answer_coverage": s.coverage,
         })
-    if not sources:
+    if not sources and not web_sources:
         return f"{reply.rstrip()}\n\n{_NO_EVIDENCE_NOTE}", []
 
     # ---- ชั้นที่สอง: ตรวจข้ออ้างสำคัญกับข้อความของหน้าที่เลือกไว้ ----
@@ -2040,7 +2174,7 @@ def _with_rag_sources(db: Session, p: "Prepared", reply: str) -> tuple[str, list
             page = getattr(next((c for c in p.retrieved if c.chunk_id == s.chunk_id), None), "content", "") or ""
         page_texts.append(page)
         units.append(page + " · " + (s.course_title or ""))
-    verdict = verify_claims(reply, units)
+    verdict = verify_claims(reply, units + web_units)
 
     # ---- ชั้นที่ 2.5: ข้ออ้างที่ยังไม่มีหน้ารองรับ ลองหาหน้าที่รองรับจากผลการค้น ----
     #
@@ -2104,7 +2238,7 @@ def _with_rag_sources(db: Session, p: "Prepared", reply: str) -> tuple[str, list
             want -= got
             if not want:
                 break
-        verdict = verify_claims(reply, units)
+        verdict = verify_claims(reply, units + web_units)
 
     # ---- ชั้นที่สาม: หน้าที่เนื้อหาไม่รองรับข้ออ้างใดเลย ไม่ใช่ที่มาของคำตอบนี้ ----
     #
@@ -2125,11 +2259,12 @@ def _with_rag_sources(db: Session, p: "Prepared", reply: str) -> tuple[str, list
     if verdict.checked and keep and len(keep) < len(sources):
         sources = [sources[i] for i in keep]
         units = [units[i] for i in keep]
-        verdict = verify_claims(reply, units)
+        verdict = verify_claims(reply, units + web_units)
 
-    cite = "; ".join(
-        f"{x['file']} หน้า {x['page_start']}" if x["page_start"] else x["file"] for x in sources
-    )
+    cite = "; ".join([
+        *(f"{x['file']} หน้า {x['page_start']}" if x["page_start"] else x["file"] for x in sources),
+        *(f"{w['title']} (เว็บไซต์คณะ)" for w in web_sources),
+    ])
     unverified = "; ".join(c.shown for c in verdict.unsupported)
     if verdict.status in ("รองรับครบ", "ไม่มีข้ออ้างที่ตรวจได้"):
         line = f"ที่มา: {cite}"
@@ -2144,7 +2279,7 @@ def _with_rag_sources(db: Session, p: "Prepared", reply: str) -> tuple[str, list
     for x in sources:
         x["claim_status"] = verdict.status
         x["unverified_claims"] = [c.shown for c in verdict.unsupported]
-    return f"{reply.rstrip()}\n\n{line}", sources
+    return f"{reply.rstrip()}\n\n{line}", sources + web_sources
 
 
 def answer_question(

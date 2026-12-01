@@ -536,8 +536,20 @@ def sync_news(_s: User = Depends(require_staff), db: Session = Depends(get_db)) 
         ).rowcount or 0
     db.commit()
 
+    # ทำชิ้นข้อความของข่าวให้แชตค้นได้ (web.page_chunks) — ของเสริมของการดึงข่าว
+    # ล้มแล้ว (ยังไม่รัน migration 014 · โมเดล embedding ไม่ตอบ) ข่าวที่ดึงมาต้องยังอยู่ครบ
+    try:
+        from app.services import web_chunks
+
+        chat_chunks = web_chunks.refresh(db)
+    except Exception as exc:  # noqa: BLE001
+        db.rollback()
+        logger.warning("ทำชิ้นข้อความของข่าวสำหรับแชตไม่สำเร็จ", exc_info=True)
+        chat_chunks = {"error": type(exc).__name__}
+
     return {"parsed": len(parsed), "already_existed": len(existing),
-            "inserted": inserted, "deleted": deleted, "total_in_table": total - deleted}
+            "inserted": inserted, "deleted": deleted, "total_in_table": total - deleted,
+            "chat_chunks": chat_chunks}
 
 
 # ── คะแนนที่ผู้ใช้กดใต้คำตอบของหน้าแชต ───────────────────────────────

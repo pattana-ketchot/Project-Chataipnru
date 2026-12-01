@@ -67,6 +67,12 @@ class Settings(BaseSettings):
     # เก็บเป็นข้อความแทน Literal เพื่อให้ค่าที่พิมพ์ผิดกลายเป็น off แทนที่จะทำให้ backend เปิดไม่ขึ้น
     structured_answers: str = Field("off", alias="STRUCTURED_ANSWERS")
 
+    # --- ให้แชตค้นข่าวของคณะจากหน้าเว็บ (web.page_chunks — migration 014) ---
+    # off = ไม่ค้น ไม่ query เพิ่มแม้แต่ครั้งเดียว พฤติกรรมเท่าเดิมทุกประการ (ค่าตั้งต้น)
+    # on  = คำถามที่ระบุสาขาไม่ได้ ค้นข่าวคู่กับเอกสารหลักสูตร (ดู services/chat.py::_retrieve)
+    # ค่าที่พิมพ์ผิดกลายเป็น off เหตุผลเดียวกับ structured_answers
+    web_sources: str = Field("off", alias="WEB_SOURCES")
+
     # --- เอกสารต้นฉบับที่เปิดให้ผู้ใช้ดู (ดู services/document_store.py) ---
     # โฟลเดอร์ที่เก็บไฟล์ มคอ.2 บนเซิร์ฟเวอร์ mount แบบอ่านอย่างเดียว
     # ค่าว่าง (ค่าตั้งต้น) = ปิดฟีเจอร์ เส้นทาง /documents/{id}/pdf จะตอบว่าไม่พบเสมอ

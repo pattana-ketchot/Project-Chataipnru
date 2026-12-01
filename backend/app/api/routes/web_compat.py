@@ -229,6 +229,8 @@ def _source_headers(db: Session, source: dict | None) -> dict[str, str]:
 # หลังบ้าน ซึ่งผูกกับ chunk ที่การค้นหยิบมาจริงและมี document_id จากฐานข้อมูล
 _SOURCES_TRAILER = "<<<SCI_SOURCES:"
 _MAX_TRAILER_SOURCES = 6
+# ที่มาชนิดหน้าเว็บต้องอยู่บนเว็บคณะเท่านั้น — มี / ปิดท้ายกันโฮสต์อย่าง sci.pnru.ac.th.evil.example
+_FACULTY_URL_PREFIX = "https://sci.pnru.ac.th/"
 
 
 def _document_origins(db: Session, document_ids: list[str]) -> dict[str, dict]:
@@ -277,6 +279,10 @@ def _trailer_items(db: Session, sources: list | tuple | None) -> list[dict]:
 
     เงื่อนไขเดียวที่ยอมให้ผ่าน: **ต้องมี document_id จริง** ไม่มีรหัส = เปิดเอกสารไม่ได้
     = ไม่ใช่ที่มาที่ยืนยันได้ จึงตัดทิ้ง ไม่เดาจากชื่อไฟล์ในข้อความ
+
+    ข้อยกเว้นเดียวคือที่มาชนิดหน้าเว็บ (`type == "web"` จาก chat._with_rag_sources ซึ่งอ่าน
+    URL จากแถวของ web.page_chunks ด้วยรหัสชิ้น) — ผ่านได้เฉพาะ URL บนเว็บคณะ และ
+    **ไม่มีช่อง id** เพราะหน้าเว็บแปลงทุกรายการที่มี id เป็นลิงก์เปิด PDF
     """
     if not isinstance(sources, (list, tuple)):
         return []
@@ -284,6 +290,18 @@ def _trailer_items(db: Session, sources: list | tuple | None) -> list[dict]:
     seen: set[tuple] = set()
     for s in sources:
         if not isinstance(s, dict):
+            continue
+        if s.get("type") == "web":
+            url = str(s.get("url") or "").strip()
+            if not url.startswith(_FACULTY_URL_PREFIX) or ("web", url) in seen:
+                continue
+            seen.add(("web", url))
+            item = {"type": "web", "url": url, "title": str(s.get("title") or "").strip()}
+            if (published := str(s.get("published_text") or "").strip()):
+                item["published_text"] = published
+            items.append(item)
+            if len(items) >= _MAX_TRAILER_SOURCES:
+                break
             continue
         document_id = str(s.get("document_id") or "").strip()
         if not document_id:
@@ -305,8 +323,9 @@ def _trailer_items(db: Session, sources: list | tuple | None) -> list[dict]:
         if len(items) >= _MAX_TRAILER_SOURCES:
             break
 
-    origins = _document_origins(db, [i["id"] for i in items])
-    for item in items:
+    documents = [i for i in items if i["type"] == "document"]
+    origins = _document_origins(db, [i["id"] for i in documents])
+    for item in documents:
         if (origin := origins.get(item["id"])):
             item.update({k: v for k, v in origin.items() if v})
     return items
