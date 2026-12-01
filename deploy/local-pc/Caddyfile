@@ -1,0 +1,29 @@
+# เส้นทางเดียวกับ Caddyfile ของ production ต่างกันแค่ฟังที่พอร์ต 80 แบบ http
+# เพราะ https ทำที่อุโมงค์ด้านนอกแล้ว
+:80 {
+	handle /api/chat {
+		rewrite * /chat-web
+		reverse_proxy backend:8000
+	}
+	handle /api/sci-connect-news* {
+		reverse_proxy webapi:3001
+	}
+	handle /api/admin/* {
+		reverse_proxy webapi:3001
+	}
+	handle /api/* {
+		uri strip_prefix /api
+		reverse_proxy backend:8000
+	}
+	handle /assets/* {
+		root * /srv/web
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+	handle {
+		root * /srv/web
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}
