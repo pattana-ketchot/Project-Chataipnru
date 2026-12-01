@@ -1,0 +1,168 @@
+Border style is 2.
+=== ตารางทั้งหมด แยกตาม schema (ไม่รวมจำนวนแถว) ===
++--------+---------------------------------+------------+
+| schema |              ตาราง              |    ชนิด     |
++--------+---------------------------------+------------+
+| mko    | crawl_decisions                 | BASE TABLE |
+| mko    | crawl_sources                   | BASE TABLE |
+| mko    | credit_groups                   | BASE TABLE |
+| mko    | curricula                       | BASE TABLE |
+| mko    | document_pages                  | BASE TABLE |
+| mko    | document_sections               | BASE TABLE |
+| mko    | evidence                        | BASE TABLE |
+| mko    | extraction_runs                 | BASE TABLE |
+| mko    | field_value_evidence            | BASE TABLE |
+| mko    | field_values                    | BASE TABLE |
+| mko    | learning_outcomes               | BASE TABLE |
+| mko    | list_items                      | BASE TABLE |
+| mko    | programs                        | BASE TABLE |
+| mko    | publications                    | BASE TABLE |
+| mko    | published_list_items            | BASE TABLE |
+| mko    | published_subject_prerequisites | BASE TABLE |
+| mko    | published_subjects              | BASE TABLE |
+| mko    | published_values                | BASE TABLE |
+| mko    | review_decisions                | BASE TABLE |
+| mko    | schema_migrations               | BASE TABLE |
+| mko    | shadow_answers                  | BASE TABLE |
+| mko    | subjects                        | BASE TABLE |
+| mko    | v_crawl_pending                 | VIEW       |
+| mko    | v_crawl_queue                   | VIEW       |
+| mko    | v_live_list_items               | VIEW       |
+| mko    | v_live_publication              | VIEW       |
+| mko    | v_live_subject_prerequisites    | VIEW       |
+| mko    | v_live_subjects                 | VIEW       |
+| mko    | v_live_values                   | VIEW       |
+| mko    | v_published_curricula           | VIEW       |
+| mko    | v_published_field_values        | VIEW       |
+| mko    | v_published_list_items          | VIEW       |
+| public | auth_sessions                   | BASE TABLE |
+| public | auth_tokens                     | BASE TABLE |
+| public | chat_answer_cache               | BASE TABLE |
+| public | chat_messages                   | BASE TABLE |
+| public | chat_sessions                   | BASE TABLE |
+| public | course_chunks                   | BASE TABLE |
+| public | course_documents                | BASE TABLE |
+| public | courses                         | BASE TABLE |
+| public | migration_007_user_backup       | BASE TABLE |
+| public | recommendations                 | BASE TABLE |
+| public | user_profiles                   | BASE TABLE |
+| public | user_requirements               | BASE TABLE |
+| public | users                           | BASE TABLE |
+| web    | ai_settings                     | BASE TABLE |
+| web    | external_news                   | BASE TABLE |
+| web    | knowledge_articles              | BASE TABLE |
+| web    | news                            | BASE TABLE |
+| web    | news_image_url_backup_20261012  | BASE TABLE |
+| web    | site_courses                    | BASE TABLE |
++--------+---------------------------------+------------+
+(51 rows)
+
+
+=== Primary key ของแต่ละตาราง ===
++--------+---------------------------------+------------------------------------------------------------+
+| schema |              ตาราง              |                          คอลัมน์ PK                          |
++--------+---------------------------------+------------------------------------------------------------+
+| mko    | crawl_decisions                 | id                                                         |
+| mko    | crawl_sources                   | id                                                         |
+| mko    | credit_groups                   | id                                                         |
+| mko    | curricula                       | id                                                         |
+| mko    | document_pages                  | document_id, page_number                                   |
+| mko    | document_sections               | id                                                         |
+| mko    | evidence                        | id                                                         |
+| mko    | extraction_runs                 | id                                                         |
+| mko    | field_value_evidence            | field_value_id, evidence_id                                |
+| mko    | field_values                    | id                                                         |
+| mko    | learning_outcomes               | id                                                         |
+| mko    | list_items                      | id                                                         |
+| mko    | programs                        | id                                                         |
+| mko    | publications                    | id                                                         |
+| mko    | published_list_items            | publication_id, course_id, item_type, seq                  |
+| mko    | published_subject_prerequisites | publication_id, course_id, subject_code, prerequisite_code |
+| mko    | published_subjects              | publication_id, course_id, code                            |
+| mko    | published_values                | publication_id, course_id, field_key                       |
+| mko    | review_decisions                | id                                                         |
+| mko    | schema_migrations               | version                                                    |
+| mko    | shadow_answers                  | id                                                         |
+| mko    | subjects                        | id                                                         |
+| public | auth_sessions                   | id                                                         |
+| public | auth_tokens                     | id                                                         |
+| public | chat_answer_cache               | question_key                                               |
+| public | chat_messages                   | id                                                         |
+| public | chat_sessions                   | id                                                         |
+| public | course_chunks                   | id                                                         |
+| public | course_documents                | id                                                         |
+| public | courses                         | id                                                         |
+| public | migration_007_user_backup       | user_id                                                    |
+| public | recommendations                 | id                                                         |
+| public | user_profiles                   | user_id                                                    |
+| public | user_requirements               | id                                                         |
+| public | users                           | id                                                         |
+| web    | ai_settings                     | id                                                         |
+| web    | external_news                   | id                                                         |
+| web    | knowledge_articles              | id                                                         |
+| web    | news                            | id                                                         |
+| web    | site_courses                    | id                                                         |
++--------+---------------------------------+------------------------------------------------------------+
+(40 rows)
+
+
+=== Foreign key: ตารางลูก → ตารางแม่ ===
++-------------------------------------+-------------------------+-------------------------+-------------+-----------+
+|               ตารางลูก               |          คอลัมน์          |         ตารางแม่         |   คอลัมน์แม่   |  เมื่อลบแม่  |
++-------------------------------------+-------------------------+-------------------------+-------------+-----------+
+| mko.crawl_decisions                 | crawl_source_id         | mko.crawl_sources       | id          | CASCADE   |
+| mko.credit_groups                   | curriculum_id           | mko.curricula           | id          | CASCADE   |
+| mko.credit_groups                   | evidence_id             | mko.evidence            | id          | NO ACTION |
+| mko.credit_groups                   | parent_id               | mko.credit_groups       | id          | CASCADE   |
+| mko.credit_groups                   | run_id                  | mko.extraction_runs     | id          | CASCADE   |
+| mko.curricula                       | program_id              | mko.programs            | id          | NO ACTION |
+| mko.document_sections               | run_id                  | mko.extraction_runs     | id          | CASCADE   |
+| mko.evidence                        | document_id             | mko.document_pages      | page_number | CASCADE   |
+| mko.evidence                        | document_id             | mko.document_pages      | page_number | CASCADE   |
+| mko.evidence                        | document_id             | mko.document_pages      | document_id | CASCADE   |
+| mko.evidence                        | document_id             | mko.document_pages      | document_id | CASCADE   |
+| mko.evidence                        | page_end                | mko.document_pages      | page_number | CASCADE   |
+| mko.evidence                        | page_end                | mko.document_pages      | document_id | CASCADE   |
+| mko.evidence                        | page_start              | mko.document_pages      | document_id | CASCADE   |
+| mko.evidence                        | page_start              | mko.document_pages      | page_number | CASCADE   |
+| mko.evidence                        | run_id                  | mko.extraction_runs     | id          | CASCADE   |
+| mko.evidence                        | section_id              | mko.document_sections   | id          | SET NULL  |
+| mko.field_value_evidence            | evidence_id             | mko.evidence            | id          | CASCADE   |
+| mko.field_value_evidence            | field_value_id          | mko.field_values        | id          | CASCADE   |
+| mko.field_values                    | curriculum_id           | mko.curricula           | id          | CASCADE   |
+| mko.field_values                    | evidence_id             | mko.evidence            | id          | NO ACTION |
+| mko.field_values                    | run_id                  | mko.extraction_runs     | id          | CASCADE   |
+| mko.learning_outcomes               | curriculum_id           | mko.curricula           | id          | CASCADE   |
+| mko.learning_outcomes               | evidence_id             | mko.evidence            | id          | NO ACTION |
+| mko.learning_outcomes               | parent_id               | mko.learning_outcomes   | id          | CASCADE   |
+| mko.learning_outcomes               | run_id                  | mko.extraction_runs     | id          | CASCADE   |
+| mko.list_items                      | curriculum_id           | mko.curricula           | id          | CASCADE   |
+| mko.list_items                      | evidence_id             | mko.evidence            | id          | NO ACTION |
+| mko.list_items                      | run_id                  | mko.extraction_runs     | id          | CASCADE   |
+| mko.published_list_items            | publication_id          | mko.publications        | id          | CASCADE   |
+| mko.published_subject_prerequisites | publication_id          | mko.publications        | id          | CASCADE   |
+| mko.published_subjects              | publication_id          | mko.publications        | id          | CASCADE   |
+| mko.published_values                | publication_id          | mko.publications        | id          | CASCADE   |
+| mko.shadow_answers                  | publication_id          | mko.publications        | id          | SET NULL  |
+| mko.subjects                        | credit_group_id         | mko.credit_groups       | id          | SET NULL  |
+| mko.subjects                        | curriculum_id           | mko.curricula           | id          | CASCADE   |
+| mko.subjects                        | description_evidence_id | mko.evidence            | id          | NO ACTION |
+| mko.subjects                        | listing_evidence_id     | mko.evidence            | id          | NO ACTION |
+| mko.subjects                        | run_id                  | mko.extraction_runs     | id          | CASCADE   |
+| public.auth_sessions                | user_id                 | public.users            | id          | CASCADE   |
+| public.auth_tokens                  | user_id                 | public.users            | id          | CASCADE   |
+| public.chat_messages                | session_id              | public.chat_sessions    | id          | CASCADE   |
+| public.chat_sessions                | user_id                 | public.users            | id          | CASCADE   |
+| public.course_chunks                | course_id               | public.courses          | id          | CASCADE   |
+| public.course_chunks                | document_id             | public.course_documents | id          | CASCADE   |
+| public.course_documents             | course_id               | public.courses          | id          | CASCADE   |
+| public.course_documents             | uploaded_by             | public.users            | id          | NO ACTION |
+| public.migration_007_user_backup    | user_id                 | public.users            | id          | CASCADE   |
+| public.recommendations              | course_id               | public.courses          | id          | CASCADE   |
+| public.recommendations              | session_id              | public.chat_sessions    | id          | SET NULL  |
+| public.recommendations              | user_id                 | public.users            | id          | CASCADE   |
+| public.user_profiles                | user_id                 | public.users            | id          | CASCADE   |
+| public.user_requirements            | user_id                 | public.users            | id          | CASCADE   |
++-------------------------------------+-------------------------+-------------------------+-------------+-----------+
+(53 rows)
+

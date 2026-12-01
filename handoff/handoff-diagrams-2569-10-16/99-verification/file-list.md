@@ -1,0 +1,152 @@
+# รายการไฟล์ทั้งหมดในชุดนี้ พร้อมค่าตรวจสอบ
+
+สร้างเมื่อ 16 ต.ค. 2569 · รวม **138 ไฟล์** ขนาดรวม **1.5 MB**
+
+(ไม่นับไฟล์ตรวจสอบสองไฟล์เอง คือ `file-list.md` และ `sha256sums.txt`)
+
+ตรวจว่าไฟล์ครบและไม่เสียหายด้วยคำสั่งนี้ รันในโฟลเดอร์บนสุดของชุด
+
+```bash
+sha256sum -c 99-verification/sha256sums.txt
+```
+
+| ไฟล์ | ไบต์ | sha256 (12 ตัวแรก) |
+|---|---|---|
+| `01-users-and-permissions/code/auth.py` | 18,726 | `acdcf9623bae` |
+| `01-users-and-permissions/code/auth_service.py` | 10,580 | `61cd23a23518` |
+| `01-users-and-permissions/code/deps.py` | 10,811 | `0f376eb3c38f` |
+| `01-users-and-permissions/code/site.py` | 10,777 | `8cc185a939b1` |
+| `01-users-and-permissions/code/site_admin.py` | 21,740 | `4654e0c2849a` |
+| `01-users-and-permissions/code/uploads.py` | 7,155 | `bfe8ad5f2e82` |
+| `01-users-and-permissions/code/user.py` | 5,357 | `ad3929d7f796` |
+| `01-users-and-permissions/code/users.py` | 2,489 | `60b75e1d8982` |
+| `01-users-and-permissions/roles-and-permissions.md` | 16,932 | `8b9d02b9f263` |
+| `02-architecture/Caddyfile` | 6,131 | `da2e26fd948d` |
+| `02-architecture/architecture.md` | 15,613 | `7930b26b1f21` |
+| `02-architecture/code/Dockerfile` | 1,922 | `33404f59f5b5` |
+| `02-architecture/code/config.py` | 7,832 | `69aae6353f87` |
+| `02-architecture/code/connector.py` | 26,988 | `48143578e7c6` |
+| `02-architecture/code/gemini.py` | 40,055 | `1e4c11d30e2f` |
+| `02-architecture/code/main.py` | 7,808 | `961b0c4d6f83` |
+| `02-architecture/code/requirements.txt` | 698 | `adeffa119412` |
+| `02-architecture/code/session.py` | 959 | `15d2c888c8eb` |
+| `02-architecture/docker-compose.prod.yml` | 13,950 | `a5b3ba5da140` |
+| `02-architecture/docker-compose.staging.yml` | 2,977 | `fa85a7576237` |
+| `02-architecture/webapi/api/_lib/adminAuth.js` | 3,135 | `740e49fc42fa` |
+| `02-architecture/webapi/api/_lib/aiConfig.js` | 1,150 | `40ef93d64907` |
+| `02-architecture/webapi/api/_lib/fileExtract.js` | 1,096 | `4b9eef03cb50` |
+| `02-architecture/webapi/api/_lib/ingest.js` | 2,177 | `58b22b91467e` |
+| `02-architecture/webapi/api/_lib/rag.js` | 4,690 | `f2f69619d435` |
+| `02-architecture/webapi/api/admin/extract-file.js` | 1,416 | `6f8f95033392` |
+| `02-architecture/webapi/api/admin/ingest.js` | 1,029 | `6495ba9b7262` |
+| `02-architecture/webapi/api/admin/sync-sci-news.js` | 3,623 | `ab0a943529d2` |
+| `02-architecture/webapi/api/sci-connect-news-detail.js` | 1,949 | `3278fc40a88f` |
+| `02-architecture/webapi/api/sci-connect-news.js` | 1,832 | `b062c08bee69` |
+| `02-architecture/webapi/auth.mjs` | 29,042 | `f1746b521635` |
+| `02-architecture/webapi/db.mjs` | 14,403 | `d2eff71bed69` |
+| `02-architecture/webapi/package.json` | 345 | `56fdd2a876e9` |
+| `02-architecture/webapi/server.mjs` | 15,815 | `e7a1a9bb4b9f` |
+| `03-database/models/__init__.py` | 0 | `e3b0c44298fc` |
+| `03-database/models/chat.py` | 2,368 | `d48ded423056` |
+| `03-database/models/course.py` | 3,562 | `3113f22569d8` |
+| `03-database/models/user.py` | 5,357 | `ad3929d7f796` |
+| `03-database/schema-only.sql` | 75,665 | `84bce6b2ff18` |
+| `03-database/tables-and-relations.md` | 16,685 | `f1579aca3216` |
+| `03-database/tables-pk-fk.txt` | 15,026 | `311ffcbcd5ca` |
+| `04-ai-chat-flow/ai-chat-flow.md` | 20,564 | `33356d25d5e3` |
+| `04-ai-chat-flow/code/prompts.py` | 79,238 | `19b6874bf7c9` |
+| `04-ai-chat-flow/code/rag_pipeline.py` | 5,076 | `44d845c5eb8a` |
+| `04-ai-chat-flow/code/route_chat.py` | 9,160 | `e458f3c765c2` |
+| `04-ai-chat-flow/code/route_web_compat.py` | 33,108 | `ca487f5071c6` |
+| `04-ai-chat-flow/code/schema_chat.py` | 5,468 | `02ecbb7dd137` |
+| `04-ai-chat-flow/code/svc_answer_cache.py` | 14,919 | `ad8539eee62b` |
+| `04-ai-chat-flow/code/svc_answer_claims.py` | 36,688 | `8055df4ae3d0` |
+| `04-ai-chat-flow/code/svc_answer_evidence.py` | 34,142 | `22d00fb96b93` |
+| `04-ai-chat-flow/code/svc_chat.py` | 203,322 | `32f30be06e9f` |
+| `04-ai-chat-flow/code/svc_course_scope.py` | 38,653 | `a597431dfcc1` |
+| `04-ai-chat-flow/code/svc_curriculum_facts.py` | 21,225 | `d6b5a8deab39` |
+| `04-ai-chat-flow/code/svc_follow_up.py` | 11,447 | `51056723f06c` |
+| `04-ai-chat-flow/code/svc_llm_client.py` | 10,284 | `487243db4851` |
+| `04-ai-chat-flow/code/svc_program_list.py` | 9,110 | `06df361057bf` |
+| `04-ai-chat-flow/code/svc_program_names.py` | 8,874 | `04cfdda15ed2` |
+| `04-ai-chat-flow/code/svc_query_expansion.py` | 18,603 | `df7dcbb87582` |
+| `04-ai-chat-flow/code/svc_rag.py` | 5,260 | `a997374848ef` |
+| `04-ai-chat-flow/code/svc_small_talk.py` | 5,938 | `0b5cd0b1d297` |
+| `04-ai-chat-flow/code/svc_structured_intent.py` | 21,382 | `5f71faf64ba6` |
+| `04-ai-chat-flow/code/svc_subjects.py` | 18,185 | `99c24b4c30f4` |
+| `04-ai-chat-flow/code/svc_tuition.py` | 17,918 | `86697303e12f` |
+| `04-ai-chat-flow/code/svc_vector_search.py` | 3,232 | `f10968eee2a1` |
+| `04-ai-chat-flow/code/svc_web_compat.py` | 18,646 | `79ca98586aa5` |
+| `05-frontend/index.html` | 1,681 | `78a940d43308` |
+| `05-frontend/package.json` | 737 | `9980cd7d618f` |
+| `05-frontend/pages-and-routes.md` | 8,295 | `4107489bb328` |
+| `05-frontend/postcss.config.js` | 80 | `190c877db466` |
+| `05-frontend/src/App.jsx` | 4,442 | `d6a79bbda699` |
+| `05-frontend/src/components/AboutSection.jsx` | 8,451 | `56f1adcae37d` |
+| `05-frontend/src/components/AnswerActions.jsx` | 5,217 | `f49b7f32ecad` |
+| `05-frontend/src/components/ChatButton.jsx` | 975 | `08c986fba5ce` |
+| `05-frontend/src/components/CourseCard.jsx` | 2,262 | `80ccb6633c80` |
+| `05-frontend/src/components/CourseCarousel.jsx` | 4,358 | `dafd96b51cf2` |
+| `05-frontend/src/components/Footer.jsx` | 6,823 | `c0f6c4de522e` |
+| `05-frontend/src/components/Header.jsx` | 7,514 | `d160ebde89c8` |
+| `05-frontend/src/components/Hero.jsx` | 5,177 | `c4d6c78ca73f` |
+| `05-frontend/src/components/HomeQuickLinks.jsx` | 3,414 | `4977da086cd9` |
+| `05-frontend/src/components/Layout.jsx` | 406 | `473577d8a0d3` |
+| `05-frontend/src/components/Reveal.jsx` | 2,045 | `8143a6bf5550` |
+| `05-frontend/src/components/SciConnectCard.jsx` | 1,632 | `498f401a47b8` |
+| `05-frontend/src/components/SciConnectNews.jsx` | 3,304 | `a79e190c8a2c` |
+| `05-frontend/src/components/admin/AdminLayout.jsx` | 15,599 | `0ea945085d25` |
+| `05-frontend/src/components/admin/ConfirmDialog.jsx` | 1,527 | `96ae6c7f4351` |
+| `05-frontend/src/components/admin/Toast.jsx` | 1,951 | `d3ca9e5a386b` |
+| `05-frontend/src/components/admin/auth/AdminAuthCard.jsx` | 1,792 | `4a3e0b68fe56` |
+| `05-frontend/src/components/admin/auth/AdminAuthInput.jsx` | 1,858 | `7788f4a1218b` |
+| `05-frontend/src/components/admin/auth/AdminAuthLayout.jsx` | 794 | `17f5af63c982` |
+| `05-frontend/src/components/admin/auth/PasswordInput.jsx` | 1,050 | `8c65ae43c889` |
+| `05-frontend/src/components/admin/auth/ProtectedAdminRoute.jsx` | 4,617 | `0b01e3a2d5e3` |
+| `05-frontend/src/data/programmeLinks.js` | 11,939 | `090b9c873731` |
+| `05-frontend/src/hooks/useAdminAuth.js` | 4,548 | `eb2d2f03fe5f` |
+| `05-frontend/src/index.css` | 6,407 | `2d12ce7f98bf` |
+| `05-frontend/src/lib/adminAuth.js` | 7,490 | `dcd798bf8dd0` |
+| `05-frontend/src/lib/adminDeletable.js` | 1,724 | `6b9a0b7a1768` |
+| `05-frontend/src/lib/apiAuth.js` | 7,322 | `3b1c9f48707c` |
+| `05-frontend/src/lib/careerMerge.js` | 3,293 | `df288ba530f9` |
+| `05-frontend/src/lib/courseStorage.js` | 2,921 | `ced4e6ebccb1` |
+| `05-frontend/src/lib/extractFile.js` | 954 | `19f4a008712c` |
+| `05-frontend/src/lib/findMajorAnswers.js` | 461 | `4470bdbacc80` |
+| `05-frontend/src/lib/knowledgeStorage.js` | 2,785 | `1c4fd2019014` |
+| `05-frontend/src/lib/ragIngest.js` | 1,601 | `c87931e6e311` |
+| `05-frontend/src/lib/siteCourses.js` | 3,584 | `ecac0196543a` |
+| `05-frontend/src/main.jsx` | 235 | `acb24feb3540` |
+| `05-frontend/src/pages/Admin/AiSettings.jsx` | 5,094 | `afc5b2d889bd` |
+| `05-frontend/src/pages/Admin/CourseForm.jsx` | 33,842 | `de3bae049b64` |
+| `05-frontend/src/pages/Admin/Dashboard.jsx` | 33,805 | `32d7fb3a689a` |
+| `05-frontend/src/pages/Admin/KnowledgeBase.jsx` | 11,449 | `e75ed1aa0fde` |
+| `05-frontend/src/pages/Admin/KnowledgeForm.jsx` | 12,869 | `309a69e27053` |
+| `05-frontend/src/pages/Admin/Login.jsx` | 8,227 | `112c08e533a5` |
+| `05-frontend/src/pages/Admin/Logs.jsx` | 1,341 | `f963a527d58b` |
+| `05-frontend/src/pages/Admin/NewsForm.jsx` | 8,558 | `86a8a5c5b785` |
+| `05-frontend/src/pages/Admin/Profile.jsx` | 8,421 | `04e4da102637` |
+| `05-frontend/src/pages/Admin/Register.jsx` | 7,434 | `6bda6cb3f281` |
+| `05-frontend/src/pages/Admin/ResetPassword.jsx` | 6,897 | `1eb6b6a8d26a` |
+| `05-frontend/src/pages/Admin/Settings.jsx` | 1,347 | `d47e8c5822e5` |
+| `05-frontend/src/pages/Admin/UserManagement.jsx` | 7,887 | `e9276fa22135` |
+| `05-frontend/src/pages/AllCourses.jsx` | 9,767 | `4039906607aa` |
+| `05-frontend/src/pages/Careers.jsx` | 11,649 | `2ec094793160` |
+| `05-frontend/src/pages/ChatAdvisor.jsx` | 17,617 | `8731ab8ee8ee` |
+| `05-frontend/src/pages/CompareCourses.jsx` | 13,094 | `215ffc9110f1` |
+| `05-frontend/src/pages/CompareResult.jsx` | 21,094 | `b9a5425145d0` |
+| `05-frontend/src/pages/CourseDetail.jsx` | 30,252 | `d47ce18b27ae` |
+| `05-frontend/src/pages/FindMajor.jsx` | 13,797 | `58976432d69d` |
+| `05-frontend/src/pages/FindMajorResult.jsx` | 15,028 | `299f1cfa2219` |
+| `05-frontend/src/pages/FindMajorStep2.jsx` | 11,952 | `4399379067e0` |
+| `05-frontend/src/pages/FindMajorStep3.jsx` | 11,978 | `5a9c2390f57e` |
+| `05-frontend/src/pages/FindMajorStep4.jsx` | 15,902 | `1be91a1367d9` |
+| `05-frontend/src/pages/Home.jsx` | 491 | `ea9ba57cfbbf` |
+| `05-frontend/src/pages/SciConnectAll.jsx` | 2,329 | `1033bf28c07f` |
+| `05-frontend/src/pages/SciConnectDetail.jsx` | 3,800 | `d8959c8bd589` |
+| `05-frontend/tailwind.config.js` | 388 | `f4fb34fe1f87` |
+| `05-frontend/vite.config.js` | 2,255 | `d2fbabb201b7` |
+| `06-deploy-report/QA_FIX_DEPLOY_RESULT_2569-10-16.md` | 14,177 | `bebac78f700a` |
+| `06-deploy-report/WEB_DEPLOY_RESULT_ROUND27_2569-10-15.md` | 5,563 | `14bb9d5dd8b8` |
+| `99-verification/secret-scan.md` | 8,228 | `2135b1131e22` |
+| `README.md` | 21,942 | `222d9246aed8` |

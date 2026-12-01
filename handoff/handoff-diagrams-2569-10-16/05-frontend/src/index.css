@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Prompt', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.course-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.course-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safari บน iOS ซูมหน้าเว็บเข้าเองเมื่อแตะช่องกรอกที่ตัวอักษรเล็กกว่า 16px และไม่ซูมกลับให้
+   บังคับขนาดขั้นต่ำ 16px เฉพาะจอมือถือ จอ sm ขึ้นไปยังใช้ขนาดตามดีไซน์เดิม
+   ต้องใช้ !important เพราะ utility อย่าง text-sm ของ Tailwind มี specificity สูงกว่า element selector */
+@media (max-width: 639.98px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: 16px !important;
+    /* utility อย่าง text-sm ตั้ง line-height มาที่ 20px ด้วย ถ้าไม่คุมตรงนี้ ช่องกรอกจะเตี้ยกว่าขนาดนิ้ว */
+    line-height: 1.5 !important;
+  }
+}
+
+/* ล็อกไม่ให้หน้าข้างหลังเลื่อนตอนเปิดเมนูมือถือ */
+body.nav-open {
+  overflow: hidden;
+}
+
+/* ปุ่มแชทลอย — ยกให้พ้นแถบ home indicator ของ iPhone */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .chat-fab {
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (min-width: 640px) {
+    .chat-fab {
+      bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+}
+
+/* ความสูงกล่องแชท — 100vh บนมือถือไม่ยุบตามแถบ URL และไม่ยุบตอนคีย์บอร์ดเด้งขึ้น
+   ทำให้แถบพิมพ์ถูกดันหลุดจอ ใช้ 100dvh แทนถ้าเบราว์เซอร์รองรับ และเหลือ 100vh ไว้เป็นทางถอย */
+.chat-shell {
+  height: calc(100vh - 120px);
+}
+
+@supports (height: 100dvh) {
+  .chat-shell {
+    height: calc(100dvh - 120px);
+  }
+}
+
+@media (min-width: 640px) {
+  .chat-shell {
+    height: calc(100vh - 180px);
+  }
+
+  @supports (height: 100dvh) {
+    .chat-shell {
+      height: calc(100dvh - 180px);
+    }
+  }
+}
+
+/* แถบเลื่อนแนวนอนที่ต้องการให้ผู้ใช้เห็นว่าเลื่อนได้ (ต่างจาก .course-scroll ที่ซ่อน scrollbar) */
+.tab-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.22) transparent;
+}
+
+.tab-scroll::-webkit-scrollbar {
+  height: 3px;
+}
+
+.tab-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tab-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.22);
+  border-radius: 9999px;
+}
+
+/* Hero Section entrance animation — scoped to .hero-section only */
+.hero-section {
+  --hero-anim-distance: 20px;
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    --hero-anim-distance: 12px;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-anim-distance));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeScale {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--hero-anim-distance) / 2)) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-section .hero-anim-subtitle,
+.hero-section .hero-anim-heading,
+.hero-section .hero-anim-description,
+.hero-section .hero-anim-buttons {
+  animation: heroFadeUp 0.55s ease-out both;
+}
+
+.hero-section .hero-anim-subtitle,
+.hero-section .hero-anim-heading {
+  animation-delay: 0s;
+}
+
+.hero-section .hero-anim-description {
+  animation-delay: 0.1s;
+}
+
+.hero-section .hero-anim-buttons {
+  animation-delay: 0.2s;
+  animation-duration: 0.5s;
+}
+
+.hero-section .hero-anim-image {
+  animation: heroFadeScale 0.65s ease-out both;
+  animation-delay: 0.1s;
+}
+
+.hero-section .hero-button-pnru,
+.hero-section .hero-button-secondary {
+  transition: transform 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+
+.hero-section .hero-button-pnru:hover,
+.hero-section .hero-button-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.hero-section .hero-button-pnru:active,
+.hero-section .hero-button-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Reusable scroll-reveal (used by src/components/Reveal.jsx), for sections below the Hero */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .scroll-reveal {
+    transform: translateY(14px);
+    transition-duration: 0.45s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section .hero-anim-subtitle,
+  .hero-section .hero-anim-heading,
+  .hero-section .hero-anim-description,
+  .hero-section .hero-anim-buttons,
+  .hero-section .hero-anim-image {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-section .hero-button-pnru,
+  .hero-section .hero-button-secondary {
+    transition: none;
+  }
+
+  .hero-section .hero-button-pnru:hover,
+  .hero-section .hero-button-secondary:hover,
+  .hero-section .hero-button-pnru:active,
+  .hero-section .hero-button-secondary:active {
+    transform: none;
+  }
+}
+
+/* Card stagger variants of .scroll-reveal (left-to-right entrance, or opacity-only for carousels) */
+.scroll-reveal--left {
+  transform: translateX(-20px);
+  transition-duration: 0.5s;
+}
+
+.scroll-reveal--left.is-visible {
+  transform: translateX(0);
+}
+
+@media (max-width: 640px) {
+  .scroll-reveal--left {
+    transform: translateX(-14px);
+  }
+}
+
+.scroll-reveal--fade {
+  transform: none;
+}
+
+.scroll-reveal--fade.is-visible {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal--left,
+  .scroll-reveal--fade {
+    transform: none;
+  }
+}
