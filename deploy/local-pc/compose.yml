@@ -12,7 +12,7 @@ name: aida-local
 
 services:
   backend:
-    image: aida-backend:missed-questions-2569-11-30
+    image: aida-backend:handover-2569-12-01
     build:
       context: ../cas-missed-questions
       dockerfile: backend/Dockerfile
