@@ -679,3 +679,84 @@ def missed_questions_list(
         db.rollback()
         return {"days": window, "available": False, "items": []}
     return {"days": window, "available": True, "items": items}
+
+
+# ── สถานะระบบ และประวัติการใช้งาน ────────────────────────────────────
+#
+# สองเส้นทางนี้อ่านอย่างเดียว ไม่มีตารางใหม่ — ใช้ตัวนับและประวัติที่ระบบเก็บอยู่แล้ว
+# แต่ละค่านับแยกกัน ตารางใดอ่านไม่ได้ ค่านั้นเป็น null ส่วนที่เหลือยังแสดงได้
+
+_STATUS_COUNTS = {
+    "site_courses": "select count(*) from web.site_courses where is_published",
+    "documents": "select count(*) from public.course_documents",
+    "chunks": "select count(*) from public.course_chunks",
+    "published_values": "select count(*) from mko.v_live_values",
+    "published_list_items": "select count(*) from mko.v_live_list_items",
+    "subjects": "select count(*) from mko.v_live_subjects",
+    "news": "select count(*) from web.external_news",
+    "users_approved": "select count(*) from public.users where status = 'approved'",
+    "users_pending": "select count(*) from public.users where status = 'pending'",
+}
+
+
+def _scalar(db: Session, sql: str):
+    try:
+        return db.execute(text(sql)).scalar()
+    except Exception:  # noqa: BLE001
+        db.rollback()
+        return None
+
+
+@router.get("/system-status")
+def system_status(_a: User = Depends(require_admin_role), db: Session = Depends(get_db)) -> dict:
+    """ภาพรวมของระบบที่รันอยู่ — จำนวนข้อมูล โมเดลที่ใช้จริง และเวลาที่ดึงข้อมูลล่าสุด"""
+    choice = ai_settings.resolve(db)
+    cfg = get_settings()
+    return {
+        "counts": {key: _scalar(db, sql) for key, sql in _STATUS_COUNTS.items()},
+        "model": {"provider": choice.provider, "model": choice.model,
+                  "has_gemini_key": ai_settings.has_gemini_key()},
+        "embedding_model": cfg.embed_model,
+        "structured_answers": (cfg.structured_answers or "off").strip().lower(),
+        "missed_question_retention_days": missed_questions.RETENTION_DAYS,
+        "news_synced_at": _scalar(db, "select max(synced_at) from web.external_news"),
+        "site_sync_at": _scalar(db, "select max(started_at) from web.site_sync_runs where ok"),
+    }
+
+
+@router.get("/activity")
+def activity(days: int = 30, _a: User = Depends(require_admin_role),
+             db: Session = Depends(get_db)) -> dict:
+    """
+    ประวัติการใช้งานย้อนหลัง N วัน
+
+    usage     ตัวนับการเรียกโมเดลรายวัน (ไม่รวมคะแนนคำตอบ ซึ่งมีหน้าของตัวเอง)
+    changes   การแก้ข้อมูลสาขาที่อนุมัติหรือย้อนผ่านหน้าตรวจข้อมูลจากเว็บคณะ
+    sync_runs รอบที่ดึงข้อมูลจากเว็บคณะ
+
+    ระบบไม่เก็บว่าใครถามอะไร จึงไม่มีรายการรายคนให้แสดง
+    """
+    window = max(1, min(int(days), 365))
+    out: dict[str, Any] = {"days": window, "usage": [], "changes": [], "sync_runs": []}
+    queries = {
+        "usage": ("""select day, event, n from public.llm_usage_daily
+                      where event not like 'feedback:%'
+                        and day >= current_date - cast(:days as integer)
+                      order by day desc, event""", {"days": window}),
+        "changes": ("""select h.acted_at, h.action, h.field_key, h.actor, c.title as course_title
+                         from web.site_course_history h
+                         left join web.site_courses c on c.id = h.site_course_id
+                        where h.acted_at >= now() - make_interval(days => :days)
+                        order by h.acted_at desc limit 100""", {"days": window}),
+        "sync_runs": ("""select started_at, ok, reason, pages_ok, pages_failed, inserted, skipped
+                           from web.site_sync_runs
+                          where started_at >= now() - make_interval(days => :days)
+                          order by started_at desc limit 50""", {"days": window}),
+    }
+    for key, (sql, params) in queries.items():
+        try:
+            out[key] = _rows(db, sql, params)
+        except Exception:  # noqa: BLE001
+            logger.exception("อ่านประวัติการใช้งานส่วน %s ไม่สำเร็จ", key)
+            db.rollback()
+    return out
