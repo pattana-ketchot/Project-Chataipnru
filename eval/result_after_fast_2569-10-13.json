@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "eval_version": "2569-10-13",
+    "started_utc": "2026-10-13T15:07:16+00:00",
+    "api": "http://127.0.0.1:8000",
+    "questions_file_sha256_16": "bd0a8b4019fcf16e",
+    "questions_total": 3,
+    "gold_entries": 3,
+    "gold_verified": 3,
+    "gold_unverified": 0,
+    "code_revision": "unknown",
+    "model_note": "image fast-05862ed · structured answers",
+    "python": "3.11.16",
+    "note": "ผล 116/118 ของเดิมเป็นรุ่น v16 วันที่ 10 ก.ย. 2569 ไม่ใช่ผลของรุ่นนี้",
+    "target_info": {
+      "api": "http://127.0.0.1:8000",
+      "host": "127.0.0.1",
+      "login_probe_status": 422,
+      "has_chat": true,
+      "has_chat_web": true,
+      "route_count": 50,
+      "chat_probe": "HTTP 401 · application/json",
+      "chat_route": "ยืนยันแล้วว่าเป็น /chat ตัวจริง (บังคับเข้าสู่ระบบ)",
+      "route_verified": true,
+      "courses_visible": 0,
+      "course_sample": []
+    },
+    "ended_utc": "2026-10-13T15:07:17+00:00",
+    "questions_evaluated": 3,
+    "questions_complete": true,
+    "service_errors": 0,
+    "stopped_early": "",
+    "token_refreshes": 0,
+    "content_graded": 3,
+    "content_unverified": 0,
+    "citation_graded": 3,
+    "citation_unverified": 0
+  },
+  "records": [
+    {
+      "group": "A10",
+      "question": "หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่วยกิต",
+      "expect": "answered",
+      "got": "answered",
+      "content": "pass",
+      "content_detail": "",
+      "citation": "pass",
+      "citation_detail": "",
+      "score": 0.0,
+      "search_query": "หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่วยกิต",
+      "seconds": 0.0,
+      "reference_field": "sources",
+      "references": [
+        {
+          "file": "cs61.pdf",
+          "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561)",
+          "course_id": "34c21266-4e5a-407c-8e77-fc95d7c94fe1",
+          "page_start": 6,
+          "page_end": 6
+        }
+      ],
+      "reply": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต\nที่มา: cs61.pdf หน้า 6"
+    },
+    {
+      "group": "A10",
+      "question": "หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 ต้องเรียนทั้งหมดกี่หน่วยกิต",
+      "expect": "answered",
+      "got": "answered",
+      "content": "pass",
+      "content_detail": "",
+      "citation": "pass",
+      "citation_detail": "",
+      "score": 0.0,
+      "search_query": "หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 ต้องเรียนทั้งหมดกี่หน่วยกิต",
+      "seconds": 0.0,
+      "reference_field": "sources",
+      "references": [
+        {
+          "file": "cs66.pdf",
+          "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)",
+          "course_id": "02bb0f00-a6af-448b-8772-b064d399f770",
+          "page_start": 2,
+          "page_end": 2
+        }
+      ],
+      "reply": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต\nที่มา: cs66.pdf หน้า 2"
+    },
+    {
+      "group": "A10",
+      "question": "หลักสูตรคณิตศาสตร์ต้องเรียนทั้งหมดกี่หน่วยกิต",
+      "expect": "answered",
+      "got": "answered",
+      "content": "pass",
+      "content_detail": "",
+      "citation": "pass",
+      "citation_detail": "",
+      "score": 0.0,
+      "search_query": "หลักสูตรคณิตศาสตร์ต้องเรียนทั้งหมดกี่หน่วยกิต",
+      "seconds": 0.0,
+      "reference_field": "sources",
+      "references": [
+        {
+          "file": "ma69.pdf",
+          "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2569)",
+          "course_id": "163c0edc-a4e2-4ff2-ae96-b21160348ec1",
+          "page_start": 1,
+          "page_end": 1
+        },
+        {
+          "file": "ma64.pdf",
+          "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2564)",
+          "course_id": "589bc11f-0b3c-4ad7-a545-6fe25685ea40",
+          "page_start": 6,
+          "page_end": 6
+        }
+      ],
+      "reply": "จำนวนหน่วยกิตรวมตลอดหลักสูตรของคณิตศาสตร์ แยกตามหลักสูตร\n- หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2569): ไม่น้อยกว่า 124 หน่วยกิต\n- หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2564): ไม่น้อยกว่า 130 หน่วยกิต\nที่มา: ma69.pdf หน้า 1; ma64.pdf หน้า 6"
+    }
+  ]
+}

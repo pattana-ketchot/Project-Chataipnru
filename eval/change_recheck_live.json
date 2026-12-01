@@ -1,0 +1,23 @@
+[
+  {
+    "case": "H1",
+    "question": "สาขาวิทยาการคอมพิวเตอร์เรียนกี่หน่วยกิต",
+    "http": 200,
+    "reply": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science) มีจำนวนหน่วยกิตรวมตลอดหลักสูตรไม่น้อยกว่า 130 หน่วยกิต",
+    "seconds": 0.5
+  },
+  {
+    "case": "H2",
+    "question": "แล้วจบไปทำงานอะไรได้บ้าง",
+    "http": 200,
+    "reply": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science) บัณฑิตสามารถประกอบอาชีพได้ดังนี้:\n1. นักพัฒนาซอฟต์แวร์ (Software Developer)\n2. นักวิชาการคอมพิวเตอร์ หรือนักวิทยาศาสตร์ทางคอมพิวเตอร์ (Computer Academic / Computer Scientist)\n3. นักวิจัยด้านวิทยาการคอมพิวเตอร์ (Computer Science Researcher)\n4. นักวิเคราะห์และออกแบบระบบ (Systems Analyst)\n5. นักทดสอบโปรแกรมคอมพิวเตอร์ (Computer Programmer Tester)\n6. ผู้ดูแลระบบฐานข้อมูล (Database Administrator)\n7. ผู้ดูแลระบบเครือข่าย (Network Administrator)\n8. นักวิทยาศาสตร์ข้อมูล (Data Scientist)\n9. ผู้ประกอบการด้านคอมพิวเตอร์ (Computer Entrepreneur)",
+    "seconds": 80.1
+  },
+  {
+    "case": "unknown",
+    "question": "สาขาคอมพิวเตอร์ธุรกิจเรียนกี่หน่วยกิต",
+    "http": 200,
+    "reply": "คณะวิทยาศาสตร์และเทคโนโลยีไม่มีสาขาคอมพิวเตอร์ธุรกิจ ครับ สาขาที่เปิดสอนอยู่มีดังนี้\n\n- การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (Bachelor of Science Program in Environmental and Natural Resource Management)\n- การจัดการเทคโนโลยีการเกษตรสมัยใหม่ (Bachelor of Science Program in Modern Agricultural Technology Management)\n- การประกอบอาหารและการบริการอาหาร (Bachelor of Arts Program in Culinary Arts and Service)\n- การแพทย์แผนไทยประยุกต์ (Bachelor of Applied Thai Traditional Medicine Program)\n- คณิตศาสตร์ (Bachelor of Science Program in Mathematics)\n- คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (Bachelor of Science Program in Computer Animation and Multimedia)\n- วิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science)\n- วิทยาศาสตร์เครื่องสำอาง (Bachelor of Science Program in Cosmetic Science)\n- สาธารณสุขศาสตร์ (Bachelor of Public Health Program in Public Health)\n- เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (Bachelor of Science Program in Biological Product Technology and Entrepreneurship)\n- เทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology)\n- เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (Bachelor of Science Program in Food Technology and Modern Entrepreneurship)\n\nและมีหลักสูตรระดับบัณฑิตศึกษาอีก 2 หลักสูตร\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาเอก)\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาโท)\n\nถามรายละเอียดของสาขาไหนต่อได้เลยครับ เช่น เรียนกี่หน่วยกิต เรียนอะไรบ้าง หรือจบแล้วทำงานอะไรได้",
+    "seconds": 0.1
+  }
+]
