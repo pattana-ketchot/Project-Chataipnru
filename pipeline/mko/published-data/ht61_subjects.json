@@ -1,0 +1,1464 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "ht61.pdf",
+    "หน้ารายการวิชา": "20-25",
+    "หน้าแผนการศึกษา": "26-29",
+    "หน้าคำอธิบายรายวิชา": "30-47",
+    "หลักสูตร": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีการจัดการสุขภาพ (พ.ศ. 2561)",
+    "สถานะ": "ยังไม่พร้อม — ดู EXTRACTION_REPORT.md",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": false,
+    "required_credits": 93,
+    "unique_codes": 68,
+    "prerequisites": 2,
+    "group_floors": {
+      "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือ สหกิจศึกษา": [
+        7,
+        5
+      ]
+    },
+    "expect_subjects": [
+      "0010101"
+    ],
+    "expect_prerequisites": [
+      [
+        "4074821",
+        "4073810"
+      ]
+    ]
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ไม่ผ่าน",
+    "G2": "ไม่ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ไม่ผ่าน",
+    "G7": "ไม่ได้ประเมิน",
+    "G8": "ผ่าน",
+    "พร้อมให้ตรวจ": false
+  },
+  "subjects": [
+    {
+      "code": "0010101",
+      "name_th": "ภาษาไทยเพื่อการสื่อสาร",
+      "name_en": "Thai for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 20,
+        "quote": "0010101 ภาษาไทยเพื่อการสื่อสาร Thai for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 30
+    },
+    {
+      "code": "0010201",
+      "name_th": "ภาษาอังกฤษเพื่อการสื่อสารในชีวิตประจำวัน",
+      "name_en": "English for Everyday Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 20,
+        "quote": "0010201 ภาษาอังกฤษเพื่อการสื่อสารในชีวิตประจำวัน English for Everyday Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 30
+    },
+    {
+      "code": "0010202",
+      "name_th": "ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน",
+      "name_en": "English for Study Skills Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 20,
+        "quote": "0010202 ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน English for Study Skills Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 30
+    },
+    {
+      "code": "0020101",
+      "name_th": "การพัฒนาตนและอัตลักษณ์คนพระนคร",
+      "name_en": "Self Development and Phranakhon Identity",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 20,
+        "quote": "0020101 การพัฒนาตนและอัตลักษณ์คนพระนคร Self Development and Phranakhon Identity 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 31
+    },
+    {
+      "code": "0020102",
+      "name_th": "คุณค่าแห่งความงาม คุณธรรมและความสุข",
+      "name_en": "Aesthetic Value, Virtue, and Happiness",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 20,
+        "quote": "0020102 คุณค่าแห่งความงาม คุณธรรมและความสุข Aesthetic Value, Virtue, and Happiness 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 31
+    },
+    {
+      "code": "0020103",
+      "name_th": "วิถีไทยและปรัชญาของเศรษฐกิจพอเพียง",
+      "name_en": "Thai Living and Philosophy of Sufficiency Economy",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 20,
+        "quote": "0020103 วิถีไทยและปรัชญาของเศรษฐกิจพอเพียง Thai Living and Philosophy of Sufficiency Economy 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0020104",
+      "name_th": "กฎหมายในชีวิตประจำวัน",
+      "name_en": "Laws in Everyday Life",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 20,
+        "quote": "0020104 กฎหมายในชีวิตประจำวัน Laws in Everyday Life 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0030101",
+      "name_th": "ฉลาดคิดทางวิทยาศาสตร์",
+      "name_en": "Smart Thinking with Sciences",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 20,
+        "quote": "0030101 ฉลาดคิดทางวิทยาศาสตร์ Smart Thinking with Sciences 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0040101",
+      "name_th": "การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลง",
+      "name_en": "Awareness of Change and Adaptation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาสหวิทยาการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 20,
+        "quote": "0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลง Awareness of Change and Adaptation 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0050101",
+      "name_th": "การออกกำลังกายเพื่อสุขภาพ",
+      "name_en": "Exercise for Health",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาพลานามัย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 20,
+        "quote": "0050101 การออกกำลังกายเพื่อสุขภาพ Exercise for Health 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0010301",
+      "name_th": "ภาษาจีนเพื่อการสื่อสาร",
+      "name_en": "Chinese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0010301 ภาษาจีนเพื่อการสื่อสาร Chinese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0010401",
+      "name_th": "ภาษาญี่ปุ่นเพื่อการสื่อสาร",
+      "name_en": "Japanese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0010401 ภาษาญี่ปุ่นเพื่อการสื่อสาร Japanese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0010501",
+      "name_th": "ภาษามลายูเพื่อการสื่อสาร",
+      "name_en": "Malay for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0010501 ภาษามลายูเพื่อการสื่อสาร Malay for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0010601",
+      "name_th": "ภาษาเวียดนามเพื่อการสื่อสาร",
+      "name_en": "Vietnamese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0010601 ภาษาเวียดนามเพื่อการสื่อสาร Vietnamese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0010701",
+      "name_th": "ภาษาพม่าเพื่อการสื่อสาร",
+      "name_en": "Burmese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0010701 ภาษาพม่าเพื่อการสื่อสาร Burmese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0020105",
+      "name_th": "ธรรมาภิบาลกับการป้องกันการคอร์รัปชั่น",
+      "name_en": "Good Governance and Corruption Prevention",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0020105 ธรรมาภิบาลกับการป้องกันการคอร์รัปชั่น Good Governance and Corruption Prevention 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0020106",
+      "name_th": "โลกร่วมสมัย",
+      "name_en": "Contemporary World",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0020106 โลกร่วมสมัย Contemporary World 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020107",
+      "name_th": "สารสนเทศเพื่อการเรียนรู้",
+      "name_en": "Information for Learning",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0020107 สารสนเทศเพื่อการเรียนรู้ Information for Learning 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020108",
+      "name_th": "สมาธิเพื่อพัฒนาชีวิต",
+      "name_en": "Meditation for Life Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0020108 สมาธิเพื่อพัฒนาชีวิต Meditation for Life Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020109",
+      "name_th": "โลก สิ่งแวดล้อมและการเปลี่ยนแปลง",
+      "name_en": "Earth, Environment and Change",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0020109 โลก สิ่งแวดล้อมและการเปลี่ยนแปลง Earth, Environment and Change 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0030102",
+      "name_th": "เกษตรเพื่อการพัฒนาคุณภาพชีวิต",
+      "name_en": "Agriculture for Quality of Life Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0030102 เกษตรเพื่อการพัฒนาคุณภาพชีวิต Agriculture for Quality of Life Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0030103",
+      "name_th": "คณิตศาสตร์ในชีวิตประจำวัน",
+      "name_en": "Mathematics for Everyday Life",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0030103 คณิตศาสตร์ในชีวิตประจำวัน Mathematics for Everyday Life 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0030104",
+      "name_th": "เทคโนโลยีกับการสร้างสรรค์",
+      "name_en": "Technology and Creativity",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 21,
+        "quote": "0030104 เทคโนโลยีกับการสร้างสรรค์ Technology and Creativity 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0060101",
+      "name_th": "การประกอบการสมัยใหม่",
+      "name_en": "Modern Entrepreneurship",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "0060101 การประกอบการสมัยใหม่ Modern Entrepreneurship 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0060102",
+      "name_th": "องค์กรแห่งความสุข",
+      "name_en": "Happy Workplace",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "0060102 องค์กรแห่งความสุข Happy Workplace 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "4071001",
+      "name_th": "ภาษาอังกฤษสำหรับเทคโนโลยีการจัดการสุขภาพ",
+      "name_en": "English for Health Management",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4071001 ภาษาอังกฤษสำหรับเทคโนโลยีการจัดการสุขภาพ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4011102",
+      "name_th": "ฟิสิกส์ทั่วไป",
+      "name_en": "General Physics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4011102 ฟิสิกส์ทั่วไป 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "4011103",
+      "name_th": "ปฏิบัติการฟิสิกส์ทั่วไป",
+      "name_en": "General Physics Laboratory",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4011103 ปฏิบัติการฟิสิกส์ทั่วไป 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "4021105",
+      "name_th": "เคมี 1",
+      "name_en": "Chemistry 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4021105 เคมี 1 Chemistry 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "4021106",
+      "name_th": "ปฏิบัติการเคมี 1",
+      "name_en": "Chemistry Laboratory 1",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4021106 ปฏิบัติการเคมี 1 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "4031109",
+      "name_th": "ชีววิทยาทั่วไป",
+      "name_en": "General Biology",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4031109 ชีววิทยาทั่วไป 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "4031110",
+      "name_th": "ปฏิบัติการชีววิทยาทั่วไป",
+      "name_en": "General Biology Laboratory",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4031110 ปฏิบัติการชีววิทยาทั่วไป 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "4073135",
+      "name_th": "วิธีวิจัยทางการจัดการสุขภาพ",
+      "name_en": "Research Methodology in Public Health",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4073135 วิธีวิจัยทางการจัดการสุขภาพ Research Methodology in Public Health 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "4071101",
+      "name_th": "กายวิภาคและสรีรวิทยาของมนุษย์",
+      "name_en": "Human Anatomy and Physiology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4071101 กายวิภาคและสรีรวิทยาของมนุษย์ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "4071108",
+      "name_th": "การสาธารณสุขเบื้องต้น",
+      "name_en": "Introduction to Public Health",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4071108 การสาธารณสุขเบื้องต้น 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "4071205",
+      "name_th": "สุขศึกษาและพฤติกรรมสุขภาพ",
+      "name_en": "Health Education and Health Behavior",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4071205 สุขศึกษาและพฤติกรรมสุขภาพ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "4071206",
+      "name_th": "จุลชีววิทยาและปรสิตวิทยาสาธารณสุข",
+      "name_en": null,
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 22,
+        "quote": "4071206 จุลชีววิทยาและปรสิตวิทยาสาธารณสุข 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "4072106",
+      "name_th": "การปฐมพยาบาล และการจัดการการดูแลสุขภาพที่บ้าน",
+      "name_en": "First Aids and Home Health Care Management",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4072106 การปฐมพยาบาล และการจัดการการดูแลสุขภาพที่บ้าน 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "4072107",
+      "name_th": "เทคโนโลยีในการจัดการสุขภาพ",
+      "name_en": "Technology in Health Management",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4072107 เทคโนโลยีในการจัดการสุขภาพ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "4072213",
+      "name_th": "ระบาดวิทยาเบื้องต้น",
+      "name_en": "Basic Epidemiology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4072213 ระบาดวิทยาเบื้องต้น 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "4073132",
+      "name_th": "เศรษฐศาสตร์สุขภาพ",
+      "name_en": "Health Economics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4073132 เศรษฐศาสตร์สุขภาพ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "4073133",
+      "name_th": "กฎหมายสาธารณสุขและจริยธรรมวิชาชีพ",
+      "name_en": "Public Health Laws and Ethics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4073133 กฎหมายสาธารณสุขและจริยธรรมวิชาชีพ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "4073134",
+      "name_th": "เภสัชวิทยาเบื้องต้นในงานสาธารณสุข",
+      "name_en": "Basic Pharmacology in Public Health",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4073134 เภสัชวิทยาเบื้องต้นในงานสาธารณสุข 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "4073136",
+      "name_th": "เวชศาสตร์พื้นฟู",
+      "name_en": "Rehabilitation Medicine",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4073136 เวชศาสตร์พื้นฟู 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4073238",
+      "name_th": "การสัมมนาการจัดการสุขภาพ",
+      "name_en": "Seminar on Health Management",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4073238 การสัมมนาการจัดการสุขภาพ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "4074106",
+      "name_th": "นวัตกรรมทางสุขภาพ",
+      "name_en": "Health Innovation",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4074106 นวัตกรรมทางสุขภาพ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4072212",
+      "name_th": "ระบบบริการสุขภาพและการจัดการในงานสาธารณสุข",
+      "name_en": "Health Service System and Management System in Public Health",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4072212 ระบบบริการสุขภาพและการจัดการในงานสาธารณสุข 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4072214",
+      "name_th": "ความรอบรู้ทางสุขภาพและเทคโนโลยีการสื่อสารสุขภาพ",
+      "name_en": "Health Literacy and Health Communication Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4072214 ความรอบรู้ทางสุขภาพและเทคโนโลยีการสื่อสารสุขภาพ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4074107",
+      "name_th": "อาชีวอนามัยและความปลอดภัย",
+      "name_en": "Occupational Health and Safety",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4074107 อาชีวอนามัยและความปลอดภัย 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4073232",
+      "name_th": "โภชนาการสาธารณสุข",
+      "name_en": "Public Health Nutrition",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 1 การจัดการสุขภาพในสถานบริการสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4073232 โภชนาการสาธารณสุข 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4073233",
+      "name_th": "การบริหารจัดการระบบงานในสถานบริการสุขภาพ",
+      "name_en": "Management of Health Care Center",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 1 การจัดการสุขภาพในสถานบริการสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 23,
+        "quote": "4073233 การบริหารจัดการระบบงานในสถานบริการสุขภาพ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4073234",
+      "name_th": "จิตวิทยาการบริการด้านสุขภาพ",
+      "name_en": "Health Service Psychology",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 1 การจัดการสุขภาพในสถานบริการสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4073234 จิตวิทยาการบริการด้านสุขภาพ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4074108",
+      "name_th": "เทคโนโลยีสารสนเทศทางสุขภาพ",
+      "name_en": "Information Technology for Health",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 1 การจัดการสุขภาพในสถานบริการสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4074108 เทคโนโลยีสารสนเทศทางสุขภาพ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4074109",
+      "name_th": "อนามัยครอบครัว",
+      "name_en": "Family Health",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 1 การจัดการสุขภาพในสถานบริการสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4074109 อนามัยครอบครัว 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4074110",
+      "name_th": "การดูแลสุขภาพปฐมภูมิ",
+      "name_en": "Primary Health Care",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 1 การจัดการสุขภาพในสถานบริการสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4074110 การดูแลสุขภาพปฐมภูมิ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4074111",
+      "name_th": "สุขภาพชุมชน",
+      "name_en": "Community Health",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 1 การจัดการสุขภาพในสถานบริการสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4074111 สุขภาพชุมชน 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4074117",
+      "name_th": "อนามัยสิ่งแวดล้อม",
+      "name_en": "Environmental Health",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 1 การจัดการสุขภาพในสถานบริการสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4074117 อนามัยสิ่งแวดล้อม Environmental Health 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4073235",
+      "name_th": "โภชนาการและโภชนบำบัดสำหรับผู้สูงอายุ",
+      "name_en": "Nutrition and Therapeutic Nutrition for the Elderly",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 2 การจัดการการบริบาลผู้สูงอายุ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4073235 โภชนาการและโภชนบำบัดสำหรับผู้สูงอายุ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4073236",
+      "name_th": "การดูแลผู้สูงอายุ",
+      "name_en": "Health Care for the Elderly",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 2 การจัดการการบริบาลผู้สูงอายุ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4073236 การดูแลผู้สูงอายุ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4073237",
+      "name_th": "โรคและอุบัติเหตุในผู้สูงอายุ",
+      "name_en": "Diseases and Accident of the Elderly",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 2 การจัดการการบริบาลผู้สูงอายุ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4073237 โรคและอุบัติเหตุในผู้สูงอายุ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4074112",
+      "name_th": "การดูแลสุขภาพจิตผู้สูงอายุ",
+      "name_en": "Mental Health Care for the Elderly",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 2 การจัดการการบริบาลผู้สูงอายุ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4074112 การดูแลสุขภาพจิตผู้สูงอายุ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4074113",
+      "name_th": "การจัดการสถานบริการผู้สูงอายุ",
+      "name_en": "Health Care Center Management for the Elderly",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 2 การจัดการการบริบาลผู้สูงอายุ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4074113 การจัดการสถานบริการผู้สูงอายุ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4074115",
+      "name_th": "การออกกำลังกายและนันทนาการสำหรับผู้สูงอายุ",
+      "name_en": "Exercise and Recreation for the Elderly",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 2 การจัดการการบริบาลผู้สูงอายุ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4074115 การออกกำลังกายและนันทนาการสำหรับผู้สูงอายุ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4074116",
+      "name_th": "การจัดการการท่องเที่ยวเชิงสุขภาพสำหรับผู้สูงอายุ",
+      "name_en": "Health Tourism Management for the Elderly",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 2 การจัดการการบริบาลผู้สูงอายุ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4074116 การจัดการการท่องเที่ยวเชิงสุขภาพสำหรับผู้สูงอายุ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4074118",
+      "name_th": "สุขภาพอนามัยกับสิ่งแวดล้อมสำหรับผู้สูงอายุ",
+      "name_en": "Health and Environment for the Elderly",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก",
+        "กลุ่มที่ 2 การจัดการการบริบาลผู้สูงอายุ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 24,
+        "quote": "4074118 สุขภาพอนามัยกับสิ่งแวดล้อมสำหรับผู้สูงอายุ Health and Environment for the Elderly 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4073810",
+      "name_th": null,
+      "name_en": "Preparation for Professional Internship and Cooperative Education",
+      "credits": 2,
+      "hours_pattern": "2(90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือ สหกิจศึกษา"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 25,
+        "quote": "4073810 การเตรียมความพร ้อมฝกประสบการณวิชาชีพและสหกิจศึกษา Preparation for Professional Internship and 2(90) Cooperative Education"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อไทยขึ้นบรรทัดใหม่ (การเตรียมความพร / ้อมฝกประสบการณวิชาชีพและสหกิจศึกษา) ยืนยันรอยต่อไม่ได้: ไม่พบที่อื่นในเล่มที่พิมพ์รอยต่อนี้ในบรรทัดเดียว",
+      "prereq_checked_page": 46,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 25: \"2.3.2 ให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่ก่อนข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4074821",
+      "name_th": "การฝึกประสบการณวิชาชีพเทคโนโลยีการจัดการสุขภาพ",
+      "name_en": "Professional Internship in Technology of Health Management",
+      "credits": 5,
+      "hours_pattern": "5(450)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือ สหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 25,
+        "quote": "4074821 การฝึกประสบการณวิชาชีพเทคโนโลยีการจัดการสุขภาพ Professional Internship in Technology of Health Management 5(450)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 25: \"2.3.2 ให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4074822",
+      "name_th": "สหกิจศึกษา",
+      "name_en": "Cooperative Education",
+      "credits": 6,
+      "hours_pattern": "6(540)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือ สหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 25,
+        "quote": "4074822 สหกิจศึกษา 6(540)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 25: \"2.3.2 ให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    }
+  ],
+  "prerequisites": [
+    {
+      "subject_code": "4074821",
+      "prerequisite_code": "4073810",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 47,
+        "quote": "4074821 การฝึกประสบการณวิชาชีพเทคโนโลยีการจัดการสุขภาพ 5(450) Professional Internship in Technology of Health Management รายวิชาบังคับก่อน : 4073810 การเตรียมความพร"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4074822",
+      "prerequisite_code": "4073810",
+      "evidence": {
+        "file": "ht61.pdf",
+        "pdf_page": 47,
+        "quote": "4074822 สหกิจศึกษา 5(450) Cooperative Education รายวิชาบังคับก่อน : 4073810 การเตรียมความพร"
+      },
+      "status": "candidate"
+    }
+  ],
+  "_สรุป": {
+    "จำนวนรายวิชา": 68,
+    "รหัสไม่ซ้ำ": 68,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [
+      "4073810"
+    ],
+    "จำนวนวิชาบังคับก่อน": 2,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 66,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 2,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [
+      "4073136 หน้า 41: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4073136 เวชศาสตร์ฟื้นฟู 3(2-2-5)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน"
+    ],
+    "แยกตามข้อกำหนด": {
+      "required": 34,
+      "elective": 31,
+      "choose_group": 2,
+      "required_in_group": 1
+    },
+    "แยกตามหมวด": {
+      "หมวดวิชาศึกษาทั่วไป": 25,
+      "หมวดวิชาเฉพาะ": 43
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 93
+  }
+}

@@ -1,0 +1,1581 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "fs61.pdf",
+    "หน้ารายการวิชา": "23-28",
+    "หน้าแผนการศึกษา": "29-32",
+    "หน้าคำอธิบายรายวิชา": "33-49",
+    "หลักสูตร": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์และเทคโนโลยีการอาหาร (พ.ศ. 2561)",
+    "สถานะ": "ยังไม่พร้อม — ดู EXTRACTION_REPORT.md",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": false,
+    "required_credits": 110,
+    "unique_codes": 74,
+    "prerequisites": 4,
+    "group_floors": {
+      "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา": [
+        7,
+        5
+      ]
+    },
+    "expect_subjects": [
+      "0010101"
+    ],
+    "expect_prerequisites": [
+      [
+        "4092403",
+        "4091403"
+      ]
+    ]
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ผ่าน",
+    "G2": "ไม่ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ไม่ผ่าน",
+    "G7": "ผ่าน",
+    "G8": "ผ่าน",
+    "พร้อมให้ตรวจ": false
+  },
+  "subjects": [
+    {
+      "code": "0010101",
+      "name_th": "ภาษาไทยเพื่อการสื่อสาร",
+      "name_en": "Thai for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 23,
+        "quote": "0010101 ภาษาไทยเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0010201",
+      "name_th": "ภาษาอังกฤษเพื่อการสื่อสารในชีวิตประจำวัน",
+      "name_en": "English for Everyday Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 23,
+        "quote": "0010201 ภาษาอังกฤษเพื่อการสื่อสารในชีวิตประจำวัน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0010202",
+      "name_th": "ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน",
+      "name_en": "English for Study Skills Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 23,
+        "quote": "0010202 ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0020101",
+      "name_th": "การพัฒนาตนและอัตลักษณ์คนพระนคร",
+      "name_en": "Self Development and Phranakhon Identity",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 23,
+        "quote": "0020101 การพัฒนาตนและอัตลักษณ์คนพระนคร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0020102",
+      "name_th": "คุณค่าแห่งความงาม คุณธรรมและความสุข",
+      "name_en": "Aesthetic Value, Virtue, and Happiness",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 23,
+        "quote": "0020102 คุณค่าแห่งความงาม คุณธรรมและความสุข 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0020103",
+      "name_th": "วิถีไทยและปรัชญาของเศรษฐกิจพอเพียง",
+      "name_en": "Thai Living and Philosophy of Sufficiency Economy",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 23,
+        "quote": "0020103 วิถีไทยและปรัชญาของเศรษฐกิจพอเพียง 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0020104",
+      "name_th": "กฎหมายในชีวิตประจำวัน",
+      "name_en": "Laws in Everyday Life",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 23,
+        "quote": "0020104 กฎหมายในชีวิตประจำวัน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0030101",
+      "name_th": "ฉลาดคิดทางวิทยาศาสตร์",
+      "name_en": "Smart Thinking with Sciences",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 23,
+        "quote": "0030101 ฉลาดคิดทางวิทยาศาสตร์ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0040101",
+      "name_th": "การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลง",
+      "name_en": "Awareness of Change and Adaptation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาสหวิทยาการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 23,
+        "quote": "0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลง 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0050101",
+      "name_th": "การออกกำลังกายเพื่อสุขภาพ",
+      "name_en": "Exercise for Health",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาพลานามัย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 23,
+        "quote": "0050101 การออกกำลังกายเพื่อสุขภาพ 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010301",
+      "name_th": "ภาษาจีนเพื่อการสื่อสาร",
+      "name_en": "Chinese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0010301 ภาษาจีนเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010401",
+      "name_th": "ภาษาญี่ปุ่นเพื่อการสื่อสาร",
+      "name_en": "Japanese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0010401 ภาษาญี่ปุ่นเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010501",
+      "name_th": "ภาษามลายูเพื่อการสื่อสาร",
+      "name_en": "Malay for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0010501 ภาษามลายูเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010601",
+      "name_th": "ภาษาเวียดนามเพื่อการสื่อสาร",
+      "name_en": "Vietnamese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0010601 ภาษาเวียดนามเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010701",
+      "name_th": "ภาษาพม่าเพื่อการสื่อสาร",
+      "name_en": "Burmese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0010701 ภาษาพม่าเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020105",
+      "name_th": "ธรรมาภิบาลกับการป้องกันการคอร์รัปชัน",
+      "name_en": "Good Governance and Corruption Prevention",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0020105 ธรรมาภิบาลกับการป้องกันการคอร์รัปชัน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020106",
+      "name_th": "โลกร่วมสมัย",
+      "name_en": "Contemporary World",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0020106 โลกร่วมสมัย 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020107",
+      "name_th": "สารสนเทศเพื่อการเรียนรู้",
+      "name_en": "Information for Learning",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0020107 สารสนเทศเพื่อการเรียนรู้ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020108",
+      "name_th": "สมาธิเพื่อพัฒนาชีวิต",
+      "name_en": "Meditation for Life Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0020108 สมาธิเพื่อพัฒนาชีวิต 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020109",
+      "name_th": "โลก สิ่งแวดล้อมและการเปลี่ยนแปลง",
+      "name_en": "Earth, Environment and Change",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0020109 โลก สิ่งแวดล้อมและการเปลี่ยนแปลง 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0030102",
+      "name_th": "เกษตรเพื่อการพัฒนาคุณภาพชีวิต",
+      "name_en": "Agriculture for Quality of Life Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0030102 เกษตรเพื่อการพัฒนาคุณภาพชีวิต 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0030103",
+      "name_th": "คณิตศาสตร์ในชีวิตประจำวัน",
+      "name_en": "Mathematics for Everyday Life",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0030103 คณิตศาสตร์ในชีวิตประจำวัน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0030104",
+      "name_th": "เทคโนโลยีกับการสร้างสรรค์",
+      "name_en": "Technology and Creativity",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 24,
+        "quote": "0030104 เทคโนโลยีกับการสร้างสรรค์ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0060101",
+      "name_th": "การประกอบการสมัยใหม่",
+      "name_en": "Modern Entrepreneurship",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "0060101 การประกอบการสมัยใหม่ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0060102",
+      "name_th": "องค์กรแห่งความสุข",
+      "name_en": "Happy Workplace",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "0060102 องค์กรแห่งความสุข 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "4011102",
+      "name_th": "ฟิสิกส์ทั่วไป",
+      "name_en": "General Physics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "4011102 ฟิสิกส์ทั่วไป 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "4011103",
+      "name_th": "ปฏิบัติการฟิสิกส์ทั่วไป",
+      "name_en": "General Physics Laboratory",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "4011103 ปฏิบัติการฟิสิกส์ทั่วไป 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "4021105",
+      "name_th": "เคมี 1",
+      "name_en": "Chemistry 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "4021105 เคมี 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "4021106",
+      "name_th": "ปฏิบัติการเคมี 1",
+      "name_en": "Chemistry Laboratory 1",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "4021106 ปฏิบัติการเคมี 1 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "4031109",
+      "name_th": "ชีววิทยาทั่วไป",
+      "name_en": "General Biology",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "4031109 ชีววิทยาทั่วไป 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "4031110",
+      "name_th": "ปฏิบัติการชีววิทยาทั่วไป",
+      "name_en": "General Biology Laboratory",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "4031110 ปฏิบัติการชีววิทยาทั่วไป 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "4091403",
+      "name_th": "แคลคูลัส 1",
+      "name_en": "Calculus 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "4091403 แคลคูลัส 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "4092403",
+      "name_th": "แคลคูลัส 2",
+      "name_en": "Calculus 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "4092403 แคลคูลัส 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "4021107",
+      "name_th": "เคมีอินทรีย์พื้นฐาน",
+      "name_en": "Fundamental Organic Chemistry",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "4021107 เคมีอินทรีย์พื้นฐาน 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "4021121",
+      "name_th": "หลักเคมีวิเคราะห์",
+      "name_en": "Principles of Analytical Chemistry",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "4021121 หลักเคมีวิเคราะห์ 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "4022416",
+      "name_th": "เคมีเชิงฟิสิกส์",
+      "name_en": "Physical Chemistry",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 25,
+        "quote": "4022416 เคมีเชิงฟิสิกส์ 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "4022501",
+      "name_th": "ชีวเคมีพื้นฐาน",
+      "name_en": "Fundamentals of Biochemistry",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "4022501 ชีวเคมีพื้นฐาน 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "4032601",
+      "name_th": "จุลชีววิทยา",
+      "name_en": "Microbiology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "4032601 จุลชีววิทยา 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "5071703",
+      "name_th": "โภชนาการและอาหารสุขภาพ",
+      "name_en": "Nutrition and Health Food",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5071703 โภชนาการและอาหารสุขภาพ 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "5072601",
+      "name_th": "ภาษาอังกฤษสำหรับวิทยาศาสตร์และเทคโนโลยีการอาหาร 1",
+      "name_en": "English for Food Science and Technology 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5072601 ภาษาอังกฤษสำหรับวิทยาศาสตร์และเทคโนโลยีการอาหาร 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "5072602",
+      "name_th": "ภาษาอังกฤษสำหรับวิทยาศาสตร์และเทคโนโลยีการอาหาร 2",
+      "name_en": "English for Food Science and Technology 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5072602 ภาษาอังกฤษสำหรับวิทยาศาสตร์และเทคโนโลยีการอาหาร 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "5071101",
+      "name_th": "ความรู้เบื้องต้นทางวิทยาศาสตร์และเทคโนโลยีการอาหาร",
+      "name_en": "Introduction to Food Science and Technology",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5071101 ความรู้เบื้องต้นทางวิทยาศาสตร์และเทคโนโลยีการอาหาร 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "5072203",
+      "name_th": "จุลชีววิทยาของผลิตภัณฑ์อาหาร",
+      "name_en": "Microbiology of Food Products",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5072203 จุลชีววิทยาของผลิตภัณฑ์อาหาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "5072204",
+      "name_th": "ปฏิบัติการสำหรับจุลชีววิทยาของผลิตภัณฑ์อาหาร",
+      "name_en": "Laboratory for Microbiology of Food Products",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5072204 ปฏิบัติการสำหรับจุลชีววิทยาของผลิตภัณฑ์อาหาร 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "5072413",
+      "name_th": "หลักการแปรรูปอาหาร",
+      "name_en": "Principles of Food Processing",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5072413 หลักการแปรรูปอาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "5073306",
+      "name_th": "การวัดค่าคุณภาพอาหารและการประเมินทางประสาทสัมผัส",
+      "name_en": "Food Quality Measurement and Sensory Evaluation",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5073306 การวัดค่าคุณภาพอาหารและการประเมินทางประสาทสัมผัส 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "5073307",
+      "name_th": "การประกันคุณภาพและความปลอดภัยของอาหาร",
+      "name_en": "Quality Assurance and Food Safety",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5073307 การประกันคุณภาพและความปลอดภัยของอาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "5073309",
+      "name_th": "การออกแบบการทดลองทางวิทยาศาสตร์และเทคโนโลยีการอาหาร",
+      "name_en": "Food Science and Technology Experimental Design",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5073309 การออกแบบการทดลองทางวิทยาศาสตร์และเทคโนโลยีการอาหาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "5073310",
+      "name_th": "ผู้ประกอบการธุรกิจอาหาร",
+      "name_en": "Food Business Entrepreneur",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5073310 ผู้ประกอบการธุรกิจอาหาร 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "5073405",
+      "name_th": "กระบวนการแปรรูปผลิตภัณฑ์อาหาร",
+      "name_en": "Food Products Processing",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5073405 กระบวนการแปรรูปผลิตภัณฑ์อาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "5073503",
+      "name_th": "วิศวกรรมอาหาร 1",
+      "name_en": "Food Engineering I",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 26,
+        "quote": "5073503 วิศวกรรมอาหาร 1 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "5073701",
+      "name_th": "เคมีอาหาร",
+      "name_en": "Food Chemistry",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5073701 เคมีอาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "5073702",
+      "name_th": "หลักการวิเคราะห์อาหาร",
+      "name_en": "Principles of Food Analysis",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5073702 หลักการวิเคราะห์อาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "5074304",
+      "name_th": "การพัฒนาผลิตภัณฑ์อาหาร",
+      "name_en": "Food Product Development",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5074304 การพัฒนาผลิตภัณฑ์อาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "5074411",
+      "name_th": "การบริหารจัดการอุตสาหกรรมอาหาร",
+      "name_en": "Food Industry Management",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5074411 การบริหารจัดการอุตสาหกรรมอาหาร 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "5074503",
+      "name_th": "วิศวกรรมอาหาร 2",
+      "name_en": "Food Engineering II",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5074503 วิศวกรรมอาหาร 2 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "5074901",
+      "name_th": "สัมมนาวิทยาศาสตร์และเทคโนโลยีการอาหาร",
+      "name_en": "Seminar on Food Science and Technology",
+      "credits": 1,
+      "hours_pattern": "1(1-0-2)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5074901 สัมมนาวิทยาศาสตร์และเทคโนโลยีการอาหาร 1(1-0-2)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "5074903",
+      "name_th": "การวิจัยทางวิทยาศาสตร์และเทคโนโลยีการอาหาร",
+      "name_en": "Research in Food Science and Technology",
+      "credits": 3,
+      "hours_pattern": "3(0-9-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5074903 การวิจัยทางวิทยาศาสตร์และเทคโนโลยีการอาหาร 3(0-9-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "5071303",
+      "name_th": "อุตสาหกรรมอาหารในอาเซียน",
+      "name_en": "ASEAN Food Industry",
+      "credits": 2,
+      "hours_pattern": "2(2-0-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5071303 อุตสาหกรรมอาหารในอาเซียน 2(2-0-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "5072501",
+      "name_th": "วิทยาศาสตร์การอาหารสำหรับวิสาหกิจชุมชน",
+      "name_en": "Food Science for Community Enterprises",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5072501 วิทยาศาสตร์การอาหารสำหรับวิสาหกิจชุมชน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "5073203",
+      "name_th": "อุตสาหกรรมการหมัก",
+      "name_en": "Fermentation Industry",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5073203 อุตสาหกรรมการหมัก 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "5073304",
+      "name_th": "ความคิดสร้างสรรค์ด้านอาหารกับการท่องเที่ยว",
+      "name_en": "Food Creativity and Tourism",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5073304 ความคิดสร้างสรรค์ด้านอาหารกับการท่องเที่ยว 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "5073308",
+      "name_th": "การต่อยอดภูมิปัญญาอาหารท้องถิ่นสู่การผลิตอาหารอย่างยั่งยืน",
+      "name_en": "Further Development of Local Food Wisdom towards Sustainable Food Production",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5073308 การต่อยอดภูมิปัญญาอาหารท้องถิ่นสู่การผลิตอาหารอย่างยั่งยืน 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "5073406",
+      "name_th": "วิทยาศาสตร์และเทคโนโลยีของผลิตภัณฑ์ธัญชาติ",
+      "name_en": "Science and Technology of Cereal Products",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5073406 วิทยาศาสตร์และเทคโนโลยีของผลิตภัณฑ์ธัญชาติ 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "5073407",
+      "name_th": "วิทยาศาสตร์และเทคโนโลยีของผลิตภัณฑ์ประมง",
+      "name_en": "Science and Technology of Fishery Products",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 27,
+        "quote": "5073407 วิทยาศาสตร์และเทคโนโลยีของผลิตภัณฑ์ประมง 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "5073408",
+      "name_th": "วิทยาศาสตร์และเทคโนโลยีของผักและผลไม้",
+      "name_en": "Science and Technology of Fruit and Vegetable",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 28,
+        "quote": "5073408 วิทยาศาสตร์และเทคโนโลยีของผักและผลไม้ 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "5073409",
+      "name_th": "วิทยาศาสตร์และเทคโนโลยีของผลิตภัณฑ์ขนมอบ",
+      "name_en": "Science and Technology of Bakery Products",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 28,
+        "quote": "5073409 วิทยาศาสตร์และเทคโนโลยีของผลิตภัณฑ์ขนมอบ 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "5073410",
+      "name_th": "วิทยาศาสตร์และเทคโนโลยีของผลิตภัณฑ์นม",
+      "name_en": "Science and Technology of Milk Products",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 28,
+        "quote": "5073410 วิทยาศาสตร์และเทคโนโลยีของผลิตภัณฑ์นม 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "5073411",
+      "name_th": "วิทยาศาสตร์และเทคโนโลยีของผลิตภัณฑ์เนื้อสัตว์",
+      "name_en": "Science and Technology of Meat Products",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 28,
+        "quote": "5073411 วิทยาศาสตร์และเทคโนโลยีของผลิตภัณฑ์เนื้อสัตว์ 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "5074406",
+      "name_th": "วิทยาศาสตร์และเทคโนโลยีของเครื่องดื่ม",
+      "name_en": "Science and Technology of Beverage",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 28,
+        "quote": "5074406 วิทยาศาสตร์และเทคโนโลยีของเครื่องดื่ม 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "5074407",
+      "name_th": "วิทยาศาสตร์และเทคโนโลยีของขนมหวาน",
+      "name_en": "Science and Technology of Confectionary",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 28,
+        "quote": "5074407 วิทยาศาสตร์และเทคโนโลยีของขนมหวาน 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "5073805",
+      "name_th": "การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา",
+      "name_en": "Preparation for Professional Internship and Cooperative Education",
+      "credits": 2,
+      "hours_pattern": "2(90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 28,
+        "quote": "5073805 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา 2(90)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 28: \"และให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่ก่อนข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "5074804",
+      "name_th": "การฝึกประสบการณ์วิชาชีพวิทยาศาสตร์และเทคโนโลยีการอาหาร",
+      "name_en": "Professional Internship in Food Science and Technology",
+      "credits": 5,
+      "hours_pattern": "5(450)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 28,
+        "quote": "5074804 การฝึกประสบการณ์วิชาชีพวิทยาศาสตร์และเทคโนโลยี 5(450) การอาหาร Professional Internship in Food Science and Technology"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null,
+      "_หมายเหตุชื่อ": "ชื่อไทยขึ้นบรรทัดใหม่ในหน้า 28 (การฝึกประสบการณ์วิชาชีพวิทยาศาสตร์และเทคโนโลยี / การอาหาร) · รอยต่อยืนยันจากหน้า [32]",
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 28: \"และให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "5074805",
+      "name_th": "สหกิจศึกษา",
+      "name_en": "Cooperative Education",
+      "credits": 6,
+      "hours_pattern": "6(540)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 28,
+        "quote": "5074805 สหกิจศึกษา 6(540)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 28: \"และให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    }
+  ],
+  "prerequisites": [
+    {
+      "subject_code": "4092403",
+      "prerequisite_code": "4091403",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 39,
+        "quote": "4092403 แคลคูลัส 2 3(3-0-6) Calculus 2 รายวิชาบังคับก่อน : 4091403 แคลคูลัส 1"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4022416",
+      "prerequisite_code": "4021105",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 39,
+        "quote": "4022416 เคมีเชิงฟิสิกส์ 3(2-3-4) Physical Chemistry วิชาบังคับก่อน : 4021105 เคมี 1"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "5073503",
+      "prerequisite_code": "4022416",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 43,
+        "quote": "5073503 วิศวกรรมอาหาร 1 2(1-3-3) Food Engineering I วิชาบังคับก่อน : 4022416 เคมีเชิงฟิสิกส์"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "5074503",
+      "prerequisite_code": "5073503",
+      "evidence": {
+        "file": "fs61.pdf",
+        "pdf_page": 44,
+        "quote": "5074503 วิศวกรรมอาหาร 2 2(1-3-3) Food Engineering II วิชาบังคับก่อน: 5073503 วิศวกรรมอาหาร 1"
+      },
+      "status": "candidate"
+    }
+  ],
+  "_สรุป": {
+    "จำนวนรายวิชา": 74,
+    "รหัสไม่ซ้ำ": 74,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [],
+    "จำนวนวิชาบังคับก่อน": 4,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 70,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 4,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [
+      "4032601 หน้า 40: รหัสอยู่นอกรายการวิชาและมีข้อความต่อท้ายที่แกะไม่ได้ — \"รายวิชาบังคับก่อน : 4031101 ชีววิทยา 1 หรือ 4031109 ชีววิทยาทั่วไป ความรู้พื้นฐานของจุลชีววิทยา ศึกษาเปรียบเทียบโพรคาริโอตและยูคาริโอต การจำแนก ประเภท สัณฐานวิทยา สรีรวิทยา การเจริญเติบโต การสืบพันธ์ \"",
+      "5073702 หน้า 43: ระบุวิชาบังคับก่อนโดยไม่มีรหัสวิชาเจ็ดหลัก — \"วิชาบังคับก่อน : 40221121 หลักเคมีวิเคราะห์ การใช้และดูแลรักษาเครื่องมือที่ใช้ในการวิเคราะห์ทางเคมี การเตรียมตัวอย่างอาหาร การ วิเคราะห์อย่างประมาณขององค์ประกอบอาหาร น้ำ โปรตีน ไขมัน เส้นใยอาหาร เถ้า \"",
+      "5074804 หน้า 48: รายการวิชาบังคับก่อนต่อไปอีกบรรทัดโดยไม่อยู่ในรูปรายการล้วน — \"วิชาบังคับก่อน: 5073805 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา และนักศึกษามีคุณสมบัติเป็นไปตามที่คณะและสาขาวิชากำหนด การฝึกประสบการณ์ด้านกระบวนการผลิต การบริหารจัดการ การประกันคุณภาพอาหาร\"",
+      "5074805 หน้า 48: รายการวิชาบังคับก่อนต่อไปอีกบรรทัดโดยไม่อยู่ในรูปรายการล้วน — \"วิชาบังคับก่อน: 5073805 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา และนักศึกษามีคุณสมบัติเป็นไปตามที่คณะและสาขาวิชากำหนด การปฏิบัติงานในสถานประกอบการเสมือนเป็นพนักงานของสถานประกอบการในตำแหน่ง\""
+    ],
+    "แยกตามข้อกำหนด": {
+      "required": 43,
+      "elective": 28,
+      "choose_group": 2,
+      "required_in_group": 1
+    },
+    "แยกตามหมวด": {
+      "หมวดวิชาศึกษาทั่วไป": 25,
+      "หมวดวิชาเฉพาะ": 49
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 110
+  }
+}

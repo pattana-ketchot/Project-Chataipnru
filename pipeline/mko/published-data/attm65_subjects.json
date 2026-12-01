@@ -1,0 +1,1599 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "attm65.pdf",
+    "หน้ารายการวิชา": "23-29",
+    "หน้าแผนการศึกษา": "30-33",
+    "หน้าคำอธิบายรายวิชา": "34-63",
+    "หลักสูตร": "หลักสูตรการแพทย์แผนไทยประยุกต์บัณฑิต (พ.ศ. 2565)",
+    "สถานะ": "ยังไม่พร้อม — ดู EXTRACTION_REPORT.md",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": false,
+    "required_credits": 135,
+    "unique_codes": 76,
+    "prerequisites": 0,
+    "group_floors": {},
+    "expect_subjects": [
+      "0010102"
+    ],
+    "expect_prerequisites": []
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ไม่ผ่าน",
+    "G2": "ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ไม่ผ่าน",
+    "G7": "ไม่ได้ประเมิน",
+    "G8": "ผ่าน",
+    "พร้อมให้ตรวจ": false
+  },
+  "subjects": [
+    {
+      "code": "0010102",
+      "name_th": "ภาษาไทยเพื่อการสื่อสาร",
+      "name_en": "Thai Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 23,
+        "quote": "0010102 ภาษาไทยเพื่อการสื่อสาร Thai Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0010202",
+      "name_th": "ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน",
+      "name_en": "English for Study Skills Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 23,
+        "quote": "0010202 ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน English for Study Skills Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0010203",
+      "name_th": "ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21",
+      "name_en": "English for 21st Century Learners",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 23,
+        "quote": "0010203 ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21 English for 21st Century Learners 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020110",
+      "name_th": "ความจริงของชีวิต",
+      "name_en": "The Truths of Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 23,
+        "quote": "0020110 ความจริงของชีวิต The Truths of Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020111",
+      "name_th": "สุนทรียภาพและวัฒนธรรมไทย",
+      "name_en": "Aesthetic and Thai Culture",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 23,
+        "quote": "0020111 สุนทรียภาพและวัฒนธรรมไทย Aesthetic and Thai Culture 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020112",
+      "name_th": "ความเป็นไทย วิถีชาติ และศาสตร์พระราชา",
+      "name_en": "Thainess, Way of life and The King’s Philosophy",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 23,
+        "quote": "0020112 ความเป็นไทย วิถีชาติ และศาสตร์พระราชา Thainess, Way of life and The King’s Philosophy 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020113",
+      "name_th": "กฎหมายและความเป็นพลเมืองดี",
+      "name_en": "Laws and Good Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 23,
+        "quote": "0020113 กฎหมายและความเป็นพลเมืองดี Laws and Good Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0030105",
+      "name_th": "ฉลาดคิดทางวิทยาศาสตร์",
+      "name_en": "Smart Thinking with Sciences",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 23,
+        "quote": "0030105 ฉลาดคิดทางวิทยาศาสตร์ Smart Thinking with Sciences 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0030109",
+      "name_th": "การออกกำลังกายและกีฬาเพื่อสุขภาพ",
+      "name_en": "Exercises and Sports for Health",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 23,
+        "quote": "0030109 การออกกำลังกายและกีฬาเพื่อสุขภาพ Exercises and Sports for Health 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0040101",
+      "name_th": "การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุคใหม่",
+      "name_en": "Awareness and Adaptation in Disruptive World",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 23,
+        "quote": "0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุคใหม่ Awareness and Adaptation in Disruptive World 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0040102",
+      "name_th": "องค์กรแห่งความสุข",
+      "name_en": "Happy Organization",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 23,
+        "quote": "0040102 องค์กรแห่งความสุข Happy Organization 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0010302",
+      "name_th": "ภาษาจีนเพื่อการสื่อสาร",
+      "name_en": "Chinese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0010302 ภาษาจีนเพื่อการสื่อสาร Chinese Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0010402",
+      "name_th": "ภาษาญี่ปุ่นเพื่อการสื่อสาร",
+      "name_en": "Japanese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0010402 ภาษาญี่ปุ่นเพื่อการสื่อสาร Japanese Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0010502",
+      "name_th": "ภาษามลายูเพื่อการสื่อสาร",
+      "name_en": "Malay Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0010502 ภาษามลายูเพื่อการสื่อสาร Malay Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0020114",
+      "name_th": "พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน",
+      "name_en": "Citizenship Education, Good Governance and Corruption Prevention",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0020114 พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน Citizenship Education, Good Governance and Corruption Prevention 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0020115",
+      "name_th": "สารสนเทศเพื่อการเรียนรู้",
+      "name_en": "Information for Learning",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0020115 สารสนเทศเพื่อการเรียนรู้ Information for Learning 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0020116",
+      "name_th": "แหล่งเรียนรู้เชิงสร้างสรรค์",
+      "name_en": "Creative Learning Spaces",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0020116 แหล่งเรียนรู้เชิงสร้างสรรค์ Creative Learning Spaces 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0020117",
+      "name_th": "สมาธิเพื่อพัฒนาชีวิต",
+      "name_en": "Meditation for Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0020117 สมาธิเพื่อพัฒนาชีวิต Meditation for Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0020118",
+      "name_th": "โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง",
+      "name_en": "Earth, Environment, Humans and Changes",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0020118 โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง Earth, Environment, Humans and Changes 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0020119",
+      "name_th": "พลังมหัศจรรย์แห่งจิต",
+      "name_en": "Miraculous Power of Mind",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0020119 พลังมหัศจรรย์แห่งจิต Miraculous Power of Mind 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0020120",
+      "name_th": "การแก้ไขความขัดแย้งด้วยสันติวิธี",
+      "name_en": "Conflict Resolution through Peaceful Means",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0020120 การแก้ไขความขัดแย้งด้วยสันติวิธี Conflict Resolution through Peaceful Means 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0020121",
+      "name_th": "สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น",
+      "name_en": "Rights, Duties, and Participatory in Local Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0020121 สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น Rights, Duties, and Participatory in Local Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0020122",
+      "name_th": "ระบบราชการไทย",
+      "name_en": "Thai Bureaucratic Administration",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 24,
+        "quote": "0020122 ระบบราชการไทย Thai Bureaucratic Administration 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0020123",
+      "name_th": "สุขกับชีวิตด้วยจิตวิทยา",
+      "name_en": "Happy Life through Psychology",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "0020123 สุขกับชีวิตด้วยจิตวิทยา Happy Life through Psychology 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "0030106",
+      "name_th": "เกษตรเพื่อการพัฒนาคุณภาพชีวิต",
+      "name_en": "Agriculture for Quality of Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "0030106 เกษตรเพื่อการพัฒนาคุณภาพชีวิต Agriculture for Quality of Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "0030107",
+      "name_th": "เทคโนโลยีและการสร้างสรรค์นวัตกรรม",
+      "name_en": "Technology and Creative Innovation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "0030107 เทคโนโลยีและการสร้างสรรค์นวัตกรรม Technology and Creative Innovation 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "0030108",
+      "name_th": "สุขภาพดี ชีวิตดี",
+      "name_en": "Good health Good Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "0030108 สุขภาพดี ชีวิตดี Good health Good Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "0040103",
+      "name_th": "การประกอบการสมัยใหม่",
+      "name_en": "Modern Entrepreneurship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "0040103 การประกอบการสมัยใหม่ Modern Entrepreneurship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "0040104",
+      "name_th": "การตลาดชาญฉลาด",
+      "name_en": "Smart Marketing",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "0040104 การตลาดชาญฉลาด Smart Marketing 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "0040105",
+      "name_th": "สังคมไทยในยุคดิจิทัล",
+      "name_en": "Thai Society in Digital Age",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "0040105 สังคมไทยในยุคดิจิทัล Thai Society in Digital Age 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "0040106",
+      "name_th": "ออกแบบการเล่าเรื่องในสื่อดิจิทัล",
+      "name_en": "Storytelling Design Digital in Media",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "0040106 ออกแบบการเล่าเรื่องในสื่อดิจิทัล Storytelling Design Digital in Media 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "0040107",
+      "name_th": "เกมการศึกษาเพื่อความเป็นพลเมือง",
+      "name_en": "Educational Games for Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "0040107 เกมการศึกษาเพื่อความเป็นพลเมือง Educational Games for Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4024307",
+      "name_th": "เคมีของผลิตภัณฑ์ธรรมชาติ",
+      "name_en": "Chemistry of Natural Products",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาพื้นฐานคณิตศาสตร์และวิทยาศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "4024307 เคมีของผลิตภัณฑ์ธรรมชาติ Chemistry of Natural Products 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "6031106",
+      "name_th": "ชีววิทยาพื้นฐานสำหรับวิทยาศาสตร์การแพทย์",
+      "name_en": "Fundamental Biology for Medical Science",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาพื้นฐานคณิตศาสตร์และวิทยาศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "6031106 ชีววิทยาพื้นฐานสำหรับวิทยาศาสตร์การแพทย์ Fundamental Biology for Medical Science 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "6031107",
+      "name_th": "เคมีทั่วไปและเคมีอินทรีย์สำหรับวิทยาศาสตร์การแพทย์",
+      "name_en": "General and Organic Chemistry for Medical Science",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาพื้นฐานคณิตศาสตร์และวิทยาศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "6031107 เคมีทั่วไปและเคมีอินทรีย์สำหรับวิทยาศาสตร์การแพทย์ General and Organic Chemistry for Medical Science 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "6031108",
+      "name_th": "ฟิสิกส์พื้นฐานสำหรับวิทยาศาสตร์การแพทย์",
+      "name_en": "Fundamental Physics for Medical Science",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาพื้นฐานคณิตศาสตร์และวิทยาศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 25,
+        "quote": "6031108 ฟิสิกส์พื้นฐานสำหรับวิทยาศาสตร์การแพทย์ Fundamental Physics for Medical Science 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "6033801",
+      "name_th": "สถิติและระเบียบวิธีวิจัยทางการแพทย์แผนไทย",
+      "name_en": "Statistics and Research Methodology for Thai Traditional Medicine",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาพื้นฐานคณิตศาสตร์และวิทยาศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6033801 สถิติและระเบียบวิธีวิจัยทางการแพทย์แผนไทย Statistics and Research Methodology for Thai Traditional Medicine 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "6031204",
+      "name_th": "กายวิภาคศาสตร์พื้นฐาน",
+      "name_en": "Fundamental Anatomy",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน หรือปรีคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6031204 กายวิภาคศาสตร์พื้นฐาน Fundamental Anatomy 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน / หรือปรีคลินิก) หน้า 26 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "6031205",
+      "name_th": "ชีวเคมีการแพทย์พื้นฐาน",
+      "name_en": "Basic Medical Biochemistry",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน หรือปรีคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6031205 ชีวเคมีการแพทย์พื้นฐาน Basic Medical Biochemistry 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน / หรือปรีคลินิก) หน้า 26 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "6032106",
+      "name_th": "เภสัชพฤกษศาสตร์",
+      "name_en": "Pharmaceutical Botany",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน หรือปรีคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6032106 เภสัชพฤกษศาสตร์ Pharmaceutical Botany 3(2-2-5)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน / หรือปรีคลินิก) หน้า 26 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "6032107",
+      "name_th": "สรีรวิทยาพื้นฐาน",
+      "name_en": "Fundamental Physiology",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน หรือปรีคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6032107 สรีรวิทยาพื้นฐาน Fundamental Physiology 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน / หรือปรีคลินิก) หน้า 26 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "6032201",
+      "name_th": "เภสัชวิทยาพื้นฐาน",
+      "name_en": "Fundamental Pharmacology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน หรือปรีคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6032201 เภสัชวิทยาพื้นฐาน Fundamental Pharmacology 3(2-2-5)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน / หรือปรีคลินิก) หน้า 26 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "6032202",
+      "name_th": "พยาธิวิทยาพื้นฐาน",
+      "name_en": "Fundamental Pathology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน หรือปรีคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6032202 พยาธิวิทยาพื้นฐาน Fundamental Pathology 3(2-2-5)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน / หรือปรีคลินิก) หน้า 26 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "6032203",
+      "name_th": "เภสัชเวททางการแพทย์แผนไทยประยุกต์",
+      "name_en": "Pharmacognosy for Thai Applied Traditional Medicine",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน หรือปรีคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6032203 เภสัชเวททางการแพทย์แผนไทยประยุกต์ Pharmacognosy for Thai Applied Traditional Medicine 3(2-2-5)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน / หรือปรีคลินิก) หน้า 26 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "6032207",
+      "name_th": "จุลชีววิทยา ปรสิตวิทยา และวิทยาภูมิคุ้มกันพื้นฐาน",
+      "name_en": "Fundamental Microbiology, Parasitology and Immunology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน หรือปรีคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6032207 จุลชีววิทยา ปรสิตวิทยา และวิทยาภูมิคุ้มกันพื้นฐาน Fundamental Microbiology, Parasitology and Immunology 3(2-2-5)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชาวิทยาศาสตร์การแพทย์พื้นฐาน / หรือปรีคลินิก) หน้า 26 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "6031701",
+      "name_th": "เวชปฏิบัติด้านการแพทย์แผนไทยประยุกต์เบื้องต้น",
+      "name_en": "Introduction to Practice in Applied Thai Traditional Medicine",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์หรือคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6031701 เวชปฏิบัติด้านการแพทย์แผนไทยประยุกต์เบื้องต้น Introduction to Practice in Applied Thai Traditional Medicine 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "6032301",
+      "name_th": "การแพทย์ทางเลือก",
+      "name_en": "Alternative Medicine",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์หรือคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6032301 การแพทย์ทางเลือก Alternative Medicine 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "6033102",
+      "name_th": "อาการวิทยาสำหรับการแพทย์แผนไทยประยุกต์",
+      "name_en": "Symptomatology for Applied Thai Traditional Medicine",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์หรือคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6033102 อาการวิทยาสำหรับการแพทย์แผนไทยประยุกต์ Symptomatology for Applied Thai Traditional Medicine 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "6033107",
+      "name_th": "เวชศาสตร์ทั่วไปสำหรับการแพทย์แผนไทยประยุกต์ 1",
+      "name_en": "General Medicine for Applied Thai Traditional Medicine 1",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์หรือคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 26,
+        "quote": "6033107 เวชศาสตร์ทั่วไปสำหรับการแพทย์แผนไทยประยุกต์ 1 General Medicine for Applied Thai Traditional Medicine 1 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "6033109",
+      "name_th": "การตรวจร่างกายและสืบค้นทางเวชศาสตร์ทั่วไป",
+      "name_en": "Physical Examination and Investigations in General Medicine",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์หรือคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6033109 การตรวจร่างกายและสืบค้นทางเวชศาสตร์ทั่วไป Physical Examination and Investigations in General Medicine 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "6033110",
+      "name_th": "อาหารและโภชนาการ",
+      "name_en": "Food and Nutrition",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์หรือคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6033110 อาหารและโภชนาการ Food and Nutrition 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "6033206",
+      "name_th": "กฎหมายทางการแพทย์สำหรับการแพทย์แผนไทยประยุกต์",
+      "name_en": "Medical Laws for Applied Thai Traditional Medicine",
+      "credits": 2,
+      "hours_pattern": "2(2-0-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์หรือคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6033206 กฎหมายทางการแพทย์สำหรับการแพทย์แผนไทยประยุกต์ Medical Laws for Applied Thai Traditional Medicine 2(2-0-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "6033208",
+      "name_th": "เวชศาสตร์ทั่วไปสำหรับการแพทย์แผนไทยประยุกต์ 2",
+      "name_en": "General Medicine for Applied Thai Traditional Medicine 2",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์การแพทย์หรือคลินิก"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6033208 เวชศาสตร์ทั่วไปสำหรับการแพทย์แผนไทยประยุกต์ 2 General Medicine for Applied Thai Traditional Medicine 2 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "6031301",
+      "name_th": "พื้นฐานเวชกรรมแผนไทย",
+      "name_en": "Fundamental Thai Traditional Medicine",
+      "credits": 1,
+      "hours_pattern": "1(1-0-2)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาเวชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6031301 พื้นฐานเวชกรรมแผนไทย Fundamental Thai Traditional Medicine 1(1-0-2)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "6031302",
+      "name_th": "เวชกรรมแผนไทย 1",
+      "name_en": "Thai Traditional Medicine 1",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาเวชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6031302 เวชกรรมแผนไทย 1 Thai Traditional Medicine 1 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "6031303",
+      "name_th": "เวชกรรมแผนไทย 2",
+      "name_en": "Thai Traditional Medicine 2",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาเวชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6031303 เวชกรรมแผนไทย 2 Thai Traditional Medicine 2 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "6031304",
+      "name_th": "เวชกรรมแผนไทย 3",
+      "name_en": "Thai Traditional Medicine 3",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาเวชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6031304 เวชกรรมแผนไทย 3 Thai Traditional Medicine 3 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 56
+    },
+    {
+      "code": "6031401",
+      "name_th": "พื้นฐานเภสัชกรรมแผนไทย",
+      "name_en": "Fundamental Thai Traditional Pharmacy",
+      "credits": 1,
+      "hours_pattern": "1(1-0-2)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาเภสัชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6031401 พื้นฐานเภสัชกรรมแผนไทย Fundamental Thai Traditional Pharmacy 1(1-0-2)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 56
+    },
+    {
+      "code": "6031402",
+      "name_th": "เภสัชกรรมแผนไทย 1",
+      "name_en": "Thai Traditional Pharmacy 1",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาเภสัชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6031402 เภสัชกรรมแผนไทย 1 Thai Traditional Pharmacy 1 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 56
+    },
+    {
+      "code": "6031403",
+      "name_th": "เภสัชกรรมแผนไทย 2",
+      "name_en": "Thai Traditional Pharmacy 2",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาเภสัชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6031403 เภสัชกรรมแผนไทย 2 Thai Traditional Pharmacy 2 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "6031404",
+      "name_th": "เภสัชกรรมแผนไทย 3",
+      "name_en": "Thai Traditional Pharmacy 3",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาเภสัชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6031404 เภสัชกรรมแผนไทย 3 Thai Traditional Pharmacy 3 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "6031501",
+      "name_th": "พื้นฐานหัตถเวชกรรมแผนไทย",
+      "name_en": "Fundamental Thai Traditional Therapeutic Massage",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาหัตถเวชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6031501 พื้นฐานหัตถเวชกรรมแผนไทย Fundamental Thai Traditional Therapeutic Massage 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "6031502",
+      "name_th": "หัตถเวชกรรมแผนไทย 1",
+      "name_en": "Thai Traditional Therapeutic Massage 1",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาหัตถเวชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 27,
+        "quote": "6031502 หัตถเวชกรรมแผนไทย 1 Thai Traditional Therapeutic Massage 1 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 58
+    },
+    {
+      "code": "6031503",
+      "name_th": "หัตถเวชกรรมแผนไทย 2",
+      "name_en": "Thai Traditional Therapeutic Massage 2",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาหัตถเวชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6031503 หัตถเวชกรรมแผนไทย 2 Thai Traditional Therapeutic Massage 2 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 58
+    },
+    {
+      "code": "6031504",
+      "name_th": "หัตถเวชกรรมแผนไทย 3",
+      "name_en": "Thai Traditional Therapeutic Massage 3",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาหัตถเวชกรรมแผนไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6031504 หัตถเวชกรรมแผนไทย 3 Thai Traditional Therapeutic Massage 3 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 59
+    },
+    {
+      "code": "6031601",
+      "name_th": "การผดุงครรภ์",
+      "name_en": "Midwifery",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาผดุงครรภ์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6031601 การผดุงครรภ์ Midwifery 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 59
+    },
+    {
+      "code": "6033802",
+      "name_th": "สัมมนาทางการแพทย์แผนไทยประยุกต์",
+      "name_en": "Seminar in Applied Thai Traditional Medicine",
+      "credits": 1,
+      "hours_pattern": "1(0-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาบูรณาการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6033802 สัมมนาทางการแพทย์แผนไทยประยุกต์ Seminar in Applied Thai Traditional Medicine 1(0-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "6033803",
+      "name_th": "ปัญหาพิเศษทางการแพทย์แผนไทยประยุกต์",
+      "name_en": "Special Problems in Applied Thai Traditional Medicine",
+      "credits": 2,
+      "hours_pattern": "2(0-6-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาชีพการแพทย์แผนไทย",
+        "กลุ่มวิชาบูรณาการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6033803 ปัญหาพิเศษทางการแพทย์แผนไทยประยุกต์ Special Problems in Applied Thai Traditional Medicine 2(0-6-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60
+    },
+    {
+      "code": "6031305",
+      "name_th": "เวชกรรมแผนไทย 4",
+      "name_en": "Thai Traditional Medicine 4",
+      "credits": 2,
+      "hours_pattern": "2(0-4-2)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ",
+        "ฝึกประสบการณ์เวชกรรมไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6031305 เวชกรรมแผนไทย 4 Thai Traditional Medicine 4 2(0-4-2)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60
+    },
+    {
+      "code": "6034801",
+      "name_th": "ฝึกทักษะวิชาชีพเวชกรรมแผนไทย",
+      "name_en": "Skills Practical in Thai Traditional Medicine",
+      "credits": 2,
+      "hours_pattern": "2(0-90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ",
+        "ฝึกประสบการณ์เวชกรรมไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6034801 ฝึกทักษะวิชาชีพเวชกรรมแผนไทย Skills Practical in Thai Traditional Medicine 2(0-90)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60
+    },
+    {
+      "code": "6031405",
+      "name_th": "เภสัชกรรมแผนไทย 4",
+      "name_en": "Thai Traditional Pharmacy 4",
+      "credits": 2,
+      "hours_pattern": "2(0-4-2)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ",
+        "ฝึกประสบการณ์เภสัชกรรมไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6031405 เภสัชกรรมแผนไทย 4 Thai Traditional Pharmacy 4 2(0-4-2)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 61
+    },
+    {
+      "code": "6034802",
+      "name_th": "ฝึกทักษะวิชาชีพเภสัชกรรมแผนไทย",
+      "name_en": "Skills Practical in Thai Traditional Pharmacy",
+      "credits": 2,
+      "hours_pattern": "2(0-90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ",
+        "ฝึกประสบการณ์เภสัชกรรมไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6034802 ฝึกทักษะวิชาชีพเภสัชกรรมแผนไทย Skills Practical in Thai Traditional Pharmacy 2(0-90)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 61
+    },
+    {
+      "code": "6031505",
+      "name_th": "หัตถเวชกรรมแผนไทย 4",
+      "name_en": "Thai Traditional Therapeutic Massage 4",
+      "credits": 2,
+      "hours_pattern": "2(0-4-2)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ",
+        "ฝึกประสบการณ์หัตถเวชกรรมไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6031505 หัตถเวชกรรมแผนไทย 4 Thai Traditional Therapeutic Massage 4 2(0-4-2)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 62
+    },
+    {
+      "code": "6034803",
+      "name_th": "ฝึกทักษะวิชาชีพหัตถเวชกรรมแผนไทย",
+      "name_en": "Skills Practical in Thai Traditional Therapeutic Massage",
+      "credits": 2,
+      "hours_pattern": "2(0-90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ",
+        "ฝึกประสบการณ์หัตถเวชกรรมไทย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6034803 ฝึกทักษะวิชาชีพหัตถเวชกรรมแผนไทย Skills Practical in Thai Traditional Therapeutic Massage 2(0-90)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 62
+    },
+    {
+      "code": "6034804",
+      "name_th": "ฝึกทักษะวิชาชีพผดุงครรภ์",
+      "name_en": "Skills Practical in Midwifery",
+      "credits": 2,
+      "hours_pattern": "2(0-90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ",
+        "ฝึกประสบการณ์ผดุงครรภ์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 28,
+        "quote": "6034804 ฝึกทักษะวิชาชีพผดุงครรภ์ Skills Practical in Midwifery 2(0-90)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 62
+    },
+    {
+      "code": "6034901",
+      "name_th": "ฝึกประสบการณ์วิชาชีพการแพทย์แผนไทยประยุกต์",
+      "name_en": "Professional Practical in Applied Thai Traditional Medicine",
+      "credits": 5,
+      "hours_pattern": "5(0-450)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ",
+        "ฝึกประสบการณ์วิชาชีพ-บูรณาการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "attm65.pdf",
+        "pdf_page": 29,
+        "quote": "6034901 ฝึกประสบการณ์วิชาชีพการแพทย์แผนไทยประยุกต์ Professional Practical in Applied Thai Traditional Medicine 5(0-450)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 63
+    }
+  ],
+  "prerequisites": [],
+  "_สรุป": {
+    "จำนวนรายวิชา": 76,
+    "รหัสไม่ซ้ำ": 76,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [
+      "6031204",
+      "6031205",
+      "6032106",
+      "6032107",
+      "6032201",
+      "6032202",
+      "6032203",
+      "6032207"
+    ],
+    "จำนวนวิชาบังคับก่อน": 0,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 74,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 2,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [
+      "6032207 หน้า 51: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"6032207 จุลชีววิทยา ปรสิตวิทยา และวิทยาภูมิคุ้มกัน 3(2-2-5)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน"
+    ],
+    "แยกตามข้อกำหนด": {
+      "required": 55,
+      "elective": 21,
+      "choose_group": 0,
+      "required_in_group": 0
+    },
+    "แยกตามหมวด": {
+      "หมวดวิชาศึกษาทั่วไป": 32,
+      "หมวดวิชาเฉพาะ": 44
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 135
+  }
+}

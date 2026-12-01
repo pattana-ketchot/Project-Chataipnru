@@ -1,0 +1,1708 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "food66.pdf",
+    "หน้ารายการวิชา": "23-30",
+    "หน้าแผนการศึกษา": "30-33",
+    "หน้าคำอธิบายรายวิชา": "34-62",
+    "หลักสูตร": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566)",
+    "สถานะ": "ยังไม่พร้อม — ดู EXTRACTION_REPORT.md",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": false,
+    "required_credits": 91,
+    "unique_codes": 81,
+    "prerequisites": 1,
+    "group_floors": {
+      "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา": [
+        7,
+        5
+      ]
+    },
+    "expect_subjects": [
+      "0010102"
+    ],
+    "expect_prerequisites": [
+      [
+        "5074805",
+        "5073805"
+      ]
+    ]
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ไม่ผ่าน",
+    "G2": "ไม่ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ไม่ผ่าน",
+    "G7": "ไม่ได้ประเมิน",
+    "G8": "ไม่ผ่าน",
+    "พร้อมให้ตรวจ": false
+  },
+  "subjects": [
+    {
+      "code": "0010102",
+      "name_th": "ภาษาไทยเพื่อการสื่อสาร",
+      "name_en": "Thai Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 23,
+        "quote": "0010102 ภาษาไทยเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0010202",
+      "name_th": "ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน",
+      "name_en": "English for Study Skills Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 24,
+        "quote": "0010202 ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0010203",
+      "name_th": "ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21",
+      "name_en": "English for 21st Century Learners",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 24,
+        "quote": "0010203 ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0020110",
+      "name_th": "ความจริงของชีวิต",
+      "name_en": "The Truths of Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 24,
+        "quote": "0020110 ความจริงของชีวิต 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020111",
+      "name_th": "สุนทรียภาพและวัฒนธรรมไทย",
+      "name_en": "Aesthetics and Thai Culture",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 24,
+        "quote": "0020111 สุนทรียภาพและวัฒนธรรมไทย 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020112",
+      "name_th": "ความเป็นไทย วิถีชาติ และศาสตร์พระราชา",
+      "name_en": "Thainess, Way of Life and The King’s Philosophy",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 24,
+        "quote": "0020112 ความเป็นไทย วิถีชาติ และศาสตร์พระราชา 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020113",
+      "name_th": "กฎหมายและความเป็นพลเมืองดี",
+      "name_en": "Laws and Good Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 24,
+        "quote": "0020113 กฎหมายและความเป็นพลเมืองดี 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0030105",
+      "name_th": "ฉลาดคิดทางวิทยาศาสตร์",
+      "name_en": "Smart Thinking with Sciences",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 24,
+        "quote": "0030105 ฉลาดคิดทางวิทยาศาสตร์ 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0030109",
+      "name_th": "การออกกำลังกายและกีฬาเพื่อสุขภาพ",
+      "name_en": "Exercise and Sport for Health",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 24,
+        "quote": "0030109 การออกกำลังกายและกีฬาเพื่อสุขภาพ 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0040101",
+      "name_th": "การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุคใหม่",
+      "name_en": "Awareness and Adaptation in Disruptive World",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 24,
+        "quote": "0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุคใหม่ 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0040102",
+      "name_th": "องค์กรแห่งความสุข",
+      "name_en": "Happy Organization",
+      "credits": null,
+      "hours_pattern": null,
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 24,
+        "quote": "0040102 องค์กรแห่งความสุข 21-2-3) Happy Organization"
+      },
+      "status": "needs_review",
+      "reason": "มีข้อความที่ไม่ใช่ชื่อวิชา: \"21-2-3)\" · แกะหน่วยกิตไม่ได้",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0010302",
+      "name_th": "ภาษาจีนเพื่อการสื่อสาร",
+      "name_en": "Chinese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 24,
+        "quote": "0010302 ภาษาจีนเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0010402",
+      "name_th": "ภาษาญี่ปุ่นเพื่อการสื่อสาร",
+      "name_en": "Japanese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0010402 ภาษาญี่ปุ่นเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0010502",
+      "name_th": "ภาษามลายูเพื่อการสื่อสาร",
+      "name_en": "Malay Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0010502 ภาษามลายูเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0020114",
+      "name_th": "พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน",
+      "name_en": "Citizenship Education, Good Governance and Corruption Prevention",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0020114 พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0020115",
+      "name_th": "สารสนเทศเพื่อการเรียนรู้",
+      "name_en": "Information for Learning",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0020115 สารสนเทศเพื่อการเรียนรู้ 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0020116",
+      "name_th": "แหล่งเรียนรู้เชิงสร้างสรรค์",
+      "name_en": "Creative Learning Spaces",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0020116 แหล่งเรียนรู้เชิงสร้างสรรค์ 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0020117",
+      "name_th": "สมาธิเพื่อพัฒนาชีวิต",
+      "name_en": "Meditation for Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0020117 สมาธิเพื่อพัฒนาชีวิต 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0020118",
+      "name_th": "โลก สิ่งแวดล้อม มนุษย์ และการเปลี่ยนแปลง",
+      "name_en": "Earth, Environment, Humans and Changes",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0020118 โลก สิ่งแวดล้อม มนุษย์ และการเปลี่ยนแปลง 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0020119",
+      "name_th": "พลังมหัศจรรย์แห่งจิต",
+      "name_en": "Miraculous Power of Mind",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0020119 พลังมหัศจรรย์แห่งจิต 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0020120",
+      "name_th": "การแก้ไขความขัดแย้งด้วยสันติวิธี",
+      "name_en": "Conflict Resolution through Peaceful Means",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0020120 การแก้ไขความขัดแย้งด้วยสันติวิธี 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0020121",
+      "name_th": "สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น",
+      "name_en": "Rights, Duties, and Participation in Local Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0020121 สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0020122",
+      "name_th": "ระบบราชการไทย",
+      "name_en": "Thai Bureaucratic Administration",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0020122 ระบบราชการไทย 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0020123",
+      "name_th": "สุขกับชีวิตด้วยจิตวิทยา",
+      "name_en": "Happy Life through Psychology",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0020123 สุขกับชีวิตด้วยจิตวิทยา 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0030106",
+      "name_th": "เกษตรเพื่อการพัฒนาคุณภาพชีวิต",
+      "name_en": "Agriculture for Quality of Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0030106 เกษตรเพื่อการพัฒนาคุณภาพชีวิต 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0030107",
+      "name_th": "เทคโนโลยีและการสร้างสรรค์นวัตกรรม",
+      "name_en": "Technology and Creation Innovation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0030107 เทคโนโลยีและการสร้างสรรค์นวัตกรรม 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0030108",
+      "name_th": "สุขภาพดี ชีวิตดี",
+      "name_en": "Good Health, Good Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 25,
+        "quote": "0030108 สุขภาพดี ชีวิตดี 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0040103",
+      "name_th": "การประกอบการสมัยใหม่",
+      "name_en": "Modern Entrepreneurship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "0040103 การประกอบการสมัยใหม่ 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "0040104",
+      "name_th": "การตลาดชาญฉลาด",
+      "name_en": "Smart Marketing",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "0040104 การตลาดชาญฉลาด 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "0040105",
+      "name_th": "สังคมไทยในยุคดิจิทัล",
+      "name_en": "Thai Society in Digital Age",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "0040105 สังคมไทยในยุคดิจิทัล 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "0040106",
+      "name_th": "ออกแบบการเล่าเรื่องในสื่อดิจิทัล",
+      "name_en": "Storytelling Design in Digital Media",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "0040106 ออกแบบการเล่าเรื่องในสื่อดิจิทัล 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "0040107",
+      "name_th": "เกมการศึกษาเพื่อความเป็นพลเมือง",
+      "name_en": "Educational Games for Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "0040107 เกมการศึกษาเพื่อความเป็นพลเมือง 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "5071201",
+      "name_th": "ชีวเคมีทางอาหารเบื้องต้น",
+      "name_en": "Fundamental Food Biochemistry",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "5071201 ชีวเคมีทางอาหารเบื้องต้น 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "5071202",
+      "name_th": "ปฏิบัติการสำหรับชีวเคมีทางอาหารเบื้องต้น",
+      "name_en": "Laboratory for Fundamental Food Biochemistry",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "5071202 ปฏิบัติการสำหรับชีวเคมีทางอาหารเบื้องต้น 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "5073204",
+      "name_th": "เคมีเชิงฟิสิกส์ทางอาหารเบื้องต้น",
+      "name_en": "Fundamental Food Physical Chemistry",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "5073204 เคมีเชิงฟิสิกส์ทางอาหารเบื้องต้น 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "5073205",
+      "name_th": "ปฏิบัติการสำหรับเคมีเชิงฟิสิกส์ทางอาหารเบื้องต้น",
+      "name_en": "Laboratory for Fundamental Food Physical Chemistry",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "5073205 ปฏิบัติการสำหรับเคมีเชิงฟิสิกส์ทางอาหารเบื้องต้น 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "5071102",
+      "name_th": "ความปลอดภัยทางอาหารและสุขาภิบาล",
+      "name_en": "Food Safety and Sanitation",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "5071102 ความปลอดภัยทางอาหารและสุขาภิบาล 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "5071103",
+      "name_th": "การจัดการวัตถุดิบทางการเกษตร",
+      "name_en": "Management of Agricultural Food Materials",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "5071103 การจัดการวัตถุดิบทางการเกษตร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "5071203",
+      "name_th": "โภชนาการและอาหารสุขภาพ",
+      "name_en": "Nutrition and Health Food",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "5071203 โภชนาการและอาหารสุขภาพ 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "5072001",
+      "name_th": "ภาษาอังกฤษสำหรับเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "name_en": "English for Food Technology and Modern Entrepreneurship",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 26,
+        "quote": "5072001 ภาษาอังกฤษสำหรับเทคโนโลยีอาหารและความเป็นผู้ประกอบการ 3(3-0-6) สมัยใหม่ English for Food Technology and Modern Entrepreneurship"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46,
+      "_หมายเหตุชื่อ": "ชื่อไทยขึ้นบรรทัดใหม่ในหน้า 26 (ภาษาอังกฤษสำหรับเทคโนโลยีอาหารและความเป็นผู้ประกอบการ / สมัยใหม่) · รอยต่อยืนยันจากหน้า [31]"
+    },
+    {
+      "code": "5073311",
+      "name_th": "การเป็นผู้ประกอบการธุรกิจอาหาร",
+      "name_en": "Food Business Entrepreneurship",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5073311 การเป็นผู้ประกอบการธุรกิจอาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "5072203",
+      "name_th": "จุลชีววิทยาของผลิตภัณฑ์อาหาร",
+      "name_en": "Microbiology of Food Products",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5072203 จุลชีววิทยาของผลิตภัณฑ์อาหาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "5072204",
+      "name_th": "ปฏิบัติการสำหรับจุลชีววิทยาของผลิตภัณฑ์อาหาร",
+      "name_en": "Laboratory for Microbiology of Food Products",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5072204 ปฏิบัติการสำหรับจุลชีววิทยาของผลิตภัณฑ์อาหาร 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "5072413",
+      "name_th": "หลักการแปรรูปอาหาร",
+      "name_en": "Principles of Food Processing",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5072413 หลักการแปรรูปอาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "5072414",
+      "name_th": null,
+      "name_en": "Experimental Design in Food Technology and Modern Entrepreneurship",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5072414 การออกแบบการทดลองทางเทคโนโลยีอาหารและ 3(2-3-5) ผู้ประกอบการสมัยใหม่ Experimental Design in Food Technology and Modern Entrepreneurship"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อไทยขึ้นบรรทัดใหม่ (การออกแบบการทดลองทางเทคโนโลยีอาหารและ / ผู้ประกอบการสมัยใหม่) ยืนยันรอยต่อไม่ได้: ไม่พบที่อื่นในเล่มที่พิมพ์รอยต่อนี้ในบรรทัดเดียว",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "5073306",
+      "name_th": "การวัดค่าคุณภาพอาหารและการประเมินทางประสาทสัมผัส",
+      "name_en": "Food Quality Measurement and Sensory Evaluation",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5073306 การวัดค่าคุณภาพอาหารและการประเมินทางประสาทสัมผัส 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "5073312",
+      "name_th": "ระบบการประกันคุณภาพผลิตภัณฑ์อาหาร",
+      "name_en": "Food Product Quality Assurance Systems",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5073312 ระบบการประกันคุณภาพผลิตภัณฑ์อาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "5073405",
+      "name_th": "กระบวนการแปรรูปผลิตภัณฑ์อาหาร",
+      "name_en": "Food Products Processing",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5073405 กระบวนการแปรรูปผลิตภัณฑ์อาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "5073504",
+      "name_th": "วิศวกรรมอาหาร",
+      "name_en": "Food Engineering",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5073504 วิศวกรรมอาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "5073505",
+      "name_th": "การบริหารจัดการธุรกิจอุตสาหกรรมอาหาร",
+      "name_en": "Food Industry Business Management",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5073505 การบริหารจัดการธุรกิจอุตสาหกรรมอาหาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "5073506",
+      "name_th": "นวัตกรรมอาหารและการตลาด",
+      "name_en": "Food Innovation and Marketing",
+      "credits": 2,
+      "hours_pattern": "2(1-3-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5073506 นวัตกรรมอาหารและการตลาด 2(1-3-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "5073701",
+      "name_th": "เคมีอาหาร",
+      "name_en": "Food Chemistry",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5073701 เคมีอาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "5073702",
+      "name_th": "หลักการวิเคราะห์อาหาร",
+      "name_en": "Principles of Food Analysis",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5073702 หลักการวิเคราะห์อาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "5073901",
+      "name_th": "สัมมนาทางเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+      "name_en": "Seminar in Food Technology and Modern Entrepreneurship",
+      "credits": 1,
+      "hours_pattern": "1(1-0-2)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 27,
+        "quote": "5073901 สัมมนาทางเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ 1(1-0-2)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "5073902",
+      "name_th": "โครงการวิจัยทางเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่1",
+      "name_en": "Research Project in Food Technology and Modern Entrepreneurship 1",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5073902 โครงการวิจัยทางเทคโนโลยีอาหารและความเป็นผู้ประกอบการ 3(2-3-5) สมัยใหม่1 Research Project in Food Technology and Modern Entrepreneurship 1"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52,
+      "_หมายเหตุชื่อ": "ชื่อไทยขึ้นบรรทัดใหม่ในหน้า 28 (โครงการวิจัยทางเทคโนโลยีอาหารและความเป็นผู้ประกอบการ / สมัยใหม่1) · รอยต่อยืนยันจากหน้า [52]"
+    },
+    {
+      "code": "5074101",
+      "name_th": "แฟรนไซส์และผู้เริ่มต้นธุรกิจทางอาหาร",
+      "name_en": "Franchise and Start Up in Food",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5074101 แฟรนไซส์และผู้เริ่มต้นธุรกิจทางอาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "5074304",
+      "name_th": "การพัฒนาผลิตภัณฑ์อาหาร",
+      "name_en": "Food Product Development",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5074304 การพัฒนาผลิตภัณฑ์อาหาร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "5074902",
+      "name_th": "โครงการวิจัยทางเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ 2",
+      "name_en": "Research Project in Food Technology and Modern Entrepreneurship 2",
+      "credits": 3,
+      "hours_pattern": "3(0-9-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5074902 โครงการวิจัยทางเทคโนโลยีอาหารและความเป็นผู้ประกอบการ 3(0-9-1) สมัยใหม่ 2 Research Project in Food Technology and Modern Entrepreneurship 2"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53,
+      "_หมายเหตุชื่อ": "ชื่อไทยขึ้นบรรทัดใหม่ในหน้า 28 (โครงการวิจัยทางเทคโนโลยีอาหารและความเป็นผู้ประกอบการ / สมัยใหม่ 2) · รอยต่อยืนยันจากหน้า [33]"
+    },
+    {
+      "code": "5072415",
+      "name_th": "อาหารสมุนไพร",
+      "name_en": "Herbal Foods",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5072415 อาหารสมุนไพร 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "5072416",
+      "name_th": "อาหารหมักเพื่อสุขภาพ",
+      "name_en": "Fermented Food for Health",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5072416 อาหารหมักเพื่อสุขภาพ 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "5072417",
+      "name_th": "อาหารเพื่อสุขภาพและความงาม",
+      "name_en": "Food for Health and Beauty",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5072417 อาหารเพื่อสุขภาพและความงาม 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "5072501",
+      "name_th": "วิทยาศาสตร์การอาหารสำหรับวิสาหกิจชุมชน",
+      "name_en": "Food Science for Community Enterprise",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5072501 วิทยาศาสตร์การอาหารสำหรับวิสาหกิจชุมชน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "5073102",
+      "name_th": "บรรจุภัณฑ์อาหารและอายุการเก็บรักษา",
+      "name_en": "Food Packaging and Shelf Life",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5073102 บรรจุภัณฑ์อาหารและอายุการเก็บรักษา 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "5073103",
+      "name_th": "ผลิตภัณฑ์อาหารสำหรับการออกกำลังกายและการควบคุมน้ำหนัก",
+      "name_en": "Food Products for Workout and Dieting",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5073103 ผลิตภัณฑ์อาหารสำหรับการออกกำลังกายและการควบคุมน้ำหนัก 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "5073304",
+      "name_th": "ความคิดสร้างสรรค์ด้านอาหารกับการท่องเที่ยว",
+      "name_en": "Food Creativity and Tourism",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5073304 ความคิดสร้างสรรค์ด้านอาหารกับการท่องเที่ยว 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "5073308",
+      "name_th": "ภูมิปัญญาอาหารท้องถิ่นสู่การผลิตอาหารอย่างยั่งยืน",
+      "name_en": "Local Food Wisdom towards Sustainable Food Production",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5073308 ภูมิปัญญาอาหารท้องถิ่นสู่การผลิตอาหารอย่างยั่งยืน 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 56
+    },
+    {
+      "code": "5073313",
+      "name_th": "การเพิ่มมูลค่าผลิตภัณฑ์อาหารจากภูมิปัญญาท้องถิ่น",
+      "name_en": "Value-added Food Product from Local Wisdoms",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 28,
+        "quote": "5073313 การเพิ่มมูลค่าผลิตภัณฑ์อาหารจากภูมิปัญญาท้องถิ่น 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 56
+    },
+    {
+      "code": "5073412",
+      "name_th": "เทคโนโลยีอาหารพื้นบ้าน",
+      "name_en": "Traditional Food Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073412 เทคโนโลยีอาหารพื้นบ้าน 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "5073413",
+      "name_th": "เทคโนโลยีผลิตภัณฑ์อาหารผู้สูงวัย",
+      "name_en": "Food Products Technology for the Elderly",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073413 เทคโนโลยีผลิตภัณฑ์อาหารผู้สูงวัย 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "5073414",
+      "name_th": "เทคโนโลยีของผักและผลไม้",
+      "name_en": "Fruit and Vegetable Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073414 เทคโนโลยีของผักและผลไม้ 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "5073415",
+      "name_th": "เทคโนโลยีของผลิตภัณฑ์เนื้อสัตว์",
+      "name_en": "Meat Product Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073415 เทคโนโลยีของผลิตภัณฑ์เนื้อสัตว์ 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "5073416",
+      "name_th": "เทคโนโลยีของผลิตภัณฑ์นม",
+      "name_en": "Dairy Product Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073416 เทคโนโลยีของผลิตภัณฑ์นม 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "5073417",
+      "name_th": "ธุรกิจผลิตภัณฑ์เครื่องดื่ม",
+      "name_en": "Business of Beverage Product",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073417 ธุรกิจผลิตภัณฑ์เครื่องดื่ม 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 59
+    },
+    {
+      "code": "5073418",
+      "name_th": "เทคโนโลยีเครื่องดื่มไม่มีแอลกอฮอล์",
+      "name_en": "Non-alcoholic Beverage Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073418 เทคโนโลยีเครื่องดื่มไม่มีแอลกอฮอล์ 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 59
+    },
+    {
+      "code": "5073419",
+      "name_th": "เทคโนโลยีลูกกวาดและช็อคโกแลต",
+      "name_en": "Candy and Chocolate Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073419 เทคโนโลยีลูกกวาดและช็อคโกแลต 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "5073420",
+      "name_th": "เทคโนโลยีขนมปังและครัวซองท์",
+      "name_en": "Bread and Croissant Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073420 เทคโนโลยีขนมปังและครัวซองท์ 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60
+    },
+    {
+      "code": "5073421",
+      "name_th": "เทคโนโลยีคุกกี้และบิสกิต",
+      "name_en": "Cookies and Biscuit Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073421 เทคโนโลยีคุกกี้และบิสกิต 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60
+    },
+    {
+      "code": "5073422",
+      "name_th": "เทคโนโลยีเค้กและการแต่งหน้าเค้กสมัยใหม่",
+      "name_en": "Cake and Modern Cake Decorating Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073422 เทคโนโลยีเค้กและการแต่งหน้าเค้กสมัยใหม่ 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60
+    },
+    {
+      "code": "5073806",
+      "name_th": "การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา",
+      "name_en": "Preparation for Professional Internship and Cooperative Education",
+      "credits": 2,
+      "hours_pattern": "2(90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5073806 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา 2(90)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 61,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 29: \"และให้เลือกศึกษาจากรายวิชาต่อไปนี้ ไม่น้อยกว่า 5 หน่วยกิต\" — วิชานี้อยู่ก่อนข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "5074805",
+      "name_th": "สหกิจศึกษา",
+      "name_en": "Cooperative Education",
+      "credits": 6,
+      "hours_pattern": "6(540)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5074805 สหกิจศึกษา 6(540)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 61,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 29: \"และให้เลือกศึกษาจากรายวิชาต่อไปนี้ ไม่น้อยกว่า 5 หน่วยกิต\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "5074806",
+      "name_th": "การฝึกประสบการณ์วิชาชีพเทคโนโลยีอาหารและผู้ประกอบการมัยใหม่",
+      "name_en": "Professional Internship in Food Technology and modern Entrepreneurship",
+      "credits": 5,
+      "hours_pattern": "5(450)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 29,
+        "quote": "5074806 การฝึกประสบการณ์วิชาชีพเทคโนโลยีอาหารและผู้ประกอบการมัยใหม่ 5(450)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 29: \"และให้เลือกศึกษาจากรายวิชาต่อไปนี้ ไม่น้อยกว่า 5 หน่วยกิต\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    }
+  ],
+  "prerequisites": [
+    {
+      "subject_code": "5074805",
+      "prerequisite_code": "5073805",
+      "evidence": {
+        "file": "food66.pdf",
+        "pdf_page": 61,
+        "quote": "5074805 สหกิจศึกษา 6(540) Cooperative Education วิชาบังคับก่อน: 5073805 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสห"
+      },
+      "status": "candidate"
+    }
+  ],
+  "_สรุป": {
+    "จำนวนรายวิชา": 81,
+    "รหัสไม่ซ้ำ": 81,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [
+      "0040102",
+      "5072414"
+    ],
+    "จำนวนวิชาบังคับก่อน": 1,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 73,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 8,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [
+      "5072204 หน้า 48: มีถ้อยคำเงื่อนไขก่อนเรียนแบบอื่นที่ไม่ได้แกะ: \"product, including pre-requisite for using a food microbiology laboratory, rando\"",
+      "5074101 หน้า 52: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"5074101 เเฟรนไชส์และผู้เริ่มต้นธุรกิจทางอาหาร 3(2-3-5)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "5073414 หน้า 57: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"5073414 เทคโนโลยีผักและผลไม้ 3(2-3-5)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "5073415 หน้า 58: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"5073415 เทคโนโลยีผลิตภัณฑ์เนื้อสัตว์ 3(2-3-5)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "5073416 หน้า 58: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"5073416 เทคโนโลยีผลิตภัณฑ์นม 3(2-3-5)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "5073419 หน้า 59: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"5073419 เทคโนโลยีลูกกวาดและช็อกโกแลต 3(2-3-5)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "5074806 หน้า 62: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"5074806 การฝึกประสบการณ์วิชาชีพเทคโนโลยีอาหารและ 5(450)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน: 5073805 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและ สห กิจศึกษา และนักศึกษามีคุณสมบัติเป็นไปตามที่คณะและสาขาวิชากำหนด การฝึกประสบการณ์ด้านกระบวนการผลิต การบริหารจัดการ การประกันคุณภาพ\""
+    ],
+    "แยกตามข้อกำหนด": {
+      "required": 37,
+      "elective": 41,
+      "choose_group": 2,
+      "required_in_group": 1
+    },
+    "แยกตามหมวด": {
+      "หมวดวิชาศึกษาทั่วไป": 32,
+      "หมวดวิชาเฉพาะ": 49
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 91
+  }
+}

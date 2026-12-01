@@ -1,0 +1,1454 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "cos66.pdf",
+    "หน้ารายการวิชา": "21-27",
+    "หน้าแผนการศึกษา": "27-30",
+    "หน้าคำอธิบายรายวิชา": "31-55",
+    "หลักสูตร": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์เครื่องสำอาง (พ.ศ. 2566)",
+    "สถานะ": "ยังไม่พร้อม — ดู EXTRACTION_REPORT.md",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": true,
+    "review_note": "ตรวจรับ 1 ธ.ค. 2569: เทียบแถวที่สกัดกับภาพหน้า PDF แล้วตรงทุกแถวของหน้าที่สุ่ม (หน้า 25, 13 แถว) ด่าน G6 ไม่ผ่านหนึ่งจุดและรับไว้: แผนการศึกษาหน้า 29 พิมพ์รหัส 4134209 แต่วิชาชื่อเดียวกันใช้รหัส 4133209 ในหน้ารายการ คำอธิบายรายวิชา และภาคผนวก รวม 9 หน้า ส่วน 4134209 พบหน้าเดียว จึงถือว่าแผนการศึกษาพิมพ์ผิด ใช้รหัสตามหน้ารายการ",
+    "required_credits": 99,
+    "unique_codes": 70,
+    "prerequisites": 0,
+    "group_floors": {
+      "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา": [
+        7,
+        5
+      ]
+    },
+    "expect_subjects": [
+      "0010102"
+    ],
+    "expect_prerequisites": []
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ผ่าน",
+    "G2": "ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ไม่ผ่าน",
+    "G7": "ผ่าน",
+    "G8": "ผ่าน",
+    "พร้อมให้ตรวจ": false
+  },
+  "subjects": [
+    {
+      "code": "0010102",
+      "name_th": "ภาษาไทยเพื่อการสื่อสาร",
+      "name_en": "Thai Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 21,
+        "quote": "0010102 ภาษาไทยเพื่อการสื่อสาร Thai Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 31
+    },
+    {
+      "code": "0010202",
+      "name_th": "ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน",
+      "name_en": "English for Study Skills Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 21,
+        "quote": "0010202 ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน English for Study Skills Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 31
+    },
+    {
+      "code": "0010203",
+      "name_th": "ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21",
+      "name_en": "English for 21st Century Learners",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 21,
+        "quote": "0010203 ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21 English for 21st Century Learners 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0020110",
+      "name_th": "ความจริงของชีวิต",
+      "name_en": "The Truths of Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 21,
+        "quote": "0020110 ความจริงของชีวิต The Truths of Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0020111",
+      "name_th": "สุนทรียภาพและวัฒนธรรมไทย",
+      "name_en": "Aesthetic and Thai Culture",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 21,
+        "quote": "0020111 สุนทรียภาพและวัฒนธรรมไทย Aesthetic and Thai Culture 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0020112",
+      "name_th": "ความเป็นไทย วิถีชาติ และศาสตร์พระราชา",
+      "name_en": "Thainess, Way of Life and The King’s Philosophy",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 21,
+        "quote": "0020112 ความเป็นไทย วิถีชาติ และศาสตร์พระราชา Thainess, Way of Life and The King’s Philosophy 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0020113",
+      "name_th": "กฎหมายและความเป็นพลเมืองดี",
+      "name_en": "Laws and Good Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 21,
+        "quote": "0020113 กฎหมายและความเป็นพลเมืองดี Laws and Good Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0030105",
+      "name_th": "ฉลาดคิดทางวิทยาศาสตร์",
+      "name_en": "Smart Thinking with Sciences",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 22,
+        "quote": "0030105 ฉลาดคิดทางวิทยาศาสตร์ Smart Thinking with Sciences 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0030109",
+      "name_th": "การออกกำลังกายและกีฬาเพื่อสุขภาพ",
+      "name_en": "Exercises and Sports for Health",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 22,
+        "quote": "0030109 การออกกำลังกายและกีฬาเพื่อสุขภาพ Exercises and Sports for Health 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0040101",
+      "name_th": "การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุคใหม่",
+      "name_en": "Awareness and Adaptation in Disruptive World",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 22,
+        "quote": "0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุคใหม่ Awareness and Adaptation in Disruptive World 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0040102",
+      "name_th": "องค์กรแห่งความสุข",
+      "name_en": "Happy Organization",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 22,
+        "quote": "0040102 องค์กรแห่งความสุข Happy Organization 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010302",
+      "name_th": "ภาษาจีนเพื่อการสื่อสาร",
+      "name_en": "Chinese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 22,
+        "quote": "0010302 ภาษาจีนเพื่อการสื่อสาร Chinese Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010402",
+      "name_th": "ภาษาญี่ปุ่นเพื่อการสื่อสาร",
+      "name_en": "Japanese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 22,
+        "quote": "0010402 ภาษาญี่ปุ่นเพื่อการสื่อสาร Japanese Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010502",
+      "name_th": "ภาษามลายูเพื่อการสื่อสาร",
+      "name_en": "Malayan Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 22,
+        "quote": "0010502 ภาษามลายูเพื่อการสื่อสาร Malayan Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020114",
+      "name_th": "พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน",
+      "name_en": "Citizenship Education, Good Governance and Corruption Prevention",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 22,
+        "quote": "0020114 พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน Citizenship Education, Good Governance and Corruption Prevention 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020115",
+      "name_th": "สารสนเทศเพื่อการเรียนรู้",
+      "name_en": "Information for Learning",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 22,
+        "quote": "0020115 สารสนเทศเพื่อการเรียนรู้ Information for Learning 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020116",
+      "name_th": "แหล่งเรียนรู้เชิงสร้างสรรค์",
+      "name_en": "Creative Learning Spaces",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 22,
+        "quote": "0020116 แหล่งเรียนรู้เชิงสร้างสรรค์ Creative Learning Spaces 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0020117",
+      "name_th": "สมาธิเพื่อพัฒนาชีวิต",
+      "name_en": "Meditation for Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0020117 สมาธิเพื่อพัฒนาชีวิต Meditation for Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0020118",
+      "name_th": "โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง",
+      "name_en": "Earth, Environment, Humans and Changes",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0020118 โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง Earth, Environment, Humans and Changes 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0020119",
+      "name_th": "พลังมหัศจรรย์แห่งจิต",
+      "name_en": "Miraculous Power of Mind",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0020119 พลังมหัศจรรย์แห่งจิต Miraculous Power of Mind 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0020120",
+      "name_th": "การแก้ไขความขัดแย้งด้วยสันติวิธี",
+      "name_en": "Conflict Resolution through Peaceful Means",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0020120 การแก้ไขความขัดแย้งด้วยสันติวิธี Conflict Resolution through Peaceful Means 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0020121",
+      "name_th": "สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น",
+      "name_en": "Rights, Duties, and Participatory in Local Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0020121 สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น Rights, Duties, and Participatory in Local Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0020122",
+      "name_th": "ระบบราชการไทย",
+      "name_en": "Thai Bureaucratic Administration",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0020122 ระบบราชการไทย Thai Bureaucratic Administration 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0020123",
+      "name_th": "สุขกับชีวิตด้วยจิตวิทยา",
+      "name_en": "Happy Life through Psychology",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0020123 สุขกับชีวิตด้วยจิตวิทยา Happy Life through Psychology 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0030106",
+      "name_th": "เกษตรเพื่อการพัฒนาคุณภาพชีวิต",
+      "name_en": "Agriculture for Quality of Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0030106 เกษตรเพื่อการพัฒนาคุณภาพชีวิต Agriculture for Quality of Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0030107",
+      "name_th": "เทคโนโลยีและการสร้างสรรค์นวัตกรรม",
+      "name_en": "Technology and Creative Innovation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0030107 เทคโนโลยีและการสร้างสรรค์นวัตกรรม Technology and Creative Innovation 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0030108",
+      "name_th": "สุขภาพดี ชีวิตดี",
+      "name_en": "Good Health Good Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0030108 สุขภาพดี ชีวิตดี Good Health Good Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0040103",
+      "name_th": "การประกอบการสมัยใหม่",
+      "name_en": "Modern Entrepreneurship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0040103 การประกอบการสมัยใหม่ Modern Entrepreneurship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0040104",
+      "name_th": "การตลาดชาญฉลาด",
+      "name_en": "Smart Marketing",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0040104 การตลาดชาญฉลาด Smart Marketing 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0040105",
+      "name_th": "สังคมไทยในยุคดิจิทัล",
+      "name_en": "Thai Society in Digital Age",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0040105 สังคมไทยในยุคดิจิทัล Thai Society in Digital Age 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0040106",
+      "name_th": "ออกแบบการเล่าเรื่องในสื่อดิจิทัล",
+      "name_en": "Storytelling Design Digital in Media",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 23,
+        "quote": "0040106 ออกแบบการเล่าเรื่องในสื่อดิจิทัล Storytelling Design Digital in Media 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0040107",
+      "name_th": "เกมการศึกษาเพื่อความเป็นพลเมือง",
+      "name_en": "Educational Games for Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "0040107 เกมการศึกษาเพื่อความเป็นพลเมือง Educational Games for Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4132122",
+      "name_th": "ฟิสิกส์สำหรับวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Physics for Cosmetic Science",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน ไม่นอยกว่า"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4132122 ฟิสิกส์สำหรับวิทยาศาสตร์เครื่องสำอาง 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4132123",
+      "name_th": "เคมีสำหรับวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Chemistry for Cosmetic Science",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน ไม่นอยกว่า"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4132123 เคมีสำหรับวิทยาศาสตร์เครื่องสำอาง 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4132124",
+      "name_th": "ชีววิทยาสำหรับวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Biology for Cosmetic Science",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน ไม่นอยกว่า"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4132124 ชีววิทยาสำหรับวิทยาศาสตร์เครื่องสำอาง 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4132125",
+      "name_th": "เครื่องมือปฏิบัติการสำหรับวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Laboratory Instruments for Cosmetic Science",
+      "credits": 3,
+      "hours_pattern": "3(1-4-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน ไม่นอยกว่า"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4132125 เครื่องมือปฏิบัติการสำหรับวิทยาศาสตร์เครื่องสำอาง Laboratory Instruments for Cosmetic Science 3(1-4-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4091111",
+      "name_th": "คณิตศาสตร์พื้นฐาน",
+      "name_en": "Basic Mathematics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน ไม่นอยกว่า"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4091111 คณิตศาสตร์พื้นฐาน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4111101",
+      "name_th": "หลักสถิติ",
+      "name_en": "Principles of Statistics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน ไม่นอยกว่า"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4111101 หลักสถิติ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4132105",
+      "name_th": "ภาษาอังกฤษสำหรับวิทยาศาสตร์เครื่องสำอาง 1",
+      "name_en": "English for Cosmetic Science 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน ไม่นอยกว่า"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4132105 ภาษาอังกฤษสำหรับวิทยาศาสตร์เครื่องสำอาง 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4132106",
+      "name_th": "ภาษาอังกฤษสำหรับวิทยาศาสตร์เครื่องสำอาง 2",
+      "name_en": "English for Cosmetic Science 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน ไม่นอยกว่า"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4132106 ภาษาอังกฤษสำหรับวิทยาศาสตร์เครื่องสำอาง 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4132102",
+      "name_th": "จุลชีววิทยาสำหรับวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Microbiology for Cosmetic Science",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4132102 จุลชีววิทยาสำหรับวิทยาศาสตร์เครื่องสำอาง Microbiology for Cosmetic Science 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4132108",
+      "name_th": "เคมีเชิงฟิสิกส์สำหรับวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Physical Chemistry for Cosmetic Science",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4132108 เคมีเชิงฟิสิกส์สำหรับวิทยาศาสตร์เครื่องสำอาง Physical Chemistry for Cosmetic Science 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4133102",
+      "name_th": "การตั้งตำรับเครื่องสำอาง",
+      "name_en": "Cosmetic Formulation",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4133102 การตั้งตำรับเครื่องสำอาง Cosmetic Formulation 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4133202",
+      "name_th": "การประเมินผลิตภัณฑ์เครื่องสำอาง",
+      "name_en": "Cosmetic Product Evaluation",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4133202 การประเมินผลิตภัณฑ์เครื่องสำอาง Cosmetic Product Evaluation 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4133204",
+      "name_th": "เคมีวิเคราะห์สำหรับวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Analytical Chemistry for Cosmetic Science",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 24,
+        "quote": "4133204 เคมีวิเคราะห์สำหรับวิทยาศาสตร์เครื่องสำอาง 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4133208",
+      "name_th": "ผู้ประกอบการและการตลาดอุตสาหกรรมเครื่องสำอาง",
+      "name_en": "Entrepreneurship and Marketing of the Cosmetic Industry",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4133208 ผู้ประกอบการและการตลาดอุตสาหกรรมเครื่องสำอาง Entrepreneurship and Marketing of the Cosmetic Industry 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4133209",
+      "name_th": "การพัฒนาผลิตภัณฑ์เครื่องสำอางใหม่",
+      "name_en": "New Cosmetic Product Development",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4133209 การพัฒนาผลิตภัณฑ์เครื่องสำอางใหม่ 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4132109",
+      "name_th": "วัตถุดิบธรรมชาติและสมุนไพรสำหรับเครื่องสำอาง",
+      "name_en": "Natural Materials and Herbs for Cosmetics",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4132109 วัตถุดิบธรรมชาติและสมุนไพรสำหรับเครื่องสำอาง Natural Materials and Herbs for Cosmetics 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4134205",
+      "name_th": "กฎหมาย การจดแจ้ง และมาตรฐานเกี่ยวกับเครื่องสำอาง",
+      "name_en": "Laws, Registerations and Standards Related to Cosmetics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4134205 กฎหมาย การจดแจ้ง และมาตรฐานเกี่ยวกับเครื่องสำอาง Laws, Registerations and Standards Related to Cosmetics 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4132116",
+      "name_th": "เครื่องสำอางแต่งสี",
+      "name_en": "Color Cosmetics",
+      "credits": 3,
+      "hours_pattern": "3(1-4-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4132116 เครื่องสำอางแต่งสี 3(1-4-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4132110",
+      "name_th": "ชีวเคมีสำหรับวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Biochemistry for Cosmetic Science",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4132110 ชีวเคมีสำหรับวิทยาศาสตร์เครื่องสำอาง 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4132111",
+      "name_th": "เคมีอินทรีย์สำหรับวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Organic Chemistry for Cosmetic Science",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4132111 เคมีอินทรีย์สำหรับวิทยาศาสตร์เครื่องสำอาง 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4132112",
+      "name_th": "เภสัชเคมีสำหรับวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Pharmaceutical Chemistry for Cosmetic Science",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4132112 เภสัชเคมีสำหรับวิทยาศาสตร์เครื่องสำอาง 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4133105",
+      "name_th": "เครื่องสำอางเกี่ยวกับผิวหนัง",
+      "name_en": "Skin Cosmetics",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4133105 เครื่องสำอางเกี่ยวกับผิวหนัง 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4133106",
+      "name_th": "เครื่องสำอางเกี่ยวกับผมและเล็บ",
+      "name_en": "Hair and Nail Cosmetics",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4133106 เครื่องสำอางเกี่ยวกับผมและเล็บ 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4134102",
+      "name_th": "สัมมนาทางวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Seminar on Cosmetic Science",
+      "credits": 2,
+      "hours_pattern": "2(2-1-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4134102 สัมมนาทางวิทยาศาสตร์เครื่องสำอาง Seminar on Cosmetic Science 2(2-1-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4134104",
+      "name_th": "โครงร่างวิจัยทางวิทยาศาสตร์เครื่องสำอางเบื้องต้น",
+      "name_en": "Basic Research Proposal for Cosmetic Science",
+      "credits": 1,
+      "hours_pattern": "1(1-2-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4134104 โครงร่างวิจัยทางวิทยาศาสตร์เครื่องสำอางเบื้องต้น Basic Research Proposal for Cosmetic Science 1(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4134201",
+      "name_th": "การวิจัยทางวิทยาศาสตร์เครื่องสำอางเบื้องต้น",
+      "name_en": "Introduction to Research in Cosmetic Science",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 25,
+        "quote": "4134201 การวิจัยทางวิทยาศาสตร์เครื่องสำอางเบื้องต้น 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4131604",
+      "name_th": "เครื่องสำอางในชีวิตประจำวัน",
+      "name_en": "Cosmetics in Everyday Life",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4131604 เครื่องสำอางในชีวิตประจำวัน Cosmetics in Everyday Life 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4132113",
+      "name_th": "ศาสตร์แห่งการชะลอวัย",
+      "name_en": "Anti-aging Science",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4132113 ศาสตร์แห่งการชะลอวัย Anti-aging Science 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4132114",
+      "name_th": "ศาสตร์แห่งความหอมและการประยุกต์ใช้",
+      "name_en": "Aromatic Science and Applications",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4132114 ศาสตร์แห่งความหอมและการประยุกต์ใช้ 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4132126",
+      "name_th": "อาหารเพื่อความงามและผลิตภัณฑ์เสริมอาหาร",
+      "name_en": "Beauty Foods and Supplements",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4132126 อาหารเพื่อความงามและผลิตภัณฑ์เสริมอาหาร 3(2-3-4) Beauty Foods and Supplements"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4132118",
+      "name_th": "การให้การปรึกษาผลิตภัณฑ์เครื่องสำอางและสุขภาพ",
+      "name_en": "Cosmetic and Health Products Consultation",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4132118 การให้การปรึกษาผลิตภัณฑ์เครื่องสำอางและสุขภาพ 3(3-0-6) Cosmetic and Health Products Consultation"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4132119",
+      "name_th": "เทคโนโลยีความงาม",
+      "name_en": "Beauty Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4132119 เทคโนโลยีความงาม 3(2-3-4) Beauty Technology"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4132120",
+      "name_th": "การจัดการศูนย์ความงาม",
+      "name_en": "Management for Beauty Centre",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4132120 การจัดการศูนย์ความงาม 3(3-0-6) Management for Beauty Centre"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4132127",
+      "name_th": "การพัฒนาเครื่องสำอางสำหรับวิสาหกิจชุมชน",
+      "name_en": "Cosmetic Development for Community Enterprise",
+      "credits": 3,
+      "hours_pattern": "3(1-2-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4132127 การพัฒนาเครื่องสำอางสำหรับวิสาหกิจชุมชน 3(1-2-6) Cosmetic Development for Community Enterprise"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4134202",
+      "name_th": "ฉลากและบรรจุภัณฑ์ของผลิตภัณฑ์เครื่องสำอาง",
+      "name_en": "Cosmetic Labeling and Packaging",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4134202 ฉลากและบรรจุภัณฑ์ของผลิตภัณฑ์เครื่องสำอาง 3(2-3-4) Cosmetic Labeling and Packaging"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4133804",
+      "name_th": "การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจ",
+      "name_en": "Preparation for Professional Internship and Cooperative Education",
+      "credits": 2,
+      "hours_pattern": "2(90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4133804 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจ Preparation for Professional Internship and Cooperative Education 2(90)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 26: \"ให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่ก่อนข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4134801",
+      "name_th": "การฝึกประสบการณ์วิชาชีพวิทยาศาสตร์เครื่องสำอาง",
+      "name_en": "Professional Internship in Cosmetic Science",
+      "credits": 5,
+      "hours_pattern": "5(450)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4134801 การฝึกประสบการณ์วิชาชีพวิทยาศาสตร์เครื่องสำอาง Professional Internship in Cosmetic Science 5(450)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 26: \"ให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4133805",
+      "name_th": "สหกิจศึกษา",
+      "name_en": "Cooperative Education",
+      "credits": 6,
+      "hours_pattern": "6(540)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "cos66.pdf",
+        "pdf_page": 26,
+        "quote": "4133805 สหกิจศึกษา Cooperative Education 6(540)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 26: \"ให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    }
+  ],
+  "prerequisites": [],
+  "_สรุป": {
+    "จำนวนรายวิชา": 70,
+    "รหัสไม่ซ้ำ": 70,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [],
+    "จำนวนวิชาบังคับก่อน": 0,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 65,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 5,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [
+      "4132126 หน้า 43: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4132126 เครื่องมือปฏิบัติการสำหรับวิทยาศาสตร์เครื่องสำอาง 3(1-4-4)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4133804 หน้า 53: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4133804 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา 2(90)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4134801 หน้า 54: มีเงื่อนไขอื่นต่อท้ายรหัสวิชา ไม่ใช่รายการรหัสล้วน — \"รายวิชาบังคับก่อน : 4133804 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา และ นักศึกษามีคุณสมบัติเป็นไปตามที่คณะและสาขาวิชากำหนด ฝึกปฏิบัติงานจริงในสถานประกอบการภาคเอกชน รัฐวิสาหกิจ หรือรัฐบาล ท\"",
+      "4133805 หน้า 54: มีเงื่อนไขอื่นต่อท้ายรหัสวิชา ไม่ใช่รายการรหัสล้วน — \"รายวิชาบังคับก่อน : 4133804 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา และ นักศึกษามีคุณสมบัติเป็นไปตามที่คณะและสาขาวิชากำหนด ปฏิบัติงานในสถานประกอบการเสมือนหนึ่งเป็นพนักงานของสถานประกอบการ ใ\""
+    ],
+    "แยกตามข้อกำหนด": {
+      "required": 37,
+      "elective": 30,
+      "choose_group": 2,
+      "required_in_group": 1
+    },
+    "แยกตามหมวด": {
+      "หมวดวิชาศึกษาทั่วไป": 32,
+      "หมวดวิชาเฉพาะ": 38
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 99
+  }
+}

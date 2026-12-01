@@ -273,6 +273,13 @@ def answer_subject_question(db: Session, question: str) -> SubjectAnswer | None:
                 narrowed = [r for r in rows if str(r["course_id"]) in ids]
                 rows = narrowed or rows
             if rows:
+                # รหัสเดียวกันมีได้หลายฉบับของหลักสูตร (เช่น วท.บ.คอมพิวเตอร์ 2561 กับ 2566)
+                # ผู้ถามระบุปีให้ใช้ฉบับปีนั้น ไม่ระบุให้ใช้ฉบับใหม่สุด — เดิมเรียงตามชื่อ
+                # ฉบับเก่าจึงขึ้นก่อนทันทีที่มีรายวิชามากกว่าหนึ่งฉบับ (พบ 1 ธ.ค. 2569)
+                rows = sorted(rows, key=lambda r: (
+                    not (set(years) & set(years_in(r["course_title"] or ""))),
+                    -max(years_in(r["course_title"] or "") or [0]),
+                ))
                 return _answer_one(db, rows[0], question)
             # ไม่พบรหัสนี้ — บอกได้ว่ายังไม่พบ "ก็เมื่อระบบมีข้อมูลรายวิชาอยู่แล้ว"
             any_rows = _rows(db, "SELECT 1 FROM mko.v_live_subjects LIMIT 1", {})

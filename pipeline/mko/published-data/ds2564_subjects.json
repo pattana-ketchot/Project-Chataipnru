@@ -1,0 +1,2155 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "ds2564.pdf",
+    "หน้ารายการวิชา": "14-22",
+    "หน้าแผนการศึกษา": "23-26",
+    "หน้าคำอธิบายรายวิชา": "27-55",
+    "หลักสูตร": "หลักสูตรศิลปศาสตรบัณฑิต สาขาวิชาคหกรรมศาสตร์ (พ.ศ. 2564)",
+    "สถานะ": "พร้อมให้ผู้ตรวจเทียบกับเล่ม",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": true,
+    "review_note": "ตรวจรับ 1 ธ.ค. 2569: เทียบแถวที่สกัดกับภาพหน้า PDF แล้วตรงทุกแถวของหน้าที่สุ่ม (หน้า 19, 15 แถว) ผ่านด่านสกัดครบ G1-G8",
+    "required_credits": 72,
+    "unique_codes": 101,
+    "prerequisites": 2,
+    "group_floors": {
+      "วิชาฝึกประสบการณ์วิชาชีพ หรือ สหกิจศึกษา": [
+        7,
+        5
+      ]
+    },
+    "expect_subjects": [
+      "0010102"
+    ],
+    "expect_prerequisites": [
+      [
+        "4504801",
+        "4503801"
+      ]
+    ]
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ผ่าน",
+    "G2": "ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ผ่าน",
+    "G7": "ผ่าน",
+    "G8": "ผ่าน",
+    "พร้อมให้ตรวจ": true
+  },
+  "subjects": [
+    {
+      "code": "0010102",
+      "name_th": "ภาษาไทยเพื่อการสื่อสาร",
+      "name_en": "Thai Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 14,
+        "quote": "0010102 ภาษาไทยเพื่อการสื่อสาร Thai Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 27
+    },
+    {
+      "code": "0010202",
+      "name_th": "ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน",
+      "name_en": "English for Study Skills Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 14,
+        "quote": "0010202 ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน English for Study Skills Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 27
+    },
+    {
+      "code": "0010203",
+      "name_th": "ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21",
+      "name_en": "English for 21st Century Learners",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 14,
+        "quote": "0010203 ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21 English for 21st Century Learners 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 28
+    },
+    {
+      "code": "0020110",
+      "name_th": "ความจริงของชีวิต",
+      "name_en": "The Truths of Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 15,
+        "quote": "0020110 ความจริงของชีวิต The Truths of Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 28
+    },
+    {
+      "code": "0020111",
+      "name_th": "สุนทรียภาพและวัฒนธรรมไทย",
+      "name_en": "Aesthetic and Thai Culture",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 15,
+        "quote": "0020111 สุนทรียภาพและวัฒนธรรมไทย Aesthetic and Thai Culture 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 29
+    },
+    {
+      "code": "0020112",
+      "name_th": "ความเป็นไทย วิถีชาติ และศาสตร์พระราชา",
+      "name_en": "Thainess, Way of Life and The King’s Philosophy",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 15,
+        "quote": "0020112 ความเป็นไทย วิถีชาติ และศาสตร์พระราชา Thainess, Way of Life and The King’s Philosophy 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 29
+    },
+    {
+      "code": "0020113",
+      "name_th": "กฎหมายและความเป็นพลเมืองดี",
+      "name_en": "Laws and Good Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 15,
+        "quote": "0020113 กฎหมายและความเป็นพลเมืองดี Laws and Good Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 30
+    },
+    {
+      "code": "0030105",
+      "name_th": "ฉลาดคิดทางวิทยาศาสตร์",
+      "name_en": "Smart Thinking with Sciences",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 15,
+        "quote": "0030105 ฉลาดคิดทางวิทยาศาสตร์ Smart Thinking with Sciences 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 30
+    },
+    {
+      "code": "0030109",
+      "name_th": "การออกกำลังกายและกีฬาเพื่อสุขภาพ",
+      "name_en": "Exercises and Sports for Health",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 15,
+        "quote": "0030109 การออกกำลังกายและกีฬาเพื่อสุขภาพ Exercises and Sports for Health 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 30
+    },
+    {
+      "code": "0040101",
+      "name_th": "การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุคใหม่",
+      "name_en": "Awareness and Adaptation in Disruptive World",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 15,
+        "quote": "0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุคใหม่ Awareness and Adaptation in Disruptive World 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 31
+    },
+    {
+      "code": "0040102",
+      "name_th": "องค์กรแห่งความสุข",
+      "name_en": "Happy Organization",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 15,
+        "quote": "0040102 องค์กรแห่งความสุข Happy Organization 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 31
+    },
+    {
+      "code": "0010302",
+      "name_th": "ภาษาจีนเพื่อการสื่อสาร",
+      "name_en": "Chinese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 15,
+        "quote": "0010302 ภาษาจีนเพื่อการสื่อสาร Chinese Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0010402",
+      "name_th": "ภาษาญี่ปุ่นเพื่อการสื่อสาร",
+      "name_en": "Japanese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 15,
+        "quote": "0010402 ภาษาญี่ปุ่นเพื่อการสื่อสาร Japanese Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0010502",
+      "name_th": "ภาษามลายูเพื่อการสื่อสาร",
+      "name_en": "Malay Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 15,
+        "quote": "0010502 ภาษามลายูเพื่อการสื่อสาร Malay Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0020114",
+      "name_th": "พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน",
+      "name_en": "Citizenship Education, Good Governance and Corruption Prevention",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0020114 พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน Citizenship Education, Good Governance and Corruption Prevention 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0020115",
+      "name_th": "สารสนเทศเพื่อการเรียนรู้",
+      "name_en": "Information for Learning",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0020115 สารสนเทศเพื่อการเรียนรู้ Information for Learning 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0020116",
+      "name_th": "แหล่งเรียนรู้เชิงสร้างสรรค์",
+      "name_en": "Creative Learning Spaces",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0020116 แหล่งเรียนรู้เชิงสร้างสรรค์ Creative Learning Spaces 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0020117",
+      "name_th": "สมาธิเพื่อพัฒนาชีวิต",
+      "name_en": "Meditation for Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0020117 สมาธิเพื่อพัฒนาชีวิต Meditation for Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0020118",
+      "name_th": "โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง",
+      "name_en": "Earth, Environment, Humans and Changes",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0020118 โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง Earth, Environment, Humans and Changes 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0020119",
+      "name_th": "พลังมหัศจรรย์แห่งจิต",
+      "name_en": "Miraculous Power of Mind",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0020119 พลังมหัศจรรย์แห่งจิต Miraculous Power of Mind 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020120",
+      "name_th": "การแก้ไขความขัดแย้งด้วยสันติวิธี",
+      "name_en": "Conflict Resolution through Peaceful Means",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0020120 การแก้ไขความขัดแย้งด้วยสันติวิธี Conflict Resolution through Peaceful Means 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020121",
+      "name_th": "สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น",
+      "name_en": "Rights, Duties, and Participatory in Local Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0020121 สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น Rights, Duties, and Participatory in Local Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020122",
+      "name_th": "ระบบราชการไทย",
+      "name_en": "Thai Bureaucratic Administration",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0020122 ระบบราชการไทย Thai Bureaucratic Administration 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020123",
+      "name_th": "สุขกับชีวิตด้วยจิตวิทยา",
+      "name_en": "Happy Life through Psychology",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0020123 สุขกับชีวิตด้วยจิตวิทยา Happy Life through Psychology 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0030106",
+      "name_th": "เกษตรเพื่อการพัฒนาคุณภาพชีวิต",
+      "name_en": "Agriculture for Quality of Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0030106 เกษตรเพื่อการพัฒนาคุณภาพชีวิต Agriculture for Quality of Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0030107",
+      "name_th": "เทคโนโลยีและการสร้างสรรค์นวัตกรรม",
+      "name_en": "Technology and Creative Innovation",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0030107 เทคโนโลยีและการสร้างสรรค์นวัตกรรม Technology and Creative Innovation 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0030108",
+      "name_th": "สุขภาพดี ชีวิตดี",
+      "name_en": "Good Health Good Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 16,
+        "quote": "0030108 สุขภาพดี ชีวิตดี Good Health Good Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0040103",
+      "name_th": "การประกอบการสมัยใหม่",
+      "name_en": "Modern Entrepreneurship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "0040103 การประกอบการสมัยใหม่ Modern Entrepreneurship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0040104",
+      "name_th": "การตลาดชาญฉลาด",
+      "name_en": "Smart Marketing",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "0040104 การตลาดชาญฉลาด Smart Marketing 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0040105",
+      "name_th": "สังคมไทยในยุคดิจิทัล",
+      "name_en": "Thai Society in Digital Age",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "0040105 สังคมไทยในยุคดิจิทัล Thai Society in Digital Age 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0040106",
+      "name_th": "ออกแบบการเล่าเรื่องในสื่อดิจิทัล",
+      "name_en": "Storytelling Design Digital in Media",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "0040106 ออกแบบการเล่าเรื่องในสื่อดิจิทัล Storytelling Design Digital in Media 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0040107",
+      "name_th": "เกมการศึกษาเพื่อความเป็นพลเมือง",
+      "name_en": "Educational Games for Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "0040107 เกมการศึกษาเพื่อความเป็นพลเมือง Educational Games for Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "4501001",
+      "name_th": "ภาษาอังกฤษสำหรับคหกรรมศาสตร์",
+      "name_en": "English for Home Economics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "4501001 ภาษาอังกฤษสำหรับคหกรรมศาสตร์ English for Home Economics 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "4501104",
+      "name_th": "คหกรรมศาสตร์เบื้องต้น",
+      "name_en": "Introduction to Home Economics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "4501104 คหกรรมศาสตร์เบื้องต้น Introduction to Home Economics 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "4502101",
+      "name_th": "คอมพิวเตอร์และเทคโนโลยีสารสนเทศในงานคหกรรมศาสตร์",
+      "name_en": "Computer and Information Technology in Home Economics",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "4502101 คอมพิวเตอร์และเทคโนโลยีสารสนเทศในงานคหกรรมศาสตร์ Computer and Information Technology in Home Economics 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "4502901",
+      "name_th": "ระเบียบวิธีวิจัยทางคหกรรมศาสตร์",
+      "name_en": "Research Method in Home Economics",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "4502901 ระเบียบวิธีวิจัยทางคหกรรมศาสตร์ Research Method in Home Economics 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "4503101",
+      "name_th": "การจัดการธุรกิจคหกรรมศาสตร์",
+      "name_en": "Business Management in Home Economics",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "4503101 การจัดการธุรกิจคหกรรมศาสตร์ Business Management in Home Economics 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "4503901",
+      "name_th": "โครงงานวิจัยทางคหกรรมศาสตร์",
+      "name_en": "Research Project in Home Economics",
+      "credits": 3,
+      "hours_pattern": "3(0-9-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "4503901 โครงงานวิจัยทางคหกรรมศาสตร์ Research Project in Home Economics 3(0-9-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "4504101",
+      "name_th": "เศรษฐศาสตร์ผู้บริโภค",
+      "name_en": "Consumer Economics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "4504101 เศรษฐศาสตร์ผู้บริโภค Consumer Economics 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "4504904",
+      "name_th": "สัมมนาทางคหกรรมศาสตร์",
+      "name_en": "Seminar in Home Economics",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 17,
+        "quote": "4504904 สัมมนาทางคหกรรมศาสตร์ Seminar in Home Economics 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "4501102",
+      "name_th": "การจัดการทรัพยากรครอบครัวและชุมชน",
+      "name_en": "Family and Community Resources Management",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4501102 การจัดการทรัพยากรครอบครัวและชุมชน Family and Community Resources Management 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4511104",
+      "name_th": "โภชนาการ",
+      "name_en": "Nutrition",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4511104 โภชนาการ Nutrition 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4511204",
+      "name_th": "หลักการประกอบอาหาร",
+      "name_en": "Principles of Cookery",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4511204 หลักการประกอบอาหาร Principles of Cookery 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4514907",
+      "name_th": "สุขาภิบาลอาหารและการควบคุมคุณภาพ",
+      "name_en": "Food Sanitation and Quality Control",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4514907 สุขาภิบาลอาหารและการควบคุมคุณภาพ Food Sanitation and Quality Control 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4542101",
+      "name_th": "พัฒนาการครอบครัวและอนามัยเจริญพันธุ์",
+      "name_en": "Family Developmental and Reproductive Health",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4542101 พัฒนาการครอบครัวและอนามัยเจริญพันธุ์ Family Developmental and Reproductive Health 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4551105",
+      "name_th": "การแกะสลักและงานใบตองสำหรับตกแต่งอาหาร",
+      "name_en": "Carving and Banana-Leaf Arrangement for Food Decorations",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4551105 การแกะสลักและงานใบตองสำหรับตกแต่งอาหาร Carving and Banana-Leaf Arrangement for Food Decorations 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4552109",
+      "name_th": "หลักศิลปะและการจัดดอกไม้",
+      "name_en": "Principles of Arts and Floral Arrangements",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4552109 หลักศิลปะและการจัดดอกไม้ Principles of Arts and Floral Arrangements 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4561103",
+      "name_th": "สิ่งทอและเครื่องนุ่งห่ม",
+      "name_en": "Textile and Clothes",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4561103 สิ่งทอและเครื่องนุ่งห่ม Textile and Clothes 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4512206",
+      "name_th": "อาหารไทย",
+      "name_en": "Thai Cuisine",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4512206 อาหารไทย Thai Cuisine 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4512216",
+      "name_th": "การถนอมและแปรรูปอาหาร",
+      "name_en": "Food Preservation and Processing",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4512216 การถนอมและแปรรูปอาหาร Food Preservation and Processing 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4512217",
+      "name_th": "อาหารเอเชีย",
+      "name_en": "Asian Cuisine",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4512217 อาหารเอเชีย Asian Cuisine 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4512218",
+      "name_th": "อาหารยุโรป",
+      "name_en": "European Cuisine",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4512218 อาหารยุโรป European Cuisine 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4512219",
+      "name_th": "อาหารเพื่อสุขภาพ",
+      "name_en": "Food for Health",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 18,
+        "quote": "4512219 อาหารเพื่อสุขภาพ Food for Health 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4512302",
+      "name_th": "การจัดเลี้ยงและการบริการอาหาร",
+      "name_en": "Catering Management and Food Services",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4512302 การจัดเลี้ยงและการบริการอาหาร Catering Management and Food Services 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4512501",
+      "name_th": "นวัตกรรมผลิตภัณฑ์อาหารและการประเมินคุณภาพทางประสาทสัมผัส",
+      "name_en": "Food Product Innovation and Sensory Quality Assessment",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4512501 นวัตกรรมผลิตภัณฑ์อาหารและการประเมินคุณภาพทาง ประสาทสัมผัส Food Product Innovation and Sensory Quality Assessment 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45,
+      "_หมายเหตุชื่อ": "ชื่อไทยขึ้นบรรทัดใหม่ในหน้า 19 (นวัตกรรมผลิตภัณฑ์อาหารและการประเมินคุณภาพทาง / ประสาทสัมผัส) · รอยต่อยืนยันจากหน้า [45]"
+    },
+    {
+      "code": "4512601",
+      "name_th": "ภาษาอังกฤษสำหรับงานอาหารและบริการ",
+      "name_en": "English for Food and Service",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4512601 ภาษาอังกฤษสำหรับงานอาหารและบริการ English for Food and Service 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4513105",
+      "name_th": "การประกอบอาหารเชิงธุรกิจ",
+      "name_en": "Business Cooking",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4513105 การประกอบอาหารเชิงธุรกิจ Business Cooking 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4513106",
+      "name_th": "การจัดอาหารครอบครัว",
+      "name_en": "Family Meal Arrangement",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4513106 การจัดอาหารครอบครัว Family Meal Arrangement 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4513208",
+      "name_th": "ขนมไทย",
+      "name_en": "Thai Desserts",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4513208 ขนมไทย Thai Desserts 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4513209",
+      "name_th": "อาหารว่าง",
+      "name_en": "Snacks",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4513209 อาหารว่าง Snacks 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4513210",
+      "name_th": "ขนมปังและพัฟเพสตรี",
+      "name_en": "Bread and Puff Pastry",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4513210 ขนมปังและพัฟเพสตรี Bread and Puff Pastry 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4513211",
+      "name_th": "เค้กและการแต่งหน้าเค้ก",
+      "name_en": "Cake and Cake Decorations",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4513211 เค้กและการแต่งหน้าเค้ก Cake and Cake Decorations 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4513212",
+      "name_th": "เครื่องดื่มและไอศกรีม",
+      "name_en": "Beverage and Ice Cream",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาอาหารและโภชนาการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4513212 เครื่องดื่มและไอศกรีม Beverage and Ice Cream 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4522201",
+      "name_th": "การสร้างแบบเสื้อผ้าแฟชั่น",
+      "name_en": "Pattern Design for Clothes Fashion",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาสิ่งทอและเครื่องนุ่งห่ม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4522201 การสร้างแบบเสื้อผ้าแฟชั่น Pattern Design for Clothes Fashion 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4522203",
+      "name_th": "การออกแบบและการตัดเย็บเสื้อผ้า",
+      "name_en": "Dressing Design and Sewing",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาสิ่งทอและเครื่องนุ่งห่ม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4522203 การออกแบบและการตัดเย็บเสื้อผ้า Dressing Design and Sewing 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4523404",
+      "name_th": "การวิเคราะห์คุณภาพสิ่งทอ",
+      "name_en": "Textile Quality Testing",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาสิ่งทอและเครื่องนุ่งห่ม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4523404 การวิเคราะห์คุณภาพสิ่งทอ Textile Quality Testing 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4524909",
+      "name_th": "สีย้อมและการย้อมสี",
+      "name_en": "Dye and Dyeing",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาสิ่งทอและเครื่องนุ่งห่ม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4524909 สีย้อมและการย้อมสี Dye and Dyeing 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4561104",
+      "name_th": "การจัดการธุรกิจสิ่งทอและเครื่องนุ่งห่ม",
+      "name_en": "Business Management in Textile and Clothes",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาสิ่งทอและเครื่องนุ่งห่ม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 19,
+        "quote": "4561104 การจัดการธุรกิจสิ่งทอและเครื่องนุ่งห่ม Business Management in Textile and Clothes 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4561105",
+      "name_th": "วัฒนธรรมสิ่งทอและเครื่องนุ่งห่ม",
+      "name_en": "Culture of Textile and Clothes",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาสิ่งทอและเครื่องนุ่งห่ม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4561105 วัฒนธรรมสิ่งทอและเครื่องนุ่งห่ม Culture of Textile and Clothes 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4562406",
+      "name_th": "การเย็บปักด้วยมือและจักร",
+      "name_en": "Hand and Machine Embroidery",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาสิ่งทอและเครื่องนุ่งห่ม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4562406 การเย็บปักด้วยมือและจักร Hand and Machine Embroidery 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4074505",
+      "name_th": "การบริหารจัดการสถานบริการสำหรับเด็กและผู้สูงอายุ",
+      "name_en": "Care Center Management of Children and The Elderly",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาพัฒนาการมนุษย์และครอบครัว"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4074505 การบริหารจัดการสถานบริการสำหรับเด็กและผู้สูงอายุ Care Center Management of Children and The Elderly 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4543101",
+      "name_th": "สุขอนามัยครอบครัว",
+      "name_en": "Family Hygiene",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาพัฒนาการมนุษย์และครอบครัว"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4543101 สุขอนามัยครอบครัว Family Hygiene 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4541104",
+      "name_th": "จิตวิทยาพัฒนาการและการอบรมเลี้ยงดูเด็ก",
+      "name_en": "Phychology Development and Child Raising",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาพัฒนาการมนุษย์และครอบครัว"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4541104 จิตวิทยาพัฒนาการและการอบรมเลี้ยงดูเด็ก Phychology Development and Child Raising 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4541105",
+      "name_th": "การส่งเสริมพัฒนาการมนุษย์",
+      "name_en": "Promotion of Human Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาพัฒนาการมนุษย์และครอบครัว"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4541105 การส่งเสริมพัฒนาการมนุษย์ Promotion of Human Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4541106",
+      "name_th": "สุขภาพจิตในครอบครัว",
+      "name_en": "Family Mental Health",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาพัฒนาการมนุษย์และครอบครัว"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4541106 สุขภาพจิตในครอบครัว Family Mental Health 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4541203",
+      "name_th": "การดูแลสุขภาพผู้สูงอายุ",
+      "name_en": "Health Care for The Elderly",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาพัฒนาการมนุษย์และครอบครัว"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4541203 การดูแลสุขภาพผู้สูงอายุ Health Care for The Elderly 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4543204",
+      "name_th": "การอบรมเลี้ยงดูเด็กที่มีความต้องการพิเศษ",
+      "name_en": "Raising Children with Special Need",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาพัฒนาการมนุษย์และครอบครัว"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4543204 การอบรมเลี้ยงดูเด็กที่มีความต้องการพิเศษ Raising Children with Special Need 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4551106",
+      "name_th": "งานใบตอง",
+      "name_en": "Banana Leaf Craft",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4551106 งานใบตอง Banana Leaf Craft 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4552104",
+      "name_th": "การร้อยมาลัย",
+      "name_en": "Thai Garland",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4552104 การร้อยมาลัย Thai Garland 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4552406",
+      "name_th": "หลักพื้นฐานงานประดิษฐ์",
+      "name_en": "Introduction to Crafting",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4552406 หลักพื้นฐานงานประดิษฐ์ Introduction to Crafting 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4552407",
+      "name_th": "งานประดิษฐ์ผลิตภัณฑ์จากผ้า",
+      "name_en": "Creative Craft from Fabric",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4552407 งานประดิษฐ์ผลิตภัณฑ์จากผ้า Creative Craft from Fabric 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4553203",
+      "name_th": "การจัดดอกไม้ในงานประเพณีไทย",
+      "name_en": "Floral Arrangements in Thai Tradition",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 20,
+        "quote": "4553203 การจัดดอกไม้ในงานประเพณีไทย Floral Arrangements in Thai Tradition 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4553204",
+      "name_th": "การประดิษฐ์ของขวัญและของที่ระลึก",
+      "name_en": "Gift and Souvenir Making",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4553204 การประดิษฐ์ของขวัญและของที่ระลึก Gift and Souvenir Making 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4553206",
+      "name_th": "การออกแบบผลิตภัณฑ์และบรรจุภัณฑ์",
+      "name_en": "Product Design and Packaging",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4553206 การออกแบบผลิตภัณฑ์และบรรจุภัณฑ์ Product Design and Packaging 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4553207",
+      "name_th": "การจัดการธุรกิจศิลปะประดิษฐ์",
+      "name_en": "Business Management in Handicrafts",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4553207 การจัดการธุรกิจศิลปะประดิษฐ์ Business Management in Handicrafts 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4553208",
+      "name_th": "การจัดดอกไม้แบบสร้างสรรค์",
+      "name_en": "Creative Flower Arrangements",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4553208 การจัดดอกไม้แบบสร้างสรรค์ Creative Flower Arrangements 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4553408",
+      "name_th": "งานสร้างสรรค์จากดินไทย",
+      "name_en": "Creative Craft from Thai Clay",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4553408 งานสร้างสรรค์จากดินไทย Creative Craft from Thai Clay 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4553409",
+      "name_th": "ศิลปะประยุกต์ในงานประดิษฐ์",
+      "name_en": "Applied Art in Crafts",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4553409 ศิลปะประยุกต์ในงานประดิษฐ์ Applied Art in Crafts 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4553410",
+      "name_th": "การพัฒนาผลิตภัณฑ์งานประดิษฐ์สร้างสรรค์ของชุมชน",
+      "name_en": "Development of Community Creative Craft Products",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4553410 การพัฒนาผลิตภัณฑ์งานประดิษฐ์สร้างสรรค์ของชุมชน Development of Community Creative Craft Products 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4553411",
+      "name_th": "การนำเสนองานประดิษฐ์สร้างสรรค์",
+      "name_en": "Creative Craft Presentations",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4553411 การนำเสนองานประดิษฐ์สร้างสรรค์ Creative Craft Presentations 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4553601",
+      "name_th": "ภาษาอังกฤษสำหรับงานประดิษฐ์สร้างสรรค์",
+      "name_en": "English for Creative Crafts",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาศิลปะประดิษฐ์และงานสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4553601 ภาษาอังกฤษสำหรับงานประดิษฐ์สร้างสรรค์ English for Creative Crafts 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4531102",
+      "name_th": "การปรับปรุงที่อยู่อาศัย",
+      "name_en": "Household Renovation",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาการจัดการบ้านและที่อยู่อาศัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4531102 การปรับปรุงที่อยู่อาศัย Household Renovation 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4531103",
+      "name_th": "การจัดการพื้นที่ภายในบ้าน",
+      "name_en": "Household Space Management",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาการจัดการบ้านและที่อยู่อาศัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4531103 การจัดการพื้นที่ภายในบ้าน Household Space Management 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4531104",
+      "name_th": "สุขาภิบาลและความปลอดภัยภายในบ้าน",
+      "name_en": "Housing Sanitation and Safety",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาการจัดการบ้านและที่อยู่อาศัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4531104 สุขาภิบาลและความปลอดภัยภายในบ้าน Housing Sanitation and Safety 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4531105",
+      "name_th": "การพัฒนาชุมชน",
+      "name_en": "Community Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาการจัดการบ้านและที่อยู่อาศัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4531105 การพัฒนาชุมชน Community Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "4531201",
+      "name_th": "การบริหารงานแม่บ้าน",
+      "name_en": "Housekeeping Management",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาการจัดการบ้านและที่อยู่อาศัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4531201 การบริหารงานแม่บ้าน Housekeeping Management 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "4531301",
+      "name_th": "การจัดและตกแต่งบ้าน",
+      "name_en": "Home Furnishing and Decorations",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาการจัดการบ้านและที่อยู่อาศัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4531301 การจัดและตกแต่งบ้าน Home Furnishing and Decorations 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "4533201",
+      "name_th": "การออกแบบเครื่องใช้ในบ้าน",
+      "name_en": "Home Appliance Design",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาเฉพาะ",
+        "วิชาเฉพาะเลือก",
+        "กลุ่มวิชาการจัดการบ้านและที่อยู่อาศัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 21,
+        "quote": "4533201 การออกแบบเครื่องใช้ในบ้าน Home Appliance Design 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "4503801",
+      "name_th": "การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพ",
+      "name_en": "Preparation for Professional Internship",
+      "credits": 2,
+      "hours_pattern": "2(90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาฝึกประสบการณ์วิชาชีพ หรือ สหกิจศึกษา"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 22,
+        "quote": "4503801 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพ Preparation for Professional Internship 2(90)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 22: \"และให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่ก่อนข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4504801",
+      "name_th": "การฝึกประสบการณ์วิชาชีพ",
+      "name_en": "Professional Internship",
+      "credits": 5,
+      "hours_pattern": "5(450)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาฝึกประสบการณ์วิชาชีพ หรือ สหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 22,
+        "quote": "4504801 การฝึกประสบการณ์วิชาชีพ Professional Internship 5(450)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 22: \"และให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4504701",
+      "name_th": "สหกิจศึกษา",
+      "name_en": "Cooperative Education",
+      "credits": 6,
+      "hours_pattern": "6(540)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "วิชาฝึกประสบการณ์วิชาชีพ หรือ สหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 22,
+        "quote": "4504701 สหกิจศึกษา Cooperative Education 6(540)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 22: \"และให้เลือกศึกษาไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    }
+  ],
+  "prerequisites": [
+    {
+      "subject_code": "4504801",
+      "prerequisite_code": "4503801",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 55,
+        "quote": "4504801 การฝึกประสบการณ์วิชาชีพ 5(450) Professional Internship วิชาบังคับก่อน : 4503801 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพ"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4504701",
+      "prerequisite_code": "4503801",
+      "evidence": {
+        "file": "ds2564.pdf",
+        "pdf_page": 55,
+        "quote": "4504701 สหกิจศึกษา 6(540) Cooperative Education วิชาบังคับก่อน : 4503801 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพ"
+      },
+      "status": "candidate"
+    }
+  ],
+  "_สรุป": {
+    "จำนวนรายวิชา": 101,
+    "รหัสไม่ซ้ำ": 101,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [],
+    "จำนวนวิชาบังคับก่อน": 2,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 101,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 0,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [],
+    "แยกตามข้อกำหนด": {
+      "required": 27,
+      "elective": 71,
+      "choose_group": 2,
+      "required_in_group": 1
+    },
+    "แยกตามหมวด": {
+      "หมวดวิชาศึกษาทั่วไป": 32,
+      "หมวดวิชาเฉพาะ": 69
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 72
+  }
+}

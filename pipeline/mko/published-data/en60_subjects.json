@@ -1,0 +1,1759 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "en60.pdf",
+    "หน้ารายการวิชา": "20-27",
+    "หน้าแผนการศึกษา": "28-31",
+    "หน้าคำอธิบายรายวิชา": "32-61",
+    "หลักสูตร": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์และเทคโนโลยีสิ่งแวดล้อม (พ.ศ. 2560)",
+    "สถานะ": "ยังไม่พร้อม — ดู EXTRACTION_REPORT.md",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": false,
+    "required_credits": 110,
+    "unique_codes": 81,
+    "prerequisites": 3,
+    "group_floors": {
+      "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือสหกิจศึกษา": [
+        7,
+        5
+      ]
+    },
+    "expect_subjects": [
+      "0010101"
+    ],
+    "expect_prerequisites": [
+      [
+        "4022102",
+        "4021105"
+      ]
+    ]
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ผ่าน",
+    "G2": "ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ไม่ผ่าน",
+    "G7": "ผ่าน",
+    "G8": "ผ่าน",
+    "พร้อมให้ตรวจ": false
+  },
+  "subjects": [
+    {
+      "code": "0010101",
+      "name_th": "ภาษาไทยเพื่อการสื่อสาร",
+      "name_en": "Thai for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 20,
+        "quote": "0010101 ภาษาไทยเพื่อการสื่อสาร Thai for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0010201",
+      "name_th": "ภาษาอังกฤษเพื่อการสื่อสารในชีวิตประจำวัน",
+      "name_en": "English for Everyday Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 20,
+        "quote": "0010201 ภาษาอังกฤษเพื่อการสื่อสารในชีวิตประจำวัน English for Everyday Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0010202",
+      "name_th": "ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน",
+      "name_en": "English for Study Skills Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 20,
+        "quote": "0010202 ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน English for Study Skills Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0020101",
+      "name_th": "การพัฒนาตนและอัตลักษณ์คนพระนคร",
+      "name_en": "Self Development and Phranakhon Identity",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 20,
+        "quote": "0020101 การพัฒนาตนและอัตลักษณ์คนพระนคร Self Development and Phranakhon Identity 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0020102",
+      "name_th": "คุณค่าแห่งความงาม คุณธรรมและความสุข",
+      "name_en": "Aesthetic Value, Virtue, and Happiness",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 20,
+        "quote": "0020102 คุณค่าแห่งความงาม คุณธรรมและความสุข Aesthetic Value, Virtue, and Happiness 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0020103",
+      "name_th": "วิถีไทยและปรัชญาของเศรษฐกิจพอเพียง",
+      "name_en": "Thai Living and Philosophy of Sufficiency Economy",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 20,
+        "quote": "0020103 วิถีไทยและปรัชญาของเศรษฐกิจพอเพียง Thai Living and Philosophy of Sufficiency Economy 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0020104",
+      "name_th": "กฎหมายในชีวิตประจำวัน",
+      "name_en": "Laws in Everyday Life",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 20,
+        "quote": "0020104 กฎหมายในชีวิตประจำวัน Laws in Everyday Life 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0030101",
+      "name_th": "ฉลาดคิดทางวิทยาศาสตร์",
+      "name_en": "Smart Thinking with Sciences",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 20,
+        "quote": "0030101 ฉลาดคิดทางวิทยาศาสตร์ Smart Thinking with Sciences 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0040101",
+      "name_th": "การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลง",
+      "name_en": "Awareness of Change and Adaptation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาสหวิทยาการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 20,
+        "quote": "0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลง Awareness of Change and Adaptation 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0050101",
+      "name_th": "การออกกำลังกายเพื่อสุขภาพ",
+      "name_en": "Exercise for Health",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาพลานามัย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 21,
+        "quote": "0050101 การออกกำลังกายเพื่อสุขภาพ Exercise for Health 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010301",
+      "name_th": "ภาษาจีนเพื่อการสื่อสาร",
+      "name_en": "Chinese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 21,
+        "quote": "0010301 ภาษาจีนเพื่อการสื่อสาร Chinese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010401",
+      "name_th": "ภาษาญี่ปุ่นเพื่อการสื่อสาร",
+      "name_en": "Japanese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 21,
+        "quote": "0010401 ภาษาญี่ปุ่นเพื่อการสื่อสาร Japanese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0010501",
+      "name_th": "ภาษามลายูเพื่อการสื่อสาร",
+      "name_en": "Malay for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 21,
+        "quote": "0010501 ภาษามลายูเพื่อการสื่อสาร Malay for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0010601",
+      "name_th": "ภาษาเวียดนามเพื่อการสื่อสาร",
+      "name_en": "Vietnamese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 21,
+        "quote": "0010601 ภาษาเวียดนามเพื่อการสื่อสาร Vietnamese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0010701",
+      "name_th": "ภาษาพม่าเพื่อการสื่อสาร",
+      "name_en": "Burmese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 21,
+        "quote": "0010701 ภาษาพม่าเพื่อการสื่อสาร Burmese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020105",
+      "name_th": "ธรรมาภิบาลกับการป้องกันการคอร์รัปชัน",
+      "name_en": "Good Governance and Corruption Prevention",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 21,
+        "quote": "0020105 ธรรมาภิบาลกับการป้องกันการคอร์รัปชัน Good Governance and Corruption Prevention 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0020106",
+      "name_th": "โลกร่วมสมัย",
+      "name_en": "Contemporary World",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 21,
+        "quote": "0020106 โลกร่วมสมัย Contemporary World 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0020107",
+      "name_th": "สารสนเทศเพื่อการเรียนรู้",
+      "name_en": "Information for Learning",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 21,
+        "quote": "0020107 สารสนเทศเพื่อการเรียนรู้ Information for Learning 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0020108",
+      "name_th": "สมาธิเพื่อพัฒนาชีวิต",
+      "name_en": "Meditation for Life Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 21,
+        "quote": "0020108 สมาธิเพื่อพัฒนาชีวิต Meditation for Life Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0020109",
+      "name_th": "โลก สิ่งแวดล้อมและการเปลี่ยนแปลง",
+      "name_en": "Earth, Environment and Change",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 22,
+        "quote": "0020109 โลก สิ่งแวดล้อมและการเปลี่ยนแปลง Earth, Environment and Change 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0030102",
+      "name_th": "เกษตรเพื่อการพัฒนาคุณภาพชีวิต",
+      "name_en": "Agriculture for Quality of Life Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 22,
+        "quote": "0030102 เกษตรเพื่อการพัฒนาคุณภาพชีวิต Agriculture for Quality of Life Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0030103",
+      "name_th": "คณิตศาสตร์ในชีวิตประจำวัน",
+      "name_en": "Mathematics for Everyday Life",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 22,
+        "quote": "0030103 คณิตศาสตร์ในชีวิตประจำวัน Mathematics for Everyday Life 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0030104",
+      "name_th": "เทคโนโลยีกับการสร้างสรรค์",
+      "name_en": "Technology and Creativity",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 22,
+        "quote": "0030104 เทคโนโลยีกับการสร้างสรรค์ Technology and Creativity 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0060101",
+      "name_th": "การประกอบการสมัยใหม่",
+      "name_en": "Modern Entrepreneurship",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 22,
+        "quote": "0060101 การประกอบการสมัยใหม่ Modern Entrepreneurship 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0060102",
+      "name_th": "องค์กรแห่งความสุข",
+      "name_en": "Happy Workplace",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 22,
+        "quote": "0060102 องค์กรแห่งความสุข Happy Workplace 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "4011102",
+      "name_th": "ฟิสิกส์ทั่วไป",
+      "name_en": "General Physics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 22,
+        "quote": "4011102 ฟิสิกส์ทั่วไป General Physics 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "4011103",
+      "name_th": "ปฏิบัติการฟิสิกส์ทั่วไป",
+      "name_en": "General Physics Laboratory",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 22,
+        "quote": "4011103 ปฏิบัติการฟิสิกส์ทั่วไป General Physics Laboratory 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "4021105",
+      "name_th": "เคมี 1",
+      "name_en": "Chemistry 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 22,
+        "quote": "4021105 เคมี 1 Chemistry 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "4021106",
+      "name_th": "ปฏิบัติการเคมี 1",
+      "name_en": "Chemistry Laboratory 1",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 22,
+        "quote": "4021106 ปฏิบัติการเคมี 1 Chemistry Laboratory 1 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4022102",
+      "name_th": "เคมี 2",
+      "name_en": "Chemistry 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 22,
+        "quote": "4022102 เคมี 2 Chemistry 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4031101",
+      "name_th": "ชีววิทยา 1",
+      "name_en": "Biology 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4031101 ชีววิทยา 1 Biology 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4031103",
+      "name_th": "ปฏิบัติการชีววิทยา 1",
+      "name_en": "Biology Laboratory 1",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4031103 ปฏิบัติการชีววิทยา 1 Biology Laboratory 1 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4031102",
+      "name_th": "ชีววิทยา 2",
+      "name_en": "Biology 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4031102 ชีววิทยา 2 Biology 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4061231",
+      "name_th": "การพัฒนาทักษะภาษาอังกฤษสำหรับงานสิ่งแวดล้อม",
+      "name_en": "Developing Skill in English for Environment",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4061231 การพัฒนาทักษะภาษาอังกฤษสำหรับงานสิ่งแวดล้อม Developing Skill in English for Environment 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4062232",
+      "name_th": "ภาษาอังกฤษสำหรับสิ่งแวดล้อม",
+      "name_en": "English for Environment",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4062232 ภาษาอังกฤษสำหรับสิ่งแวดล้อม English for Environment 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4091403",
+      "name_th": "แคลคูลัส 1",
+      "name_en": "Calculus 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4091403 แคลคูลัส 1 Calculus 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4092403",
+      "name_th": "แคลคูลัส 2",
+      "name_en": "Calculus 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานทั่วไป"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4092403 แคลคูลัส 2 Calculus 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4022307",
+      "name_th": "เคมีอินทรีย์ 1",
+      "name_en": "Organic Chemistry 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4022307 เคมีอินทรีย์ 1 Organic Chemistry 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4022308",
+      "name_th": "ปฏิบัติการเคมีอินทรีย์ 1",
+      "name_en": "Organic Chemistry Laboratory 1",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4022308 ปฏิบัติการเคมีอินทรีย์ 1 Organic Chemistry Laboratory 1 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4022506",
+      "name_th": "ชีวเคมี",
+      "name_en": "Biochemistry",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4022506 ชีวเคมี Biochemistry 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4022507",
+      "name_th": "ปฏิบัติการชีวเคมี",
+      "name_en": "Biochemistry Laboratory",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4022507 ปฏิบัติการชีวเคมี Biochemistry Laboratory 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4063205",
+      "name_th": "เคมีวิเคราะห์สารมลพิษ",
+      "name_en": "Analytical Chemistry of Pollutants",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4063205 เคมีวิเคราะห์สารมลพิษ Analytical Chemistry of Pollutants 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4063209",
+      "name_th": "ปฏิบัติการเคมีวิเคราะห์สารมลพิษ",
+      "name_en": "Analytical Chemistry of Pollutants Laboratory",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4063209 ปฏิบัติการเคมีวิเคราะห์สารมลพิษ Analytical Chemistry of Pollutants Laboratory 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4111101",
+      "name_th": "หลักสถิติ",
+      "name_en": "Principles of Statistics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ",
+        "กลุ่มวิชาวิทยาศาสตร์พื้นฐานเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 23,
+        "quote": "4111101 หลักสถิติ Principles of Statistics 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4061101",
+      "name_th": "พื้นฐานวิทยาศาสตร์สิ่งแวดล้อม",
+      "name_en": "Fundamentals of Environmental Science",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาพื้นฐานทางสิ่งแวดล้อม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 24,
+        "quote": "4061101 พื้นฐานวิทยาศาสตร์สิ่งแวดล้อม Fundamentals of Environmental Science 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4064104",
+      "name_th": "นิเวศวิทยาสิ่งแวดล้อม",
+      "name_en": "Environmental Ecology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาพื้นฐานทางสิ่งแวดล้อม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 24,
+        "quote": "4064104 นิเวศวิทยาสิ่งแวดล้อม Environmental Ecology 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4063702",
+      "name_th": "มลพิษทางอากาศและการควบคุม",
+      "name_en": "Air Pollutionand Control",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาเทคโนโลยีสิ่งแวดล้อม ด้านมลพิษสิ่งแวดล้อมและการควบคุม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 24,
+        "quote": "4063702 มลพิษทางอากาศและการควบคุม Air Pollutionand Control 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4063703",
+      "name_th": "มลพิษทางน้ำ",
+      "name_en": "Water Pollution",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาเทคโนโลยีสิ่งแวดล้อม ด้านมลพิษสิ่งแวดล้อมและการควบคุม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 24,
+        "quote": "4063703 มลพิษทางน้ำ Water Pollution 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4063704",
+      "name_th": "เทคโนโลยีการบำบัดน้ำเสีย",
+      "name_en": "Wastewater Treatment Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาเทคโนโลยีสิ่งแวดล้อม ด้านมลพิษสิ่งแวดล้อมและการควบคุม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 24,
+        "quote": "4063704 เทคโนโลยีการบำบัดน้ำเสีย Wastewater Treatment Technology 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4064701",
+      "name_th": "เทคโนโลยีและการจัดการของเสียอันตราย",
+      "name_en": "Hazardous Waste Management and Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาเทคโนโลยีสิ่งแวดล้อม ด้านเทคโนโลยี"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 24,
+        "quote": "4064701 เทคโนโลยีและการจัดการของเสียอันตราย Hazardous Waste Management and Technology 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4063705",
+      "name_th": "เทคโนโลยีการควบคุมมลพิษทางเสียงและการสั่นสะเทือน",
+      "name_en": "Noise and Vibration PollutionControl Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาเทคโนโลยีสิ่งแวดล้อม ด้านเทคโนโลยี"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 24,
+        "quote": "4063705 เทคโนโลยีการควบคุมมลพิษทางเสียงและการสั่นสะเทือน Noise and Vibration PollutionControl Technology 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4063411",
+      "name_th": "กฎหมายและนโยบายสิ่งแวดล้อม",
+      "name_en": "Environmental Laws and Policy",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาการจัดการสิ่งแวดล้อม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 24,
+        "quote": "4063411 กฎหมายและนโยบายสิ่งแวดล้อม Environmental Laws and Policy 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4063422",
+      "name_th": "การประเมินผลกระทบสิ่งแวดล้อม",
+      "name_en": "Environmental Impact Assessment",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาการจัดการสิ่งแวดล้อม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 24,
+        "quote": "4063422 การประเมินผลกระทบสิ่งแวดล้อม Environmental Impact Assessment 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4063502",
+      "name_th": "การจัดการทรัพยากรธรรมชาติและสิ่งแวดล้อม",
+      "name_en": "Environmental and Natural Resources Management",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาการจัดการสิ่งแวดล้อม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 24,
+        "quote": "4063502 การจัดการทรัพยากรธรรมชาติและสิ่งแวดล้อม Environmental and Natural Resources Management 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4064702",
+      "name_th": "การจัดการระบบ และ ISO 14001 ในอุตสาหกรรม",
+      "name_en": "Management System and ISO 14001 in Industry",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาการจัดการสิ่งแวดล้อม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 24,
+        "quote": "4064702 การจัดการระบบ และ ISO 14001 ในอุตสาหกรรม Management System and ISO 14001 in Industry 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4063510",
+      "name_th": "จริยธรรมและธรรมาภิบาลสิ่งแวดล้อม",
+      "name_en": "Ethics and Environmental Good Governance",
+      "credits": 2,
+      "hours_pattern": "2(2-0-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาการวิจัยและจริยธรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 25,
+        "quote": "4063510 จริยธรรมและธรรมาภิบาลสิ่งแวดล้อม Ethics and Environmental Good Governance 2(2-0-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4063511",
+      "name_th": "การวิจัยสิ่งแวดล้อม",
+      "name_en": "Environmental Research",
+      "credits": 2,
+      "hours_pattern": "2(1-5-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาการวิจัยและจริยธรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 25,
+        "quote": "4063511 การวิจัยสิ่งแวดล้อม Environmental Research 2(1-5-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4064904",
+      "name_th": "สัมมนาสิ่งแวดล้อม",
+      "name_en": "Environmental Seminar",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านบังคับ",
+        "กลุ่มวิชาการวิจัยและจริยธรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 25,
+        "quote": "4064904 สัมมนาสิ่งแวดล้อม Environmental Seminar 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4062208",
+      "name_th": "เคมีสิ่งแวดล้อม",
+      "name_en": "Environmental Chemistry",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านมลพิษและวิศวกรรมสิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 25,
+        "quote": "4062208 เคมีสิ่งแวดล้อม Environmental Chemistry 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4062409",
+      "name_th": "นวัตกรรมเพื่อสิ่งแวดล้อมและการจัดการทรัพย์สินทางปัญญา",
+      "name_en": "Innovation for Environment and Intellectual Property Management",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านมลพิษและวิศวกรรมสิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 25,
+        "quote": "4062409 นวัตกรรมเพื่อสิ่งแวดล้อมและการจัดการทรัพย์สินทางปัญญา Innovation for Environment and Intellectual Property Management 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4062701",
+      "name_th": "เทคโนโลยีสะอาดและการประเมินวัฏจักรชีวิตผลิตภัณฑ์",
+      "name_en": "Cleaner Technology and Product Life Cycle Assessment",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านมลพิษและวิศวกรรมสิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 25,
+        "quote": "4062701 เทคโนโลยีสะอาดและการประเมินวัฏจักรชีวิตผลิตภัณฑ์ Cleaner Technology and Product Life Cycle Assessment 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "4063105",
+      "name_th": "พลังงานกับสิ่งแวดล้อม",
+      "name_en": "Energy and Environment",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านมลพิษและวิศวกรรมสิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 25,
+        "quote": "4063105 พลังงานกับสิ่งแวดล้อม Energy and Environment 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "4063701",
+      "name_th": "การจัดการมูลฝอยและสิ่งปฏิกูล",
+      "name_en": "Solid Waste and Night SoilManagement",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านมลพิษและวิศวกรรมสิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 25,
+        "quote": "4063701 การจัดการมูลฝอยและสิ่งปฏิกูล Solid Waste and Night SoilManagement 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "4063706",
+      "name_th": "พื้นฐานวิศวกรรมสิ่งแวดล้อมและนวัตกรรม",
+      "name_en": "Introduction to Environmental Engineering and Innovation",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านมลพิษและวิศวกรรมสิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 25,
+        "quote": "4063706 พื้นฐานวิศวกรรมสิ่งแวดล้อมและนวัตกรรม Introduction to Environmental Engineering and Innovation 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "4064415",
+      "name_th": "การสำรวจระยะไกลและระบบสารสนเทศสิ่งแวดล้อม",
+      "name_en": "Remote Sensing and Environmental Information System",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านมลพิษและวิศวกรรมสิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 25,
+        "quote": "4064415 การสำรวจระยะไกลและระบบสารสนเทศสิ่งแวดล้อม Remote Sensing and Environmental Information System 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "4061105",
+      "name_th": "สิ่งแวดล้อมศึกษา",
+      "name_en": "Environmental Education",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านการจัดการสิ่งแวดล้อมเพื่อการพัฒนา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4061105 สิ่งแวดล้อมศึกษา Environmental Education 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "4061522",
+      "name_th": "การอนุรักษ์ทรัพยากรธรรมชาติและสิ่งแวดล้อม",
+      "name_en": "Natural Resources and Environment Conservation",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านการจัดการสิ่งแวดล้อมเพื่อการพัฒนา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4061522 การอนุรักษ์ทรัพยากรธรรมชาติและสิ่งแวดล้อม Natural Resources and Environment Conservation 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 56
+    },
+    {
+      "code": "4062301",
+      "name_th": "เศรษฐศาสตร์สิ่งแวดล้อม",
+      "name_en": "Environmental Economics",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านการจัดการสิ่งแวดล้อมเพื่อการพัฒนา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4062301 เศรษฐศาสตร์สิ่งแวดล้อม Environmental Economics 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 56
+    },
+    {
+      "code": "4063415",
+      "name_th": "การติดตามตรวจสอบคุณภาพสิ่งแวดล้อม",
+      "name_en": "Environmental Monitoring",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านการจัดการสิ่งแวดล้อมเพื่อการพัฒนา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4063415 การติดตามตรวจสอบคุณภาพสิ่งแวดล้อม Environmental Monitoring 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "4063420",
+      "name_th": "สิ่งแวดล้อมกับการพัฒนา",
+      "name_en": "Environment and Development",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านการจัดการสิ่งแวดล้อมเพื่อการพัฒนา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4063420 สิ่งแวดล้อมกับการพัฒนา Environment and Development 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "4064303",
+      "name_th": "การประชาสัมพันธ์สิ่งแวดล้อม",
+      "name_en": "Environmental Public Relation",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านการจัดการสิ่งแวดล้อมเพื่อการพัฒนา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4064303 การประชาสัมพันธ์สิ่งแวดล้อม Environmental Public Relation 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "4064502",
+      "name_th": "สภาวะโลกร้อนและการจัดการ",
+      "name_en": "Global Warming and Management",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือกด้านการจัดการสิ่งแวดล้อมเพื่อการพัฒนา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4064502 สภาวะโลกร้อนและการจัดการ Global Warming and Management 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 58
+    },
+    {
+      "code": "4062202",
+      "name_th": "พิษวิทยาสิ่งแวดล้อม",
+      "name_en": "Environmental Toxicology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือก ด้านสิ่งแวดล้อมและสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4062202 พิษวิทยาสิ่งแวดล้อม Environmental Toxicology 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 58
+    },
+    {
+      "code": "4062901",
+      "name_th": "สภาพแวดล้อมการทำงานและสุขภาพ",
+      "name_en": "Workplace Environment and Health",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือก ด้านสิ่งแวดล้อมและสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4062901 สภาพแวดล้อมการทำงานและสุขภาพ Workplace Environment and Health 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 59
+    },
+    {
+      "code": "4063901",
+      "name_th": "การประเมินผลกระทบด้านสุขภาพ",
+      "name_en": "Health Impact Assessment",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือก ด้านสิ่งแวดล้อมและสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4063901 การประเมินผลกระทบด้านสุขภาพ Health Impact Assessment 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4064201",
+      "name_th": "จุลชีววิทยาสิ่งแวดล้อม",
+      "name_en": "Environmental Microbiology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือก ด้านสิ่งแวดล้อมและสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4064201 จุลชีววิทยาสิ่งแวดล้อม Environmental Microbiology 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 58
+    },
+    {
+      "code": "4064304",
+      "name_th": "อาชีวอนามัยและความปลอดภัย",
+      "name_en": "Occupational Health and Safety",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือก ด้านสิ่งแวดล้อมและสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4064304 อาชีวอนามัยและความปลอดภัย Occupational Health and Safety 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 59
+    },
+    {
+      "code": "4064305",
+      "name_th": "อนามัยสิ่งแวดล้อม",
+      "name_en": "Environmental Health",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาเฉพาะด้านเลือก",
+        "กลุ่มวิชาเฉพาะด้านเลือก ด้านสิ่งแวดล้อมและสุขภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 26,
+        "quote": "4064305 อนามัยสิ่งแวดล้อม Environmental Health 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 59
+    },
+    {
+      "code": "4063521",
+      "name_th": "การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา",
+      "name_en": "Preparation for Professional Internship and Cooperative Education",
+      "credits": 2,
+      "hours_pattern": "2(90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือสหกิจศึกษา"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 27,
+        "quote": "4063521 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา Preparation for Professional Internship and Cooperative Education และให้เลือกศึกษา ไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้ 2(90)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 27: \"และให้เลือกศึกษา ไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่ก่อนข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4064521",
+      "name_th": "การฝึกประสบการณ์วิชาชีพวิทยาศาสตร์สิ่งแวดล้อม",
+      "name_en": "Professional Internship in Environmental Science",
+      "credits": 5,
+      "hours_pattern": "5(450)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 27,
+        "quote": "4064521 การฝึกประสบการณ์วิชาชีพวิทยาศาสตร์สิ่งแวดล้อม Professional Internship in Environmental Science 5(450)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 27: \"และให้เลือกศึกษา ไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4064522",
+      "name_th": "สหกิจศึกษา",
+      "name_en": "Cooperative Education",
+      "credits": 6,
+      "hours_pattern": "6(540)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 27,
+        "quote": "4064522 สหกิจศึกษา Cooperative Education 6(540)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 27: \"และให้เลือกศึกษา ไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    }
+  ],
+  "prerequisites": [
+    {
+      "subject_code": "4022102",
+      "prerequisite_code": "4021105",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 42,
+        "quote": "4022102 เคมี 2 3(3-0-6) Chemistry 2 รายวิชาที่ต้องเรียนก่อน: 4021105 เคมี1"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4031102",
+      "prerequisite_code": "4031101",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 43,
+        "quote": "4031102 ชีววิทยา 2 3(3-0-6) Biology 2 รายวิชาที่ต้องเรียนก่อน: 4031101 ชีววิทยา 1"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4092403",
+      "prerequisite_code": "4091403",
+      "evidence": {
+        "file": "en60.pdf",
+        "pdf_page": 44,
+        "quote": "4092403 แคลคูลัส 2 3(3-0-6) Calculus 2 รายวิชาที่ต้องเรียนก่อน: 4091403 แคลคูลัส 1"
+      },
+      "status": "candidate"
+    }
+  ],
+  "_สรุป": {
+    "จำนวนรายวิชา": 81,
+    "รหัสไม่ซ้ำ": 81,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [],
+    "จำนวนวิชาบังคับก่อน": 3,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 78,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 3,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [
+      "4021106 หน้า 42: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4021106 ปฎิบัติการเคมี 1 1(0-3-1)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4063901 หน้า 59: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4063901 การประเมินผลกระทบทางด้านสุขภาพ 3(2-2-5)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4064522 หน้า 61: ระบุวิชาบังคับก่อนโดยไม่มีรหัสวิชาเจ็ดหลัก — \"รายวิชาที่ต้องเรียนก่อน: การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพ และสหกิจศึกษา การปฏิบัติงานในสถานประกอบการเสมือนเป็นพนักงานของสถานประกอบการในตำแหน่งที่\""
+    ],
+    "แยกตามข้อกำหนด": {
+      "required": 43,
+      "elective": 35,
+      "choose_group": 2,
+      "required_in_group": 1
+    },
+    "แยกตามหมวด": {
+      "หมวดวิชาศึกษาทั่วไป": 25,
+      "หมวดวิชาเฉพาะ": 56
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 110
+  }
+}

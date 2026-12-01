@@ -1,0 +1,1469 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "atm.pdf",
+    "หน้ารายการวิชา": "19-25",
+    "หน้าแผนการศึกษา": "26-29",
+    "หน้าคำอธิบายรายวิชา": "30-56",
+    "หลักสูตร": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรสมัยใหม่ (พ.ศ. 2564)",
+    "สถานะ": "ยังไม่พร้อม — ดู EXTRACTION_REPORT.md",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": false,
+    "required_credits": 93,
+    "unique_codes": 70,
+    "prerequisites": 0,
+    "group_floors": {
+      "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือ สหกิจศึกษา": [
+        7,
+        5
+      ]
+    },
+    "expect_subjects": [
+      "0010102"
+    ],
+    "expect_prerequisites": []
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ไม่ผ่าน",
+    "G2": "ไม่ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ผ่าน",
+    "G7": "ไม่ได้ประเมิน",
+    "G8": "ผ่าน",
+    "พร้อมให้ตรวจ": false
+  },
+  "subjects": [
+    {
+      "code": "0010102",
+      "name_th": "ภาษาไทยเพื่อการสื่อสาร",
+      "name_en": "Thai Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 19,
+        "quote": "0010102 ภาษาไทยเพื่อการสื่อสาร Thai Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 30
+    },
+    {
+      "code": "0010202",
+      "name_th": "ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน",
+      "name_en": "English for Study Skills Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 19,
+        "quote": "0010202 ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน English for Study Skills Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 30
+    },
+    {
+      "code": "0010203",
+      "name_th": "ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21",
+      "name_en": "English for 21st Century Learners",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0010203 ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21 English for 21st Century Learners 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 31
+    },
+    {
+      "code": "0020110",
+      "name_th": "ความจริงของชีวิต",
+      "name_en": "The Truths of Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0020110 ความจริงของชีวิต The Truths of Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 31
+    },
+    {
+      "code": "0020111",
+      "name_th": "สุนทรียภาพและวัฒนธรรมไทย",
+      "name_en": "Aesthetic and Thai Culture",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0020111 สุนทรียภาพและวัฒนธรรมไทย Aesthetic and Thai Culture 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 31
+    },
+    {
+      "code": "0020112",
+      "name_th": "ความเป็นไทย วิถีชาติ และศาสตร์พระราชา",
+      "name_en": "Thainess, Way of Life and The King’s Philosophy",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0020112 ความเป็นไทย วิถีชาติ และศาสตร์พระราชา Thainess, Way of Life and The King’s Philosophy 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0020113",
+      "name_th": "กฎหมายและความเป็นพลเมืองดี",
+      "name_en": "Laws and Good Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0020113 กฎหมายและความเป็นพลเมืองดี Laws and Good Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 32
+    },
+    {
+      "code": "0030105",
+      "name_th": "ฉลาดคิดทางวิทยาศาสตร์",
+      "name_en": "Smart Thinking with Sciences",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0030105 ฉลาดคิดทางวิทยาศาสตร์ 2(1-2-3) Smart Thinking with Sciences"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0030109",
+      "name_th": "การออกกำลังกายและกีฬาเพื่อสุขภาพ",
+      "name_en": "Exercises and Sports for Health",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0030109 ฉลาดคิดทางวิทยาศาสตร์ Smart Thinking with Sciences การออกกำลังกายและกีฬาเพื่อสุขภาพ Exercises and Sports for Health 2(1-2-3) 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0040101",
+      "name_th": null,
+      "name_en": null,
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุค 2(1-2-3) ใหม่"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อไทยขึ้นบรรทัดใหม่ (การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุค / ใหม่) ยืนยันรอยต่อไม่ได้: ไม่พบที่อื่นในเล่มที่พิมพ์รอยต่อนี้ในบรรทัดเดียว",
+      "prereq_checked_page": 33
+    },
+    {
+      "code": "0040102",
+      "name_th": null,
+      "name_en": "Awareness and Adaptation in Disruptive World",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0040102 Awareness and Adaptation in Disruptive World 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "บรรทัดรหัสวิชาไม่มีชื่อไทย (บรรทัดในเล่มอาจเหลื่อมกัน) · แกะชื่อไทยไม่ได้",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0010302",
+      "name_th": "ภาษาจีนเพื่อการสื่อสาร",
+      "name_en": "Chinese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0010302 ภาษาจีนเพื่อการสื่อสาร Chinese Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0010402",
+      "name_th": "ภาษาญี่ปุ่นเพื่อการสื่อสาร",
+      "name_en": "Japanese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0010402 ภาษาญี่ปุ่นเพื่อการสื่อสาร Japanese Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010502",
+      "name_th": "ภาษามลายูเพื่อการสื่อสาร",
+      "name_en": "Malayan Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 20,
+        "quote": "0010502 ภาษามลายูเพื่อการสื่อสาร Malayan Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020114",
+      "name_th": "พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน",
+      "name_en": "Citizenship Education, Good Governance and Corruption Prevention",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0020114 พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน Citizenship Education, Good Governance and Corruption Prevention 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020115",
+      "name_th": "สารสนเทศเพื่อการเรียนรู้",
+      "name_en": "Information for Learning",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0020115 สารสนเทศเพื่อการเรียนรู้ Information for Learning 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020116",
+      "name_th": "แหล่งเรียนรู้เชิงสร้างสรรค์",
+      "name_en": "Creative Learning Spaces",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0020116 แหล่งเรียนรู้เชิงสร้างสรรค์ Creative Learning Spaces 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020117",
+      "name_th": "สมาธิเพื่อพัฒนาชีวิต",
+      "name_en": "Meditation for Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0020117 สมาธิเพื่อพัฒนาชีวิต Meditation for Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020118",
+      "name_th": "โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง",
+      "name_en": "Earth, Environment, Humans and Changes",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0020118 โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง Earth, Environment, Humans and Changes 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0020119",
+      "name_th": "พลังมหัศจรรย์แห่งจิต",
+      "name_en": "Miraculous Power of Mind",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0020119 พลังมหัศจรรย์แห่งจิต Miraculous Power of Mind 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0020120",
+      "name_th": "การแก้ไขความขัดแย้งด้วยสันติวิธี",
+      "name_en": "Conflict Resolution through Peaceful Means",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0020120 การแก้ไขความขัดแย้งด้วยสันติวิธี Conflict Resolution through Peaceful Means 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0020121",
+      "name_th": "สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น",
+      "name_en": "Rights, Duties, and Participatory in Local Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0020121 สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น Rights, Duties, and Participatory in Local Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0020122",
+      "name_th": "ระบบราชการไทย",
+      "name_en": "Thai Bureaucratic Administration",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0020122 ระบบราชการไทย Thai Bureaucratic Administration 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0020123",
+      "name_th": "สุขกับชีวิตด้วยจิตวิทยา",
+      "name_en": "Happy Life through Psychology",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0020123 สุขกับชีวิตด้วยจิตวิทยา Happy Life through Psychology 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0030106",
+      "name_th": "เกษตรเพื่อการพัฒนาคุณภาพชีวิต",
+      "name_en": "Agriculture for Quality of Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0030106 เกษตรเพื่อการพัฒนาคุณภาพชีวิต Agriculture for Quality of Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0030107",
+      "name_th": "เทคโนโลยีและการสร้างสรรค์นวัตกรรม",
+      "name_en": "Technology and Creative Innovation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0030107 เทคโนโลยีและการสร้างสรรค์นวัตกรรม Technology and Creative Innovation 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0030108",
+      "name_th": "สุขภาพดี ชีวิตดี",
+      "name_en": "Good Health Good Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0030108 สุขภาพดี ชีวิตดี Good Health Good Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0040103",
+      "name_th": "การประกอบการสมัยใหม่",
+      "name_en": "Modern Entrepreneurship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 21,
+        "quote": "0040103 การประกอบการสมัยใหม่ Modern Entrepreneurship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0040104",
+      "name_th": "การตลาดชาญฉลาด",
+      "name_en": "Smart Marketing",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 22,
+        "quote": "0040104 การตลาดชาญฉลาด Smart Marketing 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0040105",
+      "name_th": "สังคมไทยในยุคดิจิทัล",
+      "name_en": "Thai Society in Digital Age",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 22,
+        "quote": "0040105 สังคมไทยในยุคดิจิทัล Thai Society in Digital Age 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0040106",
+      "name_th": "ออกแบบการเล่าเรื่องในสื่อดิจิทัล",
+      "name_en": "Storytelling Design Digital in Media",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 22,
+        "quote": "0040106 ออกแบบการเล่าเรื่องในสื่อดิจิทัล Storytelling Design Digital in Media 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0040107",
+      "name_th": "เกมการศึกษาเพื่อความเป็นพลเมือง",
+      "name_en": "Educational Games for Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 22,
+        "quote": "0040107 เกมการศึกษาเพื่อความเป็นพลเมือง Educational Games for Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "5001001",
+      "name_th": "ภาษาอังกฤษสำหรับการจัดการเทคโนโลยีการเกษตรสมัยใหม่",
+      "name_en": "English for Modern Agricultural Technology Management",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 22,
+        "quote": "5001001 ภาษาอังกฤษสำหรับการจัดการเทคโนโลยีการเกษตร สมัยใหม่ English for Modern Agricultural Technology Management 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42,
+      "_หมายเหตุชื่อ": "ชื่อไทยขึ้นบรรทัดใหม่ในหน้า 22 (ภาษาอังกฤษสำหรับการจัดการเทคโนโลยีการเกษตร / สมัยใหม่) · รอยต่อยืนยันจากหน้า [27]"
+    },
+    {
+      "code": "5001501",
+      "name_th": "ชีววิทยาพื้นฐานทางการเกษตร",
+      "name_en": "Fundamental Agricultural Biology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 22,
+        "quote": "5001501 ชีววิทยาพื้นฐานทางการเกษตร Fundamental Agricultural Biology 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "5001502",
+      "name_th": "เคมีพื้นฐานทางการเกษตร",
+      "name_en": "Fundamental Agricultural Chemistry",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 22,
+        "quote": "5001502 เคมีพื้นฐานทางการเกษตร Fundamental Agricultural Chemistry 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "5001503",
+      "name_th": "วิศวกรรมพื้นฐานทางการเกษตร",
+      "name_en": "Fundamental Agricultural Engineering",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 22,
+        "quote": "5001503 วิศวกรรมพื้นฐานทางการเกษตร Fundamental Agricultural Engineering 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "5001504",
+      "name_th": "คณิตศาสตร์และสถิติทางการเกษตร",
+      "name_en": "Agricultural Mathematics and Statistics",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 22,
+        "quote": "5001504 คณิตศาสตร์และสถิติทางการเกษตร Agricultural Mathematics and Statistics 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "5001107",
+      "name_th": "ความรู้เบื้องต้นทางการผลิตพืช สัตว์ และประมง",
+      "name_en": "Introduction to Plant, Animal and Fishery Production",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 22,
+        "quote": "5001107 ความรู้เบื้องต้นทางการผลิตพืช สัตว์ และประมง Introduction to Plant, Animal and Fishery Production 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "5002501",
+      "name_th": "เศรษฐศาสตร์สำหรับการเกษตรสมัยใหม่",
+      "name_en": "Economics for Modern Agriculture",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 22,
+        "quote": "5002501 เศรษฐศาสตร์สำหรับการเกษตรสมัยใหม่ Economics for Modern Agriculture 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "5003117",
+      "name_th": "การเกษตรอัจฉริยะ",
+      "name_en": "Smart Farming",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5003117 การเกษตรอัจฉริยะ Smart Farming 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "5003303",
+      "name_th": "การส่งเสริมและนิเทศศาสตร์การเกษตร",
+      "name_en": "Agricultural Extension and Communications",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5003303 การส่งเสริมและนิเทศศาสตร์การเกษตร Agricultural Extension and Communications 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "5003304",
+      "name_th": "คุณภาพของผลิตผลทางการเกษตร",
+      "name_en": "Quality of Agricultural Products",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาพื้นฐานวิชาชีพ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5003304 คุณภาพของผลิตผลทางการเกษตร Quality of Agricultural Products 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "5002108",
+      "name_th": "เกษตรยั่งยืน",
+      "name_en": "Sustainable Agriculture",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5002108 เกษตรยั่งยืน Sustainable Agriculture 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "5002701",
+      "name_th": "การผลิตพืชปลอดภัย",
+      "name_en": "Safe Crop Production",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5002701 การผลิตพืชปลอดภัย Safe Crop Production 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "5002702",
+      "name_th": "การผลิตสัตว์และการจัดการ",
+      "name_en": "Animal Production and Management",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5002702 การผลิตสัตว์และการจัดการ Animal Production and Management 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "5002703",
+      "name_th": "เทคโนโลยีทางการประมง",
+      "name_en": "Fishery Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5002703 เทคโนโลยีทางการประมง Fishery Technology 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "5003104",
+      "name_th": "เทคโนโลยีหลังการเก็บเกี่ยว",
+      "name_en": "Postharvest Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5003104 เทคโนโลยีหลังการเก็บเกี่ยว Postharvest Technology 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "5003305",
+      "name_th": "การจัดการข้อมูลทางการเกษตรสมัยใหม่",
+      "name_en": "Modern Agricultural Data Management",
+      "credits": 2,
+      "hours_pattern": "2(1-3-2)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5003305 การจัดการข้อมูลทางการเกษตรสมัยใหม่ Modern Agricultural Data Management 2(1-3-2)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "5003306",
+      "name_th": "การจัดการทรัพยากรประมงทะเลเพื่อการใช้ประโยชน์อย่างยั่งยืน",
+      "name_en": "Marine Fisheries Management for Sustainable Use",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5003306 การจัดการทรัพยากรประมงทะเลเพื่อการใช้ประโยชน์ อย่างยั่งยืน Marine Fisheries Management for Sustainable Use 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48,
+      "_หมายเหตุชื่อ": "ชื่อไทยขึ้นบรรทัดใหม่ในหน้า 23 (การจัดการทรัพยากรประมงทะเลเพื่อการใช้ประโยชน์ / อย่างยั่งยืน) · รอยต่อยืนยันจากหน้า [28]"
+    },
+    {
+      "code": "5003307",
+      "name_th": "อาหารและการให้อาหารสัตว์",
+      "name_en": "Feed and Feeding",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5003307 อาหารและการให้อาหารสัตว์ Feed and Feeding 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "5003701",
+      "name_th": "การใช้ประโยชน์จุลินทรีย์ทางการเกษตร",
+      "name_en": "Application of Micro-organisms in Agriculture",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5003701 การใช้ประโยชน์จุลินทรีย์ทางการเกษตร Application of Micro-organisms in Agriculture 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "5003901",
+      "name_th": "โครงงานทางการจัดการเทคโนโลยีการเกษตรสมัยใหม่",
+      "name_en": "Modern Agricultural Technology Management Project",
+      "credits": 3,
+      "hours_pattern": "3(0-9-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 23,
+        "quote": "5003901 โครงงานทางการจัดการเทคโนโลยีการเกษตรสมัยใหม่ Modern Agricultural Technology Management Project 3(0-9-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "5003902",
+      "name_th": "สัมมนาทางการจัดการเทคโนโลยีการเกษตรสมัยใหม่",
+      "name_en": "Seminar in Modern Agricultural Technology Management",
+      "credits": 1,
+      "hours_pattern": "1(0-3-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 24,
+        "quote": "5003902 สัมมนาทางการจัดการเทคโนโลยีการเกษตรสมัยใหม่ Seminar in Modern Agricultural Technology Management 1(0-3-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "5004112",
+      "name_th": "การเป็นผู้ประกอบการและการตลาดทางการเกษตร",
+      "name_en": "Agricultural Entrepreneurship and Marketing",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 24,
+        "quote": "5004112 การเป็นผู้ประกอบการและการตลาดทางการเกษตร Agricultural Entrepreneurship and Marketing 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "5034502",
+      "name_th": "การเพาะเลี้ยงเนื้อเยื่อพืชทางการเกษตร",
+      "name_en": "Plant Tissue Culture in Agriculture",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 24,
+        "quote": "5034502 การเพาะเลี้ยงเนื้อเยื่อพืชทางการเกษตร Plant Tissue Culture in Agriculture 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "5043508",
+      "name_th": "สุขศาสตร์สัตว์",
+      "name_en": "Animal Hygiene",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 24,
+        "quote": "5043508 สุขศาสตร์สัตว์ Animal Hygiene 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "5001305",
+      "name_th": "การออกแบบ การจัดสวนและการจัดการระบบเกษตรในเมือง",
+      "name_en": "Designing, Landscaping and Urban Agricultural System Management",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 24,
+        "quote": "5001305 การออกแบบ การจัดสวนและการจัดการระบบเกษตร ในเมือง Designing, Landscaping and Urban Agricultural System Management 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51,
+      "_หมายเหตุชื่อ": "ชื่อไทยขึ้นบรรทัดใหม่ในหน้า 24 (การออกแบบ การจัดสวนและการจัดการระบบเกษตร / ในเมือง) · รอยต่อยืนยันจากหน้า [51]"
+    },
+    {
+      "code": "5001701",
+      "name_th": "การแปรรูปเนื้อสัตว์และการตลาดปศุสัตว์",
+      "name_en": "Meat Processing and Livestock Marketing",
+      "credits": 3,
+      "hours_pattern": "3(3-2-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 24,
+        "quote": "5001701 การแปรรูปเนื้อสัตว์และการตลาดปศุสัตว์ Meat Processing and Livestock Marketing 3(3-2-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "5001801",
+      "name_th": "ความรู้พื้นฐานทางสัตวแพทย์",
+      "name_en": "Fundamental Veterinary Medicine",
+      "credits": 3,
+      "hours_pattern": "3(3-2-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 24,
+        "quote": "5001801 ความรู้พื้นฐานทางสัตวแพทย์ Fundamental Veterinary Medicine 3(3-2-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "5001802",
+      "name_th": "ศัตรูพืชเบื้องต้น และเทคโนโลยีการจัดการศัตรูพืช",
+      "name_en": "Introduction to Pest and Plant Pest Management",
+      "credits": 3,
+      "hours_pattern": "3(3-2-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 24,
+        "quote": "5001802 ศัตรูพืชเบื้องต้น และเทคโนโลยีการจัดการศัตรูพืช Introduction to Pest and Plant Pest Management 3(3-2-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "5001901",
+      "name_th": "โรงงานผลิตพืช",
+      "name_en": "Plant Factory",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 24,
+        "quote": "5001901 โรงงานผลิตพืช Plant Factory 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "5003501",
+      "name_th": "ปลาสวยงามและพรรณไม้น้ำ",
+      "name_en": "Ornamental Fish and Aquatic Plants",
+      "credits": 3,
+      "hours_pattern": "3(3-2-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 24,
+        "quote": "5003501 ปลาสวยงามและพรรณไม้น้ำ Ornamental Fish and Aquatic Plants 3(3-2-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "5003702",
+      "name_th": "เทคโนโลยีการแปรรูปผลิตผลเกษตรเพื่อการเพิ่มมูลค่า",
+      "name_en": "Value Added Processing Technology for Agricultural Products",
+      "credits": 3,
+      "hours_pattern": "3(3-2-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 24,
+        "quote": "5003702 เทคโนโลยีการแปรรูปผลิตผลเกษตรเพื่อการเพิ่มมูลค่า Value Added Processing Technology for Agricultural Products 3(3-2-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "5003703",
+      "name_th": "การสื่อสารทางการตลาดเพื่อการเกษตร",
+      "name_en": "Agricultural Marketing Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-2-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 25,
+        "quote": "5003703 การสื่อสารทางการตลาดเพื่อการเกษตร Agricultural Marketing Communication 3(3-2-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "5003704",
+      "name_th": "การจัดการการท่องเที่ยวเชิงนิเวศเกษตร",
+      "name_en": "Agricultural Ecotourism Management",
+      "credits": 3,
+      "hours_pattern": "3(3-2-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 25,
+        "quote": "5003704 การจัดการการท่องเที่ยวเชิงนิเวศเกษตร Agricultural Ecotourism Management 3(3-2-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "5033133",
+      "name_th": "เทคโนโลยีการปลูกพืชโดยไม่ใช้ดิน",
+      "name_en": "Soilless Culture Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 25,
+        "quote": "5033133 เทคโนโลยีการปลูกพืชโดยไม่ใช้ดิน Soilless Culture Technology 3(2-3-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "5043504",
+      "name_th": "เทคนิคการเลี้ยงสัตว์เฉพาะอย่าง",
+      "name_en": "Techniques of Specific Animal Production",
+      "credits": 3,
+      "hours_pattern": "3(3-2-4)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "เลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 25,
+        "quote": "5043504 เทคนิคการเลี้ยงสัตว์เฉพาะอย่าง Techniques of Specific Animal Production 3(3-2-4)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "5003711",
+      "name_th": "การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา",
+      "name_en": "Preparation for Professional Internship and Cooperative Education",
+      "credits": 2,
+      "hours_pattern": "2(90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือ สหกิจศึกษา"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 25,
+        "quote": "5003711 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพ และสหกิจศึกษา Preparation for Professional Internship and Cooperative Education 2(90)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55,
+      "_หมายเหตุชื่อ": "ชื่อไทยขึ้นบรรทัดใหม่ในหน้า 25 (การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพ / และสหกิจศึกษา) · รอยต่อยืนยันจากหน้า [55]",
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 25: \"ให้เลือกเรียนไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่ก่อนข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "5004811",
+      "name_th": "การฝึกประสบการณ์วิชาชีพ",
+      "name_en": "Professional Internship",
+      "credits": 5,
+      "hours_pattern": "5(450)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือ สหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 25,
+        "quote": "5004811 การฝึกประสบการณ์วิชาชีพ Professional Internship 5(450)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 25: \"ให้เลือกเรียนไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "5004821",
+      "name_th": "สหกิจศึกษา",
+      "name_en": "Cooperative Education",
+      "credits": 6,
+      "hours_pattern": "6(540)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือ สหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "atm.pdf",
+        "pdf_page": 25,
+        "quote": "5004821 สหกิจศึกษา Cooperative Education 6(540)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 56,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 25: \"ให้เลือกเรียนไม่น้อยกว่า 5 หน่วยกิต จากรายวิชาต่อไปนี้\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    }
+  ],
+  "prerequisites": [],
+  "_สรุป": {
+    "จำนวนรายวิชา": 70,
+    "รหัสไม่ซ้ำ": 70,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [
+      "0040101",
+      "0040102"
+    ],
+    "จำนวนวิชาบังคับก่อน": 0,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 69,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 1,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [
+      "5003117 หน้า 44: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"5003117 เกษตรอัจฉริยะ 3(2-3-4)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน"
+    ],
+    "แยกตามข้อกำหนด": {
+      "required": 35,
+      "elective": 32,
+      "choose_group": 2,
+      "required_in_group": 1
+    },
+    "แยกตามหมวด": {
+      "หมวดวิชาศึกษาทั่วไป": 32,
+      "หมวดวิชาเฉพาะ": 38
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 93
+  }
+}

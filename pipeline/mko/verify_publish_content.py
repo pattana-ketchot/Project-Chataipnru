@@ -1,7 +1,9 @@
 """
 ตรวจว่าการเผยแพร่ครั้งใหม่ "รักษาเนื้อหาเดิมครบ" ไม่ใช่แค่จำนวนแถวเท่ากัน
 
-    python pipeline/mko/verify_publish_content.py --database-url "$TEST_DATABASE_URL"
+    python pipeline/mko/verify_publish_content.py --database-url "$TEST_DATABASE_URL" \
+        --subjects pipeline/mko/published-data/cs66_subjects.json \
+        --subjects pipeline/mko/published-data/cs61_subjects.json
 
 ทำไมนับแถวไม่พอ
 --------------
@@ -13,11 +15,17 @@
     published_values      ต้องเหมือนกันทุกแถวทุกคอลัมน์ (ไม่ควรมีค่าเดี่ยวเพิ่มรอบนี้)
     published_list_items  ชุดเดิมต้องอยู่ครบไม่เปลี่ยนค่า และส่วนที่เพิ่มต้องเป็นรายการ
                           ที่ตั้งใจเพิ่มเท่านั้น
+    รายวิชา/วิชาบังคับก่อน ตรวจ "ต่อหลักสูตร" (การเผยแพร่หนึ่งครั้งมีได้หลายหลักสูตร)
+                          --subjects = ไฟล์ที่ส่งเข้า subjects_db.py รอบนั้น (ส่งซ้ำได้) ถ้าให้มา
+                          หลักสูตรในไฟล์ต้องมีจำนวนแถว/ยอดบังคับตรงไฟล์ และหลักสูตรที่ไม่อยู่ในไฟล์
+                          (ยกมาจากการเผยแพร่ก่อนหน้า) ต้องเหมือนเดิมทุกแถวทุกคอลัมน์
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -39,6 +47,13 @@ VALUE_COLS = ["course_id", "field_key", "value_text", "value_int",
               "document_id", "source_filename", "page_start", "page_end", "quote", "reviewed_by"]
 ITEM_COLS = ["course_id", "item_type", "seq", "text",
              "document_id", "source_filename", "page_start", "page_end", "reviewed_by"]
+SUBJECT_COLS = ["course_id", "code", "name_th", "name_en", "credits", "hours_pattern", "requirement",
+                "prereq_checked_page", "section", "category_path", "document_id", "source_filename",
+                "page_start", "page_end", "quote", "reviewed_by"]
+PREREQ_COLS = ["course_id", "subject_code", "prerequisite_code", "document_id", "source_filename",
+               "page_start", "page_end", "quote", "reviewed_by"]
+# ต้องตรงกับข้อบังคับใน db/migrations/009 และ REQUIREMENTS ใน subjects_db.py
+REQUIREMENTS = {"required", "elective", "choose_group", "required_in_group"}
 
 
 def rows(conn, table: str, cols: list[str], pub: str) -> set[tuple]:
@@ -50,7 +65,13 @@ def rows(conn, table: str, cols: list[str], pub: str) -> set[tuple]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--database-url", required=True)
+    ap.add_argument("--subjects", action="append", nargs="+", default=[], metavar="JSON",
+                    help="ไฟล์รายวิชาที่ส่งเข้าการเผยแพร่ครั้งล่าสุด (ส่งได้หลายไฟล์) — ใช้เทียบต่อหลักสูตร")
     args = ap.parse_args()
+    supplied = {}                       # ชื่อหลักสูตร -> เนื้อไฟล์
+    for path in (p for group in args.subjects for p in group):
+        payload = json.loads(Path(path).read_text(encoding="utf-8"))
+        supplied[payload["_อ่านก่อนใช้"]["หลักสูตร"]] = payload
 
     engine = create_engine(args.database_url, future=True)
     with engine.connect() as conn:
@@ -99,23 +120,18 @@ def main() -> int:
               f"แถวที่ขาดไฟล์หรือหน้า {sum(1 for r in added if not (r[5] and r[6]))} แถว")
 
         print()
-        print("ข้อมูลใหม่ที่เผยแพร่รอบนี้")
+        print("รายวิชาและวิชาบังคับก่อน — ตรวจต่อหลักสูตร")
         n_s = conn.execute(text("SELECT count(*) FROM mko.v_live_subjects")).scalar_one()
         n_p = conn.execute(text("SELECT count(*) FROM mko.v_live_subject_prerequisites")).scalar_one()
-        by_req = dict(conn.execute(text("""
-            SELECT requirement, count(*) FROM mko.v_live_subjects GROUP BY requirement
-        """)).all())
         check("รายวิชาปรากฏในวิว", n_s > 0, f"{n_s} แถว")
         check("วิชาบังคับก่อนปรากฏในวิว", n_p > 0, f"{n_p} แถว")
-        check("มีข้อกำหนดครบทั้งสามค่า",
-              set(by_req) == {"required", "elective", "choose_group"}, str(by_req))
         check("ทุกรายวิชามีไฟล์ หน้า และข้อความหลักฐาน",
               conn.execute(text("""
                   SELECT count(*) FROM mko.v_live_subjects
                    WHERE source_filename IS NULL OR page_start IS NULL
                       OR quote IS NULL OR btrim(quote) = ''
               """)).scalar_one() == 0)
-        check("ทุกวิชาบังคับก่อนอ้างวิชาที่อยู่ในรายการ",
+        check("ทุกวิชาบังคับก่อนอ้างวิชาที่อยู่ในรายการของหลักสูตรเดียวกัน",
               conn.execute(text("""
                   SELECT count(*) FROM mko.v_live_subject_prerequisites r
                    WHERE NOT EXISTS (SELECT 1 FROM mko.v_live_subjects s
@@ -123,11 +139,60 @@ def main() -> int:
                       OR NOT EXISTS (SELECT 1 FROM mko.v_live_subjects s
                                       WHERE s.course_id = r.course_id AND s.code = r.prerequisite_code)
               """)).scalar_one() == 0)
-        req_credits = conn.execute(text("""
-            SELECT coalesce(sum(credits), 0) FROM mko.v_live_subjects WHERE requirement = 'required'
-        """)).scalar_one()
-        check("หน่วยกิตรวมของวิชาบังคับตรงกับที่เล่มระบุ (24+18+54)",
-              int(req_credits) == 96, f"ได้ {req_credits}")
+
+        # เดิมตรวจทั้งวิวรวมกัน: "ข้อกำหนดครบสามค่า" และ "ยอดบังคับ = 96" ซึ่งเป็นของ cs66 หลักสูตรเดียว
+        # พอมีหลายหลักสูตร ยอดรวมทั้งวิวไม่มีความหมาย และบางหลักสูตรไม่มีกลุ่มให้เลือก จึงแยกต่อหลักสูตร
+        per_course = conn.execute(text("""
+            SELECT s.course_id, s.course_title, count(*) AS subjects,
+                   coalesce(sum(s.credits) FILTER (WHERE s.requirement = 'required'), 0) AS required_credits,
+                   array_agg(DISTINCT s.requirement) AS requirements,
+                   (SELECT count(*) FROM mko.v_live_subject_prerequisites r
+                     WHERE r.course_id = s.course_id) AS prerequisites
+              FROM mko.v_live_subjects s
+             GROUP BY s.course_id, s.course_title
+             ORDER BY s.course_title
+        """)).mappings().all()
+        old_s = rows(conn, "published_subjects", SUBJECT_COLS, old_pub)
+        new_s = rows(conn, "published_subjects", SUBJECT_COLS, new_pub)
+        old_p = rows(conn, "published_subject_prerequisites", PREREQ_COLS, old_pub)
+        new_p = rows(conn, "published_subject_prerequisites", PREREQ_COLS, new_pub)
+        live_titles = {c["course_title"] for c in per_course}
+        for title in supplied:
+            check(f"[{title}] หลักสูตรในไฟล์ที่ส่งมาปรากฏในวิว", title in live_titles)
+        for c in per_course:
+            tag, cid = f"[{c['course_title']}] ", str(c["course_id"])
+            print(f"  {c['course_title']}: รายวิชา {c['subjects']} · วิชาบังคับก่อน {c['prerequisites']} · "
+                  f"หน่วยกิตวิชาบังคับ {c['required_credits']} · ข้อกำหนด {sorted(c['requirements'])}")
+            check(tag + "ข้อกำหนดอยู่ในสี่ค่าที่กำหนด",
+                  set(c["requirements"]) <= REQUIREMENTS, str(sorted(c["requirements"])))
+            payload = supplied.get(c["course_title"])
+            if payload:
+                # หลักสูตรที่ส่งมารอบนี้: เทียบกับไฟล์ (นับรหัสไม่ซ้ำ/คู่ไม่ซ้ำ แบบเดียวกับตอนนำเข้า)
+                codes = {x["code"] for x in payload["subjects"]}
+                pairs = {(x["subject_code"], x["prerequisite_code"]) for x in payload["prerequisites"]}
+                check(tag + "จำนวนรายวิชาเท่ากับรหัสไม่ซ้ำในไฟล์", c["subjects"] == len(codes),
+                      f"วิว {c['subjects']} ไฟล์ {len(codes)}")
+                check(tag + "จำนวนวิชาบังคับก่อนเท่ากับในไฟล์", c["prerequisites"] == len(pairs),
+                      f"วิว {c['prerequisites']} ไฟล์ {len(pairs)}")
+                want = (payload.get("_gates") or {}).get("required_credits")
+                if want is not None:
+                    # ของ cs66 คือ 96 = 24+18+54 ตามที่เล่มระบุ (เกณฑ์เดิมของสคริปต์นี้ ย้ายไปอยู่ในไฟล์)
+                    check(tag + f"หน่วยกิตรวมของวิชาบังคับตรงกับที่ไฟล์ระบุว่าเล่มกำหนด ({want})",
+                          int(c["required_credits"]) == want, f"ได้ {c['required_credits']}")
+            elif any(r[0] == cid for r in old_s):
+                # หลักสูตรที่ยกมาจากการเผยแพร่ก่อนหน้า: ต้องเหมือนเดิมทุกแถวทุกคอลัมน์
+                # (ถ้าไม่ได้ส่ง --subjects มา สคริปต์ไม่รู้ว่าหลักสูตรไหนถูกส่งใหม่ จึงถือว่ายกมาทั้งหมด —
+                # หลักสูตรที่ตั้งใจแทนที่จะตกข้อนี้ ให้ส่ง --subjects ของรอบนั้นมาด้วย)
+                check(tag + "รายวิชาที่ยกมาเหมือนการเผยแพร่ก่อนหน้าทุกค่า",
+                      {r for r in old_s if r[0] == cid} == {r for r in new_s if r[0] == cid},
+                      f"เดิม {sum(1 for r in old_s if r[0] == cid)} ใหม่ {sum(1 for r in new_s if r[0] == cid)} แถว")
+                check(tag + "วิชาบังคับก่อนที่ยกมาเหมือนการเผยแพร่ก่อนหน้าทุกค่า",
+                      {r for r in old_p if r[0] == cid} == {r for r in new_p if r[0] == cid})
+            else:
+                check(tag + "หลักสูตรใหม่ในการเผยแพร่นี้มีไฟล์ให้เทียบ", False,
+                      "ไม่มีในการเผยแพร่ก่อนหน้า และไม่ได้ส่ง --subjects ของหลักสูตรนี้มา")
+        gone = {r[0] for r in old_s} - {r[0] for r in new_s}
+        check("ไม่มีหลักสูตรที่เคยมีรายวิชาแล้วหายไปจากการเผยแพร่ใหม่", not gone, str(sorted(gone)))
 
     print()
     print(f"จุดตรวจ {CHECKS} จุด")

@@ -1,0 +1,1436 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "it61.pdf",
+    "หน้ารายการวิชา": "22-28",
+    "หน้าแผนการศึกษา": "29-34",
+    "หน้าคำอธิบายรายวิชา": "35-54",
+    "หลักสูตร": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2561)",
+    "สถานะ": "ยังไม่พร้อม — ดู EXTRACTION_REPORT.md",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": false,
+    "required_credits": 96,
+    "unique_codes": 66,
+    "prerequisites": 5,
+    "group_floors": {
+      "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา": [
+        7,
+        5
+      ]
+    },
+    "expect_subjects": [
+      "0010101"
+    ],
+    "expect_prerequisites": [
+      [
+        "4121204",
+        "4121202"
+      ]
+    ]
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ผ่าน",
+    "G2": "ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ไม่ผ่าน",
+    "G7": "ผ่าน",
+    "G8": "ผ่าน",
+    "พร้อมให้ตรวจ": false
+  },
+  "subjects": [
+    {
+      "code": "0010101",
+      "name_th": "ภาษาไทยเพื่อการสื่อสาร",
+      "name_en": "Thai for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 22,
+        "quote": "0010101 ภาษาไทยเพื่อการสื่อสาร Thai for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010201",
+      "name_th": "ภาษาอังกฤษเพื่อการสื่อสารในชีวิตประจำวัน",
+      "name_en": "English for Everyday Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 22,
+        "quote": "0010201 ภาษาอังกฤษเพื่อการสื่อสารในชีวิตประจำวัน English for Everyday Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0010202",
+      "name_th": "ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน",
+      "name_en": "English for Study Skills Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 22,
+        "quote": "0010202 ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน English for Study Skills Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020101",
+      "name_th": "การพัฒนาตนและอัตลักษณ์คนพระนคร",
+      "name_en": "Self Development and Phranakhon Identity",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 22,
+        "quote": "0020101 การพัฒนาตนและอัตลักษณ์คนพระนคร Self Development and Phranakhon Identity 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020102",
+      "name_th": "คุณค่าแห่งความงาม คุณธรรมและความสุข",
+      "name_en": "Aesthetic Value, Virtue, and Happiness",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 22,
+        "quote": "0020102 คุณค่าแห่งความงาม คุณธรรมและความสุข Aesthetic Value, Virtue, and Happiness 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020103",
+      "name_th": "วิถีไทยและปรัชญาของเศรษฐกิจพอเพียง",
+      "name_en": "Thai Living and Philosophy of Sufficiency Economy",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 22,
+        "quote": "0020103 วิถีไทยและปรัชญาของเศรษฐกิจพอเพียง Thai Living and Philosophy of Sufficiency Economy 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0020104",
+      "name_th": "กฎหมายในชีวิตประจำวัน",
+      "name_en": "Laws in Everyday Life",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 22,
+        "quote": "0020104 กฎหมายในชีวิตประจำวัน Laws in Everyday Life 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0030101",
+      "name_th": "ฉลาดคิดทางวิทยาศาสตร์",
+      "name_en": "Smart Thinking with Sciences",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 23,
+        "quote": "0030101 ฉลาดคิดทางวิทยาศาสตร์ Smart Thinking with Sciences 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0040101",
+      "name_th": "การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลง",
+      "name_en": "Awareness of Change and Adaptation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาสหวิทยาการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 23,
+        "quote": "0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลง Awareness of Change and Adaptation 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0050101",
+      "name_th": "การออกกำลังกายเพื่อสุขภาพ",
+      "name_en": "Exercise for Health",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิชาพลานามัย"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 23,
+        "quote": "0050101 การออกกำลังกายเพื่อสุขภาพ Exercise for Health 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0010301",
+      "name_th": "ภาษาจีนเพื่อการสื่อสาร",
+      "name_en": "Chinese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 23,
+        "quote": "0010301 ภาษาจีนเพื่อการสื่อสาร Chinese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0010401",
+      "name_th": "ภาษาญี่ปุ่นเพื่อการสื่อสาร",
+      "name_en": "Japanese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 23,
+        "quote": "0010401 ภาษาญี่ปุ่นเพื่อการสื่อสาร Japanese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0010501",
+      "name_th": "ภาษามลายูเพื่อการสื่อสาร",
+      "name_en": "Malay for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 23,
+        "quote": "0010501 ภาษามลายูเพื่อการสื่อสาร Malay for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0010601",
+      "name_th": "ภาษาเวียดนามเพื่อการสื่อสาร",
+      "name_en": "Vietnamese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 23,
+        "quote": "0010601 ภาษาเวียดนามเพื่อการสื่อสาร Vietnamese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0010701",
+      "name_th": "ภาษาพม่าเพื่อการสื่อสาร",
+      "name_en": "Burmese for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาภาษา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 23,
+        "quote": "0010701 ภาษาพม่าเพื่อการสื่อสาร Burmese for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0020105",
+      "name_th": "ธรรมาภิบาลกับการป้องกันการคอร์รัปชัน",
+      "name_en": "Good Governance and Corruption Prevention",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 23,
+        "quote": "0020105 ธรรมาภิบาลกับการป้องกันการคอร์รัปชัน Good Governance and Corruption Prevention 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0020106",
+      "name_th": "โลกร่วมสมัย",
+      "name_en": "Contemporary World",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "0020106 โลกร่วมสมัย Contemporary World 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0020107",
+      "name_th": "สารสนเทศเพื่อการเรียนรู้",
+      "name_en": "Information for Learning",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "0020107 สารสนเทศเพื่อการเรียนรู้ Information for Learning 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0020108",
+      "name_th": "สมาธิเพื่อพัฒนาชีวิต",
+      "name_en": "Meditation for Life Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "0020108 สมาธิเพื่อพัฒนาชีวิต Meditation for Life Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0020109",
+      "name_th": "โลก สิ่งแวดล้อมและการเปลี่ยนแปลง",
+      "name_en": "Earth, Environment and Change",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชามนุษยศาสตร์และสังคมศาสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "0020109 โลก สิ่งแวดล้อมและการเปลี่ยนแปลง Earth, Environment and Change 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0030102",
+      "name_th": "เกษตรเพื่อการพัฒนาคุณภาพชีวิต",
+      "name_en": "Agriculture for Quality of Life Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "0030102 เกษตรเพื่อการพัฒนาคุณภาพชีวิต Agriculture for Quality of Life Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0030103",
+      "name_th": "คณิตศาสตร์ในชีวิตประจำวัน",
+      "name_en": "Mathematics for Everyday Life",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "0030103 คณิตศาสตร์ในชีวิตประจำวัน Mathematics for Everyday Life 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0030104",
+      "name_th": "เทคโนโลยีกับการสร้างสรรค์",
+      "name_en": "Technology and Creativity",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาศาสตร์และเทคโนโลยี"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "0030104 เทคโนโลยีกับการสร้างสรรค์ Technology and Creativity 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0060101",
+      "name_th": "การประกอบการสมัยใหม่",
+      "name_en": "Modern Entrepreneurship",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "0060101 การประกอบการสมัยใหม่ Modern Entrepreneurship 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "0060102",
+      "name_th": "องค์กรแห่งความสุข",
+      "name_en": "Happy Workplace",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวิทยาการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "0060102 องค์กรแห่งความสุข Happy Workplace 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4091611",
+      "name_th": "คณิตศาสตร์สำหรับเทคโนโลยีสารสนเทศ",
+      "name_en": "Mathematics for Information Technology",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "4091611 คณิตศาสตร์สำหรับเทคโนโลยีสารสนเทศ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4121001",
+      "name_th": "ภาษาอังกฤษสำหรับเทคโนโลยีสารสนเทศ 1",
+      "name_en": "English for Information Technology 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "4121001 ภาษาอังกฤษสำหรับเทคโนโลยีสารสนเทศ 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4121002",
+      "name_th": "ภาษาอังกฤษสำหรับเทคโนโลยีสารสนเทศ 2",
+      "name_en": "English for Information Technology 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 24,
+        "quote": "4121002 ภาษาอังกฤษสำหรับเทคโนโลยีสารสนเทศ 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4121105",
+      "name_th": "หลักสำคัญของเทคโนโลยีสารสนเทศ",
+      "name_en": "Fundamentals of Information Technology",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4121105 หลักสำคัญของเทคโนโลยีสารสนเทศ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "4122211",
+      "name_th": "การวิจัยและสถิติสำหรับเทคโนโลยีสารสนเทศ",
+      "name_en": "Research and Statistics for Information Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4122211 การวิจัยและสถิติสำหรับเทคโนโลยีสารสนเทศ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4122109",
+      "name_th": "จริยธรรมและกฎหมายทางคอมพิวเตอร์",
+      "name_en": "Ethics and Computer Laws",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มประเด็นด้านองค์การและระบบสารสนเทศ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4122109 จริยธรรมและกฎหมายทางคอมพิวเตอร์ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4122505",
+      "name_th": "การวิเคราะห์และการออกแบบระบบสารสนเทศ",
+      "name_en": "Information System Analysis and Design",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มประเด็นด้านองค์การและระบบสารสนเทศ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4122505 การวิเคราะห์และการออกแบบระบบสารสนเทศ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4123508",
+      "name_th": "ระบบสารสนเทศเพื่อการจัดการ",
+      "name_en": "Management Information System",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มประเด็นด้านองค์การและระบบสารสนเทศ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4123508 ระบบสารสนเทศเพื่อการจัดการ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4124506",
+      "name_th": "การจัดการโครงการเทคโนโลยีสารสนเทศ",
+      "name_en": "Project Management in Information Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มประเด็นด้านองค์การและระบบสารสนเทศ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4124506 การจัดการโครงการเทคโนโลยีสารสนเทศ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4122204",
+      "name_th": "ระบบฐานข้อมูล",
+      "name_en": "Database System",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีเพื่องานประยุกต์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4122204 ระบบฐานข้อมูล 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4123311",
+      "name_th": "เทคโนโลยีเว็บ",
+      "name_en": "Web Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีเพื่องานประยุกต์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4123311 เทคโนโลยีเว็บ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4123310",
+      "name_th": "การเขียนโปรแกรมบนอุปกรณ์เคลื่อนที่",
+      "name_en": "Mobile Applications Programming",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีเพื่องานประยุกต์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4123310 การเขียนโปรแกรมบนอุปกรณ์เคลื่อนที่ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4123407",
+      "name_th": "เครือข่ายท้องถิ่นและเครือข่ายแบบกว้าง",
+      "name_en": "Local and Wide Area Networks",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีเพื่องานประยุกต์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4123407 เครือข่ายท้องถิ่นและเครือข่ายแบบกว้าง 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4123414",
+      "name_th": "ความมั่นคงทางไซเบอร์",
+      "name_en": "Cybersecurity",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีเพื่องานประยุกต์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4123414 ความมั่นคงทางไซเบอร์ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4124909",
+      "name_th": "โครงงานเทคโนโลยีสารสนเทศ",
+      "name_en": "Information Technology Project",
+      "credits": 3,
+      "hours_pattern": "3(1-8-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีเพื่องานประยุกต์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4124909 โครงงานเทคโนโลยีสารสนเทศ 3(1-8-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4124914",
+      "name_th": "สัมมนาทางเทคโนโลยีสารสนเทศ",
+      "name_en": "Seminar on Information Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีเพื่องานประยุกต์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 25,
+        "quote": "4124914 สัมมนาทางเทคโนโลยีสารสนเทศ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4121202",
+      "name_th": "การเขียนโปรแกรมภาษาคอมพิวเตอร์ 1",
+      "name_en": "Computer Language Programming 1",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีและวิธีการทางซอฟต์แวร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 26,
+        "quote": "4121202 การเขียนโปรแกรมภาษาคอมพิวเตอร์ 1 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4121204",
+      "name_th": "การเขียนโปรแกรมภาษาคอมพิวเตอร์ 2",
+      "name_en": "Computer Language Programming 2",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีและวิธีการทางซอฟต์แวร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 26,
+        "quote": "4121204 การเขียนโปรแกรมภาษาคอมพิวเตอร์ 2 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4122306",
+      "name_th": "การเขียนโปรแกรมบนเว็บ",
+      "name_en": "Web Programming",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีและวิธีการทางซอฟต์แวร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 26,
+        "quote": "4122306 การเขียนโปรแกรมบนเว็บ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4122506",
+      "name_th": "การวิเคราะห์และออกแบบเชิงวัตถุ",
+      "name_en": "Object Oriented Analysis and Design",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีและวิธีการทางซอฟต์แวร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 26,
+        "quote": "4122506 การวิเคราะห์และออกแบบเชิงวัตถุ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4123502",
+      "name_th": "วิศวกรรมซอฟต์แวร์",
+      "name_en": "Software Engineering",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มเทคโนโลยีและวิธีการทางซอฟต์แวร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 26,
+        "quote": "4123502 วิศวกรรมซอฟต์แวร์ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4121702",
+      "name_th": "เทคโนโลยีแพลตฟอร์มคอมพิวเตอร์",
+      "name_en": "Computer Platform Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มโครงสร้างพื้นฐานของระบบ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 26,
+        "quote": "4121702 เทคโนโลยีแพลตฟอร์มคอมพิวเตอร์ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4123405",
+      "name_th": "ระบบการสื่อสารข้อมูลและเครือข่าย",
+      "name_en": "Data Communication and Networking Systems",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "กลุ่มโครงสร้างพื้นฐานของระบบ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 26,
+        "quote": "4123405 ระบบการสื่อสารข้อมูลและเครือข่าย 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4121306",
+      "name_th": "การเขียนโปรแกรมจาวา",
+      "name_en": "Java Programming",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มเทคโนโลยีประยุกต์ด้านซอฟต์แวร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 26,
+        "quote": "4121306 การเขียนโปรแกรมจาวา 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4123204",
+      "name_th": "ระบบฐานข้อมูลขั้นสูง",
+      "name_en": "Advanced Database System",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มเทคโนโลยีประยุกต์ด้านซอฟต์แวร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 26,
+        "quote": "4123204 ระบบฐานข้อมูลขั้นสูง 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4123312",
+      "name_th": "การเขียนโปรแกรมบนอุปกรณ์เคลื่อนที่ขั้นสูง",
+      "name_en": "Advanced Mobile Applications Programming",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มเทคโนโลยีประยุกต์ด้านซอฟต์แวร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 26,
+        "quote": "4123312 การเขียนโปรแกรมบนอุปกรณ์เคลื่อนที่ขั้นสูง 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4123317",
+      "name_th": "การออกแบบและพัฒนาส่วนติดต่อผู้ใช้งาน",
+      "name_en": "User Interface Design and Development",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มเทคโนโลยีประยุกต์ด้านซอฟต์แวร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 26,
+        "quote": "4123317 การออกแบบและพัฒนาส่วนติดต่อผู้ใช้งาน 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4124305",
+      "name_th": "เหมืองข้อมูล",
+      "name_en": "Data Mining",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มเทคโนโลยีประยุกต์ด้านซอฟต์แวร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4124305 เหมืองข้อมูล 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4123410",
+      "name_th": "การออกแบบและการจัดการเครือข่ายในองค์กร",
+      "name_en": "Enterprise Network Design and Management",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มเทคโนโลยีเครือข่ายและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4123410 การออกแบบและการจัดการเครือข่ายในองค์กร 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4123411",
+      "name_th": "เทคโนโลยีประมวลผลแบบกลุ่มเมฆ",
+      "name_en": "Cloud Computing Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มเทคโนโลยีเครือข่ายและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4123411 เทคโนโลยีประมวลผลแบบกลุ่มเมฆ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4123412",
+      "name_th": "อินเทอร์เน็ตในทุกสิ่ง",
+      "name_en": "Internet of Things",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มเทคโนโลยีเครือข่ายและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4123412 อินเทอร์เน็ตในทุกสิ่ง 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4123413",
+      "name_th": "เครือข่ายสื่อสารเคลื่อนที่และไร้สาย",
+      "name_en": "Mobile and Wireless Communication Network",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มเทคโนโลยีเครือข่ายและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4123413 เครือข่ายสื่อสารเคลื่อนที่และไร้สาย 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4124606",
+      "name_th": "การตรวจสอบเทคโนโลยีสารสนเทศ",
+      "name_en": "Information Technology Auditing",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มเทคโนโลยีเครือข่ายและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4124606 การตรวจสอบเทคโนโลยีสารสนเทศ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4121601",
+      "name_th": "หลักการออกแบบกราฟิก",
+      "name_en": "Principles of Graphic Design",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มการจัดการเทคโนโลยีสารสนเทศเพื่องานธุรกิจ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4121601 หลักการออกแบบกราฟิก 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4121602",
+      "name_th": "ผู้ประกอบการด้านเทคโนโลยีสารสนเทศ",
+      "name_en": "Entrepreneur in Information Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มการจัดการเทคโนโลยีสารสนเทศเพื่องานธุรกิจ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4121602 ผู้ประกอบการด้านเทคโนโลยีสารสนเทศ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4121603",
+      "name_th": "ระบบสารสนเทศทางธุรกิจ",
+      "name_en": "Business Information System",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มการจัดการเทคโนโลยีสารสนเทศเพื่องานธุรกิจ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4121603 ระบบสารสนเทศทางธุรกิจ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4121605",
+      "name_th": "การวิเคราะห์ข้อมูลทางธุรกิจและข้อมูลขนาดใหญ่",
+      "name_en": "Business Data Analytics and Big Data",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มการจัดการเทคโนโลยีสารสนเทศเพื่องานธุรกิจ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4121605 การวิเคราะห์ข้อมูลทางธุรกิจและข้อมูลขนาดใหญ่ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4123649",
+      "name_th": "การพาณิชย์อิเล็กทรอนิกส์",
+      "name_en": "Electronic Commerce",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มการจัดการเทคโนโลยีสารสนเทศเพื่องานธุรกิจ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4123649 การพาณิชย์อิเล็กทรอนิกส์ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4124808",
+      "name_th": "การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา",
+      "name_en": "Preparation for Professional Internship and Cooperative Education",
+      "credits": 2,
+      "hours_pattern": "2(0-90-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 27,
+        "quote": "4124808 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา 2(0-90-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 27: \"หมายเหตุ ให้นักศึกษาเลือกรายวิชาต่อไปนี้ ไม่น้อยกว่า 5 หน่วยกิต\" — วิชานี้อยู่ก่อนข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4124810",
+      "name_th": "การฝึกประสบการณ์วิชาชีพเทคโนโลยีสารสนเทศ",
+      "name_en": "Professional Internship in Information Technology",
+      "credits": 5,
+      "hours_pattern": "5(0-450-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 28,
+        "quote": "4124810 การฝึกประสบการณ์วิชาชีพเทคโนโลยีสารสนเทศ 5(0-450-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 27: \"หมายเหตุ ให้นักศึกษาเลือกรายวิชาต่อไปนี้ ไม่น้อยกว่า 5 หน่วยกิต\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4124812",
+      "name_th": "สหกิจศึกษา",
+      "name_en": "Cooperative Education",
+      "credits": 6,
+      "hours_pattern": "6(0-540-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 28,
+        "quote": "4124812 สหกิจศึกษา 6(0-540-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 27: \"หมายเหตุ ให้นักศึกษาเลือกรายวิชาต่อไปนี้ ไม่น้อยกว่า 5 หน่วยกิต\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    }
+  ],
+  "prerequisites": [
+    {
+      "subject_code": "4121204",
+      "prerequisite_code": "4121202",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 48,
+        "quote": "4121204 การเขียนโปรแกรมภาษาคอมพิวเตอร์ 2 3(2-2-5) Computer Language Programming 2 วิชาบังคับก่อน: 4121202 การเขียนโปรแกรมภาษาคอมพิวเตอร์ 1"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4123204",
+      "prerequisite_code": "4122204",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 50,
+        "quote": "4123204 ระบบฐานข้อมูลขั้นสูง 3(2-2-5) Advanced Database System วิชาบังคับก่อน: 4122204 ระบบฐานข้อมูล"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4123312",
+      "prerequisite_code": "4123310",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 50,
+        "quote": "4123312 การเขียนโปรแกรมบนอุปกรณ์เคลื่อนที่ขั้นสูง 3(2-2-5) Advanced Mobile Applications Programming วิชาบังคับก่อน: 4123310 การเขียนโปรแกรมบนอุปกรณ์เคลื่อนที่"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4124810",
+      "prerequisite_code": "4124808",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 54,
+        "quote": "4124810 การฝึกประสบการณ์วิชาชีพเทคโนโลยีสารสนเทศ 5(0-450-0) Professional Internship in Information Technology วิชาบังคับก่อน : 4124808 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและ สหกิจศึกษา"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4124812",
+      "prerequisite_code": "4124808",
+      "evidence": {
+        "file": "it61.pdf",
+        "pdf_page": 54,
+        "quote": "4124812 สหกิจศึกษา 6(0-540-0) Cooperative Education วิชาบังคับก่อน : 4124808 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและ สหกิจศึกษา"
+      },
+      "status": "candidate"
+    }
+  ],
+  "_สรุป": {
+    "จำนวนรายวิชา": 66,
+    "รหัสไม่ซ้ำ": 66,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [],
+    "จำนวนวิชาบังคับก่อน": 5,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 66,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 0,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [],
+    "แยกตามข้อกำหนด": {
+      "required": 33,
+      "elective": 30,
+      "choose_group": 2,
+      "required_in_group": 1
+    },
+    "แยกตามหมวด": {
+      "หมวดวิชาศึกษาทั่วไป": 25,
+      "หมวดวิชาเฉพาะ": 41
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 96
+  }
+}

@@ -1,0 +1,1635 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "animation64.pdf",
+    "หน้ารายการวิชา": "21-27",
+    "หน้าแผนการศึกษา": "28-33",
+    "หน้าคำอธิบายรายวิชา": "34-55",
+    "หลักสูตร": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2564)",
+    "สถานะ": "ยังไม่พร้อม — ดู EXTRACTION_REPORT.md",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": false,
+    "required_credits": 93,
+    "unique_codes": 73,
+    "prerequisites": 14,
+    "group_floors": {
+      "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา": [
+        7,
+        5
+      ]
+    },
+    "expect_subjects": [
+      "0010102"
+    ],
+    "expect_prerequisites": [
+      [
+        "4142101",
+        "4141301"
+      ]
+    ]
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ผ่าน",
+    "G2": "ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ไม่ผ่าน",
+    "G7": "ผ่าน",
+    "G8": "ไม่ผ่าน",
+    "พร้อมให้ตรวจ": false
+  },
+  "subjects": [
+    {
+      "code": "0010102",
+      "name_th": "ภาษาไทยเพื่อการสื่อสาร",
+      "name_en": "Thai Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 21,
+        "quote": "0010102 ภาษาไทยเพื่อการสื่อสาร Thai Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0010202",
+      "name_th": "ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน",
+      "name_en": "English for Study Skills Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 21,
+        "quote": "0010202 ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน English for Study Skills Development 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 34
+    },
+    {
+      "code": "0010203",
+      "name_th": "ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21",
+      "name_en": "English for 21st Century Learners",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 21,
+        "quote": "0010203 ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21 English for 21st Century Learners 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020110",
+      "name_th": "ความจริงของชีวิต",
+      "name_en": "The Truths of Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 22,
+        "quote": "0020110 ความจริงของชีวิต The Truths of Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020111",
+      "name_th": "สุนทรียภาพและวัฒนธรรมไทย",
+      "name_en": "Aesthetic and Thai Culture",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 22,
+        "quote": "0020111 สุนทรียภาพและวัฒนธรรมไทย Aesthetic and Thai Culture 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0020112",
+      "name_th": "ความเป็นไทย วิถีชาติ และศาสตร์พระราชา",
+      "name_en": "Thainess, Way of Life and The King’s Philosophy",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 22,
+        "quote": "0020112 ความเป็นไทย วิถีชาติ และศาสตร์พระราชา Thainess, Way of Life and The King’s Philosophy 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0020113",
+      "name_th": "กฎหมายและความเป็นพลเมืองดี",
+      "name_en": "Laws and Good Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 22,
+        "quote": "0020113 กฎหมายและความเป็นพลเมืองดี Laws and Good Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 36
+    },
+    {
+      "code": "0030101",
+      "name_th": "ฉลาดคิดทางวิทยาศาสตร์",
+      "name_en": "Smart Thinking with Sciences",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 22,
+        "quote": "0030101 ฉลาดคิดทางวิทยาศาสตร์ Smart Thinking with Sciences 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0030109",
+      "name_th": "การออกกำลังกายและกีฬาเพื่อสุขภาพ",
+      "name_en": "Exercises and Sports for Health",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 22,
+        "quote": "0030109 การออกกำลังกายและกีฬาเพื่อสุขภาพ Exercises and Sports for Health 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0040101",
+      "name_th": "การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุคใหม่",
+      "name_en": "Awareness and Adaptation in Disruptive World",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 22,
+        "quote": "0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุคใหม่ Awareness and Adaptation in Disruptive World 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 37
+    },
+    {
+      "code": "0040102",
+      "name_th": "องค์กรแห่งความสุข",
+      "name_en": "Happy Organization",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาบังคับ",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 22,
+        "quote": "0040102 องค์กรแห่งความสุข Happy Organization 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0010302",
+      "name_th": "ภาษาจีนเพื่อการสื่อสาร",
+      "name_en": "Chinese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 22,
+        "quote": "0010302 ภาษาจีนเพื่อการสื่อสาร Chinese Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0010402",
+      "name_th": "ภาษาญี่ปุ่นเพื่อการสื่อสาร",
+      "name_en": "Japanese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 22,
+        "quote": "0010402 ภาษาญี่ปุ่นเพื่อการสื่อสาร Japanese Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 38
+    },
+    {
+      "code": "0010502",
+      "name_th": "ภาษามลายูเพื่อการสื่อสาร",
+      "name_en": "Malay Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มภาษาและการสื่อสาร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 22,
+        "quote": "0010502 ภาษามลายูเพื่อการสื่อสาร Malay Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0020114",
+      "name_th": "พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน",
+      "name_en": "Citizenship Education, Good Governance and Corruption Prevention",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0020114 พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน Citizenship Education, Good Governance and Corruption Prevention 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0020115",
+      "name_th": "สารสนเทศเพื่อการเรียนรู้",
+      "name_en": "Contemporary World",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0020115 สารสนเทศเพื่อการเรียนรู้ Contemporary World 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 39
+    },
+    {
+      "code": "0020116",
+      "name_th": "แหล่งเรียนรู้เชิงสร้างสรรค์",
+      "name_en": "Creative Learning Spaces",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0020116 แหล่งเรียนรู้เชิงสร้างสรรค์ Creative Learning Spaces 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0020117",
+      "name_th": "สมาธิเพื่อพัฒนาชีวิต",
+      "name_en": "Meditation for Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0020117 สมาธิเพื่อพัฒนาชีวิต Meditation for Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 40
+    },
+    {
+      "code": "0020118",
+      "name_th": "โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง",
+      "name_en": "Earth, Environment, Humans and Changes",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0020118 โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง Earth, Environment, Humans and Changes 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0020119",
+      "name_th": "พลังมหัศจรรย์แห่งจิต",
+      "name_en": "Miraculous Power of Mind",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0020119 พลังมหัศจรรย์แห่งจิต Miraculous Power of Mind 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0020120",
+      "name_th": "การแก้ไขความขัดแย้งด้วยสันติวิธี",
+      "name_en": "Conflict Resolution through Peaceful Means",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0020120 การแก้ไขความขัดแย้งด้วยสันติวิธี Conflict Resolution through Peaceful Means 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0020121",
+      "name_th": "สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น",
+      "name_en": "Rights, Duties, and Participatory in Local Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0020121 สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น Rights, Duties, and Participatory in Local Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0020122",
+      "name_th": "ระบบราชการไทย",
+      "name_en": "Thai Bureaucratic Administration",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0020122 ระบบราชการไทย Thai Bureaucratic Administration 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0020123",
+      "name_th": "สุขกับชีวิตด้วยจิตวิทยา",
+      "name_en": "Happy Life through Psychology",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มพัฒนาความเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0020123 สุขกับชีวิตด้วยจิตวิทยา Happy Life through Psychology 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "0030106",
+      "name_th": "เกษตรเพื่อการพัฒนาคุณภาพชีวิต",
+      "name_en": "Agriculture for Quality of Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0030106 เกษตรเพื่อการพัฒนาคุณภาพชีวิต Agriculture for Quality of Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "0030107",
+      "name_th": "เทคโนโลยีและการสร้างสรรค์นวัตกรรม",
+      "name_en": "Technology and Creative Innovation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0030107 เทคโนโลยีและการสร้างสรรค์นวัตกรรม Technology and Creative Innovation 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "0030108",
+      "name_th": "สุขภาพดี ชีวิตดี",
+      "name_en": "Good Health Good Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิทยาศาสตร์ เทคโนโลยี และนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 23,
+        "quote": "0030108 สุขภาพดี ชีวิตดี Good Health Good Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "0040103",
+      "name_th": "การประกอบการสมัยใหม่",
+      "name_en": "Modern Entrepreneurship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "0040103 การประกอบการสมัยใหม่ Modern Entrepreneurship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "0040104",
+      "name_th": "การตลาดชาญฉลาด",
+      "name_en": "Smart Marketing",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "0040104 การตลาดชาญฉลาด Smart Marketing 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 44
+    },
+    {
+      "code": "0040105",
+      "name_th": "สังคมไทยในยุคดิจิทัล",
+      "name_en": "Thai Society in Digital Age",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "0040105 สังคมไทยในยุคดิจิทัล Thai Society in Digital Age 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "0040106",
+      "name_th": "ออกแบบการเล่าเรื่องในสื่อดิจิทัล",
+      "name_en": "Storytelling Design Digital in Media",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "0040106 ออกแบบการเล่าเรื่องในสื่อดิจิทัล Storytelling Design Digital in Media 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "0040107",
+      "name_th": "เกมการศึกษาเพื่อความเป็นพลเมือง",
+      "name_en": "Educational Games for Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "กลุ่มวิชาเลือก",
+        "กลุ่มสหวิทยาการและการจัดการ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "0040107 เกมการศึกษาเพื่อความเป็นพลเมือง Educational Games for Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4121001",
+      "name_th": "ภาษาอังกฤษสำหรับเทคโนโลยีสารสนเทศ 1",
+      "name_en": "English for Information Technology 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "4121001 ภาษาอังกฤษสำหรับเทคโนโลยีสารสนเทศ 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4141101",
+      "name_th": "หลักการทางคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "name_en": "Principles of Computer Animation and Multimedia",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "4141101 หลักการทางคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4141103",
+      "name_th": "คณิตศาสตร์สำหรับคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "name_en": "Mathematics for Computer Animation and Multimedia",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "4141103 คณิตศาสตร์สำหรับคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4141201",
+      "name_th": "ภาษาอังกฤษสำหรับคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "name_en": "English for Computer Animation and Multimedia",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "4141201 ภาษาอังกฤษสำหรับคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4141401",
+      "name_th": "ฟิสิกส์สำหรับคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "name_en": "Physics for Computer Animation and Multimedia",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "4141401 ฟิสิกส์สำหรับคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4141104",
+      "name_th": "จริยธรรมและกฎหมายทางคอมพิวเตอร์",
+      "name_en": "Ethics and Laws for Computer",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "4141104 จริยธรรมและกฎหมายทางคอมพิวเตอร์ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4141301",
+      "name_th": "การวาดภาพ",
+      "name_en": "Drawing",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 24,
+        "quote": "4141301 การวาดภาพ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4141302",
+      "name_th": "หลักการออกแบบ",
+      "name_en": "Principles of Design",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4141302 หลักการออกแบบ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4141502",
+      "name_th": "การเขียนโปรแกรมคอมพิวเตอร์",
+      "name_en": "Computer Programming",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4141502 การเขียนโปรแกรมคอมพิวเตอร์ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4141601",
+      "name_th": "คอมพิวเตอร์กราฟิก",
+      "name_en": "Computer Graphic",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4141601 คอมพิวเตอร์กราฟิก 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4141603",
+      "name_th": "การตัดต่อวิดิโอและวิชวลเอฟเฟกต์",
+      "name_en": "Video Editing and Visual Effects",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4141603 การตัดต่อวิดิโอและวิชวลเอฟเฟกต์ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4142101",
+      "name_th": "การเขียนบทภาพ",
+      "name_en": "Script Writing and Storyboard",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4142101 การเขียนบทภาพ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4142201",
+      "name_th": "โปรแกรมประยุกต์สำหรับงานแอนิเมชัน 2 มิติ",
+      "name_en": "Applications Program for 2D Animation",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4142201 โปรแกรมประยุกต์สำหรับงานแอนิเมชัน 2 มิติ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4142401",
+      "name_th": "การวาดและลงสีดิจิทัล",
+      "name_en": "Digital Drawing and Painting",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4142401 การวาดและลงสีดิจิทัล 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4142402",
+      "name_th": "การออกแบบตัวละคร",
+      "name_en": "Character Design",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4142402 การออกแบบตัวละคร 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4142404",
+      "name_th": "ความคิดสร้างสรรค์ในการออกแบบ",
+      "name_en": "Creative Thinking in Design",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4142404 ความคิดสร้างสรรค์ในการออกแบบ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4143212",
+      "name_th": "การพัฒนาเกม 2 มิติ",
+      "name_en": "2D Game Development",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4143212 การพัฒนาเกม 2 มิติ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4143213",
+      "name_th": "การออกแบบและพัฒนาเกม 3 มิติ",
+      "name_en": "3D Game Design and Development",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4143213 การออกแบบและพัฒนาเกม 3 มิติ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4143301",
+      "name_th": "แอนิเมชัน 3 มิติ 1",
+      "name_en": "3D Animation 1",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4143301 แอนิเมชัน 3 มิติ 1 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4143302",
+      "name_th": "แอนิเมชัน 3 มิติ 2",
+      "name_en": "3D Animation 2",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4143302 แอนิเมชัน 3 มิติ 2 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4143505",
+      "name_th": "การเขียนโปรแกรมเชิงวัตถุ",
+      "name_en": "Object-Oriented Programming",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4143505 การเขียนโปรแกรมเชิงวัตถุ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4143801",
+      "name_th": "สัมมนาทางคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "name_en": "Seminar on Computer Animation and Multimedia",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4143801 สัมมนาทางคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4144801",
+      "name_th": "โครงงานด้านคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
+      "name_en": "Computer Animation and Multimedia Project",
+      "credits": 3,
+      "hours_pattern": "3(0-6-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 25,
+        "quote": "4144801 โครงงานด้านคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย 3(0-6-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "4121002",
+      "name_th": "ภาษาอังกฤษสำหรับเทคโนโลยีสารสนเทศ 2",
+      "name_en": "English for Information Technology 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4121002 ภาษาอังกฤษสำหรับเทคโนโลยีสารสนเทศ 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4123317",
+      "name_th": "การออกแบบและพัฒนาส่วนติดต่อผู้ใช้งาน",
+      "name_en": "User Interface Design and Development",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4123317 การออกแบบและพัฒนาส่วนติดต่อผู้ใช้งาน 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4141503",
+      "name_th": "การเขียนโปรแกรมบนเว็บสำหรับแอนิเมชัน",
+      "name_en": "Web Programming for Animation",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4141503 การเขียนโปรแกรมบนเว็บสำหรับแอนิเมชัน 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4141504",
+      "name_th": "การพัฒนาเกมบนอุปกรณ์เคลื่อนที่",
+      "name_en": "Mobile Game Development",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4141504 การพัฒนาเกมบนอุปกรณ์เคลื่อนที่ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4141602",
+      "name_th": "เทคโนโลยีอินเทอร์เน็ตและระบบคอมพิวเตอร์สำหรับแอนิเมชัน",
+      "name_en": "Technology Internet and Computer System for Animation",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4141602 เทคโนโลยีอินเทอร์เน็ตและระบบคอมพิวเตอร์สำหรับแอนิเมชัน 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4141701",
+      "name_th": "การสร้างภาพเคลื่อนไหว 2 มิติ",
+      "name_en": "2D Motion Graphics",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4141701 การสร้างภาพเคลื่อนไหว 2 มิติ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4141801",
+      "name_th": "การสร้างภาพเคลื่อนไหว 3 มิติ",
+      "name_en": "3D Motion Graphics",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4141801 การสร้างภาพเคลื่อนไหว 3 มิติ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4143104",
+      "name_th": "ภาพยนตร์แอนิเมชัน",
+      "name_en": "Animation Film",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4143104 ภาพยนตร์แอนิเมชัน 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4143206",
+      "name_th": "กระบวนการออกแบบและการนำเสนองาน",
+      "name_en": "Design Process and Presentation",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4143206 กระบวนการออกแบบและการนำเสนองาน 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4143214",
+      "name_th": "การพัฒนาเกม 3 มิติ ขั้นสูง",
+      "name_en": "3D Advanced Game Development",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4143214 การพัฒนาเกม 3 มิติ ขั้นสูง 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4143303",
+      "name_th": "แอนิเมชัน 3 มิติ 3",
+      "name_en": "3D Animation 3",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4143303 แอนิเมชัน 3 มิติ 3 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4143401",
+      "name_th": "การผลิตแอนิเมชัน 3 มิติ",
+      "name_en": "3D Animation Production",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4143401 การผลิตแอนิเมชัน 3 มิติ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4143402",
+      "name_th": "การพัฒนาเกมบนเทคโนโลยีโลกเสมือน",
+      "name_en": "Immersive Technology Game Development",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4143402 การพัฒนาเกมบนเทคโนโลยีโลกเสมือน 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4143403",
+      "name_th": "ปัญญาประดิษฐ์สำหรับการพัฒนาเกม",
+      "name_en": "Artificial Intelligence for Game Development",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 26,
+        "quote": "4143403 ปัญญาประดิษฐ์สำหรับการพัฒนาเกม 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "4143404",
+      "name_th": "ฐานข้อมูลและระบบเครือข่ายสำหรับการพัฒนาเกม",
+      "name_en": "Database and Network for Game Development",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 27,
+        "quote": "4143404 ฐานข้อมูลและระบบเครือข่ายสำหรับการพัฒนาเกม 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "4143701",
+      "name_th": "การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา",
+      "name_en": "Preparation for Professional Internship and Cooperative Education",
+      "credits": 2,
+      "hours_pattern": "2(0-90-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 27,
+        "quote": "4143701 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา 2(0-90-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 27: \"หมายเหตุ ให้นักศึกษาเลือกรายวิชาต่อไปนี้ ไม่น้อยกว่า 5 หน่วยกิต\" — วิชานี้อยู่ก่อนข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4144901",
+      "name_th": "การฝึกประสบการณ์วิชาชีพ",
+      "name_en": "Professional Internship",
+      "credits": 5,
+      "hours_pattern": "5(0-450-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 27,
+        "quote": "4144901 การฝึกประสบการณ์วิชาชีพ 5(0-450-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 54,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 27: \"หมายเหตุ ให้นักศึกษาเลือกรายวิชาต่อไปนี้ ไม่น้อยกว่า 5 หน่วยกิต\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    },
+    {
+      "code": "4144902",
+      "name_th": "สหกิจศึกษา",
+      "name_en": "Cooperative Education",
+      "credits": 6,
+      "hours_pattern": "6(0-540-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 27,
+        "quote": "4144902 สหกิจศึกษา 6(0-540-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 55,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 27: \"หมายเหตุ ให้นักศึกษาเลือกรายวิชาต่อไปนี้ ไม่น้อยกว่า 5 หน่วยกิต\" — วิชานี้อยู่หลังข้อความนี้ในกลุ่ม"
+    }
+  ],
+  "prerequisites": [
+    {
+      "subject_code": "4142101",
+      "prerequisite_code": "4141301",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 48,
+        "quote": "4142101 การเขียนบทภาพ 3(2-2-5) Script Writing and Storyboard รายวิชาบังคับก่อน : 4141301 การวาดภาพ"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4142401",
+      "prerequisite_code": "4141301",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 48,
+        "quote": "4142401 การวาดและลงสีดิจิทัล 3(2-2-5) Digital Drawing and Painting รายวิชาบังคับก่อน : 4141301 การวาดภาพ"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4142402",
+      "prerequisite_code": "4141302",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 49,
+        "quote": "4142402 การออกแบบตัวละคร 3(2-2-5) Character Design รายวิชาบังคับก่อน : 4141302 หลักการออกแบบ"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4142404",
+      "prerequisite_code": "4141302",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 49,
+        "quote": "4142404 ความคิดสร้างสรรค์ในการออกแบบ 3(2-2-5) Creative Thinking in Design รายวิชาบังคับก่อน : 4141302 หลักการออกแบบ"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4143212",
+      "prerequisite_code": "4141501",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 49,
+        "quote": "4143212 การพัฒนาเกม 2 มิติ 3(2-2-5) 2D Game Development รายวิชาบังคับก่อน : 4141501 การเขียนโปรแกรมคอมพิวเตอร์"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4143213",
+      "prerequisite_code": "4143212",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 49,
+        "quote": "4143213 การออกแบบและพัฒนาเกม 3 มิติ 3(2-2-5) 3D Game Design and Development รายวิชาบังคับก่อน : 4143212 การพัฒนาเกม 2 มิติ"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4143302",
+      "prerequisite_code": "4143301",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 50,
+        "quote": "4143302 แอนิเมชัน 3 มิติ 2 3(2-2-5) 3D Animation 2 รายวิชาบังคับก่อน : 4143301 แอนิเมชัน 3 มิติ 1"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4141504",
+      "prerequisite_code": "4141502",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 51,
+        "quote": "4141504 การพัฒนาเกมบนอุปกรณ์เคลื่อนที่ 3(2-2-5) Mobile Game Development รายวิชาบังคับก่อน: 4141502 การเขียนโปรแกรมคอมพิวเตอร์"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4143303",
+      "prerequisite_code": "4143301",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 53,
+        "quote": "4143303 แอนิเมชัน 3 มิติ 3 3(2-2-5) 3D Animation 3 รายวิชาบังคับก่อน : 4143301 แอนิเมชัน 3 มิติ 1"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4143402",
+      "prerequisite_code": "4141502",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 53,
+        "quote": "4143402 การพัฒนาเกมบนเทคโนโลยีโลกเสมือน 3(2-2-5) Immersive Technology Game Development รายวิชาบังคับก่อน: 4141502 การเขียนโปรแกรมคอมพิวเตอร์"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4143403",
+      "prerequisite_code": "4141502",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 53,
+        "quote": "4143403 ปัญญาประดิษฐ์สำหรับการพัฒนาเกม 3(2-2-5) Artificial Intelligence for Game Development รายวิชาบังคับก่อน: 4141502 การเขียนโปรแกรมคอมพิวเตอร์"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4143404",
+      "prerequisite_code": "4141502",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 54,
+        "quote": "4143404 ฐานข้อมูลและระบบเครือข่ายสำหรับการพัฒนาเกม 3(2-2-5) Database and Network for Game Development รายวิชาบังคับก่อน: 4141502 การเขียนโปรแกรมคอมพิวเตอร์"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4144901",
+      "prerequisite_code": "4143701",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 54,
+        "quote": "4144901 การฝึกประสบการณ์วิชาชีพ 5(0-450-0) Professional Internship รายวิชาบังคับก่อน : 4143701 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4144902",
+      "prerequisite_code": "4143701",
+      "evidence": {
+        "file": "animation64.pdf",
+        "pdf_page": 55,
+        "quote": "4144902 สหกิจศึกษา 6(0-540-0) Cooperative Education รายวิชาบังคับก่อน : 4143701 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและสหกิจศึกษา"
+      },
+      "status": "candidate"
+    }
+  ],
+  "_สรุป": {
+    "จำนวนรายวิชา": 73,
+    "รหัสไม่ซ้ำ": 73,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [],
+    "จำนวนวิชาบังคับก่อน": 14,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 71,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 2,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [
+      "4143214 หน้า 53: รายการวิชาบังคับก่อนต่อไปอีกบรรทัดโดยไม่อยู่ในรูปรายการล้วน — \"รายวิชาบังคับก่อน: 4141502 การเขียนโปรแกรมคอมพิวเตอร์ 4143212 การพัฒนาเกม 2 มิติ อัลกอริทึมสำหรับการพัฒนาเกมสามมิติขั้นสูงและการประยุกต์ ประเภทของเกม รูปแบบ\""
+    ],
+    "แยกตามข้อกำหนด": {
+      "required": 34,
+      "elective": 36,
+      "choose_group": 2,
+      "required_in_group": 1
+    },
+    "แยกตามหมวด": {
+      "หมวดวิชาศึกษาทั่วไป": 32,
+      "หมวดวิชาเฉพาะ": 41
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 93
+  }
+}

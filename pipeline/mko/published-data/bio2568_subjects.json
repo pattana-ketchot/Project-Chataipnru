@@ -1,0 +1,3177 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "bio2568.pdf",
+    "หน้ารายการวิชา": "28-40",
+    "หน้าแผนการศึกษา": "41-45",
+    "หน้าคำอธิบายรายวิชา": "45-92",
+    "หลักสูตร": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568)",
+    "สถานะ": "ยังไม่พร้อม — ดู EXTRACTION_REPORT.md",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": false,
+    "required_credits": 141,
+    "unique_codes": 148,
+    "prerequisites": 1,
+    "group_floors": {},
+    "expect_subjects": [
+      "0100101"
+    ],
+    "expect_prerequisites": [
+      [
+        "4192102",
+        "4192101"
+      ]
+    ]
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ไม่ผ่าน",
+    "G2": "ไม่ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ผ่าน",
+    "G7": "ไม่ได้ประเมิน",
+    "G8": "ผ่าน",
+    "พร้อมให้ตรวจ": false
+  },
+  "subjects": [
+    {
+      "code": "0100101",
+      "name_th": "ภาษาไทยและสารสนเทศเพื่อพัฒนาชีวิต",
+      "name_en": "Thai Language and Information for Life Development",
+      "credits": 2,
+      "hours_pattern": "2(2-1-5)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0100101 ภาษาไทยและสารสนเทศเพื่อพัฒนาชีวิต Thai Language and Information for Life Development 2(2-1-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "0100102",
+      "name_th": "ทักษะสื่อสารภาษาอังกฤษในศตวรรษที่ 21",
+      "name_en": "English Communication Skills in the 21st Century",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0100102 ทักษะสื่อสารภาษาอังกฤษในศตวรรษที่ 21 English Communication Skills in the 21st Century 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "0100103",
+      "name_th": "วิถีไทไทย",
+      "name_en": "Thai Living",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0100103 วิถีไทไทย Thai Living 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "0100104",
+      "name_th": "วัฒนธรรมนำสุข",
+      "name_en": "Cultural Happiness",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0100104 วัฒนธรรมนำสุข Cultural Happiness 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "0100105",
+      "name_th": "พลเมืองโลกตื่นรู้",
+      "name_en": "Good Global Citizen",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0100105 พลเมืองโลกตื่นรู้ Good Global Citizen 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "0100106",
+      "name_th": "ฉลาดคิดชีวิตสมาร์ท",
+      "name_en": "Smart Life through Smart Thinking",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0100106 ฉลาดคิดชีวิตสมาร์ท Smart Life through Smart Thinking 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "0100107",
+      "name_th": "สุขภาพและการออกกำลังกาย",
+      "name_en": "Health and Exercise",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0100107 สุขภาพและการออกกำลังกาย Health and Exercise 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "0100108",
+      "name_th": "ทักษะชีวิตแบบวิศวกรสังคม",
+      "name_en": "Social Engineer Life Skills",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0100108 ทักษะชีวิตแบบวิศวกรสังคม Social Engineer Life Skills 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "0200201",
+      "name_th": "การสร้างรายได้จากของเหลือใช้",
+      "name_en": "Creating Income from Leftovers",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0200201 การสร้างรายได้จากของเหลือใช้ Creating Income from Leftovers 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "0200202",
+      "name_th": "การสร้างสรรค์นวัตกรรมด้วยเทคโนโลยี",
+      "name_en": "Creating Innovation with Technology",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0200202 การสร้างสรรค์นวัตกรรมด้วยเทคโนโลยี Creating Innovation with Technology 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "0200203",
+      "name_th": "การออมเพื่อคุณภาพชีวิต",
+      "name_en": "Saving for Quality of Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0200203 การออมเพื่อคุณภาพชีวิต Saving for Quality of Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "0200204",
+      "name_th": null,
+      "name_en": "Marine and Coastal Resources",
+      "credits": null,
+      "hours_pattern": null,
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0200204 Marine and Coastal Resources"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\" · บรรทัดรหัสวิชาไม่มีชื่อไทย (บรรทัดในเล่มอาจเหลื่อมกัน) · แกะชื่อไทยไม่ได้ · แกะหน่วยกิตไม่ได้",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "0200205",
+      "name_th": "มูเตลูในชีวิตประจำวัน",
+      "name_en": "Mutelu in Daily Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 28,
+        "quote": "0200205 มูเตลูในชีวิตประจำวัน Mutelu in Daily Life 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "0200206",
+      "name_th": "ระบบราชการในชีวิตประจำวัน",
+      "name_en": "The Bureaucracy in Daily Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200206 ระบบราชการในชีวิตประจำวัน The Bureaucracy in Daily Life 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "0200207",
+      "name_th": "ลีลาชีวิตกับการท่องเที่ยว",
+      "name_en": "Lifestyle and Tourism",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200207 ลีลาชีวิตกับการท่องเที่ยว Lifestyle and Tourism 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "0200208",
+      "name_th": "วิทยาศาสตร์ในโลกปัจจุบัน",
+      "name_en": "Science in Today’s World",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200208 วิทยาศาสตร์ในโลกปัจจุบัน Science in Today’s World 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "0200209",
+      "name_th": "สมดุลแห่งชีวิต",
+      "name_en": "Life Balance",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200209 สมดุลแห่งชีวิต Life Balance 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 50
+    },
+    {
+      "code": "0200210",
+      "name_th": "สันติวิธีเพื่อชีวีที่เป็นสุข",
+      "name_en": "Peaceful Means for a Happy Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200210 สันติวิธีเพื่อชีวีที่เป็นสุข Peaceful Means for a Happy Life 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "0200211",
+      "name_th": "สิ่งแวดล้อมที่ดีออกแบบได้",
+      "name_en": "Designable Good Environment",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200211 สิ่งแวดล้อมที่ดีออกแบบได้ Designable Good Environment 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "0200212",
+      "name_th": "สิทธิ หน้าที่ของประชาชนในท้องถิ่น",
+      "name_en": "Rights and Duties of Local Citizens",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200212 สิทธิ หน้าที่ของประชาชนในท้องถิ่น Rights and Duties of Local Citizens 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "0200213",
+      "name_th": "ธรรมาภิบาลกับวัยใส ใจสะอาด",
+      "name_en": "Good Governance and Youngster with Good Heart",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200213 ธรรมาภิบาลกับวัยใส ใจสะอาด Good Governance and Youngster with Good Heart 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "0200214",
+      "name_th": "ธรรมดีเพื่อชีวิตดี",
+      "name_en": "Good Dharma for Good Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200214 ธรรมดีเพื่อชีวิตดี Good Dharma for Good Life 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "0200215",
+      "name_th": "พัฒนาชีวิตด้วยสมาธิ",
+      "name_en": "Life Development through Meditation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200215 พัฒนาชีวิตด้วยสมาธิ Life Development through Meditation 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "0200216",
+      "name_th": "การจัดการงานช่างในชีวิตประจำวัน",
+      "name_en": "Tradesman Skills Management in Daily Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200216 การจัดการงานช่างในชีวิตประจำวัน Tradesman Skills Management in Daily Life 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "0200217",
+      "name_th": "การตลาดสร้างสุข",
+      "name_en": "Happy Marketing",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200217 การตลาดสร้างสุข Happy Marketing 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "0200218",
+      "name_th": "การบริการอย่างมืออาชีพ",
+      "name_en": "Professional Service",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200218 การบริการอย่างมืออาชีพ Professional Service 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "0200219",
+      "name_th": "การเล่าเรื่องในสื่อดิจิทัล",
+      "name_en": "Storytelling in Digital Media",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200219 การเล่าเรื่องในสื่อดิจิทัล Storytelling in Digital Media 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 53
+    },
+    {
+      "code": "0200220",
+      "name_th": "เกษตรเพื่อการพัฒนาอย่างยั่งยืน",
+      "name_en": "Agriculture for Sustainable Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200220 เกษตรเพื่อการพัฒนาอย่างยั่งยืน Agriculture for Sustainable Development 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "0200221",
+      "name_th": "ชีวิตในโลกดิจิทัล",
+      "name_en": "Life in a Digital World",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 29,
+        "quote": "0200221 ชีวิตในโลกดิจิทัล Life in a Digital World 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 54
+    },
+    {
+      "code": "0200222",
+      "name_th": "พัฒนาชีวิตผ่านการถอดบทเรียน",
+      "name_en": "Developing Life through Lesson Learned",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200222 พัฒนาชีวิตผ่านการถอดบทเรียน Developing Life through Lesson Learned 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "0200223",
+      "name_th": "ท่องเที่ยวแสนสุขในยุคดิจิทัล",
+      "name_en": "Happy Traveling in The Digital Era",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200223 ท่องเที่ยวแสนสุขในยุคดิจิทัล Happy Traveling in The Digital Era 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "0200224",
+      "name_th": "ภาษาจีนในชีวิตประจำวัน",
+      "name_en": "Chinese Language in Daily Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200224 ภาษาจีนในชีวิตประจำวัน Chinese Language in Daily Life 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "0200225",
+      "name_th": "ทักษะการเอาตัวรอดจากภัยพิบัติ",
+      "name_en": "Survival Skill in Emergency Situation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200225 ทักษะการเอาตัวรอดจากภัยพิบัติ Survival Skill in Emergency Situation 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 55
+    },
+    {
+      "code": "0200226",
+      "name_th": "วิถีใหม่กับสังคมดิจิทัล",
+      "name_en": "New Normal with Digital Society",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200226 วิถีใหม่กับสังคมดิจิทัล New Normal with Digital Society 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 56
+    },
+    {
+      "code": "0200227",
+      "name_th": "แหล่งเรียนรู้เชิงสร้างสรรค์ในศตวรรษที่ 21",
+      "name_en": "Creative Learning Spaces in the 21st Century",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200227 แหล่งเรียนรู้เชิงสร้างสรรค์ในศตวรรษที่ 21 Creative Learning Spaces in the 21st Century 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 56
+    },
+    {
+      "code": "0200228",
+      "name_th": "กิจกรรมสร้างสรรค์เพื่อการเรียนรู้ตลอดชีวิต",
+      "name_en": "Creative Activities for Lifelong Learning",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200228 กิจกรรมสร้างสรรค์เพื่อการเรียนรู้ตลอดชีวิต Creative Activities for Lifelong Learning 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 56
+    },
+    {
+      "code": "0200229",
+      "name_th": "เกมการศึกษาพัฒนาพลเมืองเข้มแข็ง",
+      "name_en": "Educational Games for Active Citizen Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200229 เกมการศึกษาพัฒนาพลเมืองเข้มแข็ง Educational Games for Active Citizen Development 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "0200230",
+      "name_th": "จิตวิทยางานบริการยุคใหม่",
+      "name_en": "Psychology New Age Service",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200230 จิตวิทยางานบริการยุคใหม่ Psychology New Age Service 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "0200231",
+      "name_th": "จิตวิทยาเพื่อพัฒนาคุณภาพชีวิต",
+      "name_en": "Psychology for Life Quality Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200231 จิตวิทยาเพื่อพัฒนาคุณภาพชีวิต Psychology for Life Quality Development 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "0200232",
+      "name_th": "จิตสำนึกในการเมืองการปกครอง",
+      "name_en": "Political and Governance Awareness",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200232 จิตสำนึกในการเมืองการปกครอง Political and Governance Awareness 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 57
+    },
+    {
+      "code": "0200233",
+      "name_th": "ซอฟต์พาวเวอร์สำหรับการสร้างสรรค์",
+      "name_en": "Soft Power for Creativity",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200233 ซอฟต์พาวเวอร์สำหรับการสร้างสรรค์ Soft Power for Creativity 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 58
+    },
+    {
+      "code": "0200234",
+      "name_th": "ความร่วมมือสำหรับการพัฒนาท้องถิ่น",
+      "name_en": "Cooperation for Local Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200234 ความร่วมมือสำหรับการพัฒนาท้องถิ่น Cooperation for Local Development 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 58
+    },
+    {
+      "code": "0200235",
+      "name_th": "ศิลปะการแสดงเพื่อสุขภาพ",
+      "name_en": "Performing Arts for Health",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200235 ศิลปะการแสดงเพื่อสุขภาพ Performing Arts for Health 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 58
+    },
+    {
+      "code": "0200236",
+      "name_th": "สิ่งแวดล้อมกับการเปลี่ยนแปลง",
+      "name_en": "Environment with Changes",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาศึกษาทั่วไป",
+      "category_path": [
+        "วิชาเลือก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 30,
+        "quote": "0200236 สิ่งแวดล้อมกับการเปลี่ยนแปลง Environment with Changes 2(1-2-3)"
+      },
+      "status": "needs_review",
+      "reason": "อยู่หลังข้อความที่จัดประเภทไม่ได้ (อาจเป็นหัวข้อกลุ่ม): \"ทรัพยากรทางทะเลและชายฝั่ง 2(1-2-3)\"",
+      "prereq_checked_page": 59
+    },
+    {
+      "code": "4021126",
+      "name_th": "เคมีพื้นฐาน",
+      "name_en": "Fundamental Chemistry",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4021126 เคมีพื้นฐาน Fundamental Chemistry 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 59
+    },
+    {
+      "code": "4021127",
+      "name_th": "ปฏิบัติการเคมีพื้นฐาน",
+      "name_en": "Fundamental Chemistry Laboratory",
+      "credits": 1,
+      "hours_pattern": "1(0-3-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4021127 ปฏิบัติการเคมีพื้นฐาน Fundamental Chemistry Laboratory 1(0-3-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 59
+    },
+    {
+      "code": "4022106",
+      "name_th": "เคมีอินทรีย์สำหรับผลิตภัณฑ์ชีวภาพ",
+      "name_en": "Organic Chemistry in Biological Products",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4022106 เคมีอินทรีย์สำหรับผลิตภัณฑ์ชีวภาพ Organic Chemistry in Biological Products 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60
+    },
+    {
+      "code": "4022107",
+      "name_th": "ชีวเคมีสำหรับผลิตภัณฑ์ชีวภาพ",
+      "name_en": "Biochemistry for Biological Products",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4022107 ชีวเคมีสำหรับผลิตภัณฑ์ชีวภาพ Biochemistry for Biological Products 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60
+    },
+    {
+      "code": "4022108",
+      "name_th": "เคมีกายภาพสำหรับผลิตภัณฑ์ชีวภาพ",
+      "name_en": "Physical Chemistry for Biological Products",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4022108 เคมีกายภาพสำหรับผลิตภัณฑ์ชีวภาพ Physical Chemistry for Biological Products 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60
+    },
+    {
+      "code": "4191001",
+      "name_th": "ภาษาอังกฤษสำหรับธุรกิจผลิตภัณฑ์ชีวภาพ",
+      "name_en": "English for Biological Products Business",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4191001 ภาษาอังกฤษสำหรับธุรกิจผลิตภัณฑ์ชีวภาพ English for Biological Products Business 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 60
+    },
+    {
+      "code": "4191101",
+      "name_th": "วิทยาศาสตร์ชีวภาพสำหรับผลิตภัณฑ์",
+      "name_en": "Biological Sciences for Products",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4191101 วิทยาศาสตร์ชีวภาพสำหรับผลิตภัณฑ์ Biological Sciences for Products 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 61
+    },
+    {
+      "code": "4191102",
+      "name_th": "ปฏิบัติการวิทยาศาสตร์ชีวภาพสำหรับผลิตภัณฑ์",
+      "name_en": "Biological Sciences for Products Laboratory",
+      "credits": 1,
+      "hours_pattern": "1(0-3-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4191102 ปฏิบัติการวิทยาศาสตร์ชีวภาพสำหรับผลิตภัณฑ์ Biological Sciences for Products Laboratory 1(0-3-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 61
+    },
+    {
+      "code": "4191104",
+      "name_th": "ชีวผลิตภัณฑ์กับชุมชนและการท่องเที่ยว",
+      "name_en": "Bioproducts for Local Communities and Tourism",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4191104 ชีวผลิตภัณฑ์กับชุมชนและการท่องเที่ยว Bioproducts for Local Communities and Tourism 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 61
+    },
+    {
+      "code": "4191105",
+      "name_th": "ฟิสิกส์สำหรับผลิตภัณฑ์ชีวภาพ",
+      "name_en": "Physics for Biological Products",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4191105 ฟิสิกส์สำหรับผลิตภัณฑ์ชีวภาพ Physics for Biological Products 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 61
+    },
+    {
+      "code": "4191106",
+      "name_th": "ปฏิบัติการฟิสิกส์สำหรับผลิตภัณฑ์ชีวภาพ",
+      "name_en": "Physics Laboratory for Biological Products",
+      "credits": 1,
+      "hours_pattern": "1(0-3-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4191106 ปฏิบัติการฟิสิกส์สำหรับผลิตภัณฑ์ชีวภาพ Physics Laboratory for Biological Products 1(0-3-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 62
+    },
+    {
+      "code": "4191201",
+      "name_th": "การเป็นผู้ประกอบการในทางธุรกิจผลิตภัณฑ์ชีวภาพ",
+      "name_en": "Entrepreneurship in the Biological Products Business",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4191201 การเป็นผู้ประกอบการในทางธุรกิจผลิตภัณฑ์ชีวภาพ Entrepreneurship in the Biological Products Business 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 62
+    },
+    {
+      "code": "4191202",
+      "name_th": "ความปลอดภัยในงานเคมีและชีวภาพ",
+      "name_en": "Chemical and Biological Safety",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4191202 ความปลอดภัยในงานเคมีและชีวภาพ Chemical and Biological Safety 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 62
+    },
+    {
+      "code": "4192101",
+      "name_th": "การออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ 1",
+      "name_en": "Biological Product Design and Development 1",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4192101 การออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ 1 Biological Product Design and Development 1 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 63
+    },
+    {
+      "code": "4192102",
+      "name_th": "การออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ 2",
+      "name_en": "Biological Product Design and Development 2",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 31,
+        "quote": "4192102 การออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ 2 Biological Product Design and Development 2 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 63
+    },
+    {
+      "code": "4192202",
+      "name_th": "การควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ",
+      "name_en": "Quality Control in Biological Products",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4192202 การควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ Quality Control in Biological Products 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 63
+    },
+    {
+      "code": "4192301",
+      "name_th": "การเพิ่มมูลค่าเพื่อชีวผลิตภัณฑ์ภูมิปัญญาไทย",
+      "name_en": "Biological Products Value Added for Thai Wisdom Products",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4192301 การเพิ่มมูลค่าเพื่อชีวผลิตภัณฑ์ภูมิปัญญาไทย Biological Products Value Added for Thai Wisdom Products 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 64
+    },
+    {
+      "code": "4192401",
+      "name_th": "เทคโนโลยีและการแปรรูปผลิตภัณฑ์ชีวภาพ",
+      "name_en": "Technology and Bioproduct Processing",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4192401 เทคโนโลยีและการแปรรูปผลิตภัณฑ์ชีวภาพ Technology and Bioproduct Processing 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 64
+    },
+    {
+      "code": "4193301",
+      "name_th": "หลักการบัญชีและการเงินธุรกิจ",
+      "name_en": "Principles of Accounting and Business Finance",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4193301 หลักการบัญชีและการเงินธุรกิจ Principles of Accounting and Business Finance 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 64
+    },
+    {
+      "code": "4193302",
+      "name_th": "หลักการตลาดและพฤติกรรมผู้บริโภคยุคดิจิทัล",
+      "name_en": "Principles of Marketing and Consumer Behavior in the Digital Era",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4193302 หลักการตลาดและพฤติกรรมผู้บริโภคยุคดิจิทัล Principles of Marketing and Consumer Behavior in the Digital Era 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 65
+    },
+    {
+      "code": "4193303",
+      "name_th": "การบริหารการผลิตและการดำเนินการผลิตภัณฑ์ชีวภาพ",
+      "name_en": "Production and Operations Management of Bioproducts",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4193303 การบริหารการผลิตและการดำเนินการผลิตภัณฑ์ชีวภาพ Production and Operations Management of Bioproducts 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 65
+    },
+    {
+      "code": "4193901",
+      "name_th": "การวิจัยเพื่อพัฒนาผลิตภัณฑ์ชีวภาพสำหรับธุรกิจขนาดย่อม",
+      "name_en": "Research to Develop Bioproducts for Small Businesses",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4193901 การวิจัยเพื่อพัฒนาผลิตภัณฑ์ชีวภาพสำหรับธุรกิจขนาดย่อม Research to Develop Bioproducts for Small Businesses 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 65
+    },
+    {
+      "code": "4193401",
+      "name_th": null,
+      "name_en": "Modern Technique in Chemical and Microbiological for Quality Control",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4193401 เทคนิควิเคราะห์ที่ทันสมัยในงานเคมีและจุลชีววิทยาสำหรับควบคุม 3(2-3-5) ผลิตภัณฑ์ Modern Technique in Chemical and Microbiological for Quality Control"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อไทยขึ้นบรรทัดใหม่ (เทคนิควิเคราะห์ที่ทันสมัยในงานเคมีและจุลชีววิทยาสำหรับควบคุม / ผลิตภัณฑ์) ยืนยันรอยต่อไม่ได้: ไม่พบที่อื่นในเล่มที่พิมพ์รอยต่อนี้ในบรรทัดเดียว",
+      "prereq_checked_page": 66
+    },
+    {
+      "code": "4193402",
+      "name_th": "เทคโนโลยีการผลิตสารชีวผลิตภัณฑ์และการประยุกต์ใช้",
+      "name_en": "Bioproducts Production Technology and Application",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4193402 เทคโนโลยีการผลิตสารชีวผลิตภัณฑ์และการประยุกต์ใช้ Bioproducts Production Technology and Application 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 66
+    },
+    {
+      "code": "4193403",
+      "name_th": "เทคโนโลยีเอนไซม์",
+      "name_en": "Enzyme Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4193403 เทคโนโลยีเอนไซม์ Enzyme Technology 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 67
+    },
+    {
+      "code": "4193404",
+      "name_th": "เทคโนโลยีโพรไบโอติกส์และพรีไบโอติกส์",
+      "name_en": "Probiotics and Prebiotics Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4193404 เทคโนโลยีโพรไบโอติกส์และพรีไบโอติกส์ Probiotics and Prebiotics Technology 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 67
+    },
+    {
+      "code": "4193410",
+      "name_th": "หลักการควบคุมคุณภาพทางเคมีและจุลชีววิทยา",
+      "name_en": "Principles of Chemistry and Microbiology Quality Control",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 32,
+        "quote": "4193410 หลักการควบคุมคุณภาพทางเคมีและจุลชีววิทยา Principles of Chemistry and Microbiology Quality Control 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 67
+    },
+    {
+      "code": "4193429",
+      "name_th": "เซ็นเซอร์ทางชีวภาพและตัวตรวจสอบ",
+      "name_en": "Biosensors and Detectors",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 33,
+        "quote": "4193429 เซ็นเซอร์ทางชีวภาพและตัวตรวจสอบ Biosensors and Detectors 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 68
+    },
+    {
+      "code": "4193430",
+      "name_th": "การจัดการธุรกิจผลิตภัณฑ์จุลินทรีย์",
+      "name_en": "Microbial Product Business Management",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 33,
+        "quote": "4193430 การจัดการธุรกิจผลิตภัณฑ์จุลินทรีย์ Microbial Product Business Management 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 68
+    },
+    {
+      "code": "4193405",
+      "name_th": "การผลิตกล้าเชื้อจุลินทรีย์และการเก็บรักษา",
+      "name_en": "Microbial Starter Production and Storage",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์จุลินทรีย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 33,
+        "quote": "4193405 การผลิตกล้าเชื้อจุลินทรีย์และการเก็บรักษา Microbial Starter Production and Storage 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 68
+    },
+    {
+      "code": "4193406",
+      "name_th": "เทคโนโลยีอุตสาหกรรมชีวภาพ",
+      "name_en": "Bioindustries Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์จุลินทรีย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 33,
+        "quote": "4193406 เทคโนโลยีอุตสาหกรรมชีวภาพ Bioindustries Technology 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 69
+    },
+    {
+      "code": "4193407",
+      "name_th": "จุลชีววิทยาทางอุตสาหกรรม",
+      "name_en": "Industrial Microbiology",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์จุลินทรีย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 33,
+        "quote": "4193407 จุลชีววิทยาทางอุตสาหกรรม Industrial Microbiology 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 69
+    },
+    {
+      "code": "4193201",
+      "name_th": "ความปลอดภัยและอาชีวอนามัย",
+      "name_en": "Safety and Occupational Health",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาการควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 33,
+        "quote": "4193201 ความปลอดภัยและอาชีวอนามัย Safety and Occupational Health 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 69
+    },
+    {
+      "code": "4193408",
+      "name_th": "การวิเคราะห์สิ่งปนเปื้อน",
+      "name_en": "Analytical Methods for Contaminants",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาการควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 33,
+        "quote": "4193408 การวิเคราะห์สิ่งปนเปื้อน Analytical Methods for Contaminants 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 70
+    },
+    {
+      "code": "4193409",
+      "name_th": "การประกันคุณภาพและการควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ",
+      "name_en": "Quality Assurance and Quality Control of Biological Products",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาการควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 33,
+        "quote": "4193409 การประกันคุณภาพและการควบคุมคุณภาพผลิตภัณฑ์ชีวภาพ Quality Assurance and Quality Control of Biological Products 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 70
+    },
+    {
+      "code": "4193411",
+      "name_th": "ผลิตภัณฑ์อาหารหมักเพื่อสุขภาพและการชะลอวัย",
+      "name_en": "Fermented Food Products for Health and Anti-aging",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเทคโนโลยีการผลิตอาหารหมัก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 33,
+        "quote": "4193411 ผลิตภัณฑ์อาหารหมักเพื่อสุขภาพและการชะลอวัย Fermented Food Products for Health and Anti-aging 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 71
+    },
+    {
+      "code": "4193412",
+      "name_th": "การผลิตอาหารหมักเพื่อการประกอบธุรกิจ",
+      "name_en": "Fermented Food for Business",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเทคโนโลยีการผลิตอาหารหมัก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 33,
+        "quote": "4193412 การผลิตอาหารหมักเพื่อการประกอบธุรกิจ Fermented Food for Business 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 71
+    },
+    {
+      "code": "4193413",
+      "name_th": "เทคโนโลยีการหมักในอุตสาหกรรมอาหารเชิงหน้าที่",
+      "name_en": "Fermentation Technology in Functional Products Industries",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเทคโนโลยีการผลิตอาหารหมัก"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 33,
+        "quote": "4193413 เทคโนโลยีการหมักในอุตสาหกรรมอาหารเชิงหน้าที่ Fermentation Technology in Functional Products Industries 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 71
+    },
+    {
+      "code": "4193414",
+      "name_th": "การผลิตเบียร์และผลิตภัณฑ์คราฟท์เบียร์",
+      "name_en": "Beer and Craft Beer Production",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเทคโนโลยีเครื่องดื่มแอลกอฮอล์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 34,
+        "quote": "4193414 การผลิตเบียร์และผลิตภัณฑ์คราฟท์เบียร์ Beer and Craft Beer Production 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 72
+    },
+    {
+      "code": "4193415",
+      "name_th": "การผลิตไวน์ ไวน์สปาร์กลิ้ง และไวน์ฟอร์ติไฟด์",
+      "name_en": "Sparkling Wines and Fortified Wines Production",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเทคโนโลยีเครื่องดื่มแอลกอฮอล์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 34,
+        "quote": "4193415 การผลิตไวน์ ไวน์สปาร์กลิ้ง และไวน์ฟอร์ติไฟด์ Sparkling Wines and Fortified Wines Production 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 72
+    },
+    {
+      "code": "4193416",
+      "name_th": "เครื่องดื่มแอลกอฮอล์พื้นบ้าน สุรากลั่น และสุราก้าวหน้า",
+      "name_en": "Local Alcoholic Beverages, Distilled and Progressive Spirits",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเทคโนโลยีเครื่องดื่มแอลกอฮอล์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 34,
+        "quote": "4193416 เครื่องดื่มแอลกอฮอล์พื้นบ้าน สุรากลั่น และสุราก้าวหน้า Local Alcoholic Beverages, Distilled and Progressive Spirits 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 72
+    },
+    {
+      "code": "4193417",
+      "name_th": "พันธุศาสตร์สำหรับเทคโนโลยีชีวภาพ",
+      "name_en": "Genetics for Biotechnology",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาชีวเคมีประยุกต์และชีววิทยาระดับโมเลกุล"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 34,
+        "quote": "4193417 พันธุศาสตร์สำหรับเทคโนโลยีชีวภาพ Genetics for Biotechnology 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 73
+    },
+    {
+      "code": "4193418",
+      "name_th": "ชีวเคมีประยุกต์และเทคนิคการวิเคราะห์ทางชีววิทยาระดับโมเลกุล",
+      "name_en": "Applied Biochemistry and Analytical Techniques in Molecular Biology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาชีวเคมีประยุกต์และชีววิทยาระดับโมเลกุล"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 34,
+        "quote": "4193418 ชีวเคมีประยุกต์และเทคนิคการวิเคราะห์ทางชีววิทยาระดับโมเลกุล Applied Biochemistry and Analytical Techniques in Molecular Biology 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 73
+    },
+    {
+      "code": "4193419",
+      "name_th": "ชีวสารสนเทศและพันธุวิศวกรรมเบื้องต้น",
+      "name_en": "Basics of Bioinformatics and Genetic Engineering",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาชีวเคมีประยุกต์และชีววิทยาระดับโมเลกุล"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 34,
+        "quote": "4193419 ชีวสารสนเทศและพันธุวิศวกรรมเบื้องต้น Basics of Bioinformatics and Genetic Engineering 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 73
+    },
+    {
+      "code": "4193420",
+      "name_th": "เคมีสิ่งแวดล้อม",
+      "name_en": "Environmental Chemistry",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเคมีและจุลชีววิทยาสิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 34,
+        "quote": "4193420 เคมีสิ่งแวดล้อม Environmental Chemistry 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 74
+    },
+    {
+      "code": "4193421",
+      "name_th": "จุลชีววิทยาสิ่งแวดล้อมและการประยุกต์",
+      "name_en": "Environmental Microbiology and Application",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเคมีและจุลชีววิทยาสิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 34,
+        "quote": "4193421 จุลชีววิทยาสิ่งแวดล้อมและการประยุกต์ Environmental Microbiology and Application 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 74
+    },
+    {
+      "code": "4193422",
+      "name_th": "จุลชีววิทยาและการจัดการของเสีย",
+      "name_en": "Microbiology and Wastes Management",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเคมีและจุลชีววิทยาสิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 34,
+        "quote": "4193422 จุลชีววิทยาและการจัดการของเสีย Microbiology and Wastes Management 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 74
+    },
+    {
+      "code": "4193423",
+      "name_th": "พลังงานทดแทนจากจุลินทรีย์",
+      "name_en": "Renewable Energy from Microorganisms",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาพลังงานทดแทน"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 34,
+        "quote": "4193423 พลังงานทดแทนจากจุลินทรีย์ Renewable Energy from Microorganisms 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 75
+    },
+    {
+      "code": "4193424",
+      "name_th": "เทคโนโลยีการผลิตไบโอเอทานอลและไบโอดีเซล",
+      "name_en": "Bioethanol and Biodiesel Production Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาพลังงานทดแทน"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193424 เทคโนโลยีการผลิตไบโอเอทานอลและไบโอดีเซล Bioethanol and Biodiesel Production Technology 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 75
+    },
+    {
+      "code": "4193425",
+      "name_th": "เทคโนโลยีการผลิตน้ำมันชีวภาพและแก๊สชีวภาพ",
+      "name_en": "Bio-oil and Biogas Production Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาพลังงานทดแทน"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193425 เทคโนโลยีการผลิตน้ำมันชีวภาพและแก๊สชีวภาพ Bio-oil and Biogas Production Technology 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 76
+    },
+    {
+      "code": "4193426",
+      "name_th": "นวัตกรรมสาหร่ายน้ำจืดขนาดใหญ่",
+      "name_en": "Freshwater Macroalgae Innovation",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชานวัตกรรมผลิตภัณฑ์สาหร่ายน้ำจืด"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193426 นวัตกรรมสาหร่ายน้ำจืดขนาดใหญ่ Freshwater Macroalgae Innovation 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 76
+    },
+    {
+      "code": "4193427",
+      "name_th": "นวัตกรรมสาหร่ายเพื่อจัดการคุณภาพน้ำ",
+      "name_en": "Algal Innovation for Water Quality Management",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชานวัตกรรมผลิตภัณฑ์สาหร่ายน้ำจืด"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193427 นวัตกรรมสาหร่ายเพื่อจัดการคุณภาพน้ำ Algal Innovation for Water Quality Management 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 76
+    },
+    {
+      "code": "4193428",
+      "name_th": "ผลิตภัณฑ์สาหร่ายไกสำหรับเพาะเลี้ยงและตกแต่งตู้บัวแคระแบบครบวงจร",
+      "name_en": "Kai Algae Products for Cultivation and Complete Lotus Aquarium Decoration",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์จุลินทรีย์และการควบคุมคุณภาพ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชานวัตกรรมผลิตภัณฑ์สาหร่ายน้ำจืด"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193428 ผลิตภัณฑ์สาหร่ายไกสำหรับเพาะเลี้ยงและตกแต่งตู้บัวแคระแบบครบ วงจร Kai Algae Products for Cultivation and Complete Lotus Aquarium Decoration 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 77,
+      "_หมายเหตุชื่อ": "ชื่อไทยขึ้นบรรทัดใหม่ในหน้า 35 (ผลิตภัณฑ์สาหร่ายไกสำหรับเพาะเลี้ยงและตกแต่งตู้บัวแคระแบบครบ / วงจร) · รอยต่อยืนยันจากหน้า [77]"
+    },
+    {
+      "code": "4193304",
+      "name_th": "ธุรกิจผลิตภัณฑ์ธรรมชาติ",
+      "name_en": "Natural Products Business",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193304 ธุรกิจผลิตภัณฑ์ธรรมชาติ Natural Products Business 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 77
+    },
+    {
+      "code": "4193501",
+      "name_th": "การผลิตพืชสมุนไพรและการควบคุมสารสำคัญ",
+      "name_en": "Production of Medicinal Plants and Control of Important Substances",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193501 การผลิตพืชสมุนไพรและการควบคุมสารสำคัญ Production of Medicinal Plants and Control of Important Substances 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 77
+    },
+    {
+      "code": "4193502",
+      "name_th": "การสกัดและวิเคราะห์สารผลิตภัณฑ์ธรรมชาติ",
+      "name_en": "Extraction and Analysis of Natural Products",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193502 การสกัดและวิเคราะห์สารผลิตภัณฑ์ธรรมชาติ Extraction and Analysis of Natural Products 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 78
+    },
+    {
+      "code": "4193503",
+      "name_th": "การแยกและการพิสูจน์เอกลักษณ์ของผลิตภัณฑ์ธรรมชาติ",
+      "name_en": "Isolation and Identification of Natural Products",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193503 การแยกและการพิสูจน์เอกลักษณ์ของผลิตภัณฑ์ธรรมชาติ Isolation and Identification of Natural Products 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 78
+    },
+    {
+      "code": "4193504",
+      "name_th": "เซลล์และกลไกการออกฤทธิ์ทางชีวภาพ",
+      "name_en": "Cell and Bioactive Compound Mechanisms",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193504 เซลล์และกลไกการออกฤทธิ์ทางชีวภาพ Cell and Bioactive Compound Mechanisms 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 78
+    },
+    {
+      "code": "4193505",
+      "name_th": "การแปรรูปและพัฒนาผลิตภัณฑ์ธรรมชาติ",
+      "name_en": "Natural Product Processing and Development",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193505 การแปรรูปและพัฒนาผลิตภัณฑ์ธรรมชาติ Natural Product Processing and Development 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 78
+    },
+    {
+      "code": "4193506",
+      "name_th": "การใช้ประโยชน์จากผลิตภัณฑ์ธรรมชาติ",
+      "name_en": "Utilization of Natural Products",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 35,
+        "quote": "4193506 การใช้ประโยชน์จากผลิตภัณฑ์ธรรมชาติ Utilization of Natural Products 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 79
+    },
+    {
+      "code": "4192501",
+      "name_th": "ผลิตภัณฑ์เสริมอาหารเพื่อสุขภาพ",
+      "name_en": "Dietary Supplement for Health",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์ธรรมชาติเพื่อการดูแลสุขภาพและความงาม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 36,
+        "quote": "4192501 ผลิตภัณฑ์เสริมอาหารเพื่อสุขภาพ Dietary Supplement for Health 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 79
+    },
+    {
+      "code": "4192502",
+      "name_th": "ผลิตภัณฑ์ธรรมชาติสำหรับสุขภาพและการชะลอวัย",
+      "name_en": "Natural Products for Health and Anti-aging",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์ธรรมชาติเพื่อการดูแลสุขภาพและความงาม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 36,
+        "quote": "4192502 ผลิตภัณฑ์ธรรมชาติสำหรับสุขภาพและการชะลอวัย 3(2-3-5) Natural Products for Health and Anti-aging"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 79
+    },
+    {
+      "code": "4192503",
+      "name_th": "ผลิตภัณฑ์พฤกษเคมีเพื่อการพัฒนายา",
+      "name_en": "Phytochemical Products for Drug Development",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์ธรรมชาติเพื่อการดูแลสุขภาพและความงาม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 36,
+        "quote": "4192503 ผลิตภัณฑ์ธรรมชาติสำหรับสุขภาพและการชะลอวัย Natural Products for Health and Anti-aging ผลิตภัณฑ์พฤกษเคมีเพื่อการพัฒนายา Phytochemical Products for Drug Development 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 80
+    },
+    {
+      "code": "4192601",
+      "name_th": "การผลิตผลิตภัณฑ์น้ำมันหอมระเหย",
+      "name_en": "Aromatherapy Production",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาสุคนธบำบัด"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 36,
+        "quote": "4192601 การผลิตผลิตภัณฑ์น้ำมันหอมระเหย Aromatherapy Production 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 80
+    },
+    {
+      "code": "4192602",
+      "name_th": "กลิ่นหอมและน้ำหอมเบื้องต้น",
+      "name_en": "Introduction to Fragrance and Perfume",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาสุคนธบำบัด"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 36,
+        "quote": "4192602 กลิ่นหอมและน้ำหอมเบื้องต้น Introduction to Fragrance and Perfume 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 80
+    },
+    {
+      "code": "4192603",
+      "name_th": "น้ำหอมธรรมชาติ",
+      "name_en": "Natural Perfume",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาสุคนธบำบัด"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 36,
+        "quote": "4192603 น้ำหอมธรรมชาติ Natural Perfume 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 81
+    },
+    {
+      "code": "4192701",
+      "name_th": "เทคโนโลยีผลิตภัณฑ์สีธรรมชาติ",
+      "name_en": "Natural Color Product Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชางานศิลป์กับผลิตภัณฑ์ธรรมชาติ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 36,
+        "quote": "4192701 เทคโนโลยีผลิตภัณฑ์สีธรรมชาติ Natural Color Product Technology 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 81
+    },
+    {
+      "code": "4192702",
+      "name_th": "ศิลปะและงานประดิษฐ์จากพรรณไม้",
+      "name_en": "Botanical Arts and Crafts",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชางานศิลป์กับผลิตภัณฑ์ธรรมชาติ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 36,
+        "quote": "4192702 ศิลปะและงานประดิษฐ์จากพรรณไม้ Botanical Arts and Crafts 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 81
+    },
+    {
+      "code": "4192703",
+      "name_th": "การใช้ประโยชน์จากพรรณไม้ในสวน",
+      "name_en": "Using Plants in The Garden",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชางานศิลป์กับผลิตภัณฑ์ธรรมชาติ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 36,
+        "quote": "4192703 การใช้ประโยชน์จากพรรณไม้ในสวน Using Plants in The Garden 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 81
+    },
+    {
+      "code": "4192704",
+      "name_th": "สิ่งประดิษฐ์เลียนแบบธรรมชาติ",
+      "name_en": "Biomimicry Artifact",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชางานศิลป์กับผลิตภัณฑ์ธรรมชาติ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 36,
+        "quote": "4192704 สิ่งประดิษฐ์เลียนแบบธรรมชาติ Biomimicry Artifact 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 82
+    },
+    {
+      "code": "4192801",
+      "name_th": "นวัตกรรมผลิตภัณฑ์สีเขียว",
+      "name_en": "Green Product Innovation",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์ธรรมชาติเพื่อการอนุรักษ์สิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 37,
+        "quote": "4192801 นวัตกรรมผลิตภัณฑ์สีเขียว Green Product Innovation 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 82
+    },
+    {
+      "code": "4192802",
+      "name_th": "เทคโนโลยีสะอาดและการประเมินวัฏจักรชีวิตผลิตภัณฑ์",
+      "name_en": "Cleaner Technology and Product Life Cycle Assessment",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์ธรรมชาติเพื่อการอนุรักษ์สิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 37,
+        "quote": "4192802 เทคโนโลยีสะอาดและการประเมินวัฏจักรชีวิตผลิตภัณฑ์ Cleaner Technology and Product Life Cycle Assessment 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 82
+    },
+    {
+      "code": "4192803",
+      "name_th": "พืชพลังงาน",
+      "name_en": "Energy Plant",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์ธรรมชาติเพื่อการอนุรักษ์สิ่งแวดล้อม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 37,
+        "quote": "4192803 พืชพลังงาน Energy Plant 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 83
+    },
+    {
+      "code": "4033404",
+      "name_th": "การใช้ประโยชน์จากพืช",
+      "name_en": "Plant Utilization",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์จากพืช"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 37,
+        "quote": "4033404 การใช้ประโยชน์จากพืช Plant Utilization 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 83
+    },
+    {
+      "code": "4034201",
+      "name_th": "การเพาะเลี้ยงเนื้อเยื่อพืช",
+      "name_en": "Plant Tissue Culture",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์จากพืช"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 37,
+        "quote": "4034201 การเพาะเลี้ยงเนื้อเยื่อพืช Plant Tissue Culture 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 83
+    },
+    {
+      "code": "4193101",
+      "name_th": "ชีววิทยากับการดูแลสุขภาพ",
+      "name_en": "Biology and Health Care",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์จากพืช"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 37,
+        "quote": "4193101 ชีววิทยากับการดูแลสุขภาพ Biology and Health Care 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 84
+    },
+    {
+      "code": "4192901",
+      "name_th": "สมุนไพรไทย",
+      "name_en": "Thai Herbs",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์สมุนไพรสำหรับสปา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 37,
+        "quote": "4192901 สมุนไพรไทย Thai Herbs 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 84
+    },
+    {
+      "code": "4192902",
+      "name_th": "การวิเคราะห์คุณภาพสมุนไพรไทย",
+      "name_en": "Analysis of Thai Herbs",
+      "credits": 1,
+      "hours_pattern": "1(0-3-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์สมุนไพรสำหรับสปา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 37,
+        "quote": "4192902 การวิเคราะห์คุณภาพสมุนไพรไทย Analysis of Thai Herbs 1(0-3-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 84
+    },
+    {
+      "code": "4192903",
+      "name_th": "คุณภาพและมาตรฐานสมุนไพรไทย",
+      "name_en": "Quality and Standard of Thai Herbal Materials",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์สมุนไพรสำหรับสปา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 37,
+        "quote": "4192903 คุณภาพและมาตรฐานสมุนไพรไทย Quality and Standard of Thai Herbal Materials 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 84
+    },
+    {
+      "code": "4192904",
+      "name_th": "ผลิตภัณฑ์สมุนไพรสำหรับสปา",
+      "name_en": "Herbal Products for Spa",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกผลิตภัณฑ์ธรรมชาติ",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาผลิตภัณฑ์สมุนไพรสำหรับสปา"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 37,
+        "quote": "4192904 ผลิตภัณฑ์สมุนไพรสำหรับสปา Herbal Products for Spa 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 85
+    },
+    {
+      "code": "4193305",
+      "name_th": "การจัดการธุรกิจผลิตภัณฑ์วัสดุชีวภาพและบรรจุภัณฑ์",
+      "name_en": "Bioproducts and Packaging Business Management",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 38,
+        "quote": "4193305 การจัดการธุรกิจผลิตภัณฑ์วัสดุชีวภาพและบรรจุภัณฑ์ Bioproducts and Packaging Business Management 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 85
+    },
+    {
+      "code": "4193601",
+      "name_th": "การเตรียมวัตถุดิบสำหรับผลิตภัณฑ์วัสดุชีวภาพและบรรจุภัณฑ์",
+      "name_en": "Preparation of Raw Materials for Biomaterial Products and Packaging",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 38,
+        "quote": "4193601 การเตรียมวัตถุดิบสำหรับผลิตภัณฑ์วัสดุชีวภาพและบรรจุภัณฑ์ Preparation of Raw Materials for Biomaterial Products and Packaging 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 85
+    },
+    {
+      "code": "4193602",
+      "name_th": "การเขียนแบบสามมิติและการออกแบบสำหรับวัสดุและบรรจุภัณฑ์",
+      "name_en": "3D Drafting and Design for Materials and Packaging",
+      "credits": 1,
+      "hours_pattern": "1(0-3-0)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 38,
+        "quote": "4193602 การเขียนแบบสามมิติและการออกแบบสำหรับวัสดุและบรรจุภัณฑ์ 3D Drafting and Design for Materials and Packaging 1(0-3-0)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 86
+    },
+    {
+      "code": "4193603",
+      "name_th": "มาตรฐานผลิตภัณฑ์และกฎหมายสำหรับวัสดุชีวภาพและบรรจุภัณฑ์",
+      "name_en": "Product standards and Legislation for Biomaterials and Packaging",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 38,
+        "quote": "4193603 มาตรฐานผลิตภัณฑ์และกฎหมายสำหรับวัสดุชีวภาพและบรรจุภัณฑ์ Product standards and Legislation for Biomaterials and Packaging 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 86
+    },
+    {
+      "code": "4193604",
+      "name_th": "เทคโนโลยีวัสดุ วัสดุชีวภาพ และวัสดุสำหรับบรรจุภัณฑ์",
+      "name_en": "Materials Technology, Biomaterials, and Materials for Packaging",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 38,
+        "quote": "4193604 เทคโนโลยีวัสดุ วัสดุชีวภาพ และวัสดุสำหรับบรรจุภัณฑ์ Materials Technology, Biomaterials, and Materials for Packaging 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 86
+    },
+    {
+      "code": "4193605",
+      "name_th": "การวิเคราะห์สมบัติวัสดุชีวภาพและบรรจุภัณฑ์",
+      "name_en": "Analysis of Biomaterials and Packaging Properties",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 38,
+        "quote": "4193605 การวิเคราะห์สมบัติวัสดุชีวภาพและบรรจุภัณฑ์ Analysis of Biomaterials and Packaging Properties 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 86
+    },
+    {
+      "code": "4193606",
+      "name_th": "เทคโนโลยีการพิมพ์",
+      "name_en": "Printing Technology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 38,
+        "quote": "4193606 เทคโนโลยีการพิมพ์ Printing Technology 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 86
+    },
+    {
+      "code": "4193619",
+      "name_th": "กระบวนการแปรรูปวัสดุชีวภาพและบรรจุภัณฑ์",
+      "name_en": "Processing Biomaterial and Packaging",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาบังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 38,
+        "quote": "4193619 กระบวนการแปรรูปวัสดุชีวภาพและบรรจุภัณฑ์ Processing Biomaterial and Packaging 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 87
+    },
+    {
+      "code": "4193607",
+      "name_th": "การประยุกต์ใช้และการจัดการบรรจุภัณฑ์ชีวภาพอย่างยั่งยืน",
+      "name_en": "Application and Sustainable Management of Biomaterials Packaging",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาบรรจุภัณฑ์และการออกแบบ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 38,
+        "quote": "4193607 การประยุกต์ใช้และการจัดการบรรจุภัณฑ์ชีวภาพอย่างยั่งยืน Application and Sustainable Management of Biomaterials Packaging 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 87
+    },
+    {
+      "code": "4193608",
+      "name_th": "การออกแบบบรรจุภัณฑ์และเทคนิคการถ่ายภาพเพื่อเพิ่มมูลค่า",
+      "name_en": "Packaging Design and Photography Techniques for Value Added",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาบรรจุภัณฑ์และการออกแบบ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 38,
+        "quote": "4193608 การออกแบบบรรจุภัณฑ์และเทคนิคการถ่ายภาพเพื่อเพิ่มมูลค่า Packaging Design and Photography Techniques for Value Added 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 88
+    },
+    {
+      "code": "4193618",
+      "name_th": "เทคโนโลยีเยื่อกระดาษสำหรับบรรจุภัณฑ์",
+      "name_en": "Pulp and Paper Technology for Packaging",
+      "credits": 3,
+      "hours_pattern": "3(2-3-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาบรรจุภัณฑ์และการออกแบบ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 38,
+        "quote": "4193618 เทคโนโลยีเยื่อกระดาษสำหรับบรรจุภัณฑ์ Pulp and Paper Technology for Packaging 3(2-3-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 88
+    },
+    {
+      "code": "4193609",
+      "name_th": "วัสดุชีวภาพเชิงสร้างสรรค์",
+      "name_en": "Creative Biomaterials",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวัสดุสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 39,
+        "quote": "4193609 วัสดุชีวภาพเชิงสร้างสรรค์ Creative Biomaterials 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 88
+    },
+    {
+      "code": "4193610",
+      "name_th": "พลาสติกชีวภาพและบรรจุภัณฑ์ที่เป็นมิตรต่อสิ่งแวดล้อม",
+      "name_en": "Bioplastics and Eco-Friendly Packaging",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวัสดุสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 39,
+        "quote": "4193610 พลาสติกชีวภาพและบรรจุภัณฑ์ที่เป็นมิตรต่อสิ่งแวดล้อม Bioplastics and Eco-Friendly Packaging 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 89
+    },
+    {
+      "code": "4193611",
+      "name_th": "นวัตกรรมวัสดุเพื่อการอนุรักษ์สิ่งแวดล้อม",
+      "name_en": "Environmental Conservation Materials Innovation",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาวัสดุสร้างสรรค์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 39,
+        "quote": "4193611 นวัตกรรมวัสดุเพื่อการอนุรักษ์สิ่งแวดล้อม Environmental Conservation Materials Innovation 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 89
+    },
+    {
+      "code": "4193612",
+      "name_th": "สารเติมแต่งสำหรับวัสดุชีวภาพ",
+      "name_en": "Additive for Biomaterials",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเครื่องมือและเทคนิคการแปรรูปวัสดุชีวภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 39,
+        "quote": "4193612 สารเติมแต่งสำหรับวัสดุชีวภาพ Additive for Biomaterials 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 89
+    },
+    {
+      "code": "4193613",
+      "name_th": "เครื่องมือเชิงกลสำหรับขึ้นรูปวัสดุชีวภาพ",
+      "name_en": "Mechanical Tools for Biomaterial Product Fabrication",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเครื่องมือและเทคนิคการแปรรูปวัสดุชีวภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 39,
+        "quote": "4193613 เครื่องมือเชิงกลสำหรับขึ้นรูปวัสดุชีวภาพ Mechanical Tools for Biomaterial Product Fabrication 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 89
+    },
+    {
+      "code": "4193614",
+      "name_th": "การสร้างต้นแบบผลิตภัณฑ์วัสดุชีวภาพ",
+      "name_en": "Biomaterial Product Prototyping",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเครื่องมือและเทคนิคการแปรรูปวัสดุชีวภาพ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 39,
+        "quote": "4193614 การสร้างต้นแบบผลิตภัณฑ์วัสดุชีวภาพ Biomaterial Product Prototyping 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 90
+    },
+    {
+      "code": "4193615",
+      "name_th": "วัสดุเชิงประกอบ",
+      "name_en": "Composite Materials",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเทคโนโลยีวัสดุและอุตสาหกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 39,
+        "quote": "4193615 วัสดุเชิงประกอบ Composite Materials 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 90
+    },
+    {
+      "code": "4193616",
+      "name_th": "การประยุกต์ใช้รังสีในอุตสาหกรรมวัสดุ",
+      "name_en": "Application of Radiation in Materials Industry",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเทคโนโลยีวัสดุและอุตสาหกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 39,
+        "quote": "4193616 การประยุกต์ใช้รังสีในอุตสาหกรรมวัสดุ Application of Radiation in Materials Industry 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 90
+    },
+    {
+      "code": "4193617",
+      "name_th": "การประยุกต์ใช้นาโนเทคโนโลยีสำหรับชีวภาพ",
+      "name_en": "Biological Applications of Nanotechnology",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาเฉพาะด้าน",
+        "วิชาเอกวัสดุชีวภาพและบรรจุภัณฑ์",
+        "กลุ่มวิชาเลือก",
+        "กลุ่มวิชาเทคโนโลยีวัสดุและอุตสาหกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 39,
+        "quote": "4193617 การประยุกต์ใช้นาโนเทคโนโลยีสำหรับชีวภาพ Biological Applications of Nanotechnology 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 90
+    },
+    {
+      "code": "4193801",
+      "name_th": "การเตรียมฝึกประสบการณ์วิชาชีพ",
+      "name_en": "Preparation for Professional Internship",
+      "credits": 2,
+      "hours_pattern": "2(90)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือสหกิจศึกษา"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 39,
+        "quote": "4193801 การเตรียมฝึกประสบการณ์วิชาชีพ Preparation for Professional Internship 2(90)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 91,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 39: อยู่กลุ่มเดียวกับวิชาที่เล่มคั่นด้วย \"หรือ\" แต่ตัววิชานี้ไม่ได้ถูกคั่น"
+    },
+    {
+      "code": "4194801",
+      "name_th": "การฝึกประสบการณ์วิชาชีพ",
+      "name_en": "Professional Internship",
+      "credits": 5,
+      "hours_pattern": "5(450)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 39,
+        "quote": "4194801 การฝึกประสบการณ์วิชาชีพ Professional Internship 5(450)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 39: เล่มคั่นวิชานี้กับวิชาข้างเคียงด้วยบรรทัด \"หรือ\""
+    },
+    {
+      "code": "4193802",
+      "name_th": "การเตรียมฝึกสหกิจศึกษา",
+      "name_en": "Preparation of Cooperative",
+      "credits": 1,
+      "hours_pattern": "1(45)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือสหกิจศึกษา"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 40,
+        "quote": "4193802 การเตรียมฝึกสหกิจศึกษา Preparation of Cooperative 1(45)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 91,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 39: เล่มคั่นวิชานี้กับวิชาข้างเคียงด้วยบรรทัด \"หรือ\""
+    },
+    {
+      "code": "4194802",
+      "name_th": "สหกิจศึกษา",
+      "name_en": "Cooperation Education",
+      "credits": 6,
+      "hours_pattern": "6(540)",
+      "section": "หมวดวิชาเฉพาะ",
+      "category_path": [
+        "กลุ่มวิชาฝึกประสบการณ์วิชาชีพ หรือสหกิจศึกษา"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 40,
+        "quote": "4194802 สหกิจศึกษา Cooperation Education 6(540)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 39: อยู่กลุ่มเดียวกับวิชาที่เล่มคั่นด้วย \"หรือ\" แต่ตัววิชานี้ไม่ได้ถูกคั่น"
+    }
+  ],
+  "prerequisites": [
+    {
+      "subject_code": "4192102",
+      "prerequisite_code": "4192101",
+      "evidence": {
+        "file": "bio2568.pdf",
+        "pdf_page": 63,
+        "quote": "4192102 การออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ 2 3(2-3-5) Biological Product Design and Development 2 วิชาบังคับก่อน 4192101 การออกแบบและพัฒนาผลิตภัณฑ์ชีวภาพ 1"
+      },
+      "status": "candidate"
+    }
+  ],
+  "_สรุป": {
+    "จำนวนรายวิชา": 148,
+    "รหัสไม่ซ้ำ": 148,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [
+      "0200204",
+      "0200205",
+      "0200206",
+      "0200207",
+      "0200208",
+      "0200209",
+      "0200210",
+      "0200211",
+      "0200212",
+      "0200213",
+      "0200214",
+      "0200215",
+      "0200216",
+      "0200217",
+      "0200218",
+      "0200219",
+      "0200220",
+      "0200221",
+      "0200222",
+      "0200223",
+      "0200224",
+      "0200225",
+      "0200226",
+      "0200227",
+      "0200228",
+      "0200229",
+      "0200230",
+      "0200231",
+      "0200232",
+      "0200233",
+      "0200234",
+      "0200235",
+      "0200236",
+      "4193401"
+    ],
+    "จำนวนวิชาบังคับก่อน": 1,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 146,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 2,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [
+      "4194801 หน้า 91: ระบุวิชาบังคับก่อนโดยไม่มีรหัสวิชาเจ็ดหลัก — \"วิชาบังคับก่อน : การเตรียมฝึกประสบการณ์วิชาชีพ การฝึกประสบการณ์วิชาชีพ ณ สถานที่ซึ่งสถาบันกำหนด มีการเสนอผลงานและ รายงานเป็นหลักฐานว่าผ่านการฝึกงานแล้ว\"",
+      "4194802 หน้า 92: ระบุวิชาบังคับก่อนโดยไม่มีรหัสวิชาเจ็ดหลัก — \"วิชาบังคับก่อน : การเตรียมฝึกสหกิจศึกษา ปฏิบัติงานในสถานประกอบการเสมือนหนึ่งเป็นพนักงานในสถานประกอบการใน ตำแหน่งที่ตรงกับสาขาวิชาและเหมาะสมกับความรู้ความสามารถเป็นระยะเวลาไม่น้อยกว่า 16 สัปดาห์\""
+    ],
+    "แยกตามข้อกำหนด": {
+      "required": 52,
+      "elective": 92,
+      "choose_group": 2,
+      "required_in_group": 2
+    },
+    "แยกตามหมวด": {
+      "หมวดวิชาศึกษาทั่วไป": 44,
+      "หมวดวิชาเฉพาะ": 104
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 141
+  }
+}

@@ -1,0 +1,1997 @@
+{
+  "_อ่านก่อนใช้": {
+    "ที่มา": "ma64.pdf",
+    "หน้ารายการวิชา": "17-24",
+    "หน้าแผนการศึกษา": "25-31",
+    "หน้าคำอธิบายรายวิชา": "32-58",
+    "หลักสูตร": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2564)",
+    "สถานะ": "ยังไม่พร้อม — ดู EXTRACTION_REPORT.md",
+    "กติกา": "ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน · แถวที่แกะไม่ครบเป็น needs_review",
+    "requirement": "required = บังคับ · elective = อยู่ใต้หัวข้อที่มีคำว่า เลือก · required_in_group/choose_group = ก่อน/หลังข้อความ \"ให้เลือกรายวิชาต่อไปนี้\" ในกลุ่ม",
+    "section": "มาจากหัวข้อ \"หมวด…\" ที่รายวิชาอยู่ใต้ในหน้ารายการ ไม่ได้ดูจากรหัสวิชา",
+    "ข้อความ": "แปลงอักขระ Private Use ของฟอนต์ไทย ยุบช่องว่าง และคืนสระอำจากนิคหิตความกว้างศูนย์ ดูหัวไฟล์ extract_all_subjects.py"
+  },
+  "_gates": {
+    "reviewed": false,
+    "required_credits": 93,
+    "unique_codes": 83,
+    "prerequisites": 10,
+    "group_floors": {},
+    "expect_subjects": [
+      "0010102"
+    ],
+    "expect_prerequisites": [
+      [
+        "4011306",
+        "4011305"
+      ]
+    ]
+  },
+  "_ผลด่านสกัด": {
+    "G1": "ไม่ผ่าน",
+    "G2": "ไม่ผ่าน",
+    "G3": "ผ่าน",
+    "G4": "ไม่ผ่าน",
+    "G5": "ผ่าน",
+    "G6": "ไม่ผ่าน",
+    "G7": "ไม่ได้ประเมิน",
+    "G8": "ผ่าน",
+    "พร้อมให้ตรวจ": false
+  },
+  "subjects": [
+    {
+      "code": "0010102",
+      "name_th": "ภาษาไทยเพื่อการสื่อสาร",
+      "name_en": "Thai Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำบังคับ",
+        "กลุ่มวิชำภำษำและกำรสื่อสำร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 17,
+        "quote": "0010102 ภาษาไทยเพื่อการสื่อสาร Thai Language for Communication 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0010202",
+      "name_th": "ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน",
+      "name_en": "English for Study Skills Development",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำบังคับ",
+        "กลุ่มวิชำภำษำและกำรสื่อสำร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 17,
+        "quote": "0010202 ภาษาอังกฤษเพื่อพัฒนาทักษะการเรียน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0010203",
+      "name_th": "ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21",
+      "name_en": "English for 21st Century Learners",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำบังคับ",
+        "กลุ่มวิชำภำษำและกำรสื่อสำร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 17,
+        "quote": "0010203 ภาษาอังกฤษสำหรับผู้เรียนในศตวรรษที่ 21 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020110",
+      "name_th": "ความจริงของชีวิต",
+      "name_en": "The Truths of Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำบังคับ",
+        "กลุ่มวิชำมนุษยศำสตร์และสังคมศำสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 17,
+        "quote": "0020110 ความจริงของชีวิต The Truths of Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020111",
+      "name_th": "สุนทรียภาพและวัฒนธรรมไทย",
+      "name_en": "Aesthetic and Thai Culture",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำบังคับ",
+        "กลุ่มวิชำมนุษยศำสตร์และสังคมศำสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 17,
+        "quote": "0020111 สุนทรียภาพและวัฒนธรรมไทย Aesthetic and Thai Culture 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020112",
+      "name_th": "ความเป็นไทย วิถีชาติ และศาสตร์พระราชา",
+      "name_en": "Thainess, Way of life and The King’s Philosophy",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำบังคับ",
+        "กลุ่มวิชำมนุษยศำสตร์และสังคมศำสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 17,
+        "quote": "0020112 ความเป็นไทย วิถีชาติ และศาสตร์พระราชา Thainess, Way of life and The King’s Philosophy 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020113",
+      "name_th": "กฎหมายและความเป็นพลเมืองดี",
+      "name_en": "Laws and Good Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำบังคับ",
+        "กลุ่มวิชำมนุษยศำสตร์และสังคมศำสตร์"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 17,
+        "quote": "0020113 กฎหมายและความเป็นพลเมืองดี Laws and Good Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0030105",
+      "name_th": "ฉลาดคิดทางวิทยาศาสตร์",
+      "name_en": "Smart Thinking with Sciences",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำบังคับ",
+        "กลุ่มวิชำวิทยำศำสตร์และเทคโนโลยี"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 18,
+        "quote": "0030105 ฉลาดคิดทางวิทยาศาสตร์ 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0030109",
+      "name_th": "การออกกำลังกายและกีฬาเพื่อสุขภาพ",
+      "name_en": "Exercises and Sports for Health",
+      "credits": 1,
+      "hours_pattern": "1(0-2-1)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำบังคับ",
+        "กลุ่มวิชำวิทยำศำสตร์และเทคโนโลยี"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 18,
+        "quote": "0030109 การออกกำลังกายและกีฬาเพื่อสุขภาพ Exercises and Sports for Health 1(0-2-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0040101",
+      "name_th": null,
+      "name_en": "Awareness of Change and Adaptationin Disruptive World",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำบังคับ",
+        "กลุ่มวิชำสหวิทยำกำรและกำรจัดกำร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 18,
+        "quote": "0040101 การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุค 2(1-2-3) ใหม่ Awareness of Change and Adaptationin Disruptive World"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อไทยขึ้นบรรทัดใหม่ (การตระหนักรู้และปรับตัวต่อการเปลี่ยนแปลงในโลกยุค / ใหม่) ยืนยันรอยต่อไม่ได้: ไม่พบที่อื่นในเล่มที่พิมพ์รอยต่อนี้ในบรรทัดเดียว",
+      "prereq_checked_page": 35
+    },
+    {
+      "code": "0040102",
+      "name_th": "องค์กรแห่งความสุข",
+      "name_en": "Happy Organization",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำบังคับ",
+        "กลุ่มวิชำสหวิทยำกำรและกำรจัดกำร"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 18,
+        "quote": "0040102 องค์กรแห่งความสุข Happy Organization 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0010302",
+      "name_th": "ภาษาจีนเพื่อการสื่อสาร",
+      "name_en": "Chinese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำภำษำและกำรสื่อสำร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 18,
+        "quote": "0010302 ภาษาจีนเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0010402",
+      "name_th": "ภาษาญี่ปุ่นเพื่อการสื่อสาร",
+      "name_en": "Japanese Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำภำษำและกำรสื่อสำร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 18,
+        "quote": "0010402 ภาษาญี่ปุ่นเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0010502",
+      "name_th": "ภาษามลายูเพื่อการสื่อสาร",
+      "name_en": "Malayan Language for Communication",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำภำษำและกำรสื่อสำร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 18,
+        "quote": "0010502 ภาษามลายูเพื่อการสื่อสาร 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020114",
+      "name_th": "พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน",
+      "name_en": "Citizenship Education, Good Governance and Corruption Prevention",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำพัฒนำควำมเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 18,
+        "quote": "0020114 พลเมืองศึกษา ธรรมาภิบาลกับการป้องกันคอร์รัปชัน 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020115",
+      "name_th": "สารสนเทศเพื่อการเรียนรู้",
+      "name_en": "Information for Learning",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำพัฒนำควำมเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 18,
+        "quote": "0020115 สารสนเทศเพื่อการเรียนรู้ 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020116",
+      "name_th": "แหล่งเรียนรู้เชิงสร้างสรรค์",
+      "name_en": "Creative Learning Spaces",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำพัฒนำควำมเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 18,
+        "quote": "0020116 แหล่งเรียนรู้เชิงสร้างสรรค์ 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020117",
+      "name_th": "สมาธิเพื่อพัฒนาชีวิต",
+      "name_en": "Meditation for Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำพัฒนำควำมเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0020117 สมาธิเพื่อพัฒนาชีวิต Meditation for Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020118",
+      "name_th": "โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง",
+      "name_en": "Earth, Environment, Humans and Changes",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำพัฒนำควำมเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0020118 โลก สิ่งแวดล้อม มนุษย์และการเปลี่ยนแปลง Earth, Environment, Humans and Changes 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020121",
+      "name_th": "สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น",
+      "name_en": "Rights, Duties, and Participatory in Local Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำพัฒนำควำมเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0020121 สิทธิ หน้าที่ และการมีส่วนร่วมในการพัฒนาท้องถิ่น Rights, Duties, and Participatory in Local Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020122",
+      "name_th": "ระบบราชการไทย",
+      "name_en": "Thai Bureaucratic Administration",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำพัฒนำควำมเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0020122 ระบบราชการไทย Thai Bureaucratic Administration 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0020123",
+      "name_th": "สุขกับชีวิตด้วยจิตวิทยา",
+      "name_en": "Happy Life through Psychology",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำพัฒนำควำมเป็นมนุษย์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0020123 สุขกับชีวิตด้วยจิตวิทยา Happy Life through Psychology 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0030106",
+      "name_th": "เกษตรเพื่อการพัฒนาคุณภาพชีวิต",
+      "name_en": "Agriculture for Quality of Life Development",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำวิทยำศำสตร์ เทคโนโลยีและนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0030106 เกษตรเพื่อการพัฒนาคุณภาพชีวิต Agriculture for Quality of Life Development 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0030107",
+      "name_th": "เทคโนโลยีและการสร้างสรรค์นวัตกรรม",
+      "name_en": "Technology and Creative Innovation",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำวิทยำศำสตร์ เทคโนโลยีและนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0030107 เทคโนโลยีและการสร้างสรรค์นวัตกรรม Technology and Creative Innovation 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0030108",
+      "name_th": "สุขภาพดี ชีวิตดี",
+      "name_en": "Good Health Good Life",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำวิทยำศำสตร์ เทคโนโลยีและนวัตกรรม"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0030108 สุขภาพดี ชีวิตดี Good Health Good Life 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0040103",
+      "name_th": "การประกอบการสมัยใหม่",
+      "name_en": "Modern Entrepreneurship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำสหวิทยำและกำรจัดกำร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0040103 การประกอบการสมัยใหม่ Modern Entrepreneurship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0040104",
+      "name_th": "การตลาดชาญฉลาด",
+      "name_en": "Smart Marketing",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำสหวิทยำและกำรจัดกำร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0040104 การตลาดชาญฉลาด Smart Marketing 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0040105",
+      "name_th": "สังคมไทยในยุคดิจิทัล",
+      "name_en": "Thai Society in Digital Age",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำสหวิทยำและกำรจัดกำร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0040105 สังคมไทยในยุคดิจิทัล Thai Society in Digital Age 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 41
+    },
+    {
+      "code": "0040106",
+      "name_th": "ออกแบบการเล่าเรื่องในสื่อดิจิทัล",
+      "name_en": "Storytelling Design Digital in Media",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำสหวิทยำและกำรจัดกำร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0040106 ออกแบบการเล่าเรื่องในสื่อดิจิทัล Storytelling Design Digital in Media 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "0040107",
+      "name_th": "เกมการศึกษาเพื่อความเป็นพลเมือง",
+      "name_en": "Educational Games for Citizenship",
+      "credits": 2,
+      "hours_pattern": "2(1-2-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำศึกษำทั่วไป ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเลือก",
+        "กลุ่มวิชำสหวิทยำและกำรจัดกำร"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 19,
+        "quote": "0040107 เกมการศึกษาเพื่อความเป็นพลเมือง Educational Games for Citizenship 2(1-2-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4011305",
+      "name_th": "ฟิสิกส์ 1",
+      "name_en": "Physics 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4011305 ฟิสิกส์ 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 42
+    },
+    {
+      "code": "4011306",
+      "name_th": "ฟิสิกส์ 2",
+      "name_en": "Physics 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4011306 ฟิสิกส์ 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4011601",
+      "name_th": "ปฏิบัติการฟิสิกส์ 1",
+      "name_en": "Physics Laboratory 1",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4011601 ปฏิบัติการฟิสิกส์ 1 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4021105",
+      "name_th": "เคมี 1",
+      "name_en": "Chemistry 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4021105 เคมี 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 43
+    },
+    {
+      "code": "4021106",
+      "name_th": "ปฏิบัติการเคมี 1",
+      "name_en": "Chemistry Laboratory 1",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4021106 ปฏิบัติการเคมี 1 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4031109",
+      "name_th": "ชีววิทยาทั่วไป",
+      "name_en": "General Biology",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4031109 ชีววิทยาทั่วไป 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4031110",
+      "name_th": "ปฏิบัติการชีววิทยาทั่วไป",
+      "name_en": "General Biology Laboratory",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4031110 ปฏิบัติการชีววิทยาทั่วไป 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4091001",
+      "name_th": "ภาษาอังกฤษสำหรับคณิตศาสตร์ 1",
+      "name_en": "English for Mathematics 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4091001 ภาษาอังกฤษสำหรับคณิตศาสตร์ 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4091002",
+      "name_th": "ภาษาอังกฤษสำหรับคณิตศาสตร์ 2",
+      "name_en": "English for Mathematics 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4091002 ภาษาอังกฤษสำหรับคณิตศาสตร์ 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4091403",
+      "name_th": "แคลคูลัส 1",
+      "name_en": "Calculus 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4091403 แคลคูลัส 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4092403",
+      "name_th": "แคลคูลัส 2",
+      "name_en": "Calculus 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4092403 แคลคูลัส 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4093407",
+      "name_th": "แคลคูลัส 3",
+      "name_en": "Calculus 3",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำแกน"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 20,
+        "quote": "4093407 แคลคูลัส 3 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 45
+    },
+    {
+      "code": "4091206",
+      "name_th": "หลักการคณิตศาสตร์",
+      "name_en": "Principles of Mathematics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4091206 หลักการคณิตศาสตร์ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4092502",
+      "name_th": "การสำรวจเรขาคณิต",
+      "name_en": "Survey of Geometry",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4092502 การสำรวจเรขาคณิต 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4092601",
+      "name_th": "พีชคณิตเชิงเส้น 1",
+      "name_en": "Linear Algebra 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4092601 พีชคณิตเชิงเส้น 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 46
+    },
+    {
+      "code": "4092702",
+      "name_th": "โปรแกรมสำเร็จรูปด้านคณิตศาสตร์และสถิติ",
+      "name_en": "Mathematical and Statistical Packages",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4092702 โปรแกรมสำเร็จรูปด้านคณิตศาสตร์และสถิติ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093307",
+      "name_th": "พีชคณิตนามธรรม 1",
+      "name_en": "Abstract Algebra 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4093307 พีชคณิตนามธรรม 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093406",
+      "name_th": "สมการเชิงอนุพันธ์",
+      "name_en": "Differential Equations",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4093406 สมการเชิงอนุพันธ์ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093408",
+      "name_th": "แคลคูลัส 4",
+      "name_en": "Calculus 4",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4093408 แคลคูลัส 4 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4094204",
+      "name_th": "ทฤษฎีจำนวน 1",
+      "name_en": "Number Theory 1",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4094204 ทฤษฎีจำนวน 1 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 47
+    },
+    {
+      "code": "4094404",
+      "name_th": "การวิเคราะห์เชิงคณิตศาสตร์",
+      "name_en": "Mathematical Analysis",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4094404 การวิเคราะห์เชิงคณิตศาสตร์ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4094420",
+      "name_th": "ตัวแปรเชิงซ้อน",
+      "name_en": "Complex Variables",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4094420 ตัวแปรเชิงซ้อน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 48
+    },
+    {
+      "code": "4094422",
+      "name_th": "วิธีเชิงตัวเลข",
+      "name_en": "Numerical Methods",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4094422 วิธีเชิงตัวเลข 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4094906",
+      "name_th": "สัมมนาคณิตศาสตร์",
+      "name_en": "Seminar in Mathematics",
+      "credits": 1,
+      "hours_pattern": "1(0-3-1)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4094906 สัมมนาคณิตศาสตร์ 1(0-3-1)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4094907",
+      "name_th": "โครงงานคณิตศาสตร์",
+      "name_en": "Mathematics Project",
+      "credits": 2,
+      "hours_pattern": "2(0-6-3)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 21,
+        "quote": "4094907 โครงงานคณิตศาสตร์ 2(0-6-3)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4112204",
+      "name_th": "ความน่าจะเป็นและสถิติ",
+      "name_en": "Probability and Statistics",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "บังคับ"
+      ],
+      "requirement": "required",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4112204 ความน่าจะเป็นและสถิติ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093201",
+      "name_th": "ทฤษฎีเซต",
+      "name_en": "Set Theory",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำคณิตศำสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4093201 ทฤษฎีเซต 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 49
+    },
+    {
+      "code": "4093306",
+      "name_th": "แบบจำลองเชิงคณิตศาสตร์และการประยุกต์",
+      "name_en": "Mathematical Models and Applications",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำคณิตศำสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4093306 แบบจำลองเชิงคณิตศาสตร์และการประยุกต์ 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093308",
+      "name_th": "คณิตศาสตร์เชิงการจัด",
+      "name_en": "Combinatorics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำคณิตศำสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4093308 คณิตศาสตร์เชิงการจัด 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093309",
+      "name_th": "คณิตศาสตร์ดิสครีต",
+      "name_en": "Discrete Mathematics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำคณิตศำสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4093309 คณิตศาสตร์ดิสครีต 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093604",
+      "name_th": "กำหนดการเชิงเส้น",
+      "name_en": "Linear Programming",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำคณิตศำสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4093604 กำหนดการเชิงเส้น 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093609",
+      "name_th": "พีชคณิตเชิงเส้น 2",
+      "name_en": "Linear Algebra 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำคณิตศำสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4093609 พีชคณิตเชิงเส้น 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4094205",
+      "name_th": "ทฤษฎีจำนวน 2",
+      "name_en": "Number Theory 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำคณิตศำสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4094205 ทฤษฎีจำนวน 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 51
+    },
+    {
+      "code": "4094307",
+      "name_th": "พีชคณิตนามธรรม 2",
+      "name_en": "Abstract Algebra 2",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำคณิตศำสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4094307 พีชคณิตนามธรรม 2 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4094421",
+      "name_th": "การวิเคราะห์เชิงจริง",
+      "name_en": "Real Analysis",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำคณิตศำสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4094421 การวิเคราะห์เชิงจริง 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4094508",
+      "name_th": "ทอพอโลยีเบื้องต้น",
+      "name_en": "Introduction to Topology",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำคณิตศำสตร์"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4094508 ทอพอโลยีเบื้องต้น 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": 52
+    },
+    {
+      "code": "4093311",
+      "name_th": "คณิตศาสตร์การเงิน",
+      "name_en": "Financial Mathematics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทประกันภัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 22,
+        "quote": "4093311 คณิตศาสตร์การเงิน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093312",
+      "name_th": "คณิตศาสตร์ประกันชีวิต",
+      "name_en": "Life Insurance Mathematics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทประกันภัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4093312 คณิตศาสตร์ประกันชีวิต 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093313",
+      "name_th": "คณิตศาสตร์ประกันวินาศภัย",
+      "name_en": "Casualty Actuarial Mathematics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทประกันภัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4093313 คณิตศาสตร์ประกันวินาศภัย 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093610",
+      "name_th": "ความเสี่ยงและการประกันภัย",
+      "name_en": "Risks and Insurance",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทประกันภัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4093610 ความเสี่ยงและการประกันภัย 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093911",
+      "name_th": "การประกันชีวิต",
+      "name_en": "Life Insurance",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทประกันภัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4093911 การประกันชีวิต 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4093912",
+      "name_th": "การประกันวินาศภัย",
+      "name_en": "Non-Life Insurance",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทประกันภัย"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4093912 การประกันวินาศภัย 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4112207",
+      "name_th": "สถิติเชิงคณิตศาสตร์",
+      "name_en": "Mathematical Statistics",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทสถิติ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4112207 สถิติเชิงคณิตศาสตร์ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4113301",
+      "name_th": "การวิเคราะห์การถดถอย",
+      "name_en": "Regression Analysis",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทสถิติ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4113301 การวิเคราะห์การถดถอย 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4113312",
+      "name_th": "การออกแบบการทดลอง",
+      "name_en": "Experimental Design",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทสถิติ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4113312 การออกแบบการทดลอง 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4113501",
+      "name_th": "การวิจัยดำเนินงาน",
+      "name_en": "Operations Research",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทสถิติ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4113501 การวิจัยดำเนินงาน 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4114301",
+      "name_th": "การควบคุมคุณภาพเชิงสถิติ",
+      "name_en": "Statistical Quality Control",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทสถิติ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4114301 การควบคุมคุณภาพเชิงสถิติ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4114310",
+      "name_th": "ระเบียบวิธีวิจัย",
+      "name_en": "Research Methodology",
+      "credits": 3,
+      "hours_pattern": "3(2-2-5)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทสถิติ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4114310 ระเบียบวิธีวิจัย 3(2-2-5)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4114311",
+      "name_th": "การวิเคราะห์หลายตัวแปรประยุกต์",
+      "name_en": "Applied Multivariate Analysis",
+      "credits": 3,
+      "hours_pattern": "3(3-0-6)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำเฉพำะด้ำน",
+        "เลือกเรียน ไม่น้อยกว่ำ",
+        "วิชำโทสถิติ"
+      ],
+      "requirement": "elective",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4114311 การวิเคราะห์หลายตัวแปรประยุกต์ 3(3-0-6)"
+      },
+      "status": "candidate",
+      "prereq_checked_page": null
+    },
+    {
+      "code": "4094808",
+      "name_th": "การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพ",
+      "name_en": "Preparation for Professional Internship",
+      "credits": 2,
+      "hours_pattern": "2(90)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำฝึกประสบกำรณ์วิชำชีพหรือสหกิจศึกษำ ไม่น้อยกว่ำ"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 23,
+        "quote": "4094808 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพ 2(90)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชำฝึกประสบกำรณ์วิชำชีพหรือสหกิจศึกษำ / ไม่น้อยกว่ำ) หน้า 23 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 23: อยู่กลุ่มเดียวกับวิชาที่เล่มคั่นด้วย \"หรือ\" แต่ตัววิชานี้ไม่ได้ถูกคั่น"
+    },
+    {
+      "code": "4094809",
+      "name_th": "การฝึกประสบการณ์วิชาชีพ",
+      "name_en": "Professional Internship",
+      "credits": 5,
+      "hours_pattern": "5(450)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำฝึกประสบกำรณ์วิชำชีพหรือสหกิจศึกษำ ไม่น้อยกว่ำ"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 24,
+        "quote": "4094809 การฝึกประสบการณ์วิชาชีพ 5(450)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชำฝึกประสบกำรณ์วิชำชีพหรือสหกิจศึกษำ / ไม่น้อยกว่ำ) หน้า 23 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 23: เล่มคั่นวิชานี้กับวิชาข้างเคียงด้วยบรรทัด \"หรือ\""
+    },
+    {
+      "code": "4094810",
+      "name_th": "การเตรียมสหกิจศึกษา",
+      "name_en": "Pre – Cooperative Education",
+      "credits": 1,
+      "hours_pattern": "1(45)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำฝึกประสบกำรณ์วิชำชีพหรือสหกิจศึกษำ ไม่น้อยกว่ำ"
+      ],
+      "requirement": "choose_group",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 24,
+        "quote": "4094810 การเตรียมสหกิจศึกษา 1(45)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชำฝึกประสบกำรณ์วิชำชีพหรือสหกิจศึกษำ / ไม่น้อยกว่ำ) หน้า 23 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 23: เล่มคั่นวิชานี้กับวิชาข้างเคียงด้วยบรรทัด \"หรือ\""
+    },
+    {
+      "code": "4094811",
+      "name_th": "สหกิจศึกษา",
+      "name_en": "Cooperative Education",
+      "credits": 6,
+      "hours_pattern": "6(540)",
+      "section": "ไม่ทราบหมวด",
+      "category_path": [
+        "หมวดวิชำเฉพำะ ไม่น้อยกว่ำ",
+        "กลุ่มวิชำฝึกประสบกำรณ์วิชำชีพหรือสหกิจศึกษำ ไม่น้อยกว่ำ"
+      ],
+      "requirement": "required_in_group",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 24,
+        "quote": "4094811 สหกิจศึกษา 6(540)"
+      },
+      "status": "needs_review",
+      "reason": "ชื่อหัวข้อกลุ่มขึ้นบรรทัดใหม่ (กลุ่มวิชำฝึกประสบกำรณ์วิชำชีพหรือสหกิจศึกษำ / ไม่น้อยกว่ำ) หน้า 23 และไม่พบหัวข้อนี้พิมพ์ในบรรทัดเดียวที่อื่นในเล่ม",
+      "prereq_checked_page": null,
+      "_หมายเหตุการจัดประเภท": "กลุ่มเริ่มหน้า 23: อยู่กลุ่มเดียวกับวิชาที่เล่มคั่นด้วย \"หรือ\" แต่ตัววิชานี้ไม่ได้ถูกคั่น"
+    }
+  ],
+  "prerequisites": [
+    {
+      "subject_code": "4011306",
+      "prerequisite_code": "4011305",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 43,
+        "quote": "4011306 ฟิสิกส์ 2 3(3-0-6) Physic 2 วิชาบังคับก่อน : 4011305 ฟิสิกส์ 1"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4092403",
+      "prerequisite_code": "4091403",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 45,
+        "quote": "4092403 แคลคูลัส 2 3(3-0-6) Calculus 2 วิชาบังคับก่อน : 4091403 แคลคูลัส 1"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4093407",
+      "prerequisite_code": "4092403",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 45,
+        "quote": "4093407 แคลคูลัส 3 3(3-0-6) Calculus 3 วิชาบังคับก่อน : 4092403 แคลคูลัส 2"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4093408",
+      "prerequisite_code": "4093407",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 47,
+        "quote": "4093408 แคลคูลัส 4 3(3-0-6) Calculus 4 วิชาบังคับก่อน : 4093407 แคลคูลัส 3"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4094204",
+      "prerequisite_code": "4091206",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 47,
+        "quote": "4094204 ทฤษฎีจ ำนวน 1 3(3-0-6) Number Theory 1 วิชาบังคับก่อน : 4091206 หลักการคณิตศาสตร์"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4094420",
+      "prerequisite_code": "4092403",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 48,
+        "quote": "4094420 ตัวแปรเชิงซ้อน 3(3-0-6) Complex Variables วิชาบังคับก่อน : 4092403 แคลคูลัส 2"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4093201",
+      "prerequisite_code": "4091206",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 49,
+        "quote": "4093201 ทฤษฎีเซต 3(3-0-6) Set Theory วิชาบังคับก่อน : 4091206 หลักการคณิตศาสตร์"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4093609",
+      "prerequisite_code": "4092601",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 51,
+        "quote": "4093609 พีชคณิตเชิงเส้น 2 3(3-0-6) Linear Algebra 2 วิชาบังคับก่อน : 4092601 พีชคณิตเชิงเส้น 1"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4094205",
+      "prerequisite_code": "4094204",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 51,
+        "quote": "4094205 ทฤษฎีจ ำนวน 2 3(3-0-6) Number Theory 2 วิชาบังคับก่อน : 4094204 ทฤษฎีจำนวน 1"
+      },
+      "status": "candidate"
+    },
+    {
+      "subject_code": "4094508",
+      "prerequisite_code": "4094404",
+      "evidence": {
+        "file": "ma64.pdf",
+        "pdf_page": 52,
+        "quote": "4094508 ทอพอโลยีเบื้องต้น 3(3-0-6) Introduction to Topology วิชาบังคับก่อน : 4094404 การวิเคราะห์เชิงคณิตศาสตร์"
+      },
+      "status": "candidate"
+    }
+  ],
+  "_สรุป": {
+    "จำนวนรายวิชา": 83,
+    "รหัสไม่ซ้ำ": 83,
+    "รหัสซ้ำ": {},
+    "ต้องตรวจมือ": [
+      "0040101",
+      "4094808",
+      "4094809",
+      "4094810",
+      "4094811"
+    ],
+    "จำนวนวิชาบังคับก่อน": 10,
+    "วิชาที่ตรวจคำอธิบายแล้ว (รหัสไม่ซ้ำ)": 16,
+    "วิชาที่ยังไม่ได้ตรวจคำอธิบาย (รหัสไม่ซ้ำ)": 67,
+    "วิชาบังคับก่อนที่ไม่ได้ออกแถว": [
+      "0010102 หน้า 32: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0010102 ภำษำไทยเพื่อกำรสื่อสำร 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0010202 หน้า 32: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0010202 ภำษำอังกฤษเพื่อพัฒนำทักษะกำรเรียน 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0010203 หน้า 32: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0010203 ภำษำอังกฤษส ำหรับผู้เรียนในศตวรรษที่ 21 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020110 หน้า 33: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020110 ควำมจริงของชีวิต 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020111 หน้า 33: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020111 สุนทรียภำพและวัฒนธรรมไทย 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020112 หน้า 34: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020112 ควำมเป็นไทย วิถีชำติ และศำสตร์พระรำชำ 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020113 หน้า 34: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020113 กฎหมำยและควำมเป็นพลเมืองดี 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0030105 หน้า 34: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0030105 ฉลำดคิดทำงวิทยำศำสตร์ 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0030109 หน้า 35: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0030109 กำรออกก ำลังกำยและกีฬำเพื่อสุขภำพ 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0040102 หน้า 36: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0040102 องค์กรแห่งควำมสุข 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0010302 หน้า 36: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0010302 ภำษำจีนเพื่อกำรสื่อสำร 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0010502 หน้า 36: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0010502 ภำษำมลำยูเพื่อกำรสื่อสำร 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020114 หน้า 37: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020114 พลเมืองศึกษำ ธรรมำภิบำลกับกำรป้องกันคอร์รัปชัน 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020115 หน้า 37: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020115 สำรสนเทศเพื่อกำรเรียนรู้ 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020116 หน้า 37: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020116 แหล่งเรียนรู้เชิงสร้ำงสรรค์ 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020117 หน้า 38: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020117 สมำธิเพื่อพัฒนำชีวิต 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020118 หน้า 38: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020118 โลก สิ่งแวดล้อม มนุษย์และกำรเปลี่ยนแปลง 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020121 หน้า 39: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020121 สิทธิ หน้ำที่ และกำรมีส่วนร่วมในกำรพัฒนำท้องถิ่น 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020122 หน้า 39: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020122 ระบบรำชกำรไทย 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0020123 หน้า 40: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0020123 สุขกับชีวิตด้วยจิตวิทยำ 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0030106 หน้า 40: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0030106 เกษตรเพื่อกำรพัฒนำคุณภำพชีวิต 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0030107 หน้า 40: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0030107 เทคโนโลยีและกำรสร้ำงสรรค์นวัตกรรม 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0030108 หน้า 40: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0030108 สุขภำพดี ชีวิตดี 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0040103 หน้า 41: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0040103 กำรประกอบกำรสมัยใหม่ 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0040104 หน้า 41: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0040104 กำรตลำดชำญฉลำด 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0040106 หน้า 42: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0040106 ออกแบบกำรเล่ำเรื่องในสื่อดิจิทัล 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "0040107 หน้า 42: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"0040107 เกมกำรศึกษำเพื่อควำมเป็นพลเมือง 2(1-2-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4011601 หน้า 43: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4011601 ปฏิบัติกำรฟิสิกส์ 1 1(0-3-1)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4021106 หน้า 43: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4021106 ปฏิบัติกำรเคมี 1 1(0-3-1)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4031109 หน้า 44: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4031109 ชีววิทยำทั่วไป 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4031110 หน้า 44: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4031110 ปฏิบัติกำรชีววิทยำทั่วไป 1(0-3-1)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4091001 หน้า 44: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4091001 ภำษำอังกฤษส ำหรับคณิตศำสตร์ 1 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4091002 หน้า 45: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4091002 ภำษำอังกฤษส ำหรับคณิตศำสตร์ 2 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4091206 หน้า 46: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4091206 หลักกำรคณิตศำสตร์ 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4092502 หน้า 46: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4092502 กำรส ำรวจเรขำคณิต 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4092702 หน้า 46: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4092702 โปรแกรมส ำเร็จรูปด้ำนคณิตศำสตร์และสถิติ 3(2-2-5)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4093307 หน้า 47: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093307 พีชคณิตนำมธรรม 1 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4091206 หลักการคณิตศาสตร์ กรุป โคเซต กรุปการเรียงสับเปลี่ยน กรุปวัฏจักรกรุปย่อยปรกติ กรุปผลหาร สาทิสสัณฐาน ของกรุป แนวคิดมูลฐานในริงและฟีลด์\"",
+      "4093406 หน้า 47: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093406 สมกำรเชิงอนุพันธ์ 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4092403 แคลคูลัส 2 สมการเชิงอนุพันธ์อันดับหนึ่ง สมการเชิงอนุพันธ์อันดับสอง สมการเชิงอนุพันธ์อันดับสูงและ การประยุกต์ สมการเชิงเส้นที่มีสัมประสิทธิ์เป็นตัวแปร ระบบสมการเชิงอนุพันธ์เชิง\"",
+      "4094404 หน้า 48: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4094404 กำรวิเครำะห์เชิงคณิตศำสตร์ 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4091206 หลักการคณิตศาสตร์ และ 4092403 แคลคูลัส ระบบจำนวนจริง ทอพอโลยีบนเส้นจำนวนจริง ลำดับของจำนวนจริง ลิมิตและความ\"",
+      "4094422 หน้า 48: รายการวิชาบังคับก่อนต่อไปอีกบรรทัดโดยไม่อยู่ในรูปรายการล้วน — \"วิชาบังคับก่อน : 4092601 พีชคณิตเชิงเส้น 1 และ 4093406 สมการเชิงอนุพันธ์ การวิเคราะห์ความคลาดเคลื่อน ผลเฉลยของสมการแบบไม่เชิงเส้น ผลเฉลยของระบบสมการ\"",
+      "4094906 หน้า 49: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4094906 สัมมนำคณิตศำสตร์ 1(0-3-1)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4094907 หน้า 49: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4094907 โครงงำนคณิตศำสตร์ 2(0-6-3)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4112204 หน้า 49: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4112204 ควำมน่ำจะเป็นและสถิติ 3(2-2-5)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4093306 หน้า 50: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093306 แบบจ ำลองเชิงคณิตศำสตร์และกำรประยุกต์ 3(2-2-5)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4093406 สมการเชิงอนุพันธ์ หลักการและการสร้างรูปแบบจำลองทางคณิตศาสตร์ วิธีการสร้างแบบจำลองทาง คณิตศาสตร์ แบบจำลองของประชากรชนิดต่อเนื่องหนึ่งกลุ่ม แบบจำลองของประชากรชนิดไม่ต่อเนื่องเชิ\"",
+      "4093308 หน้า 50: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093308 คณิตศำสตร์เชิงกำรจัด 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4093309 หน้า 50: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093309 คณิตศำสตร์ดิสครีต 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4093604 หน้า 51: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093604 ก ำหนดกำรเชิงเส้น 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4092601 พีชคณิตเชิงเส้น 1 ปัญหากำหนดการเชิงเส้น การหาผลเฉลยโดยกราฟ ระเบียบวิธีซิมเพล็กซ์ ปัญหาคู่กัน สภาพเสื่อมคลาย การประยุกต์ กำหนดการเชิงจำนวนเต็ม\"",
+      "4094307 หน้า 51: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4094307 พีชคณิตนำมธรรม 2 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4093307 พีชคณิตนามธรรม 1 ริงและฟีลด์ ไอดีลอินทิกรัลโดเมน โดเมนแบบยุคลิด โดเมนไอดีลมุขสำคัญ โดเมนแยกตัว ประกอบได้อย่างเดียว ริงพหุนาม ริงการหาร ฟีลด์ผลหาร ฟีลด์ภาคขยาย\"",
+      "4094421 หน้า 52: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4094421 กำรวิเครำะห์เชิงจริง 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4094404 การวิเคราะห์เชิงคณิตศาสตร์ ฟังก์ชันใน ℝn ลิมิตของฟังก์ชันใน ℝn ฟังก์ชันต่อเนื่องใน ℝn การหาอนุพันธ์ของฟังก์ชัน ใน ℝn ปริพันธ์แบบรีมันน์ของฟังก์ชันบน ℝn ลำดับและอนุกรมของฟังก์ช\"",
+      "4093311 หน้า 52: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093311 คณิตศำสตร์กำรเงิน 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4093312 หน้า 53: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093312 คณิตศำสตร์ประกันชีวิต 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4093313 หน้า 53: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093313 คณิตศำสตร์ประกันวินำศภัย 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4093610 หน้า 53: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093610 ควำมเสี่ยงและกำรประกันภัย 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4093911 หน้า 53: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093911 กำรประกันชีวิต 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4093912 หน้า 54: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4093912 กำรประกันวินำศภัย 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4112207 หน้า 54: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4112207 สถิติเชิงคณิตศำสตร์ 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4092403 แคลคูลัส 2 และ 4112204 ความน่าจะเป็นและสถิติ ฟังก์ชันความน่าจะเป็น ค่าคาดหมายเชิงคณิตศาสตร์ ตัวแปรสุ่มอิสระ การแปลงตัวแปรสุ่มวิ\"",
+      "4113301 หน้า 54: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4113301 กำรวิเครำะห์กำรถดถอย 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4112204 ความน่าจะเป็นและสถิติหรือ 4111101 หลักสถิติ การถดถอยเชิงเดียวและพหุคูณ การวิเคราะห์การถดถอยด้วยเมทริกซ์การทดสอบสมมติฐาน\"",
+      "4113312 หน้า 55: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4113312 กำรออกแบบกำรทดลอง 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4112204 ความน่าจะเป็นและสถิติหรือ 4111101 หลักสถิติ ความจำเป็นและประโยชน์ของการออกแบบการทดลอง แนวคิดของหลักการออกแบบการ\"",
+      "4113501 หน้า 55: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4113501 กำรวิจัยด ำเนินงำน 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4114301 หน้า 55: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4114301 กำรควบคุมคุณภำพเชิงสถิติ 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4112204 ความน่าจะเป็นและสถิติ สถิติและความน่าจะเป็นมูลฐานสำหรับการควบคุมคุณภาพ กระบวนการควบคุม คุณภาพ เบื้องต้น แผนภูมิการควบคุม การสุ่มตัวอย่างเพื่อการยอมรับจากคุณลักษณะและตัวแปร แผน\"",
+      "4114310 หน้า 56: เชื่อมด้วย \"หรือ\" (เป็นทางเลือก โครงข้อมูลเก็บไม่ได้) — \"วิชาบังคับก่อน : 4112204 ความน่าจะเป็นและสถิติ หรือ 4111101 หลักสถิติ แนวคิดพื้นฐานเกี่ยวกับการวิจัย จรรยาบรรณนักวิจัย การทบทวนวรรณกรรม การวางแผน\"",
+      "4114311 หน้า 56: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4114311 กำรวิเครำะห์หลำยตัวแปรประยุกต์ 3(3-0-6)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4112204 ความน่าจะเป็นและสถิติ หรือ 4111101 หลักสถิติ ความรู้เบื้องต้นเกี่ยวกับการวิเคราะห์หลายตัวแปร การอนุมานเชิงสถิติสาหรับเวกเตอร์\"",
+      "4094808 หน้า 56: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4094808 กำรเตรียมควำมพร้อมฝึกประสบกำรณ์วิชำชีพ 2(90)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4094809 หน้า 57: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4094809 กำรฝึกประสบกำรณ์วิชำชีพ 5(450)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 4094808 การเตรียมความพร้อมฝึกประสบการณ์วิชาชีพและ นักศึกษามีคุณสมบัติเป็นไปตามที่คณะและสาขาวิชากำหนด ฝึกปฏิบัติงานจริงในสถานประกอบการภาคเอกชน รัฐวิสาหกิจ หรือรัฐบาล ทางด้านที่\"",
+      "4094810 หน้า 57: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4094810 กำรเตรียมสหกิจศึกษำ 6(540)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน",
+      "4094811 หน้า 58: ชื่อที่หัวคำอธิบายไม่ตรงกับชื่อในหน้ารายการ (\"4094811 สหกิจศึกษำ 6(540)\") จึงไม่ยืนยันว่าเป็นคำอธิบายของวิชาเดียวกัน — \"วิชาบังคับก่อน : 40948410 การเตรียมความสหกิจศึกษา และนักศึกษามีคุณสมบัติเป็นไป ตามที่คณะและสาขาวิชากำหนด ปฏิบัติงานในสถานประกอบการเสมือนหนึ่งเปนพนักงานของสถานประกอบการ ใน\""
+    ],
+    "แยกตามข้อกำหนด": {
+      "required": 37,
+      "elective": 42,
+      "choose_group": 2,
+      "required_in_group": 2
+    },
+    "แยกตามหมวด": {
+      "ไม่ทราบหมวด": 83
+    },
+    "หน่วยกิตรวมของวิชาบังคับ": 93
+  }
+}
