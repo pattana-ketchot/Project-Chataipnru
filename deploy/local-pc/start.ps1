@@ -9,20 +9,31 @@ $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $cloudflared = "C:\Program Files (x86)\cloudflared\cloudflared.exe"
 
-Write-Host "1/4 เปิดฐานข้อมูลและโมเดลในเครื่อง"
+Write-Host "1/5 เปิดฐานข้อมูลและโมเดลในเครื่อง"
 Push-Location "D:\workspace\course-advisor-system"
 docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d postgres ollama
 Pop-Location
 
-Write-Host "2/4 เปิด backend หน้าเว็บ และตัวกลางรับคำขอ"
+Write-Host "2/5 เปิด backend หน้าเว็บ และตัวกลางรับคำขอ"
 Push-Location $here
 docker compose up -d
 Pop-Location
 
-Write-Host "3/4 สำรองฐานข้อมูล"
+Write-Host "3/5 สำรองฐานข้อมูล"
 try { & (Join-Path $here "backup.ps1") } catch { Write-Host "สำรองไม่สำเร็จ: $_ (ระบบยังเปิดต่อ)" }
 
-Write-Host "4/4 เปิดลิงก์สาธารณะ"
+Write-Host "4/5 ดึงข่าว SCI Connect ล่าสุดจากเว็บคณะ"
+# เรียกฟังก์ชันเดียวกับปุ่มดึงข่าวของแอดมิน จากในคอนเทนเนอร์ จึงไม่ต้องใช้รหัสผ่านแอดมิน
+# เว็บคณะล่มหรือเน็ตหลุด = ข้ามไป ข่าวชุดเดิมยังแสดงอยู่
+foreach ($i in 1..20) {
+  try { if ((Invoke-WebRequest "http://localhost:8088/api/health" -UseBasicParsing -TimeoutSec 5).StatusCode -eq 200) { break } } catch { }
+  Start-Sleep -Seconds 3
+}
+$sync = "from app.api.routes.site_admin import sync_news`nfrom app.db.session import SessionLocal`nwith SessionLocal() as db:`n    print(sync_news(_s=None, db=db))"
+$out = docker exec aida-local-backend-1 python -c $sync 2>&1 | Select-Object -Last 1
+if ($LASTEXITCODE -eq 0) { Write-Host "ดึงข่าวแล้ว: $out" } else { Write-Host "ดึงข่าวไม่สำเร็จ (ระบบยังเปิดต่อ): $out" }
+
+Write-Host "5/5 เปิดลิงก์สาธารณะ"
 $log = Join-Path $here "tunnel.log"
 $pattern = "https://[a-z0-9-]+\.trycloudflare\.com"
 $url = $null
