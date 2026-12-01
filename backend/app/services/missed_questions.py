@@ -27,10 +27,14 @@ _INSERT = text("INSERT INTO public.missed_questions (kind, question) VALUES (:ki
 _PURGE = text(
     "DELETE FROM public.missed_questions WHERE created_at < now() - make_interval(days => :days)"
 )
+# รวมคำถามที่ข้อความและชนิดเหมือนกันเป็นแถวเดียว — คนกดว่าไม่ช่วยซ้ำสามครั้งไม่ควรได้สามแถว
+# และจำนวนครั้งบอกผู้ดูแลได้ว่าเรื่องไหนพลาดบ่อย เรียงตามครั้งล่าสุด
 _RECENT = text(
-    "SELECT created_at, kind, question FROM public.missed_questions "
+    "SELECT max(created_at) AS created_at, kind, question, count(*) AS n "
+    "  FROM public.missed_questions "
     " WHERE created_at >= now() - make_interval(days => :days) "
-    " ORDER BY created_at DESC LIMIT :limit"
+    " GROUP BY kind, question "
+    " ORDER BY max(created_at) DESC LIMIT :limit"
 )
 
 
@@ -63,7 +67,7 @@ def record(kind: str, question: object) -> bool:
 
 
 def recent(db, days: int = 30, limit: int = 200) -> list[dict]:
-    """รายการล่าสุดสำหรับหน้าแอดมิน — ใหม่สุดก่อน"""
+    """รายการล่าสุดสำหรับหน้าแอดมิน — ใหม่สุดก่อน คำถามซ้ำรวมเป็นแถวเดียวพร้อมจำนวนครั้ง"""
     window = max(1, min(int(days), RETENTION_DAYS))
     rows = db.execute(_RECENT, {"days": window, "limit": max(1, min(int(limit), 500))})
     return [
@@ -71,6 +75,7 @@ def recent(db, days: int = 30, limit: int = 200) -> list[dict]:
             "created_at": r["created_at"].isoformat() if r["created_at"] else None,
             "kind": r["kind"],
             "question": r["question"],
+            "count": int(r["n"]),
         }
         for r in rows.mappings().all()
     ]

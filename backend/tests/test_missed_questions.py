@@ -169,10 +169,13 @@ def test_admin_route():
     print("\nเส้นทางของผู้ดูแล")
     from datetime import datetime, timezone
     rows = [{"created_at": datetime(2026, 11, 30, 8, 0, tzinfo=timezone.utc),
-             "kind": "not_found", "question": "หอพักมีไหม"}]
+             "kind": "not_found", "question": "หอพักมีไหม", "n": 3}]
     out = site_admin.missed_questions_list(days=30, _a=None, db=FakeSession(rows=rows))
     check("คืนรายการ", out["available"] is True and out["items"][0]["question"] == "หอพักมีไหม")
     check("เวลาเป็น ISO", out["items"][0]["created_at"].startswith("2026-11-30T08:00"))
+    check("บอกจำนวนครั้งของคำถามซ้ำ", out["items"][0]["count"] == 3, f"ได้ {out['items'][0].get('count')}")
+    sql = str(mq._RECENT)
+    check("รวมคำถามซ้ำด้วย GROUP BY kind, question", "GROUP BY kind, question" in sql)
     out = site_admin.missed_questions_list(days=9999, _a=None, db=FakeSession())
     check("days ถูกจำกัดที่อายุข้อมูล 90 วัน", out["days"] == 90)
     broken = FakeSession(fail=True)
