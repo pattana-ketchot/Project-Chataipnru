@@ -3,9 +3,6 @@
 #   docker build -f frontend/Dockerfile \
 #     --build-arg NEXT_PUBLIC_API_URL=https://your-domain/api -t course-advisor-frontend frontend
 #
-# สำคัญ: NEXT_PUBLIC_* ถูกฝังลงไฟล์ตอน "build" ไม่ใช่ตอนรัน การตั้ง environment
-# ตอน docker run จึงไม่มีผลกับค่านี้ ต้องส่งเป็น --build-arg เท่านั้น
-# ถ้าเปลี่ยนโดเมนของ API ต้อง build image ใหม่
 
 # ---------- ขั้นติดตั้ง dependency ----------
 FROM node:20-slim AS deps
@@ -39,17 +36,6 @@ ENV NODE_ENV=production \
     PORT=3000 \
     HOSTNAME=0.0.0.0
 
-# ใช้ผู้ใช้ `node` ที่ image ของ Node มีมาให้อยู่แล้ว ไม่สร้างใหม่
-#
-# เดิมบรรทัดนี้เป็น `useradd --create-home --uid 1000 nextjs` ซึ่ง build ไม่ผ่าน
-# เพราะผู้ใช้ `node` ใน image ถือ UID 1000 อยู่ก่อนแล้ว useradd จึงออกด้วย exit 4
-# ("UID is not unique") ข้อความนี้ไม่ได้บอกสาเหตุตรงๆ จึงหาต้นเหตุยาก
-
-# standalone มี server.js กับ node_modules เท่าที่จำเป็นมาให้แล้ว
-# แต่ไม่รวม static assets จึงต้องคัดลอกเพิ่มเอง
-#
-# ไม่มีบรรทัดคัดลอก public/ เพราะโปรเจคนี้ไม่มีโฟลเดอร์นั้น — ไม่ได้ใช้ไฟล์
-# สาธารณะอย่างรูปหรือ favicon เลย ถ้าใส่ไว้ตามแม่แบบทั่วไป build จะล้มด้วย
 # "/app/public: not found" ถ้าวันหลังเพิ่มโฟลเดอร์นี้ ต้องเพิ่มบรรทัดคัดลอกด้วย
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static

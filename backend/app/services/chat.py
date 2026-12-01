@@ -40,7 +40,15 @@ from app.services.program_list import asks_for_program_list, program_list_answer
 from app.services.program_names import english_name
 from app.services.query_expansion import expand_query, thai_only_query
 from app.services.small_talk import match_small_talk
-from app.services.tuition import answer as tuition_answer, find_program as find_tuition_program, is_tuition_question
+from app.services.tuition import (
+    answer as tuition_answer,
+    compares_discussed as compares_discussed_tuition,
+    is_bare_followup as is_bare_tuition_followup,
+    ranks_programmes as ranks_tuition,
+    resolve as resolve_tuition,
+    tuition_source_line,
+    is_tuition_question,
+)
 from app.services.vector_search import search_similar_chunks
 
 from llm.connector import ChatMessage as LLMMessage, LLMConnectionError  # noqa: E402  (sys.path ตั้งโดย llm_client)
@@ -965,12 +973,55 @@ def _tuition_question(db: Session, connector, history: list, message: str) -> st
     ไม่ให้ขั้นเขียนคำถามใหม่ตีความ เพราะทดสอบก่อน deploy แล้วมันเลือกสาขาแรกในรายการเอง: แนะนำ
     วิทยาการคอมพิวเตอร์ แอนิเมชัน และเทคโนโลยีสารสนเทศ แล้วถาม "ค่าเทอมเท่าไหร่" ได้ค่าเทอมของ
     วิทยาการคอมพิวเตอร์ ซึ่งเป็นการเดา
+
+    ใช้สาขาจากบทสนทนาเฉพาะคำถามที่ไม่มีคำอื่นนอกจากคำถามค่าเทอม ข้อความที่เอ่ยชื่อสาขา ขอทุกสาขา หรือเอ่ยสิ่งอื่น
+    ที่คณะไม่มี (เช่น "แล้วค่าเทอมวิศวกรรมโยธาล่ะ") ใช้ข้อความเดิม ขอเทียบ "สองสาขาที่คุยกัน" ใช้สาขาที่คุยกันมา
     """
-    if not history or find_tuition_program(message) is not None:
+    if not history:
         return message
-    if programme := _context_programme(db, history):
+    if compares_discussed_tuition(message):
+        discussed = _discussed_programmes(db, history)
+        return f"{message} {' กับ '.join(discussed)}" if len(discussed) >= 2 else message
+    if ranks_tuition(message) and not resolve_tuition(message).programmes:
+        # "แล้วถูกที่สุดล่ะ" หลังเทียบค่าเทอมหลายสาขาที่ระบุชื่อ: จัดอันดับในกลุ่มนั้น ไม่ใช่ทั้งคณะ
+        asked = next((t.content for t in reversed(history) if t.role == "user" and is_tuition_question(t.content)), "")
+        named = resolve_tuition(asked).programmes
+        return f"{message} {' กับ '.join(named)}" if len(named) >= 2 else message
+    if is_bare_tuition_followup(message) and (programme := _context_programme(db, history)):
         return f"{message} {programme}"
     return message
+
+
+def _discussed_programmes(db: Session, history: list) -> list[str]:
+    """
+    สาขาที่บทสนทนาคุยถึง เรียงตามลำดับที่ถูกเอ่ยครั้งแรก ใช้กับคำขอเทียบ "สองสาขาที่คุยกัน"
+
+    ข้อความผู้ใช้นับทุกสาขาที่เอ่ย คำตอบของผู้ช่วยนับเฉพาะคำตอบที่เอ่ยสาขาเดียว เพราะรายชื่อสาขาหรือคำแนะนำหลายสาขา
+    ไม่ได้แปลว่ากำลังคุยถึงทุกสาขาในนั้น ถ้าคำขอระบุว่าสองสาขา ใช้สองสาขาที่เอ่ยล่าสุด
+    """
+    names = _program_names(db)
+    found: list[str] = []
+    for turn in history:
+        named = programmes_named(turn.content, names, from_assistant=turn.role == "assistant")
+        if turn.role == "assistant" and len(named) != 1:
+            continue
+        found = [n for n in found if n not in named] + named
+    return found
+
+
+def _ranks_after_tuition_reply(history: list, message: str) -> bool:
+    """
+    "แล้วถูกที่สุดล่ะ" ต่อจากคำตอบค่าเทอม — ไม่มีคำว่าค่าเทอมจึงไม่เข้าขั้นค่าเทอม แล้วไปค้นเอกสาร มคอ.2 ที่ไม่มีค่าเทอม
+
+    ดูแค่ว่าคำตอบล่าสุดของผู้ช่วยมาจากตารางค่าเทอม (มีบรรทัดที่มาของประกาศ) และข้อความถามราคาต่ำสุด/สูงสุด
+    """
+    last = next((t.content for t in reversed(history) if t.role == "assistant"), "")
+    return ranks_tuition(message) and tuition_source_line() in last
+
+
+def _asks_for_program_list_only(message: str) -> bool:
+    """ถามรายชื่อสาขาเฉยๆ ไม่ใช่ถามค่าเทอมของทุกสาขา ("ค่าเทอมสาขาทั้งหมด" มีคำว่าสาขาทั้งหมดอยู่ด้วย)"""
+    return asks_for_program_list(message) and not is_tuition_question(message)
 
 
 def _tuition_reply(session_id: uuid.UUID, question: str) -> Prepared:
@@ -1038,7 +1089,8 @@ def prepare_answer(
     # ไม่มี มคอ.2 เล่มไหนแจกแจงหลักสูตรทั้งคณะ การค้นด้วยความใกล้เคียงจึงได้เนื้อหาของ
     # สาขาใดสาขาหนึ่งมาแล้วถูกตัดสินว่าตอบไม่ได้ ทั้งที่นี่เป็นข้อมูลที่ระบบรู้แน่นอน
     # ที่สุด เพราะเป็นรายการของตัวเอง (ดูเหตุผลเต็มใน services/program_list.py)
-    if asks_for_program_list(message) and (listing := program_list_answer(db, written_in_thai(message))):
+    # คำถามที่มีคำว่าค่าเทอม ("ค่าเทอมสาขาทั้งหมด") ต้องไปขั้นค่าเทอม ไม่ใช่แค่รายชื่อสาขา
+    if _asks_for_program_list_only(message) and (listing := program_list_answer(db, written_in_thai(message))):
         return Prepared(
             session_id=session.id,
             status="answered",
@@ -1059,7 +1111,7 @@ def prepare_answer(
     #
     # คำถามค่าเทอมที่ไม่บอกสาขาในบทสนทนา ต้องหาสาขาจากบทสนทนาก่อน และห้ามไหลไปค้นเอกสาร
     # (ดู _tuition_question)
-    if is_tuition_question(message):
+    if is_tuition_question(message) or _ranks_after_tuition_reply(history, message):
         return _tuition_reply(session.id, _tuition_question(db, connector, history, message))
 
     # --- 0.7 ผู้ใช้ตอบคำถามต่อยอดหลังแนะนำสาขา -> จับคู่ใหม่ด้วยความสนใจที่รวมกันแล้ว ---

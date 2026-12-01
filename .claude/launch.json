@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--prefix", "frontend"],
       "port": 3000
+    },
+    {
+      "name": "site-spa",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "D:/workspace/LastProject", "run", "dev"],
+      "port": 5173
     }
   ]
 }
