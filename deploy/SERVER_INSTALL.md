@@ -64,6 +64,7 @@ git checkout release/handover-2569-12-01
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
 | `EMBED_MODEL` / `EMBED_DIM` | `bge-m3` / `1024` (ต้องตรงกับที่ใช้สร้างข้อมูลในฐาน ห้ามเปลี่ยน) |
 | `STRUCTURED_ANSWERS` | `on` |
+| `WEB_SOURCES` | `on` ให้แชตค้นข่าวของคณะ (ต้องมี migration 014 และกดดึงข่าวหนึ่งครั้ง) ปิดด้วย `off` |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | ค่าเดิมของโปรเจกต์ Supabase (ใช้โดย webapi) |
 | `DOCUMENTS_DIR` | `/srv/documents` |
 
@@ -86,7 +87,7 @@ docker compose -f docker-compose.prod.yml up -d --build backend webapi caddy
 role ฐานข้อมูล `advisor_api`, `advisor_ingest`, `advisor_web` ถูกสร้างโดย `db/20-roles.sh` ตอนฐานเริ่มครั้งแรก
 จากรหัสผ่านใน `.env` ต้องมีครบก่อนกู้ไฟล์สำรอง เพราะสิทธิ์ในไฟล์สำรองอ้างถึง role เหล่านี้
 
-ไฟล์สำรองมี migration ถึง: 001, 002 (ทั้งสองไฟล์), 003–009 และ 013
+ไฟล์สำรองมี migration ถึง: 001, 002 (ทั้งสองไฟล์), 003–009, 013 และ 014
 
 ### สิทธิ์ที่อยู่นอก migration
 
