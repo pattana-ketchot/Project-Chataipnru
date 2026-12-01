@@ -1,5 +1,9 @@
 # Course Advisor System / Course Compass
 
+> **เอกสารนี้เขียนช่วง ส.ค. 2569 และไม่ตรงกับระบบปัจจุบันแล้ว** (หน้าเว็บเปลี่ยนเป็น React + Vite และคำตอบเขียนด้วย Gemini)
+> ภาพรวมล่าสุดอยู่ที่ [`docs/PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md)
+
+
 ระบบแนะนำหลักสูตร (course) ให้ผู้ใช้ โดยอ่านข้อมูลจาก PDF หลักสูตร, จับคู่กับ Profile/Requirement
 ของผู้ใช้ ผ่าน Vector Search + Local LLM (Qwen/Llama รันผ่าน [Ollama](https://ollama.com))
 
