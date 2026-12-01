@@ -1,0 +1,220 @@
+{
+  "main": {
+    "id": "cd6ce08478bd63f0",
+    "type": "split",
+    "children": [
+      {
+        "id": "79053fd3e9ecf106",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b894304172469529",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "INDIVIDUAL_REPORT_DATABASE_DEVOPS 4.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "INDIVIDUAL_REPORT_DATABASE_DEVOPS 4"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "655ac6cacb324852",
+    "type": "split",
+    "children": [
+      {
+        "id": "33d97bde1548ef5e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e4c9b31614f5ab11",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "71946cf9d327db8c",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "7077a6ccabff9415",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "d488e8699caec44f",
+    "type": "split",
+    "children": [
+      {
+        "id": "b81a04193c65769f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "59ec6be57ddc776f",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Untitled.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "19d2505540532295",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Untitled.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "d56282bea745bbc7",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "6a2edb9472fdc6a6",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "92e80e52ea4d40b1",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Untitled.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "e4c9b31614f5ab11",
+  "lastOpenFiles": [
+    "INDIVIDUAL_REPORT_DATABASE_DEVOPS 3.md",
+    "INDIVIDUAL_REPORT_DATABASE_DEVOPS 4.md",
+    "SCI_Advisor_Database_Course_Mapping.md",
+    "INDIVIDUAL_REPORT_DATABASE_DEVOPS 2.md",
+    "INDIVIDUAL_REPORT_DATABASE_DEVOPS.md",
+    "INDIVIDUAL_REPORT_DATABASE_DEVOPS 1.md",
+    "PRESENTATION_PROGRESS_2569-10-30.md",
+    "เก็บข้อมูลในเอกสารแบบตั้งชื่อหลอกให้หมดชื่อไฟล์.md",
+    "FRIEND_2_WEB_TEST.md",
+    "สิ่งที่ต้องทำทั้งหมด.md",
+    "AI_METHODS.md",
+    "Cloudflare_Tunnel_อธิบายอาจารย์.md",
+    "DATABASE_DIAGRAMS_AND_DICTIONARY.md",
+    "MATCH_PERCENT_EXPLAINED.md",
+    "PRESENTATION_SCRIPT_METADATA_TO_SOURCE_LINK.md",
+    "PROJECT_DRIVE_STRUCTURE.md",
+    "PROJECT STPNRU.md",
+    "PROJECT_HANDOFF_AND_DIAGRAM_GUIDE.md",
+    "PROJECT_PRESENTATION_TH.md",
+    "REPORT_SECTION_DATABASE_DESIGN.md",
+    "REQUIREMENTS.md",
+    "SCI_Advisor_Demo_SQL.md",
+    "SCI_Advisor_SQL_commands.md",
+    "STRUCTURED_METADATA_DEMO_GUIDE.md",
+    "TECHNICAL_DOCUMENT.md",
+    "คำตอบ-Lab-Malware.md"
+  ]
+}
