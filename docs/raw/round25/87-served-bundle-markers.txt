@@ -1,0 +1,13 @@
+=== ตรวจจากไฟล์ js ที่ดาวน์โหลดจากโดเมนจริง (md5 ตรงกับ artifact ที่อนุมัติ) ===
+1fd8282873781d95b013565cf561f5c4 *served.js
+
+element ที่ผูกกับ positionTh:
+r.jsx("textarea",{value:b.positionTh
+
+จำนวน input ที่ผูกกับ positionTh (ต้องเป็น 0): 0
+
+rows:2                   1 ครั้ง
+whitespace-pre-line      3 ครั้ง
+mailto:                  2 ครั้ง
+break-all                1 ครั้ง
+mt-auto                  2 ครั้ง

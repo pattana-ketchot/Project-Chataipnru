@@ -1,0 +1,3 @@
+
+ฐาน: course_advisor_test (รัน migration 002 และเผยแพร่ข้อมูลรายวิชาแล้ว)
+test_subjects_from_db                      66 จุด  ผ่าน

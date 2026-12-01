@@ -1,0 +1,16 @@
+=== คอนเทนเนอร์ทั้งหมด: เวลาที่เริ่มทำงาน (เฉพาะ backend ต้องใหม่) ===
+  course-advisor-system-backend-1|Up 6 minutes|course-advisor-system-backend:fix-8c3cfbe
+  course-advisor-system-caddy-1|Up 3 weeks|caddy:2-alpine
+  course-advisor-system-frontend-1|Up 2 weeks|course-advisor-system-frontend:2fdc6f2
+  course-advisor-system-ollama-1|Up 8 weeks (healthy)|ollama/ollama:latest
+  course-advisor-system-postgres-1|Up 8 weeks (healthy)|pgvector/pgvector:pg16
+  course-advisor-system-webapi-1|Up 2 days (healthy)|course-advisor-system-webapi
+  db-viewer|Up 4 weeks|adminer:latest
+
+=== แคชคำตอบในฐาน production (ก่อนขั้น A วัดได้ 168 แถว) ===
+  168
+=== การเผยแพร่และวิวรายวิชาใน production (ยังไม่ทำขั้น B/C) ===
+  publications=4
+  v_live_subjects:                              ^
+=== tag ย้อนกลับที่ตั้งไว้ ===
+  sha256:8270ebf443d0a6ab0ddb03e37d18e65c58c32ad7d5aa0ae20281ac4ed51ea025

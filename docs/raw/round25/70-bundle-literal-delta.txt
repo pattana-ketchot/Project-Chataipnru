@@ -1,0 +1,17 @@
+string literals: production 4973 / new 4973
+
+--- ADDED (6) ---
++1  '),L(),ue('
++1  ');a(L.courses||[])}catch(L){w('
++1  ',C.target.value),rows:2,placeholder:`ตำแหน่ง (ไทย, ไม่บังคับ)\nขึ้นบรรทัดใหม่ได้ เช่น ผศ. แล้วบรรทัดถัดไปเป็นประธานสาขาวิชา`,className:'
++1  ',{href:R.url,target:'
++1  ',{href:`mailto:${R.email}`,className:'
++1  '}].map(L=>r.jsxs('
+
+--- REMOVED (6) ---
+-1  '),R(),ue('
+-1  ');a(R.courses||[])}catch(R){w('
+-1  ',C.target.value),placeholder:'
+-1  ',className:'
+-1  ',{href:L.url,target:'
+-1  '}].map(R=>r.jsxs('

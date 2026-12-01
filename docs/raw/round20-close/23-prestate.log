@@ -1,0 +1,12 @@
+== ยืนยันก่อนเริ่ม (2026-10-15T09:47:52Z) ==
+  image ที่อนุมัติ/คาดไว้ = sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+  image ที่รันอยู่        = sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40  (course-advisor-system-backend:relevance-round20)
+  publication ที่คาดไว้  = 0c41ca46-5944-43e6-b861-92371d96af92
+ERROR:  syntax error at or near "="
+LINE 1: select  publication ที่พบ =  || id::text from mko.v_live_pub...
+                                  ^
+ERROR:  column "แถวแคชก่อนเริ่ม" does not exist
+LINE 1: select  แถวแคชก่อนเริ่ม =  || count(*) from public.chat_answ...
+                ^
+publication=0c41ca46-5944-43e6-b861-92371d96af92
+แคช=182

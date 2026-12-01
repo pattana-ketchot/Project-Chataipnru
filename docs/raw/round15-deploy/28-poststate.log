@@ -1,0 +1,19 @@
+== สถานะหลัง deploy และตรวจรับ (2026-10-14T17:51:44Z) ==
+-- image ที่รันอยู่ --
+course-advisor-system-backend:adm-round15 | sha256:b09a43f779c4c7f2a4e7945b6012767795221f5e5dc0bc89035dba6e158dbe00
+-- คอนเทนเนอร์ทั้งหมด (ตรวจว่าบริการอื่นไม่ถูกแตะ) --
+course-advisor-system-backend-1 | course-advisor-system-backend:adm-round15 | up 7 minutes ago
+course-advisor-system-webapi-1 | course-advisor-system-webapi | up 3 days ago
+course-advisor-system-frontend-1 | course-advisor-system-frontend:2fdc6f2 | up 2 weeks ago
+db-viewer | adminer:latest | up 4 weeks ago
+course-advisor-system-caddy-1 | caddy:2-alpine | up 5 weeks ago
+course-advisor-system-postgres-1 | pgvector/pgvector:pg16 | up 8 weeks ago
+course-advisor-system-ollama-1 | ollama/ollama:latest | up 8 weeks ago
+-- publication ล่าสุด (ต้องเป็นตัวเดิม) --
+0c41ca46-5944-43e6-b861-92371d96af92
+-- จำนวนแถวข้อมูล (ค่าเดี่ยว/รายการ/รายวิชา/วิชาบังคับก่อน) --
+103|161|82|6
+-- แถวในตารางแคช (ก่อน 163 · เพิ่มจากคำถามที่ใช้ตรวจรับตามปกติ ไม่ได้ลบของเดิม) --
+166
+-- migration (ต้องไม่เปลี่ยน) --
+002_mko_subjects_published

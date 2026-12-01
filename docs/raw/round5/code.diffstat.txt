@@ -1,0 +1,9 @@
+ backend/app/api/routes/chat.py            |   5 +-
+ backend/app/api/routes/web_compat.py      |  78 +++-
+ backend/app/services/chat.py              | 672 +++++++++++++++++++++++++-----
+ backend/app/services/course_scope.py      | 200 ++++++++-
+ backend/app/services/structured_intent.py |  95 ++++-
+ backend/app/services/structured_shadow.py | 173 +++++++-
+ llm/connector.py                          | 172 +++++++-
+ llm/gemini.py                             |  93 ++++-
+ 8 files changed, 1344 insertions(+), 144 deletions(-)

@@ -1,0 +1,60 @@
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12742ms prepare=11182ms write_answer=1550ms persist=10ms | corpus_version=36ms gates=1068ms structured_miss=4ms retrieve1=191ms decide=9878ms | source=rag status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+-----------------------------------------------------------------------------------------------
+[1/5] 12.80s · รหัสสถานะ 200
+  คำตอบ: คุณสมบัติผู้เข้าศึกษาของหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) มีดังนี้: 1. ผู้สำเร็จการศึกษาระดับมัธยมศึกษาตอนปลายหรือเทียบเท่า หรือเป็นไปตามประกาศ ระเบียบ และข้อบังคับของมหาวิทยาลัยราชภัฏพระนคร 2. ผู้สำเร็จการศึกษาระดับประกาศนียบั
+  หน้าที่อ้าง: [('it66.pdf', '16'), ('it61.pdf', '8')] | บรรทัดสถานะ: ที่มา: it66.pdf หน้า 16; it61.pdf หน้า 8
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=14493ms prepare=13072ms write_answer=1414ms persist=8ms | corpus_version=7ms gates=920ms structured_miss=4ms retrieve1=194ms decide=11943ms | source=rag status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+-----------------------------------------------------------------------------------------------
+[2/5] 14.50s · รหัสสถานะ 200
+  คำตอบ: คุณสมบัติของผู้เข้าศึกษาหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) ได้แก่ ผู้สำเร็จการศึกษาระดับมัธยมศึกษาตอนปลายหรือเทียบเท่า หรือเป็นไปตามประกาศ ระเบียบ และข้อบังคับของมหาวิทยาลัยราชภัฏพระนคร นอกจากนี้ยังรับผู้สำเร็จการศึกษาระดับประกา
+  หน้าที่อ้าง: [('it66.pdf', '16'), ('it61.pdf', '8')] | บรรทัดสถานะ: ที่มา: it66.pdf หน้า 16; it61.pdf หน้า 8
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=25008ms prepare=22929ms write_answer=2072ms persist=7ms | corpus_version=5ms gates=9727ms structured_miss=4ms retrieve1=192ms decide=12997ms | source=rag status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+-----------------------------------------------------------------------------------------------
+[3/5] 25.01s · รหัสสถานะ 200
+  คำตอบ: คุณสมบัติของผู้เข้าศึกษาหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) ได้แก่ ผู้สำเร็จการศึกษาระดับมัธยมศึกษาตอนปลายหรือเทียบเท่า หรือเป็นไปตามประกาศ ระเบียบ และข้อบังคับของมหาวิทยาลัยราชภัฏพระนคร นอกจากนี้ผู้สำเร็จการศึกษาระดับประกาศนียบั
+  หน้าที่อ้าง: [('it66.pdf', '16'), ('it61.pdf', '8')] | บรรทัดสถานะ: ที่มา: it66.pdf หน้า 16; it61.pdf หน้า 8
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=13874ms prepare=12615ms write_answer=1252ms persist=8ms | corpus_version=5ms gates=1247ms structured_miss=4ms retrieve1=186ms decide=11168ms | source=rag status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+-----------------------------------------------------------------------------------------------
+[4/5] 13.88s · รหัสสถานะ 200
+  คำตอบ: ผู้เข้าศึกษาหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) ต้องสำเร็จการศึกษาระดับมัธยมศึกษาตอนปลายหรือเทียบเท่า หรือเป็นไปตามประกาศ ระเบียบ และข้อบังคับของมหาวิทยาลัยราชภัฏพระนคร นอกจากนี้ยังรับผู้สำเร็จการศึกษาระดับประกาศนียบัตรวิชาชีพชั้
+  หน้าที่อ้าง: [('it66.pdf', '16'), ('it61.pdf', '8')] | บรรทัดสถานะ: ที่มา: it66.pdf หน้า 16; it61.pdf หน้า 8
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=9259ms prepare=7695ms write_answer=1556ms persist=8ms | corpus_version=6ms gates=1712ms structured_miss=4ms retrieve1=186ms decide=5783ms | source=rag status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+-----------------------------------------------------------------------------------------------
+[5/5] 9.27s · รหัสสถานะ 200
+  คำตอบ: ผู้เข้าศึกษาหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) ต้องสำเร็จการศึกษาระดับมัธยมศึกษาตอนปลายหรือเทียบเท่า หรือเป็นไปตามประกาศ ระเบียบ และข้อบังคับของมหาวิทยาลัยราชภัฏพระนคร นอกจากนี้ยังรับผู้สำเร็จการศึกษาระดับประกาศนียบัตรวิชาชีพชั้
+  หน้าที่อ้าง: [('it66.pdf', '16'), ('it61.pdf', '8')] | บรรทัดสถานะ: ที่มา: it66.pdf หน้า 16; it61.pdf หน้า 8
+===============================================================================================
+สรุปจาก 5 รอบ
+  มี ปวส: 5/5
+  มี ปริญญาตรี: 5/5
+  มี จำคุก: 0/5
+  อ้างหน้า 161: 0/5
+  สถานะรองรับบางส่วน: 0/5
+  ไม่มีบรรทัดที่มา: 0/5

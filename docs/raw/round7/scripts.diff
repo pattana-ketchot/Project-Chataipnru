@@ -1,0 +1,487 @@
+--- round6/scripts/publish_data.sh	2026-10-14 14:13:16.000000000 +0700
++++ round7/scripts/publish_data.sh	2026-10-14 14:41:37.596725100 +0700
+@@ -4,23 +4,38 @@
+ # ต้องรัน migrate_002.sh ก่อน · ขั้นนี้สร้าง "การเผยแพร่ครั้งใหม่" โดยคัดลอกของเดิม
+ # มาทั้งชุดก่อนแล้วจึงเพิ่มของใหม่ เพราะ mko.v_live_* อ่านการเผยแพร่ครั้งล่าสุด
+ # ครั้งเดียว — ถ้าไม่คัดลอก ค่าหน่วยกิตและรายการอาชีพเดิมจะหายไปทั้งหมดทันที
+-set -e
++set -euo pipefail
+ R=/home/ubuntu/release-fix-8c3cfbe
++# เดิมผูกชื่อ course_advisor ไว้หลายจุด รันกับฐานทดสอบไม่ได้ จึงเปิดทางเลือกที่ต้องระบุชัด
++DBNAME=course_advisor
++DBLABEL=production
++while [ $# -gt 0 ]; do
++  case "$1" in
++    --db) case "${2:-}" in
++            test) DBNAME=course_advisor_test; DBLABEL=test ;;
++            production) DBNAME=course_advisor; DBLABEL=production ;;
++            *) echo "--db รับได้เฉพาะ test หรือ production"; exit 2 ;;
++          esac; shift 2 ;;
++    *) echo "อาร์กิวเมนต์ไม่รู้จัก: $1"; exit 2 ;;
++  esac
++done
+ C=course-advisor-system-postgres-1
+ cd ~/course-advisor-system
+ B="-f /home/ubuntu/course-advisor-system/docker-compose.prod.yml -f /home/ubuntu/course-advisor-system/docker-compose.staging.yml -f /home/ubuntu/release-2fdc6f2/compose.pin-backend-2fdc6f2.yml -f /home/ubuntu/release-2fdc6f2/compose.pin-frontend-2fdc6f2.yml -f $R/compose.pin-backend-fix-8c3cfbe.yml"
+-URL=$(docker exec course-advisor-system-backend-1 sh -lc 'echo $DATABASE_URL')
++BASEURL=$(docker exec -i course-advisor-system-backend-1 sh -lc 'echo $DATABASE_URL')
++URL=$(printf '%s' "$BASEURL" | sed "s|/course_advisor$|/$DBNAME|")
++echo "ฐานข้อมูลเป้าหมาย: $DBNAME"
+ 
+ echo "== 1. สำรองฐานข้อมูลก่อน =="
+ mkdir -p ~/backups
+ STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+-F=~/backups/prod_pre_publish_subjects_$STAMP.dump
+-docker exec $C sh -lc 'pg_dump -U $POSTGRES_USER -Fc -d $POSTGRES_DB' > "$F"
++F=~/backups/${DBNAME}_pre_publish_subjects_$STAMP.dump
++docker exec -i $C pg_dump -U postgres -Fc -d "$DBNAME" > "$F"
+ ls -la "$F" | awk '{print "  " $5 " ไบต์ " $9}'
+ 
+ echo "== 2. จดการเผยแพร่ปัจจุบันไว้สำหรับย้อนกลับ =="
+-docker exec $C psql -U postgres -d course_advisor -At -c \
+-  "select id from mko.v_live_publication" | tee ~/backups/live_publication_before_$STAMP.txt | sed 's/^/  การเผยแพร่เดิม: /'
++docker exec -i $C psql -U postgres -d "$DBNAME" -At -c \
++  "select id from mko.v_live_publication" | tee ~/backups/live_publication_before_${DBNAME}_$STAMP.txt | sed 's/^/  การเผยแพร่เดิม: /'
+ 
+ echo "== 3. ตรวจรับแล้วเผยแพร่ =="
+ docker compose -p course-advisor-system $B run --rm --no-deps -T --quiet-pull \
+@@ -29,18 +44,22 @@
+   --database-url "$URL" \
+   --subjects /app/pipeline_in/mko/out/cs66_subjects.json \
+   --list-items /app/pipeline_in/mko/out/ma64_careers.json \
+-  --reviewer "เผยแพร่ production" --publish
++  --reviewer "เผยแพร่ $DBNAME" --publish
+ 
+ echo "== 3.5 จด id ของการเผยแพร่ใหม่ไว้ให้ rollback ใช้ =="
+ # จำเป็นเพราะ rollback ต้องลบ "ชุดนี้" ไม่ใช่ "ชุดล่าสุด" — ถ้ามีการเผยแพร่อื่น
+ # เกิดขึ้นหลังจากนี้ การลบชุดล่าสุดจะไปลบของคนอื่น
+-NEWPUB=$(docker exec $C psql -U postgres -d course_advisor -At -c "select id from mko.v_live_publication")
+-echo "$NEWPUB" | tee ~/backups/published_publication_$STAMP.txt > ~/backups/published_publication_latest.txt
+-echo "  การเผยแพร่ใหม่: $NEWPUB (จดไว้ที่ ~/backups/published_publication_latest.txt)"
++NEWPUB=$(docker exec -i $C psql -U postgres -d "$DBNAME" -At -c "select id from mko.v_live_publication")
++# ชื่อไฟล์จด id แยกตามฐาน เพราะถ้าใช้ไฟล์เดียวกัน การรันกับฐานทดสอบ
++# จะทับ id ของ production แล้ว rollback ที่ไม่ส่ง --id จะชี้ผิดชุด
++REC=~/backups/published_publication_latest.txt
++[ "$DBNAME" = "course_advisor" ] || REC=~/backups/published_publication_${DBNAME}_latest.txt
++echo "$NEWPUB" | tee ~/backups/published_publication_${DBNAME}_$STAMP.txt > "$REC"
++echo "  การเผยแพร่ใหม่: $NEWPUB (จดไว้ที่ $REC)"
+ 
+ echo "== 4. ตรวจเนื้อหาหลังเผยแพร่ (ไม่ใช่นับแถวอย่างเดียว) =="
+ docker compose -p course-advisor-system $B run --rm --no-deps -T --quiet-pull \
+   -v /home/ubuntu/mkoload/pipeline:/app/pipeline_in -e PYTHONPATH=/app/backend \
+   --entrypoint python backend /app/pipeline_in/mko/verify_publish_content.py --database-url "$URL"
+ echo "เสร็จ — ขั้นต่อไป verify.sh และ verify_subjects.sh เพื่อวัดคำตอบผ่านโดเมนจริง"
+-echo "ย้อนกลับขั้นนี้: bash rollback_publish.sh   (ใช้ id ที่จดไว้ ไม่ลบชุดล่าสุดของคนอื่น)"
++echo "ย้อนกลับขั้นนี้: bash rollback_publish.sh --db $DBLABEL   (ใช้ id ที่จดไว้ ไม่ลบชุดล่าสุดของคนอื่น)"
+--- round6/scripts/rollback_publish.sh	2026-10-14 14:13:16.000000000 +0700
++++ round7/scripts/rollback_publish.sh	2026-10-14 14:41:40.494544200 +0700
+@@ -1,44 +1,77 @@
+ #!/bin/bash
+ # ย้อนการเผยแพร่ข้อมูล — ลบ "เฉพาะชุดที่ระบุ" ไม่ใช่ชุดล่าสุด
+ #
+-# ทำไมต้องเจาะจง id: ถ้ามีการเผยแพร่ชุดอื่นเกิดขึ้นหลังจากนี้ (คนอื่นเผยแพร่ หรือรอบถัดไป)
+-# การลบ "ชุดล่าสุด" จะไปลบของคนอื่นทิ้ง · สคริปต์นี้จึงอ่าน id ที่ publish_data.sh
+-# จดไว้ และเตือนถ้าชุดล่าสุดตอนนี้ไม่ใช่ชุดนั้น
++#   bash rollback_publish.sh                          # ฐาน production · id ที่จดไว้
++#   bash rollback_publish.sh --db test                # ฐานทดสอบ
++#   bash rollback_publish.sh --id <publication-id>    # ระบุ id เอง
+ #
+-#   bash rollback_publish.sh                 # ใช้ id ที่ publish_data.sh จดไว้ล่าสุด
+-#   bash rollback_publish.sh <publication-id>  # ระบุเอง
+-set -e
++# ทำไมต้องเจาะจง id: ถ้ามีการเผยแพร่ชุดอื่นเกิดขึ้นหลังจากนี้ การลบ "ชุดล่าสุด"
++# จะไปลบของคนอื่น · สคริปต์นี้อ่าน id ที่ publish_data.sh จดไว้ และเตือนถ้าชุดที่ใช้อยู่
++# ตอนนี้ไม่ใช่ชุดนั้น โดยยังลบเฉพาะ id ที่ระบุเท่านั้น
++#
++# ที่ต้องใช้ `docker exec -i`: ถ้าไม่มี -i คอนเทนเนอร์จะไม่ได้ stdin คำสั่ง SQL ที่ส่ง
++# ทาง heredoc จะไม่ถึง psql เลย แล้ว psql จะจบแบบไม่ทำอะไรโดยไม่แจ้งข้อผิดพลาด
++set -euo pipefail
+ C=course-advisor-system-postgres-1
+-REC=~/backups/published_publication_latest.txt
+-PUB="${1:-}"
++DB=course_advisor
++PUB=""
++ID_GIVEN=0
++while [ $# -gt 0 ]; do
++  case "$1" in
++    --db) case "${2:-}" in
++            test) DB=course_advisor_test ;;
++            production) DB=course_advisor ;;
++            *) echo "--db รับได้เฉพาะ test หรือ production"; exit 2 ;;
++          esac; shift 2 ;;
++    --id) PUB="${2:-}"; ID_GIVEN=1; shift 2 ;;
++    *) echo "อาร์กิวเมนต์ไม่รู้จัก: $1"; exit 2 ;;
++  esac
++done
++echo "ฐานข้อมูลเป้าหมาย: $DB"
++if [ "$ID_GIVEN" -eq 1 ] && [ -z "$PUB" ]; then
++  echo "** หยุด ** ส่ง --id มาแต่ค่าเป็นค่าว่าง — ไม่เดาไปใช้ id ที่จดไว้"
++  exit 2
++fi
++
+ if [ -z "$PUB" ]; then
+-  [ -f "$REC" ] || { echo "ไม่พบไฟล์ที่จด id ไว้ ($REC) — ระบุ id เป็นอาร์กิวเมนต์"; exit 1; }
++  # ไฟล์จด id แยกตามฐาน กันการรันทดสอบเขียนทับ id ของ production
++  REC=~/backups/published_publication_latest.txt
++  [ "$DB" = "course_advisor" ] || REC=~/backups/published_publication_${DB}_latest.txt
++  [ -f "$REC" ] || { echo "ไม่พบไฟล์ที่จด id ไว้ ($REC) — ส่ง --id <publication-id>"; exit 1; }
+   PUB=$(tr -d " \t\r\n" < "$REC")
+ fi
+ [ -n "$PUB" ] || { echo "ไม่ได้ id ของการเผยแพร่ที่จะย้อน"; exit 1; }
+ echo "จะย้อนการเผยแพร่: $PUB"
+ 
+-LIVE=$(docker exec $C psql -U postgres -d course_advisor -At -c "select id from mko.v_live_publication")
++# ต้องมี id นั้นอยู่จริง ไม่งั้นหยุด (กันพิมพ์ id ผิดแล้วคิดว่าสำเร็จ)
++EXISTS=$(docker exec -i $C psql -U postgres -d "$DB" -At \
++  -c "select count(*) from mko.publications where id = '$PUB'")
++[ "$EXISTS" = "1" ] || { echo "** หยุด ** ไม่พบการเผยแพร่ id นี้ในฐาน $DB (พบ $EXISTS แถว)"; exit 1; }
++
++LIVE=$(docker exec -i $C psql -U postgres -d "$DB" -At -c "select id from mko.v_live_publication")
+ echo "ชุดที่ระบบใช้อยู่ตอนนี้: $LIVE"
+ if [ "$LIVE" != "$PUB" ]; then
+   echo "** เตือน ** ชุดที่ใช้อยู่ไม่ใช่ชุดที่จะย้อน แปลว่ามีการเผยแพร่ชุดอื่นเกิดขึ้นหลังจากนี้"
+-  echo "   สคริปต์จะลบเฉพาะ $PUB เท่านั้น และจะไม่แตะชุดที่ใช้อยู่"
+-  echo "   ถ้าต้องการย้อนชุดที่ใช้อยู่ ให้ระบุ id ของชุดนั้นเองอย่างตั้งใจ"
++  echo "   จะลบเฉพาะ $PUB และไม่แตะชุดที่ใช้อยู่ ($LIVE)"
+ fi
+ 
+-docker exec $C psql -U postgres -d course_advisor -v ON_ERROR_STOP=1 -v pub="$PUB" <<'SQL'
++docker exec -i $C psql -U postgres -d "$DB" -v ON_ERROR_STOP=1 -v pub="$PUB" <<'SQL'
+ BEGIN;
+-SELECT id AS จะลบชุดนี้, published_at, published_by FROM mko.publications WHERE id = :'pub';
+-SELECT count(*) AS ค่าเดี่ยวในชุดที่จะลบ   FROM mko.published_values            WHERE publication_id = :'pub';
+-SELECT count(*) AS รายการในชุดที่จะลบ      FROM mko.published_list_items        WHERE publication_id = :'pub';
+-SELECT count(*) AS รายวิชาในชุดที่จะลบ     FROM mko.published_subjects          WHERE publication_id = :'pub';
++SELECT id AS pub_to_delete, published_at, published_by FROM mko.publications WHERE id = :'pub';
++SELECT count(*) AS values_in_pub   FROM mko.published_values     WHERE publication_id = :'pub';
++SELECT count(*) AS items_in_pub    FROM mko.published_list_items WHERE publication_id = :'pub';
++SELECT count(*) AS subjects_in_pub FROM mko.published_subjects    WHERE publication_id = :'pub';
+ DELETE FROM mko.publications WHERE id = :'pub';
+-SELECT id AS ชุดที่ระบบใช้หลังย้อน, published_at FROM mko.v_live_publication;
+-SELECT count(*) AS ค่าเดี่ยวที่อ่านได้  FROM mko.v_live_values;
+-SELECT count(*) AS รายการที่อ่านได้     FROM mko.v_live_list_items;
+-SELECT count(*) AS รายวิชาที่อ่านได้    FROM mko.v_live_subjects;
+ COMMIT;
+ SQL
++
++echo "--- สถานะหลังย้อน ---"
++docker exec -i $C psql -U postgres -d "$DB" -At <<'SQL'
++select 'live_publication=' || coalesce((select id::text from mko.v_live_publication), 'ไม่มี');
++select 'values=' || (select count(*) from mko.v_live_values);
++select 'list_items=' || (select count(*) from mko.v_live_list_items);
++select 'subjects=' || (select count(*) from mko.v_live_subjects);
++SQL
+ echo
+-echo "เกณฑ์ตรวจรับหลังย้อน: ค่าเดี่ยวต้องกลับเป็น 103 · รายการกลับเป็น 156 · รายวิชาเป็น 0"
++echo "เกณฑ์ตรวจรับหลังย้อน (ฐาน production): values 103 · list_items 156 · subjects 0"
+ echo "(ถ้าตัวเลขไม่ตรง อย่าทำอะไรต่อ ให้กู้จาก dump ที่ publish_data.sh สำรองไว้)"
+--- round6/scripts/suite37_cacheoff.sh	2026-10-14 14:13:16.000000000 +0700
++++ round7/scripts/suite37_cacheoff.sh	2026-10-14 14:41:41.787129600 +0700
+@@ -1,39 +1,60 @@
+ #!/bin/bash
+-# รันชุด 37 ข้อบน production "โดยปิดแคช" แล้วแยกบริการขัดข้องออกจากคะแนนเนื้อหา
++# รันชุด 37 ข้อ "โดยปิดแคช" แล้วแยกบริการขัดข้องออกจากคะแนนเนื้อหา
+ #
+-#   bash suite37_cacheoff.sh            # ดูอย่างเดียว: นับว่ามีแถวแคชของคำถามในชุดกี่แถว
+-#   bash suite37_cacheoff.sh --confirm  # ลบแถวแคชของคำถามในชุด แล้วรันชุด
++#   bash suite37_cacheoff.sh                      # ฐาน production · นับแคชอย่างเดียว
++#   bash suite37_cacheoff.sh --db test            # ฐานทดสอบ · นับอย่างเดียว
++#   bash suite37_cacheoff.sh --db test --confirm  # ฐานทดสอบ · ลบแคชเป้าหมายแล้วรันชุด
++#   bash suite37_cacheoff.sh --confirm            # ฐาน production (ต้องตั้งใจ)
+ #
+-# ทำไมต้องลบแถวแคช: ระบบไม่มีสวิตช์ปิดแคชด้วย env (ไม่เพิ่มในรอบนี้) และคำตอบจากแคช
+-# ทำให้วัดพฤติกรรมของโค้ดใหม่ไม่ได้ · ตาราง chat_answer_cache เป็น **ข้อมูลอนุมาน**
+-# ที่ระบบสร้างใหม่เองเมื่อถูกถามซ้ำ การลบจึงไม่ทำให้ข้อมูลต้นทางหาย
+-# แต่ยังถือเป็นการเปลี่ยนข้อมูล production จึงต้องส่ง --confirm อย่างตั้งใจ
+-set -e
++# การเลือกแถวแคชใช้ฟังก์ชัน question_key ของแอปเองผ่าน pipeline/mko/cache_rows.py
++# **ไม่เดาว่าเป็น md5** (ของจริงคือข้อความคำถามที่ตัดช่องว่าง/วรรคตอนแล้ว lowercase)
++#
++# ตาราง chat_answer_cache เป็นข้อมูลอนุมานที่ระบบสร้างใหม่เองเมื่อถูกถามซ้ำ การลบจึง
++# ไม่ทำให้ข้อมูลต้นทางหาย แต่ยังถือเป็นการเปลี่ยนข้อมูล จึงต้องส่ง --confirm
++set -euo pipefail
+ R=/home/ubuntu/release-fix-8c3cfbe
+ C=course-advisor-system-postgres-1
+-CONFIRM="${1:-}"
++DBNAME=course_advisor
++CONFIRM=0
++while [ $# -gt 0 ]; do
++  case "$1" in
++    --db) case "${2:-}" in
++            test) DBNAME=course_advisor_test ;;
++            production) DBNAME=course_advisor ;;
++            *) echo "--db รับได้เฉพาะ test หรือ production"; exit 2 ;;
++          esac; shift 2 ;;
++    --confirm) CONFIRM=1; shift ;;
++    *) echo "อาร์กิวเมนต์ไม่รู้จัก: $1"; exit 2 ;;
++  esac
++done
+ 
+-echo "== 1. คำถามในชุดที่มีแถวแคชอยู่ (อ่านอย่างเดียว) =="
+-python3 - "$R/suite30.json" > /tmp/suite_questions.txt <<'PY'
+-import json, sys
+-d = json.load(open(sys.argv[1], encoding="utf-8"))
+-for g in d["groups"]:
+-    for q in g["questions"]:
+-        if q["id"] not in ("n1-05", "n1-06"):
+-            print(q["q"])
+-PY
+-docker cp /tmp/suite_questions.txt $C:/tmp/q.txt > /dev/null
+-docker exec $C psql -U postgres -d course_advisor -At -c \
+-  "create temporary table _q(q text); \copy _q from '/tmp/q.txt'
+-   select 'แถวแคชที่ตรงกับคำถามในชุด: '||count(*) from chat_answer_cache c
+-    where exists (select 1 from _q where c.question_key = md5(btrim(lower(_q.q))))" 2>/dev/null \
+-  || docker exec $C psql -U postgres -d course_advisor -At -c \
+-     "select 'แถวแคชทั้งตาราง: '||count(*) from chat_answer_cache"
++cd ~/course-advisor-system
++B="-f /home/ubuntu/course-advisor-system/docker-compose.prod.yml -f /home/ubuntu/course-advisor-system/docker-compose.staging.yml -f /home/ubuntu/release-2fdc6f2/compose.pin-backend-2fdc6f2.yml -f /home/ubuntu/release-2fdc6f2/compose.pin-frontend-2fdc6f2.yml -f $R/compose.pin-backend-fix-8c3cfbe.yml"
++BASEURL=$(docker exec -i course-advisor-system-backend-1 sh -lc 'echo $DATABASE_URL')
++URL=$(printf '%s' "$BASEURL" | sed "s|/course_advisor\$|/$DBNAME|")
++echo "ฐานข้อมูลเป้าหมาย: $DBNAME"
++
++run_cache_tool() {   # run_cache_tool [อาร์กิวเมนต์เพิ่ม...]
++  docker compose -p course-advisor-system $B run --rm --no-deps -T --quiet-pull \
++    -v /home/ubuntu/mkoload/pipeline:/app/pipeline_in \
++    -v $R/suite30.json:/app/eval/suite30.json \
++    -e PYTHONPATH=/app/backend \
++    --entrypoint python backend /app/pipeline_in/mko/cache_rows.py \
++    --database-url "$URL" --suite /app/eval/suite30.json "$@"
++}
++
++echo "== 1. นับแถวแคชของคำถามในชุด (ไม่เปลี่ยนข้อมูล) =="
++# ไม่มี || fallback โดยเจตนา — ถ้าขั้นนี้ล้ม ต้องหยุดและรายงาน ไม่ใช่เปลี่ยนไปโชว์ยอดอื่น
++if ! run_cache_tool 2>/tmp/cache_err.txt; then
++  echo "** หยุด ** อ่านแถวแคชไม่สำเร็จ — ไม่ถือว่าตรวจผ่าน"
++  tail -20 /tmp/cache_err.txt
++  exit 1
++fi
+ 
+-if [ "$CONFIRM" != "--confirm" ]; then
++if [ "$CONFIRM" -ne 1 ]; then
+   echo
+-  echo "ยังไม่ลบอะไร · ส่ง --confirm เพื่อลบแถวแคชของคำถามในชุดแล้วรันชุด"
+-  echo "ทางเลือกที่ไม่แตะข้อมูล: รันชุดตามปกติแล้วอ่าน cache_hit จาก timing log"
++  echo "ยังไม่ลบอะไร · ส่ง --confirm เพื่อลบแถวแคชเป้าหมายแล้วรันชุด"
++  echo "ทางเลือกที่ไม่แตะข้อมูล: รันชุดตามปกติ อ่าน cache_hit จาก timing log"
+   echo "  แล้วรันซ้ำเฉพาะข้อที่เป็น cache hit ด้วย --id <ข้อ>"
+   exit 0
+ fi
+@@ -41,31 +62,53 @@
+ echo "== 2. สำรองตารางแคชก่อนลบ =="
+ mkdir -p ~/backups
+ STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+-docker exec $C sh -lc 'pg_dump -U $POSTGRES_USER -d $POSTGRES_DB -t chat_answer_cache -Fc' \
+-  > ~/backups/chat_answer_cache_$STAMP.dump
+-ls -la ~/backups/chat_answer_cache_$STAMP.dump | awk '{print "  " $5 " ไบต์ " $9}'
+-
+-echo "== 3. ลบแถวแคชของคำถามในชุดเท่านั้น =="
+-docker exec $C psql -U postgres -d course_advisor -v ON_ERROR_STOP=1 -c \
+-  "create temporary table _q(q text); \copy _q from '/tmp/q.txt'
+-   delete from chat_answer_cache c
+-    where exists (select 1 from _q where c.question_key = md5(btrim(lower(_q.q))));"
+-
+-echo "== 4. รันชุด 37 ข้อผ่าน /chat-web ในคอนเทนเนอร์ของ image ที่ขึ้นแล้ว =="
+-cd ~/course-advisor-system
+-B="-f /home/ubuntu/course-advisor-system/docker-compose.prod.yml -f /home/ubuntu/course-advisor-system/docker-compose.staging.yml -f /home/ubuntu/release-2fdc6f2/compose.pin-backend-2fdc6f2.yml -f /home/ubuntu/release-2fdc6f2/compose.pin-frontend-2fdc6f2.yml -f $R/compose.pin-backend-fix-8c3cfbe.yml"
+-rm -rf $R/suite-prod && mkdir -p $R/suite-prod && chmod 777 $R/suite-prod
++BK=~/backups/chat_answer_cache_${DBNAME}_$STAMP.dump
++docker exec -i $C pg_dump -U postgres -d "$DBNAME" -t chat_answer_cache -Fc > "$BK"
++ls -la "$BK" | awk '{print "  " $5 " ไบต์ " $9}'
++
++echo "== 3. ลบแถวแคชเป้าหมาย =="
++EXTRA=()
++[ "$DBNAME" = "course_advisor" ] && EXTRA+=(--allow-production)
++run_cache_tool --delete "${EXTRA[@]+"${EXTRA[@]}"}"
++
++echo "== 4. รันชุด 37 ข้อผ่าน /chat-web =="
++rm -rf $R/suite-cacheoff && mkdir -p $R/suite-cacheoff && chmod 777 $R/suite-cacheoff
++set +e
+ docker compose -p course-advisor-system $B run --rm --no-deps -T --quiet-pull \
+-  -e PYTHONPATH=/app/backend -e OUT=/out \
++  -e PYTHONPATH=/app/backend -e OUT=/out -e DATABASE_URL="$URL" \
+   -v $R/run_suite30.py:/app/eval/run_suite30.py \
+   -v $R/suite30.json:/app/eval/suite30.json \
+   -v $R/run_suite_in_container.sh:/app/run_suite_in_container.sh \
+-  -v $R/suite-prod:/out \
+-  --entrypoint sh backend /app/run_suite_in_container.sh | tail -40
++  -v $R/suite-cacheoff:/out \
++  --entrypoint sh backend /app/run_suite_in_container.sh > $R/suite-cacheoff/run.log 2>&1
++SUITE_RC=$?
++set -e
++sed -n '/ผลของคำขอ/,$p' $R/suite-cacheoff/run.log | head -26 || true
++echo "  สถานะออกของตัวรันชุด: $SUITE_RC"
+ 
+-echo "== 5. ยืนยันว่าไม่ได้ตอบจากแคช และแยกบริการขัดข้องออกจากคะแนน =="
+-echo "  cache_hit ในรอบนี้: $(grep -c cache_hit $R/suite-prod/uvicorn.log 2>/dev/null || echo 0) ครั้ง (ต้องเป็น 0)"
+-echo "  ValueError ข้ามบริบท: $(grep -c 'different Context' $R/suite-prod/uvicorn.log 2>/dev/null || echo 0) ครั้ง (ต้องเป็น 0)"
+-echo "  ตัวรันแยก service_unavailable ออกจากคะแนนเนื้อหาให้แล้ว — อ่านบรรทัด"
+-echo "  'ข้ามเพราะบริการขัดข้อง (skipped)' และ 'บริการมีปัญหา' ในสรุปข้างบน"
+-echo "  **ห้ามนับข้อที่บริการขัดข้องเป็นเนื้อหาผิด และห้ามแก้ gold เพื่อให้ผ่าน**"
++echo "== 5. ยืนยันว่าไม่ได้ตอบจากแคช และไม่มีคำขอล้มกลางสตรีม =="
++# ถ้าไม่มีไฟล์ log หรือไฟล์ว่าง ต้องตกเกณฑ์ ไม่ใช่ไปนับเป็น 0 แล้วรายงานว่าผ่าน
++# ยอด 0 ที่มาจากไฟล์ที่ไม่มี ไม่ใช่หลักฐานว่าไม่ได้ตอบจากแคช
++LOG=$R/suite-cacheoff/uvicorn.log
++if [ ! -s "$LOG" ]; then
++  echo "** ตก ** ไม่พบ (หรือว่าง) $LOG — ยืนยันไม่ได้ว่าไม่ได้ตอบจากแคช"
++  echo "  สถานะออกของตัวรันชุด: $SUITE_RC"
++  exit 1
++fi
++HIT=$(grep -c cache_hit "$LOG" || true)
++CTX=$(grep -c "different Context" "$LOG" || true)
++HIT=${HIT:-0}; CTX=${CTX:-0}
++echo "  ไฟล์ log: $(wc -l < "$LOG") บรรทัด"
++echo "  cache_hit = $HIT (ต้องเป็น 0)"
++echo "  ValueError ข้ามบริบท = $CTX (ต้องเป็น 0)"
++echo
++echo "ตัวรันแยก service_unavailable ออกจากคะแนนเนื้อหาให้แล้ว — อ่านบรรทัด"
++echo "'ข้ามเพราะบริการขัดข้อง (skipped)' และ 'บริการมีปัญหา' ในสรุปข้างบน"
++echo "**ห้ามนับข้อที่บริการขัดข้องเป็นเนื้อหาผิด และห้ามแก้ gold เพื่อให้ผ่าน**"
++
++FAIL=0
++[ "$HIT" -eq 0 ] || { echo "** ตก ** ยังมีคำตอบจากแคช $HIT ครั้ง"; FAIL=1; }
++[ "$CTX" -eq 0 ] || { echo "** ตก ** พบ ValueError ข้ามบริบท $CTX ครั้ง"; FAIL=1; }
++[ "$SUITE_RC" -eq 0 ] || { echo "** ตก ** ตัวรันชุดคืนสถานะ $SUITE_RC"; FAIL=1; }
++[ "$FAIL" -eq 0 ] || exit 1
++echo "ผ่านเกณฑ์การรันแบบปิดแคช"
+--- round6/scripts/verify_backup.sh	2026-10-14 14:13:16.000000000 +0700
++++ round7/scripts/verify_backup.sh	2026-10-14 14:41:44.232636400 +0700
+@@ -1,40 +1,114 @@
+ #!/bin/bash
+-# ตรวจว่า dump ที่สำรองไว้ "กู้คืนได้จริง" โดยกู้ลงฐานชั่วคราว ไม่แตะฐาน production
++# ตรวจว่า dump ที่สำรองไว้ "กู้คืนได้จริง" โดยกู้ลงฐานชั่วคราว ไม่แตะฐานต้นทาง
+ #
+ #   bash verify_backup.sh ~/backups/prod_pre_migrate002_<stamp>.dump
++#   bash verify_backup.sh <ไฟล์ dump> --compare-db test    # เทียบยอดกับฐานทดสอบ
+ #
+-# ขั้นนี้สร้างฐานชื่อ restore_check_<stamp> แล้วลบทิ้งเมื่อตรวจจบ
+-# ไม่เขียนอะไรลงฐาน course_advisor เลย
+-set -e
+-F="${1:-}"
+-[ -f "$F" ] || { echo "ไม่พบไฟล์ dump: $F"; exit 1; }
++# สร้างฐานชื่อ restore_check_<stamp> กู้ลงฐานนั้น เทียบยอด แล้วลบฐานชั่วคราวทิ้ง
++# (ลบให้ด้วยเมื่อหยุดกลางทาง) ฝั่งที่นำมาเทียบถูกอ่านอย่างเดียว ไม่มีการเขียนใด ๆ
++#
++# สิ่งที่แก้รอบนี้ — ของเดิมกลบความล้มเหลวสามทาง
++#   1. pg_restore ต่อท้าย `|| true` ทำให้กู้ไม่สำเร็จก็ยังรายงานว่าเสร็จ
++#   2. ยอดที่อ่านไม่ได้ถูกแทนด้วย "-" แล้ว "-" = "-" ถูกนับว่า "ตรง"
++#   3. คืนสถานะ 0 เสมอ แม้ยอดไม่ตรงหรือกู้ไม่ขึ้น
++set -euo pipefail
+ C=course-advisor-system-postgres-1
+-DB="restore_check_$(date -u +%Y%m%d%H%M%S)"
++F=""
++CMP=course_advisor
++while [ $# -gt 0 ]; do
++  case "$1" in
++    --compare-db) case "${2:-}" in
++            test) CMP=course_advisor_test ;;
++            production) CMP=course_advisor ;;
++            *) echo "--compare-db รับได้เฉพาะ test หรือ production"; exit 2 ;;
++          esac; shift 2 ;;
++    -*) echo "อาร์กิวเมนต์ไม่รู้จัก: $1"; exit 2 ;;
++    *) F="$1"; shift ;;
++  esac
++done
++[ -n "$F" ] && [ -f "$F" ] || { echo "ไม่พบไฟล์ dump: ${F:-(ไม่ได้ระบุ)}"; exit 1; }
++
++STAMP=$(date -u +%Y%m%d%H%M%S)
++DB="restore_check_$STAMP"
++TMPF="check_$STAMP.dump"
++# กันชี้ผิดฐานแบบเด็ดขาด: ฐานชั่วคราวต้องขึ้นต้น restore_check_ เท่านั้น
++case "$DB" in restore_check_*) ;; *) echo "ชื่อฐานชั่วคราวผิดรูป"; exit 1 ;; esac
++[ "$DB" != "course_advisor" ] && [ "$DB" != "course_advisor_test" ] || { echo "ชื่อฐานชั่วคราวชนฐานจริง"; exit 1; }
++
++cleanup() {
++  docker exec -i $C psql -U postgres -At -c "DROP DATABASE IF EXISTS \"$DB\"" >/dev/null 2>&1 || true
++  docker exec -i $C rm -f "/tmp/$TMPF" >/dev/null 2>&1 || true
++}
++trap cleanup EXIT
++
++cnt() {   # cnt <ฐาน> <ตาราง> -> จำนวน | MISSING | ERROR
++  local db="$1" t="$2" out rc
++  set +e
++  out=$(docker exec -i $C psql -U postgres -d "$db" -At -v ON_ERROR_STOP=1 \
++          -c "select count(*) from $t" 2>&1)
++  rc=$?
++  set -e
++  if [ "$rc" -eq 0 ]; then printf '%s' "$out"; return 0; fi
++  case "$out" in *"does not exist"*) printf 'MISSING' ;; *) printf 'ERROR' ;; esac
++}
++
++FAIL=0
+ 
+ echo "== 1. ไฟล์ที่จะตรวจ =="
+ ls -la "$F" | awk '{print "  " $5 " ไบต์ " $9}'
+ sha256sum "$F" | cut -c1-24 | sed 's/^/  sha256 24 ตัวแรก: /'
+ 
+-echo "== 2. ตรวจว่าอ่าน dump ได้และมีสารบัญครบ (ไม่เขียนอะไร) =="
+-docker cp "$F" $C:/tmp/check.dump
+-docker exec $C pg_restore -l /tmp/check.dump > /tmp/toc.txt
+-echo "  จำนวนรายการในสารบัญ: $(grep -c ';' /tmp/toc.txt)"
+-grep -cE "TABLE DATA public (courses|course_documents|course_chunks)" /tmp/toc.txt \
+-  | sed 's/^/  ตารางหลักที่พบในสารบัญ: /'
++echo "== 2. อ่านสารบัญ dump (ยังไม่เขียนอะไร) =="
++docker cp "$F" "$C:/tmp/$TMPF" >/dev/null
++if ! docker exec -i $C pg_restore -l "/tmp/$TMPF" > "/tmp/toc_$STAMP.txt" 2>"/tmp/toce_$STAMP.txt"; then
++  echo "** ตก ** อ่านสารบัญ dump ไม่ได้ — ไฟล์เสียหรือไม่ใช่รูปแบบ custom"
++  tail -5 "/tmp/toce_$STAMP.txt" | sed 's/^/    /'
++  exit 1
++fi
++TOC=$(grep -c ';' "/tmp/toc_$STAMP.txt" || true)
++MAIN=$(grep -cE "TABLE DATA public (courses|course_documents|course_chunks)" "/tmp/toc_$STAMP.txt" || true)
++echo "  จำนวนรายการในสารบัญ: $TOC · ตารางหลักที่พบ: $MAIN (ต้องได้ 3)"
++[ "$MAIN" -eq 3 ] || { echo "** ตก ** สารบัญไม่มีตารางหลักครบ"; FAIL=1; }
+ 
+ echo "== 3. กู้ลงฐานชั่วคราว $DB =="
+-docker exec $C psql -U postgres -c "CREATE DATABASE \"$DB\"" > /dev/null
+-docker exec $C pg_restore -U postgres -d "$DB" --no-owner --no-privileges /tmp/check.dump > /tmp/restore.log 2>&1 || true
+-echo "  บรรทัดที่มีคำว่า error: $(grep -ci error /tmp/restore.log || true)"
+-
+-echo "== 4. เทียบยอดกับฐาน production (อ่านอย่างเดียวทั้งสองฝั่ง) =="
+-for t in "courses" "course_documents" "mko.published_values" "mko.published_list_items"; do
+-  a=$(docker exec $C psql -U postgres -d course_advisor -At -c "select count(*) from $t" 2>/dev/null || echo "-")
+-  b=$(docker exec $C psql -U postgres -d "$DB" -At -c "select count(*) from $t" 2>/dev/null || echo "-")
+-  printf "  %-30s production=%-8s กู้คืน=%-8s %s\n" "$t" "$a" "$b" "$([ "$a" = "$b" ] && echo ตรง || echo "** ไม่ตรง **")"
++docker exec -i $C psql -U postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE \"$DB\"" >/dev/null
++set +e
++docker exec -i $C pg_restore -U postgres -d "$DB" --no-owner --no-privileges "/tmp/$TMPF" \
++  > "/tmp/restore_$STAMP.log" 2>&1
++RC=$?
++set -e
++ERRN=$(grep -ci "^pg_restore: error" "/tmp/restore_$STAMP.log" || true)
++WARN=$(grep -ci "warning" "/tmp/restore_$STAMP.log" || true)
++echo "  สถานะออกของ pg_restore: $RC · บรรทัด error: $ERRN · warning: $WARN"
++if [ "$RC" -ne 0 ] || [ "$ERRN" -ne 0 ]; then
++  echo "** ตก ** กู้คืนไม่สำเร็จ (ไม่กลบด้วย || true เหมือนรุ่นก่อน)"
++  tail -15 "/tmp/restore_$STAMP.log" | sed 's/^/    /'
++  FAIL=1
++fi
++
++echo "== 4. เทียบยอดกับฐาน $CMP (อ่านอย่างเดียวทั้งสองฝั่ง) =="
++for t in "courses" "course_documents" "course_chunks" "mko.publications" \
++         "mko.published_values" "mko.published_list_items"; do
++  a=$(cnt "$CMP" "$t"); b=$(cnt "$DB" "$t")
++  if [ "$a" = "ERROR" ] || [ "$b" = "ERROR" ]; then
++    v="** อ่านยอดไม่ได้ **"; FAIL=1
++  elif [ "$a" = "MISSING" ] && [ "$b" = "MISSING" ]; then
++    v="ไม่มีตารางนี้ทั้งสองฝั่ง"
++  elif [ "$a" = "$b" ]; then
++    v="ตรง"
++  else
++    v="** ไม่ตรง **"; FAIL=1
++  fi
++  printf "  %-30s ต้นทาง=%-9s กู้คืน=%-9s %s\n" "$t" "$a" "$b" "$v"
+ done
+ 
+ echo "== 5. ลบฐานชั่วคราว =="
+-docker exec $C psql -U postgres -c "DROP DATABASE \"$DB\"" > /dev/null
+-docker exec $C rm -f /tmp/check.dump
+-echo "เสร็จ — ถ้ายอดตรงทุกบรรทัดและ error เป็น 0 แปลว่า dump นี้กู้คืนได้"
++cleanup
++trap - EXIT
++echo "  ลบ $DB แล้ว"
++
++if [ "$FAIL" -ne 0 ]; then
++  echo "** สรุป: dump นี้ยังตรวจไม่ผ่าน — อย่าใช้เป็นหลักประกันการกู้คืน **"
++  exit 1
++fi
++echo "สรุป: กู้คืนขึ้นจริง ยอดตรงทุกตาราง — dump นี้ใช้กู้คืนได้"

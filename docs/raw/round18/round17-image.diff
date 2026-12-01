@@ -1,0 +1,588 @@
+--- (image production adm-round15) backend/app/services/answer_evidence.py	2026-10-14 17:15:16.000000000 +0000
++++ (image items-round17) backend/app/services/answer_evidence.py	2026-10-14 23:38:47.000000000 +0000
+@@ -53,6 +53,28 @@
+ # บรรทัดที่มาที่ระบบเติมเอง ไม่ใช่เนื้อคำตอบ จึงไม่นับเป็นสิ่งที่ต้องหาหลักฐานรองรับ
+ _SOURCE_LINE = re.compile(r"^\s*(ที่มา|หมายเหตุ)\s*:.*$", re.MULTILINE)
+ 
++# คำที่นำหน้าการไล่รายการในคำตอบ และตัวคั่นระหว่างรายการ
++#
++# ใช้กับ "คำตอบที่ไล่ชื่อสิ่งต่าง ๆ" เท่านั้น (ดู list_items) — คำตอบความเรียงยังเดินเส้นทาง
++# เทียบกรามตามเดิมทุกประการ
++_LIST_MARKER = re.compile(r"(?:ได้แก่|เช่น|ดังนี้|ประกอบด้วย|มีดังนี้)\s*[:：]?\s*")
++_LIST_SPLIT = re.compile(r"\s*(?:,|·|•|;|และ|กับ|หรือ)\s*")
++_PAREN = re.compile(r"\([^)]*\)")
++# วงเล็บที่ข้างในไม่มีอักษรไทยเลย = ชื่อ/คำแปลภาษาอังกฤษที่คำตอบใส่กำกับไว้
++_PAREN_LATIN = re.compile(r"\(([^()฀-๿]{3,})\)")
++# คำที่ขึ้น "ประโยคขยาย" ต่อท้ายรายการสุดท้าย เช่น "… และแคลคูลัส 4 ซึ่งจัดอยู่ในกลุ่มวิชาแกน
++# และหมวดวิชาเฉพาะ" — ข้อความหลังคำเหล่านี้ไม่ใช่สมาชิกของรายการ จึงตัดที่จุดนี้แล้วหยุดเก็บ
++# (วัดจากคำตอบจริงของข้อ r1-05 เมื่อ 15 ต.ค. 2569 ซึ่งได้รายการเกินมาสองชิ้น)
++_CLAUSE = re.compile(r"\s*(?:ซึ่ง|โดย|ทั้งนี้|อยู่ใน|จัดอยู่|ตามที่|เพื่อ)")
++# คำลงท้ายสุภาพที่คำตอบติดมาท้ายรายการสุดท้าย ("…และแคลคูลัส 4 (4093408) ครับ")
++_PARTICLE = re.compile(r"(?:\s*(?:ครับ|ค่ะ|คะ|นะ|ด้วย|เลย|แล้ว|นี้))+$")
++# บรรทัดที่เป็นหัวข้อย่อย — คำตอบแบบไล่รายการมักขึ้นบรรทัดใหม่ทีละข้อ
++_BULLET = re.compile(r"^(?:[-*•·]|\d{1,2}[.)])\s+(.+)$")
++# ความยาวของสิ่งที่ยอมรับว่าเป็น "ชื่อรายการ" — สั้นหรือยาวกว่านี้มักเป็นประโยค ไม่ใช่รายการ
++_ITEM_MIN, _ITEM_MAX = 2, 60
++# ต้องมีรายการตั้งแต่สองชิ้นขึ้นไปจึงถือว่าคำตอบ "ไล่รายการ"
++MIN_ITEMS = 2
++
+ 
+ class Chunk(Protocol):
+     """รูปร่างที่ต้องการจากผลการค้น (SearchResultChunk ใช้ได้ตรงๆ)"""
+@@ -91,7 +113,138 @@
+     return _SOURCE_LINE.sub("", reply or "").strip()
+ 
+ 
+-def supporting(reply: str, chunks: Sequence[Chunk], question: str = "") -> tuple[Support, ...]:
++def list_items(reply: str) -> tuple[str, ...]:
++    """
++    รายการที่คำตอบ "ไล่ชื่อ" ออกมา — คืน () ถ้าคำตอบไม่ได้ไล่รายการ
++
++    ทำไมต้องรู้ว่าคำตอบไล่รายการ
++    ---------------------------
++    คำตอบแบบรายการมีหน่วยความถูกต้องเป็น "รายชื่อ" ไม่ใช่ถ้อยคำรวม · วัดเมื่อ 15 ต.ค. 2569
++    (ข้อ r1-05 บน production) คำตอบ "มีแคลคูลัส 1-4" ได้ที่มาเป็น ma64.pdf หน้า 139 ซึ่งเป็น
++    ตารางเปรียบเทียบที่ไม่มีคำว่าแคลคูลัสเลย เพราะหน้านั้นทวนชื่อหลักสูตรภาษาไทย-อังกฤษ
++    ซึ่งกินสัดส่วนกรามของคำตอบมากกว่าชื่อวิชาทั้งสี่ (วัดได้ coverage 0.292 ต่อ 0.0796)
++    ส่วนหน้าที่มีรายชื่อครบทั้งสี่วิชา (หน้า 142) แพ้เพราะชื่อวิชาซ้ำกันหลายหน้า ตัวกรอง
++    กรามที่โปล่จึงตัดมันออกไปอีก
++
++    การเลือกที่มาของคำตอบแบบรายการจึงวัดจาก "รายการใดมีอยู่ในหน้าไหน" ตรง ๆ แทนความคล้าย
++    ของข้อความรวม · คำตอบความเรียงไม่เข้าเงื่อนไขนี้ และยังเดินเส้นทางเทียบกรามตามเดิม
++
++    ตัดข้อความในวงเล็บออกจากชื่อรายการ เพราะคำตอบมักใส่ชื่อภาษาอังกฤษกำกับไว้ ขณะที่ตาราง
++    ในเอกสารมีเฉพาะชื่อไทยกับรหัสวิชา
++    """
++    return _split_items(answer_body(reply))[0]
++
++
++def _split_items(body: str) -> tuple[tuple[str, ...], str]:
++    """(รายการที่ไล่ชื่อ, ข้อความส่วนที่ไม่ใช่รายการ) — ส่วนที่ไม่ใช่รายการใช้หาที่มาของความเรียง"""
++    out: list[str] = []
++    used: set[int] = set()
++
++    def clean(part: str) -> str:
++        part = _PAREN.sub("", part).strip(" .·:–-")
++        return _PARTICLE.sub("", part).strip(" .·:–-")
++
++    lines = body.split("\n")
++    # แบบที่ 1: ไล่รายการในบรรทัดเดียวหลังคำนำ ("… ได้แก่ ก, ข และ ค")
++    for lineno, line in enumerate(lines):
++        found = _LIST_MARKER.search(line)
++        if found is None:
++            continue
++        parts: list[str] = []
++        for part in _LIST_SPLIT.split(line[found.end():]):
++            part = clean(part)
++            clause = _CLAUSE.search(part)
++            if clause is not None:
++                part = clean(part[:clause.start()])
++                if _ITEM_MIN <= len(part) <= _ITEM_MAX:
++                    parts.append(part)
++                break   # ข้อความหลังประโยคขยายไม่ใช่สมาชิกของรายการอีก
++            if _ITEM_MIN <= len(part) <= _ITEM_MAX:
++                parts.append(part)
++        if len(parts) >= MIN_ITEMS:
++            out.extend(parts)
++            used.add(lineno)
++
++    # แบบที่ 2: ไล่รายการเป็นบรรทัดหัวข้อย่อย ("- 4091403 แคลคูลัส 1 (Calculus 1)")
++    bullets: list[str] = []
++    bullet_lines: set[int] = set()
++    for lineno, line in enumerate(lines):
++        hit = _BULLET.match(line.strip())
++        if hit is None:
++            continue
++        item = clean(hit.group(1))
++        if _ITEM_MIN <= len(item) <= _ITEM_MAX:
++            bullets.append(item)
++            bullet_lines.add(lineno)
++    if len(bullets) >= MIN_ITEMS:
++        out.extend(bullets)
++        used |= bullet_lines
++    rest = "\n".join(line for i, line in enumerate(lines) if i not in used)
++    return tuple(dict.fromkeys(out)), rest
++
++
++# รหัสวิชา/รหัสอ้างอิงในรายการ — ตัวระบุที่เจาะจงที่สุดที่คำตอบให้มา
++_ITEM_CODE = re.compile(r"\d{5,}")
++
++
++def item_in_flat(item: str, flat: str) -> bool:
++    """
++    รายการนี้ปรากฏในข้อความของหน้านี้หรือไม่ (flat = ข้อความที่ผ่าน normalise แล้ว)
++
++    ใช้กฎเดียวกันทั้งตอน "เลือกหน้าที่เป็นที่มา" และตอน "ตรวจข้ออ้างรายการ" เพื่อให้สองชั้น
++    ไม่ขัดกันเอง · เดิมตอนเลือกใช้การเทียบตรงตัว ตอนตรวจใช้กฎที่ยืดหยุ่นกว่า ผลคือคำตอบที่
++    เขียนรายการว่า "แคลคูลัส 1 (Calculus 1) รหัสวิชา 4091403" หาหน้าที่มาไม่ได้เลย แล้วระบบ
++    ขึ้นข้อความว่าจับคู่หน้าที่รองรับไม่ได้ ทั้งที่หน้า 142 ของ ma64.pdf มีวิชานั้นอยู่
++    (วัดจากการรันในอิมเมจของ release รอบ 17 เมื่อ 15 ต.ค. 2569)
++
++    ลำดับการตรวจ
++      1. ข้อความของรายการทั้งชิ้นปรากฏในหน้า
++      2. ถ้ารายการมีรหัส (ตัวเลข 5 หลักขึ้นไป) ให้ยึดรหัสเป็นเกณฑ์ — รหัสผิดถือว่าไม่รองรับ
++      3. ไม่มีรหัส: ยอมรับเมื่อ **ทุกชื่อยาว** ในชิ้นนั้นปรากฏในหน้า (กรณีชื่อสองชื่อเขียนติดกัน)
++         โดยไม่ลดเหลือการตรวจคำเดียว เพื่อให้ "แคลคูลัส 4" ที่เลขผิดยังถูกจับได้
++    """
++    whole = normalise(item)
++    if whole and whole in flat:
++        return True
++    codes = _ITEM_CODE.findall(item)
++    if codes:
++        return all(code in flat for code in codes)
++    parts = [n for part in re.split(r"\s+", item) if len(n := normalise(part)) >= 6]
++    return len(parts) >= 2 and all(part in flat for part in parts)
++
++
++def _supporting_by_items(items: Sequence[str], chunks: Sequence[Chunk]) -> tuple[Support, ...]:
++    """เลือกชิ้นที่ครอบ "รายการ" ได้มากที่สุดแบบไล่เก็บ — ชิ้นที่ไม่มีรายการใดเลยไม่ถูกเลือก"""
++    flats = [(c, normalise(c.content)) for c in chunks]
++    left = set(items)
++    picked: list[Support] = []
++    while left and len(picked) < MAX_SOURCES:
++        best, best_hits = None, set()
++        for c, flat in flats:
++            if any(p.chunk_id == c.chunk_id for p in picked):
++                continue
++            hits = {item for item in left if item_in_flat(item, flat)}
++            # เสมอกันให้ชิ้นที่คะแนนการค้นสูงกว่าเป็นตัวแทนของรายการชุดเดียวกัน
++            if len(hits) > len(best_hits) or (
++                    hits and len(hits) == len(best_hits) and best is not None
++                    and c.score > best.score):
++                best, best_hits = c, hits
++        if best is None or not best_hits:
++            break
++        left -= best_hits
++        picked.append(Support(
++            chunk_id=best.chunk_id,
++            course_id=best.course_id,
++            course_title=best.course_title,
++            page_number=best.page_number,
++            # สัดส่วนของ "รายการ" ที่ชิ้นนี้ครอบได้ (ไม่ใช่คะแนนการค้น)
++            coverage=round(len(best_hits) / len(items), 4),
++        ))
++    return tuple(picked)
++
++
++def supporting(reply: str, chunks: Sequence[Chunk], question: str = "",
++               items: Sequence[str] = ()) -> tuple[Support, ...]:
+     """
+     คืนชิ้นที่รองรับคำตอบ เรียงตามลำดับที่เลือกได้ · คืน () เมื่อไม่มีชิ้นใดถึงเกณฑ์
+ 
+@@ -102,13 +255,30 @@
+     "หลักสูตรคณิตศาสตร์ 2564 มีแคลคูลัส 1-4" มีชื่อหลักสูตรไทย-อังกริษเป็น 56% ของ
+     คำตอบ หน้าผนวกท้ายเล่มที่ทวนชื่อหลักสูตรจึงเอาชนะหน้าที่มีรายชื่อแคลคูลัสครบสี่วิชา
+     """
+-    want = _grams(answer_body(reply))
++    body = answer_body(reply)
++    want = _grams(body)
+     if not want or not chunks:
+         return ()
++    # คำตอบที่ไล่รายการ: เลือกจากรายการตรง ๆ ก่อน (ดูเหตุผลใน list_items) แล้วจึงเติมหน้าที่
++    # เส้นทางกรามเลือกได้ เพราะคำตอบหนึ่งมีทั้งส่วนที่เป็นรายการและส่วนที่เป็นความเรียง
++    # (คำตอบเปรียบเทียบสองหลักสูตรมีรายการของฝั่งหนึ่ง และความเรียงของอีกฝั่ง)
++    by_items: tuple[Support, ...] = ()
++    if len(items) >= MIN_ITEMS:
++        by_items = _supporting_by_items(items, chunks)
++        # ส่วนที่เป็นรายการมีหน้ารองรับจากขั้นบนแล้ว · เส้นทางกรามจึงวัดเฉพาะ "ส่วนที่ไม่ใช่
++        # รายการ" เพื่อไม่ให้เติมหน้าที่ซ้ำซ้อนกับรายการ แต่ยังได้หน้าของส่วนที่เป็นความเรียง
++        # (คำตอบเปรียบเทียบที่ฝั่งหนึ่งเป็นรายการ อีกฝั่งเป็นความเรียง ต้องได้ที่มาทั้งสองฝั่ง)
++        if by_items:
++            want = _grams(_split_items(body)[1]) or want
+     # กรอบที่ไม่ใช่สาระ: คำถามเอง กับชื่อหลักสูตรทุกชื่อที่ปรากฏในผลการค้น
+     frame = _grams(question)
+     for c in chunks:
+         frame |= _grams(c.course_title)
++    # ชื่อภาษาอังกฤษในวงเล็บเป็นข้อความกำกับของคำตอบ ไม่ใช่สาระที่ต้องหาหลักฐาน — และหน้า
++    # ภาคผนวกที่ทวนชื่อหลักสูตรสองภาษาเคยชนะหน้าที่มีสาระจริงเพราะกรามชุดนี้ (ข้อ r1-05)
++    # ข้อความไทยของสิ่งเดียวกันยังอยู่ในชุดที่ใช้วัด จึงไม่เสียความสามารถในการจับหลักฐาน
++    for latin in _PAREN_LATIN.findall(answer_body(reply)):
++        frame |= _grams(latin)
+     if (specific := want - frame):
+         want = specific
+     pools = [(c, _grams(c.content)) for c in chunks]
+@@ -120,8 +290,14 @@
+     distinctive = {g for g in want if df[g] <= cap}
+     if distinctive:
+         want = distinctive
++    # เริ่มจากหน้าที่รายการเลือกไว้ แล้วให้เส้นทางกรามเติมได้เฉพาะหน้าที่เพิ่มความครอบคลุม
++    # เกินกว่าที่หน้าเหล่านั้นครอบอยู่แล้ว — คำตอบที่เป็นรายการล้วนจึงไม่ได้หน้าซ้ำซ้อนมาเพิ่ม
++    # ส่วนคำตอบที่มีทั้งรายการและความเรียง (เช่นเปรียบเทียบสองหลักสูตร) ยังได้หน้าของอีกฝั่ง
++    picked: list[Support] = list(by_items)
+     covered: set[str] = set()
+-    picked: list[Support] = []
++    for c, pool in ([(c, _grams(c.content)) for c in chunks] if by_items else []):
++        if any(p.chunk_id == c.chunk_id for p in picked):
++            covered |= want & pool
+     while len(picked) < MAX_SOURCES:
+         best, best_gain, best_hits = None, 0.0, set()
+         for c, pool in pools:
+--- (image production adm-round15) backend/app/services/answer_claims.py	2026-10-14 17:15:16.000000000 +0000
++++ (image items-round17) backend/app/services/answer_claims.py	2026-10-14 23:38:47.000000000 +0000
+@@ -80,6 +80,16 @@
+ # ต่างจากต้นฉบับได้โดยไม่ผิด ชั้นนี้จึงไม่ตัดสินข้อเช่นนั้น
+ _EXISTENCE = re.compile(r"(ไม่มี|มี)([ก-๎0-9A-Za-z]{3,30})")
+ _CONCRETE = ("วิชา", "ทุน", "หลักสูตร", "สาขา", "กลุ่ม", "หมวด", "หน่วยกิต")
++# คำลักษณนามที่คำตอบมักใส่นำหน้าสิ่งที่อ้างถึง ("มีรายวิชาแคลคูลัส") แต่เอกสารเขียนเฉพาะ
++# ตัวสิ่งนั้น ("4091403 แคลคูลัส 1") — ตรวจทั้งรูปเต็มและรูปที่ตัดคำนำหน้าออก ไม่งั้นจะ
++# รายงานว่า "ยืนยันไม่ได้" ทั้งที่หน้านั้นรองรับ (วัดจากข้อ r1-05 เมื่อ 15 ต.ค. 2569)
++_CLASSIFIERS = ("รายวิชา", "วิชา", "หลักสูตร", "สาขาวิชา", "สาขา", "กลุ่มวิชา", "กลุ่ม",
++                "หมวดวิชา", "หมวด", "ทุนการศึกษา", "ทุน")
++# ข้ออ้างที่ต้องตรวจกับ "หน่วยหลักฐานใดก็ได้ที่อ้างถึง" ไม่ใช่หน่วยเดียวของท่อนนั้น
++# ใช้กับรายการที่คำตอบไล่ชื่อ เพราะแต่ละรายการเป็นข้ออ้างอิสระ และคำตอบหนึ่งอ้างได้หลายหน้า
++ANY_UNIT = -1
++# คำเกริ่นที่บอกว่า "รายการอยู่ถัดจากนี้" — ประโยคที่ลงท้ายแบบนี้เป็นประโยคนำ ไม่ใช่ข้ออ้าง
++_LEAD_IN = re.compile(r"(?:ดังนี้|ต่อไปนี้|ได้แก่|ประกอบด้วย)\s*[:：]?\s*$", re.MULTILINE)
+ 
+ # ถ้อยคำปฏิเสธที่ยอมรับเป็นหลักฐานของข้ออ้างเชิงปฏิเสธ
+ #
+@@ -171,9 +181,10 @@
+ 
+ def claims_of(answer: str) -> tuple[Claim, ...]:
+     """ดึงข้ออ้างที่ผิดไม่ได้ออกจากข้อความคำตอบ (ไม่รวมบรรทัดที่มาที่ระบบเติมเอง)"""
+-    from app.services.answer_evidence import answer_body
++    from app.services.answer_evidence import MIN_ITEMS, answer_body, list_items
+ 
+     body = answer_body(answer)
++    all_items = list_items(answer)
+     out: list[Claim] = []
+     seen: set[tuple[str, str]] = set()
+ 
+@@ -210,6 +221,25 @@
+                 seen.add(key)
+                 out.append(Claim("degree", shown, tuple(forms), _norm_forms(forms), index))
+ 
++        # ท่อนที่ไล่รายการ: ใช้ "รายการ" เป็นข้ออ้าง และไม่เพิ่มข้ออ้าง "มี X" ของท่อนนั้นอีก
++        #
++        # ข้ออ้าง "มี X" ดึง X จากคำที่ตามหลังคำว่า "มี" ซึ่งในประโยคที่ไล่รายการจะได้ข้อความ
++        # ปะปน เช่น "มีรายวิชาแคลคูลัสจำนวน" แล้วหาไม่เจอในเอกสาร → รายงานผิดว่ายืนยันไม่ได้
++        # ทั้งที่รายการทั้งชุดตรวจได้อยู่แล้ว (วัดจากข้อ r1-05 เมื่อ 15 ต.ค. 2569)
++        seg_items = list_items(piece)
++        # ประโยคนำของรายการ ("…มีโครงสร้างหลักสูตรแบ่งเป็น 3 หมวดวิชา ดังนี้:") ไม่ใช่ข้ออ้าง
++        # ที่ตรวจได้ด้วยตัวเอง — รายการที่ตามมาคือสิ่งที่ต้องตรวจ จึงไม่เพิ่มข้ออ้าง "มี X"
++        # ของประโยคนำเมื่อคำตอบมีรายการอยู่จริง (วัดจากข้อ r1-02 เมื่อ 15 ต.ค. 2569)
++        leads_list = bool(_LEAD_IN.search(piece)) and len(all_items) >= MIN_ITEMS
++        if len(seg_items) >= MIN_ITEMS or leads_list:
++            for item in seg_items:
++                key = ("item", item)
++                if key in seen:
++                    continue
++                seen.add(key)
++                out.append(Claim("item", item, (item,), _norm_forms([item]), ANY_UNIT))
++            continue
++
+         for word, term in _EXISTENCE.findall(piece):
+             term = term.strip()
+             if not any(c in term for c in _CONCRETE) and not any(ch.isdigit() for ch in term):
+@@ -219,7 +249,22 @@
+             if key in seen:
+                 continue
+             seen.add(key)
+-            out.append(Claim(kind, f"{word}{term}", (term,), _norm_forms([term]), index))
++            forms = [term]
++            for classifier in _CLASSIFIERS:
++                if term.startswith(classifier) and len(term) - len(classifier) >= 3:
++                    forms.append(term[len(classifier):])
++                    break
++            out.append(Claim(kind, f"{word}{term}", tuple(forms), _norm_forms(forms), index))
++
++    # รายการที่คำตอบไล่ชื่อ — เพิ่มทีเดียวจากคำตอบทั้งก้อน เพราะรายการแบบหัวข้อย่อยอยู่คนละ
++    # บรรทัด (คนละท่อน) การเก็บทีละท่อนจะได้ท่อนละหนึ่งชิ้นแล้วไม่เข้าเงื่อนไข "เป็นรายการ"
++    # แต่ละรายการตรวจกับหน่วยหลักฐานใดก็ได้ที่คำตอบอ้างถึง (ANY_UNIT) เพราะเป็นข้ออ้างอิสระ
++    for item in all_items:
++        key = ("item", item)
++        if key in seen:
++            continue
++        seen.add(key)
++        out.append(Claim("item", item, (item,), _norm_forms([item]), ANY_UNIT))
+ 
+     return tuple(out)
+ 
+@@ -258,8 +303,14 @@
+     def supports(self, c: Claim) -> bool:
+         if c.kind == "absence":
+             # การไม่พบ X ไม่ใช่หลักฐานว่าไม่มี X — ต้องมีข้อความปฏิเสธเรื่อง X อยู่จริง
+-            term = c.raw[0] if c.raw else ""
+-            return any(self._near(term, neg, _NEAR_NEGATOR) for neg in _NEGATORS)
++            return any(self._near(form, neg, _NEAR_NEGATOR)
++                       for form in c.raw for neg in _NEGATORS)
++        if c.kind == "item":
++            # ใช้กฎเดียวกับตอนเลือกหน้าที่เป็นที่มา (answer_evidence.item_in_flat) เพื่อไม่ให้
++            # "หน้าที่ถูกเลือกเป็นที่มา" กับ "รายการที่ยืนยันได้" ขัดกันเอง
++            from app.services.answer_evidence import item_in_flat
++
++            return item_in_flat(c.shown, self.norm)
+         hit = any(self._has(n) for n in c.raw) or any(n in self.norm for n in c.norm)
+         if not hit:
+             return False
+@@ -299,7 +350,13 @@
+     for c in claims:
+         by_segment.setdefault(c.segment, []).append(c)
+ 
+-    for segment_claims in by_segment.values():
++    for segment, segment_claims in by_segment.items():
++        if segment == ANY_UNIT:
++            # รายการที่ไล่ชื่อ: รองรับได้ถ้าหน้าใดหน้าหนึ่งที่อ้างถึงมีรายการนั้น
++            for c in segment_claims:
++                checked.append(Claim(c.kind, c.shown, c.raw, c.norm, c.segment,
++                                     c.unit, c.polarity, any(u.supports(c) for u in units)))
++            continue
+         scored = [(sum(u.supports(c) for c in segment_claims), i)
+                   for i, u in enumerate(units)]
+         best = units[max(scored)[1]]
+--- (image production adm-round15) backend/app/services/chat.py	2026-10-14 17:15:16.000000000 +0000
++++ (image items-round17) backend/app/services/chat.py	2026-10-14 23:38:47.000000000 +0000
+@@ -57,7 +57,7 @@
+ from app.services.query_expansion import expand_query, thai_only_query
+ from app.services.small_talk import match_small_talk
+ from app.services.answer_claims import verify as verify_claims
+-from app.services.answer_evidence import supporting
++from app.services.answer_evidence import list_items, supporting
+ from app.services.structured_shadow import (SERVED_RAG, SERVED_STRUCTURED, admission_gap,
+                                            structured_answer)
+ from app.services.subjects import answer_subject_question
+@@ -1872,6 +1872,41 @@
+     return out
+ 
+ 
++def _retrieved_page_units(db: Session, retrieved) -> list:
++    """
++    รวมชิ้นที่ค้นได้ให้เป็น "หนึ่งหน่วยต่อหนึ่งหน้า" พร้อมข้อความทั้งหน้า
++
++    ใช้กับการเลือกที่มาของคำตอบแบบรายการ — บรรทัดที่มาบอกผู้ใช้เป็น "ไฟล์ + เลขหน้า"
++    การวัดหลักฐานจึงควรใช้ขอบเขตเดียวกัน · วัดเมื่อ 15 ต.ค. 2569: รายชื่อแคลคูลัสทั้งสี่วิชา
++    อยู่ในหน้า 142 ของ ma64.pdf แต่กระจายอยู่หลายชิ้นของหน้านั้น ชิ้นที่ค้นได้จึงไม่มีชิ้นใด
++    ครอบครบทั้งสี่รายการเลย
++
++    คืน [] เมื่ออ่านข้อความทั้งหน้าไม่ได้ ให้ผู้เรียกใช้ชิ้นเดิมตามปกติ
++    """
++    if not retrieved:
++        return []
++    files = _evidence_filenames(db, [c.chunk_id for c in retrieved])
++    pairs, rep = [], {}
++    for c in retrieved:
++        row = files.get(str(c.chunk_id))
++        doc = str(row["document_id"]) if row and row["document_id"] else None
++        if not doc or c.page_number is None:
++            continue
++        key = (doc, int(c.page_number))
++        pairs.append(key)
++        # ชิ้นที่คะแนนการค้นสูงสุดของหน้านั้นเป็นตัวแทน (ใช้ chunk_id เดิมในการหาไฟล์/หน้า)
++        if key not in rep or c.score > rep[key].score:
++            rep[key] = c
++    texts = _page_texts(db, pairs)
++    units = []
++    for key, c in rep.items():
++        text_of_page = texts.get(key)
++        if not text_of_page:
++            return []
++        units.append(c.model_copy(update={"content": text_of_page}))
++    return units
++
++
+ def _with_rag_sources(db: Session, p: "Prepared", reply: str) -> tuple[str, list[dict]]:
+     """
+     เติมบรรทัดที่มาให้คำตอบที่มาจากการค้นเอกสาร และคืนรายการที่มาแบบมีโครงสร้าง
+@@ -1890,7 +1925,14 @@
+         if not p.sources and p.citations:
+             return reply, _sources_from_line(reply)
+         return reply, list(p.sources)
+-    picked = supporting(reply, p.retrieved, p.search_query or "")
++    # คำตอบที่ไล่รายการวัดด้วย "รายการ" ไม่ใช่ความคล้ายของข้อความรวม และวัดที่ระดับ "หน้า"
++    # เพราะหน้าหนึ่งถูกตัดเป็นหลายชิ้น รายชื่อทั้งชุดจึงอาจอยู่คนละชิ้นของหน้าเดียวกัน
++    # (ดูเหตุผลเต็มใน answer_evidence.list_items — ข้อ r1-05 เมื่อ 15 ต.ค. 2569)
++    items = list_items(reply)
++    units = p.retrieved
++    if len(items) >= 2 and (pages := _retrieved_page_units(db, p.retrieved)):
++        units = pages
++    picked = supporting(reply, units, p.search_query or "", items=items)
+     files = _evidence_filenames(db, [s.chunk_id for s in picked])
+     sources: list[dict] = []
+     seen: set = set()
+--- (ไม่มีไฟล์นี้ใน production) 	2026-08-18 04:29:42.341000000 +0000
++++ (image items-round17) backend/tests/test_source_items.py	2026-10-14 23:38:47.000000000 +0000
+@@ -0,0 +1,184 @@
++"""
++คำตอบที่ไล่รายการ: ทุกรายการต้องมีหน้าที่รองรับ และหน้าที่ไม่รองรับต้องไม่ถูกอ้าง
++
++    cd backend && python tests/test_source_items.py
++
++ที่มาของชุดนี้ — ข้อ r1-05 บน production เมื่อ 15 ต.ค. 2569
++    คำตอบ "มีแคลคูลัส 1-4" ได้ที่มาเป็น ma64.pdf หน้า 139 (ตารางเปรียบเทียบที่ไม่มีคำว่า
++    แคลคูลัสเลย) กับหน้า 20 (มีแคลคูลัส 1-3) · หน้าที่มีครบทั้งสี่วิชา (หน้า 142) ไม่ถูกอ้าง
++    เพราะ
++      1. หน้า 139 ทวนชื่อหลักสูตรไทย-อังกฤษ ซึ่งกินสัดส่วนกรามของคำตอบมากกว่าชื่อวิชา
++         (วัดได้ coverage 0.292 ต่อ 0.0796)
++      2. ชื่อวิชาซ้ำกันหลายหน้า ตัวกรองกรามที่โปล่จึงตัดมันออกจากชุดที่ใช้วัด
++      3. รายชื่อทั้งสี่วิชาของหน้า 142 กระจายอยู่หลายชิ้นของหน้านั้น ไม่มีชิ้นเดียวที่ครบ
++
++ชุดนี้ไม่ใช้ฐานข้อมูลและไม่เรียกโมเดล — ใช้ชิ้นเอกสารจำลองที่เขียนข้อความแบบเดียวกับ
++เอกสารจริง (มีรหัสวิชาคั่น ไม่มีช่องว่างสม่ำเสมอ)
++"""
++import sys
++import unittest
++import uuid
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++
++from app.services.answer_claims import verify  # noqa: E402
++from app.services.answer_evidence import list_items, supporting  # noqa: E402
++
++COURSE = uuid.uuid4()
++TITLE = "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2564)"
++
++
++class Chunk:
++    """รูปร่างเดียวกับ SearchResultChunk เท่าที่ชั้นเลือกหลักฐานใช้"""
++
++    def __init__(self, page: int, content: str, score: float = 0.6) -> None:
++        self.chunk_id = uuid.uuid4()
++        self.course_id = COURSE
++        self.course_title = TITLE
++        self.page_number = page
++        self.content = content
++        self.score = score
++
++
++# หน้าที่ทวนชื่อหลักสูตรไทย-อังกฤษ แต่ไม่มีชื่อวิชาเลย (แบบ ma64.pdf หน้า 139)
++NAME_ONLY = Chunk(139, "ตารางเปรียบเทียบหลักสูตรเดิม พ.ศ. 2559 กับหลักสูตรปรับปรุง พ.ศ. 2564 "
++                       "ชื่อหลักสูตร ภาษาไทย : หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ "
++                       "ภาษาอังกฤษ : Bachelor of Science Program in Mathematics", score=0.62)
++# หน้าที่มีแคลคูลัส 1-3 (แบบ ma64.pdf หน้า 20)
++PAGE_123 = Chunk(20, "2.1) กลุ่มวิชาแกน 30 หน่วยกิต 4091403 แคลคูลัส 1 3(3-0-6) Calculus 1 "
++                     "4092403 แคลคูลัส 2 3(3-0-6) Calculus 2 4093407 แคลคูลัส 3 3(3-0-6) Calculus 3",
++                 score=0.57)
++# หน้าที่มีแคลคูลัส 4 อยู่หน้าเดียว (แบบ ma64.pdf หน้า 21)
++PAGE_4 = Chunk(21, "2.2.1) บังคับ 39 หน่วยกิต 4093408 แคลคูลัส 4 3(3-0-6) Calculus 4 "
++                   "4094204 ทฤษฎีจำนวน 1 3(3-0-6)", score=0.55)
++# หน้าที่มีครบทั้งสี่วิชาในตารางเดียว (แบบ ma64.pdf หน้า 142)
++PAGE_ALL = Chunk(142, "4091403 แคลคูลัส 1 3(3-0-6) 4091403 แคลคูลัส 1 3(3-0-6) "
++                      "4092403 แคลคูลัส 2 3(3-0-6) 4093407 แคลคูลัส 3 3(3-0-6) "
++                      "4093408 แคลคูลัส 4 3(3-0-6)", score=0.63)
++
++LIST_REPLY = ("หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in "
++              "Mathematics) พ.ศ. 2564 มีรายวิชาแคลคูลัส ได้แก่ แคลคูลัส 1 (Calculus 1), "
++              "แคลคูลัส 2 (Calculus 2), แคลคูลัส 3 (Calculus 3) และแคลคูลัส 4 (Calculus 4)")
++QUESTION = "หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาแคลคูลัสไหม"
++
++
++def pages_of(reply, chunks, question=QUESTION):
++    items = list_items(reply)
++    return [s.page_number for s in supporting(reply, chunks, question, items=items)]
++
++
++class SourceItemTests(unittest.TestCase):
++
++    def test_รายการที่คำตอบไล่ชื่อถูกดึงออกมาได้(self):
++        self.assertEqual(list_items(LIST_REPLY),
++                         ("แคลคูลัส 1", "แคลคูลัส 2", "แคลคูลัส 3", "แคลคูลัส 4"))
++
++    def test_คำตอบความเรียงไม่ถูกตีความว่าเป็นรายการ(self):
++        prose = ("ผู้เข้าศึกษาต้องสำเร็จการศึกษาระดับมัธยมศึกษาตอนปลายหรือเทียบเท่า "
++                 "หรือเป็นไปตามประกาศของมหาวิทยาลัย")
++        self.assertEqual(list_items(prose), ())
++
++    def test_รายการจากหลายหน้าต้องมีหลักฐานรองรับครบ(self):
++        """แคลคูลัส 1-3 อยู่หน้า 20 · แคลคูลัส 4 อยู่หน้า 21 — ต้องอ้างทั้งสองหน้า"""
++        chunks = [NAME_ONLY, PAGE_123, PAGE_4]
++        pages = pages_of(LIST_REPLY, chunks)
++        self.assertIn(20, pages, pages)
++        self.assertIn(21, pages, pages)
++        texts = [c.content + " · " + c.course_title for c in chunks
++                 if c.page_number in pages]
++        v = verify(LIST_REPLY, texts)
++        unsupported = [c.shown for c in v.unsupported]
++        self.assertEqual([c.shown for c in v.checked if c.kind == "item" and not c.supported],
++                         [], unsupported)
++
++    def test_หน้าที่ไม่มีเนื้อหารองรับต้องไม่ถูกอ้างเป็นที่มา(self):
++        """หน้า 139 ทวนแต่ชื่อหลักสูตร — ห้ามถูกเลือกแม้ถ้อยคำซ้ำกับคำนำของคำตอบ"""
++        pages = pages_of(LIST_REPLY, [NAME_ONLY, PAGE_123, PAGE_4, PAGE_ALL])
++        self.assertNotIn(139, pages, pages)
++
++    def test_หน้าเดียวที่ครอบครบต้องถูกเลือกก่อน(self):
++        pages = pages_of(LIST_REPLY, [NAME_ONLY, PAGE_123, PAGE_ALL])
++        self.assertEqual(pages, [142], pages)
++
++    def test_รองรับไม่ครบต้องบอกว่าข้อไหนยังยืนยันไม่ได้(self):
++        """มีแต่หน้าที่รองรับแคลคูลัส 1-3 — ต้องชี้ว่าแคลคูลัส 4 ยังยืนยันไม่ได้"""
++        chunks = [NAME_ONLY, PAGE_123]
++        pages = pages_of(LIST_REPLY, chunks)
++        self.assertEqual(pages, [20], pages)
++        v = verify(LIST_REPLY, [PAGE_123.content + " · " + PAGE_123.course_title])
++        shown = [c.shown for c in v.unsupported]
++        self.assertIn("แคลคูลัส 4", shown, [c.shown for c in v.checked])
++        self.assertNotIn("แคลคูลัส 1", shown, shown)
++        self.assertEqual(v.status, "รองรับบางส่วน", shown)
++
++    def test_คำตอบความเรียงยังใช้เส้นทางเทียบกรามตามเดิม(self):
++        """คู่ควบคุม: ไม่มีรายการ -> ต้องเลือกหน้าที่ข้อความรองรับ ไม่ใช่หน้าที่มีแต่ชื่อหลักสูตร"""
++        prose = ("กลุ่มวิชาแกนของหลักสูตรกำหนด 30 หน่วยกิต โดยมีรายวิชา 4091403 แคลคูลัส 1 "
++                 "3(3-0-6) Calculus 1 อยู่ในกลุ่มนี้")
++        pages = pages_of(prose, [NAME_ONLY, PAGE_123, PAGE_4])
++        self.assertEqual(pages, [20], pages)
++
++    def test_รายการที่มีรหัสวิชากำกับต้องหาหน้าที่มาได้(self):
++        """คำตอบเขียน "แคลคูลัส 1 (Calculus 1) รหัสวิชา 4091403" — ตารางในเอกสารวางรหัสไว้หน้าชื่อ
++
++        เจอจากการรันในอิมเมจของ release รอบ 17: ตอนเลือกหน้าใช้การเทียบตรงตัว จึงหาไม่เจอ
++        แล้วระบบขึ้นข้อความว่าจับคู่หน้าที่รองรับไม่ได้ ทั้งที่หน้า 142 มีวิชานั้นอยู่
++        """
++        reply = ("ปรากฏรายวิชาแคลคูลัสในเนื้อหา ดังนี้:\n"
++                 "- แคลคูลัส 1 (Calculus 1) รหัสวิชา 4091403\n"
++                 "- แคลคูลัส 2 (Calculus 2) รหัสวิชา 4092403\n"
++                 "- แคลคูลัส 4 (Calculus 4) รหัสวิชา 4093408")
++        pages = pages_of(reply, [NAME_ONLY, PAGE_123, PAGE_ALL])
++        self.assertEqual(pages, [142], pages)
++        v = verify(reply, [PAGE_ALL.content + " · " + PAGE_ALL.course_title])
++        self.assertEqual(v.status, "รองรับครบ", [c.shown for c in v.unsupported])
++
++    def test_รหัสวิชาผิดต้องไม่ถูกยืนยัน(self):
++        """คู่ควบคุม — ยึดรหัสเป็นเกณฑ์ ดังนั้นรหัสที่ไม่มีในหน้าต้องไม่รองรับ"""
++        reply = ("รายวิชาแคลคูลัส ดังนี้:\n"
++                 "- แคลคูลัส 1 รหัสวิชา 4091403\n"
++                 "- แคลคูลัส 9 รหัสวิชา 9999999")
++        v = verify(reply, [PAGE_ALL.content])
++        shown = [c.shown for c in v.unsupported]
++        self.assertTrue(any("9999999" in x for x in shown), [c.shown for c in v.checked])
++
++    def test_ชื่อรายการที่เขียนติดกันโดยไม่มีจุลภาค(self):
++        """โมเดลเขียน "ได้แก่ ก ข และ ค" — ชิ้นแรกถูกดึงมาติดกัน ต้องยอมรับเมื่อทุกชื่อมีในหน้า"""
++        page = ("โครงสร้างหลักสูตร 1. หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต "
++                "2. หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต "
++                "3. หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต")
++        answer = ("โครงสร้างหลักสูตรแบ่งเป็น 3 หมวดวิชา ได้แก่ หมวดวิชาศึกษาทั่วไป "
++                  "หมวดวิชาเฉพาะ และหมวดวิชาเลือกเสรี")
++        v = verify(answer, [page])
++        self.assertEqual(v.status, "รองรับครบ", [c.shown for c in v.unsupported])
++
++    def test_เลขของรายการผิดต้องยังจับได้(self):
++        """คู่ควบคุมของข้อบน — การยอมรับชื่อที่ติดกันต้องไม่ทำให้เลขวิชาผิดหลุดผ่าน"""
++        v = verify("หลักสูตรนี้มีวิชาแคลคูลัส ได้แก่ แคลคูลัส 1, แคลคูลัส 9",
++                   [PAGE_123.content])
++        self.assertIn("แคลคูลัส 9", [c.shown for c in v.unsupported])
++        self.assertEqual(v.status, "รองรับบางส่วน", [c.shown for c in v.checked])
++
++    def test_ประโยคนำของรายการไม่ถูกนับเป็นข้ออ้าง(self):
++        """ "…มีโครงสร้างหลักสูตรแบ่งเป็น 3 หมวดวิชา ดังนี้:" เป็นประโยคนำ ไม่ใช่ข้ออ้างที่ตรวจได้เอง"""
++        page = "โครงสร้างหลักสูตร 1. หมวดวิชาศึกษาทั่วไป 2. หมวดวิชาเฉพาะ 3. หมวดวิชาเลือกเสรี"
++        answer = ("หลักสูตรนี้มีโครงสร้างหลักสูตรแบ่งเป็น 3 หมวดวิชา ดังนี้:\n"
++                  "1. หมวดวิชาศึกษาทั่วไป\n2. หมวดวิชาเฉพาะ\n3. หมวดวิชาเลือกเสรี")
++        v = verify(answer, [page])
++        self.assertNotIn("มีโครงสร้างหลักสูตรแบ่งเป็น", [c.shown for c in v.checked])
++        self.assertEqual(v.status, "รองรับครบ", [c.shown for c in v.unsupported])
++
++    def test_ข้ออ้างที่มีคำลักษณนามนำหน้าต้องเทียบกับชื่อจริงได้(self):
++        """"มีรายวิชาแคลคูลัส" ต้องรองรับได้จากหน้าที่เขียน "4091403 แคลคูลัส 1"
++
++        ก่อนแก้: ชั้นตรวจหาคำว่า "รายวิชาแคลคูลัส" ตรงตัวในหน้า จึงรายงานว่ายืนยันไม่ได้
++        ทั้งที่หน้านั้นรองรับ (เจอจากข้อ r1-05 ในผลรอบ 16)
++        """
++        v = verify("หลักสูตรนี้มีรายวิชาแคลคูลัส", [PAGE_123.content])
++        self.assertEqual([c.shown for c in v.unsupported], [], [c.shown for c in v.checked])
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)

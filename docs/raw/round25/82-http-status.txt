@@ -1,0 +1,19 @@
+=== HTTP status และหัวข้อมูลของสิ่งที่ผู้ใช้ได้รับจริง  2026-10-15T13:00:51Z ===
+/                                                HTTP/1.1 200 OK | Cache-Control: no-cache | Content-Length: 1779 | Content-Type: text/html; charset=utf-8 | 
+/courses                                         HTTP/1.1 200 OK | Cache-Control: no-cache | Content-Length: 1779 | Content-Type: text/html; charset=utf-8 | 
+/courses/20c3ca9c-ff08-4e0a-8685-f782fafdc580    HTTP/1.1 200 OK | Cache-Control: no-cache | Content-Length: 1779 | Content-Type: text/html; charset=utf-8 | 
+/admin/login                                     HTTP/1.1 200 OK | Cache-Control: no-cache | Content-Length: 1779 | Content-Type: text/html; charset=utf-8 | 
+/chat                                            HTTP/1.1 200 OK | Cache-Control: no-cache | Content-Length: 1779 | Content-Type: text/html; charset=utf-8 | 
+/assets/index-3zGc5QkB.js                        HTTP/1.1 200 OK | Cache-Control: public, max-age=31536000, immutable | Content-Length: 471888 | Content-Type: text/javascript; charset=utf-8 | 
+/assets/index-CmT3E8tu.css                       HTTP/1.1 200 OK | Cache-Control: public, max-age=31536000, immutable | Content-Length: 48690 | Content-Type: text/css; charset=utf-8 | 
+/assets/index-BJ4iLcmO.js                        HTTP/1.1 200 OK | Cache-Control: public, max-age=31536000, immutable | Content-Length: 471299 | Content-Type: text/javascript; charset=utf-8 | 
+/assets/index-BHkpgChU.css                       HTTP/1.1 200 OK | Cache-Control: public, max-age=31536000, immutable | Content-Length: 48509 | Content-Type: text/css; charset=utf-8 | 
+
+=== md5 ของเนื้อหาที่เสิร์ฟจริง ===
+/                                  0b52eec66380b96ae4bc12c9be13745f
+/assets/index-3zGc5QkB.js          1fd8282873781d95b013565cf561f5c4
+/assets/index-CmT3E8tu.css         e5a22d4a3373fd061a06431e1b9b661c
+
+ค่าที่อนุมัติ: index.html 0b52eec66380b96ae4bc12c9be13745f
+               js         1fd8282873781d95b013565cf561f5c4
+               css        e5a22d4a3373fd061a06431e1b9b661c

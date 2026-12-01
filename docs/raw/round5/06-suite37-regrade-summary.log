@@ -1,0 +1,64 @@
+ Container course-advisor-system-backend-run-3a74dc6086ba Creating 
+ Container course-advisor-system-backend-run-3a74dc6086ba Created 
+ชุด suite30.json · เลือกมา 37 ข้อ
+ให้คะแนนใหม่จาก suite_container_results.json ด้วยเกณฑ์ปัจจุบัน (ไม่ยิงซ้ำ)
+====================================================================================================
+  s1-01   คาด answered            ได้ answered            เนื้อหา pass       0.03s
+  s1-02   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  s1-03   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  s1-04   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  s1-05   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  s1-06   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  s1-07   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  s2-01   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  s2-02   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  s2-03   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  s2-04   คาด answered            ได้ answered            เนื้อหา no_gold    0.02s
+  s2-05   คาด answered            ได้ answered            เนื้อหา no_gold    0.02s
+  g1-01   คาด answered            ได้ answered            เนื้อหา pass       0.01s
+  g1-02   คาด answered            ได้ answered            เนื้อหา unverified 0.01s  ต้องเปิดตารางประกาศค่าเทอมของคณะอ่านค่าจริงก่อน · ห้ามใช้ตัวเลขจาก มคอ
+  g1-03   คาด answered            ได้ answered            เนื้อหา pass       9.81s
+  g1-04   คาด small_talk          ได้ small_talk          เนื้อหา pass       0.01s
+  r1-01   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  r1-02   คาด answered            ได้ service_unavailable เนื้อหา skipped    31.51s  ไม่ได้คำตอบ (service_unavailable) — ไม่นับเป็นเนื้อหาผิด
+  r1-03   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  r1-04   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  r1-05   คาด answered            ได้ answered            เนื้อหา no_gold    19.56s
+  r1-06   คาด answered            ได้ answered            เนื้อหา no_gold    9.81s
+  r1-07   คาด answered            ได้ answered            เนื้อหา no_gold    23.82s
+  c1-01   คาด answered            ได้ answered            เนื้อหา no_gold    23.09s
+  c1-02   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  c1-03   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  c1-04   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  c1-05   คาด answered            ได้ answered            เนื้อหา unverified 0.01s  ต้องรู้ค่าเทอมจริงจากตารางประกาศก่อน (เหมือน g1-02)
+  a1-01   คาด clarify             ได้ clarify             เนื้อหา pass       17.33s
+  a1-02   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  a1-03   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  a1-04   คาด answered            ได้ answered            เนื้อหา pass       0.02s
+  a1-05   คาด answered            ได้ answered            เนื้อหา no_gold    30.14s
+  n1-01   คาด not_found           ได้ service_unavailable เนื้อหา skipped    30.14s  ไม่ได้คำตอบ (service_unavailable) — ไม่นับเป็นเนื้อหาผิด
+  n1-02   คาด out_of_scope        ได้ out_of_scope        เนื้อหา pass       28.14s
+  n1-03   คาด out_of_scope        ได้ out_of_scope        เนื้อหา pass       3.91s
+  n1-04   คาด answered            ได้ answered            เนื้อหา pass       0.94s
+====================================================================================================
+ผลของคำขอ (ชนิดเดียวต่อข้อ ไม่ทับกัน)
+  answered              35 ข้อ  (s1-01, s1-02, s1-03, s1-04, s1-05, s1-06, s1-07, s2-01, s2-02, s2-03, s2-04, s2-05, g1-01, g1-02, g1-03, g1-04, r1-01, r1-03, r1-04, r1-05, r1-06, r1-07, c1-01, c1-02, c1-03, c1-04, c1-05, a1-01, a1-02, a1-03, a1-04, a1-05, n1-02, n1-03, n1-04)
+  service_unavailable    2 ข้อ  (r1-02, n1-01)
+  รวม                   37 ข้อ  ตรงกับจำนวนที่เลือกมา
+
+คะแนนเนื้อหา — ตัวหารคือข้อที่ตอบสำเร็จและ gold ยืนยันแล้วเท่านั้น
+  ตอบสำเร็จ (answered)                35 ข้อ
+  |- นำไปให้คะแนน (pass/fail)          26 ข้อ   <- ตัวหาร
+  |    ผ่าน                            26 ข้อ
+  |    ไม่ผ่าน                           0 ข้อ
+  |- gold ยังไม่ยืนยัน (unverified)      2 ข้อ  (g1-02, c1-05)
+  |- ไม่มีเกณฑ์ (no_gold)               7 ข้อ  (s2-04, s2-05, r1-05, r1-06, r1-07, c1-01, a1-05)
+  +- ข้ามเพราะบริการขัดข้อง (skipped)    2 ข้อ  (r1-02, n1-01)
+  ตรวจยอด: 26+2+7+2 = 37 = จำนวนข้อทั้งหมด 37
+  ในนั้นเป็นข้อที่ตอบสำเร็จ 35 ข้อ -> เข้าถังที่ให้คะแนนได้ 35 ข้อ และถูกข้ามเพราะข้อความบริการขัดข้อง 0 ข้อ
+  สรุป: เนื้อหาผ่าน 26/26 ของข้อที่ให้คะแนนได้
+
+บริการมีปัญหา: 2 ข้อ  **ไม่นับเป็นเนื้อหาผิด**  (r1-02:service_unavailable, n1-01:service_unavailable)
+พฤติกรรมตรงตามคาด: 35/37 (นับทุกข้อรวมข้อที่บริการมีปัญหา)
+แหล่งอ้างอิง: วัดจากเส้นทางหน้าเว็บไม่ได้ (37 ข้อ)
+ข้อที่ควรตอบจากฐานและตอบสำเร็จ: 14 ข้อ · ช้าสุด 0.03s · เป้า 5s · ผ่าน

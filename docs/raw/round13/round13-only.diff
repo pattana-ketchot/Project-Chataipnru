@@ -1,0 +1,961 @@
+--- a/backend/app/services/chat.py (image ที่รันอยู่)
++++ b/backend/app/services/chat.py (รอบนี้)
+@@ -56,6 +56,7 @@
+ from app.services.program_names import english_name
+ from app.services.query_expansion import expand_query, thai_only_query
+ from app.services.small_talk import match_small_talk
++from app.services.answer_evidence import supporting
+ from app.services.structured_shadow import SERVED_RAG, SERVED_STRUCTURED, structured_answer
+ from app.services.subjects import answer_subject_question
+ from app.services.structured_shadow import submit as shadow_submit
+@@ -482,12 +483,19 @@
+     # เอกสารต้นฉบับของคำตอบ {"document_id": ..., "page_start": ...} มีเฉพาะคำตอบจากฐานข้อมูล
+     # ที่อ้างถึงฉบับเดียว ใช้บอกที่มาให้หน้าเว็บทำปุ่มเปิดเอกสาร ไม่มีผลกับข้อความคำตอบ
+     source: dict | None = None
+-    # ที่มาของทุกฉบับที่คำตอบจากฐานข้อมูลอ้างถึง — ว่างสำหรับคำตอบ RAG ซึ่งบอกที่มา
+-    # ผ่าน citations อยู่แล้ว สองช่องนี้จึงไม่มีทางมีค่าพร้อมกัน
++    # ที่มาของทุกฉบับที่คำตอบจากฐานข้อมูลอ้างถึง — ช่องนี้ว่างสำหรับคำตอบสาย RAG
++    #
++    # คำตอบสาย RAG มีที่มาของตัวเองเหมือนกัน แต่คัดหลังรู้ข้อความคำตอบทั้งหมด
++    # (ดู _with_rag_sources) จึงไม่ได้อยู่ใน Prepared นี้ แต่อยู่ใน ChatReply.sources และ
++    # เหตุการณ์ sources ของสตรีมแทน
+     sources: list[dict] = dc_field(default_factory=list)
+     # เวลาที่ใช้ในแต่ละขั้นของ prepare_answer — ผู้เรียกนำไปรวมกับเวลาขั้นเขียนคำตอบ
+     # แล้วพิมพ์บรรทัดเดียวต่อหนึ่งคำขอ · None เมื่อคำตอบออกจากด่านต้น ๆ ที่ไม่ได้จับเวลา
+     stages: "_Stages | None" = None
++    # ชิ้นเอกสารที่การค้นหยิบมา พร้อมเนื้อหา — เก็บไว้เพื่อคัดว่าชิ้นไหนรองรับคำตอบที่เขียนออกมาจริง
++    # ต่างจาก citations ที่เป็น "รายการที่ค้นได้" ทั้งหมด ดูเหตุผลใน services/answer_evidence.py
++    retrieved: tuple = ()
++
+ 
+ 
+ class _Stages:
+@@ -1534,7 +1542,11 @@
+             session_id=session.id,
+             status=hit["status"],
+             search_query=message,
+-            best_score=0.0,
++            # คืนค่าตามความหมายเดิมของ top_score คือ "คะแนนความใกล้ของชิ้นที่ใกล้สุด"
++            # เดิมส่ง 0.0 ทุกครั้งที่หยิบจากแคช ผู้อ่านจึงเข้าใจว่าคำตอบไม่มีหลักฐานเลย
++            # ทั้งที่ citations ที่เก็บไว้มีคะแนน 0.5-0.7 — พบเมื่อ 14 ต.ค. 2569 ตอนตรวจห้าข้อสาย RAG
++            # จึงคืนค่าสูงสุดของชิ้นที่เก็บไว้ ความหมายเดิม ไม่ได้เปลี่ยนนิยามของค่านี้
++            best_score=round(max((float(c.get("score") or 0.0) for c in hit["citations"]), default=0.0), 4),
+             citations=[ChatCitation(**c) for c in hit["citations"]],
+             canned=hit["reply"],
+             messages=[],
+@@ -1759,6 +1771,7 @@
+         search_query=search_query,
+         best_score=round(best_score, 4),
+         citations=citations,
++        retrieved=tuple(chunks) if status == "answered" else (),
+         canned=reply_text,
+         messages=messages,
+         # คำตอบที่อ้างอิงเอกสารห้ามตกไปใช้โมเดลสำรอง ดูเหตุผลใน _asks_for_a_number()
+@@ -1771,6 +1784,95 @@
+     )
+ 
+ 
++def _evidence_filenames(db: Session, chunk_ids: list) -> dict:
++    """ชื่อไฟล์เอกสารของชิ้นที่ถูกเลือกเป็นหลักฐาน (ดูชื่อจริงที่ผู้ใช้เปิดได้)"""
++    if not chunk_ids:
++        return {}
++    rows = db.execute(
++        text("""
++            SELECT ch.id AS chunk_id, ch.document_id, d.original_filename AS file
++              FROM course_chunks ch
++              LEFT JOIN course_documents d ON d.id = ch.document_id
++             WHERE ch.id = ANY(:ids)
++        """),
++        {"ids": [str(i) for i in chunk_ids]},
++    ).mappings().all()
++    return {str(r["chunk_id"]): r for r in rows}
++
++
++# ข้อความที่ใช้เมื่อจับคู่คำตอบกับหน้าเอกสารไม่ได้ — บอกตรงๆ ว่ายังยืนยันไม่ได้
++# **ห้ามเดาเลขหน้าหรือยกชื่อไฟล์ที่ไม่ได้รองรับคำตอบมาใส่** เพราะที่มาที่ชี้ผิดหน้า
++# แย่กว่าไม่มีที่มา ผู้ใช้เปิดไปแล้วไม่เจอข้อความที่อ้าง
++_NO_EVIDENCE_NOTE = (
++    "หมายเหตุ: ระบบยังจับคู่คำตอบนี้กับหน้าเอกสารที่รองรับไม่ได้ จึงยังยืนยันคำตอบนี้"
++    "กับเอกสารหลักสูตรไม่ได้ กรุณาตรวจกับเอกสารต้นฉบับก่อนนำไปใช้"
++)
++
++
++def _sources_from_line(reply: str) -> list[dict]:
++    """อ่านบรรทัด "ที่มา: ไฟล์ หน้า N" กลับมาเป็นรายการที่มา (ใช้กับคำตอบที่หยิบจากแคช)"""
++    out: list[dict] = []
++    seen: set = set()
++    for line in (reply or "").split("\n"):
++        if not line.strip().startswith("ที่มา:"):
++            continue
++        for fname, page in re.findall(r"([A-Za-z0-9_.-]+\.pdf) หน้า (\d+)", line):
++            key = (fname, int(page))
++            if key in seen:
++                continue
++            seen.add(key)
++            out.append({"file": fname, "page_start": int(page), "page_end": int(page),
++                        "course_title": None, "document_id": None, "answer_coverage": None})
++    return out
++
++
++def _with_rag_sources(db: Session, p: "Prepared", reply: str) -> tuple[str, list[dict]]:
++    """
++    เติมบรรทัดที่มาให้คำตอบที่มาจากการค้นเอกสาร และคืนรายการที่มาแบบมีโครงสร้าง
++
++    แยกสองเรื่องออกจากกันตามที่ตรวจพบเมื่อ 14 ต.ค. 2569
++        citations  รายการที่การค้นหยิบมา 20-25 ชิ้น ไม่ใช่สิ่งที่รองรับคำตอบ
++        sources    ชิ้นที่ข้อความคำตอบอ้างถึงจริง คัดด้วย answer_evidence.supporting()
++
++    คำตอบจากฐานข้อมูลหลักสูตร (ด่านทางเร็ว) มี p.sources ของตัวเองและเติมบรรทัดที่มา
++    ไว้ในข้อความแล้ว จึงไม่แตะ
++    """
++    if p.status != "answered" or not p.retrieved:
++        # คำตอบที่หยิบมาจากแคชไม่มีชิ้นเอกสารอยู่แล้ว จึงคิดหลักฐานใหม่ไม่ได้
++        # แต่ข้อความที่เก็บไว้มีบรรทัดที่มาอยู่ อ่านกลับมาเป็นช่อง sources ได้ เพื่อให้ผู้เรียก API
++        # เห็นที่มาเหมือนกันทั้งคำตอบสดและคำตอบจากแคช (ไม่ต้องเพิ่มคอลัมน์ในตารางแคช)
++        if not p.sources and p.citations:
++            return reply, _sources_from_line(reply)
++        return reply, list(p.sources)
++    picked = supporting(reply, p.retrieved, p.search_query or "")
++    files = _evidence_filenames(db, [s.chunk_id for s in picked])
++    sources: list[dict] = []
++    seen: set = set()
++    for s in picked:
++        row = files.get(str(s.chunk_id))
++        if row is None or not row["file"]:
++            continue
++        key = (row["file"], s.page_number)
++        if key in seen:
++            continue
++        seen.add(key)
++        sources.append({
++            "file": row["file"],
++            "page_start": s.page_number,
++            "page_end": s.page_number,
++            "course_title": s.course_title,
++            "document_id": str(row["document_id"]) if row["document_id"] else None,
++            # สัดส่วนของข้อความคำตอบที่หน้านี้ครอบได้ ไม่ใช่คะแนนการค้นและไม่ใช่ความมั่นใจว่าคำตอบถูก
++            "answer_coverage": s.coverage,
++        })
++    if not sources:
++        return f"{reply.rstrip()}\n\n{_NO_EVIDENCE_NOTE}", []
++    line = "ที่มา: " + "; ".join(
++        f"{x['file']} หน้า {x['page_start']}" if x["page_start"] else x["file"] for x in sources
++    )
++    return f"{reply.rstrip()}\n\n{line}", sources
++
++
+ def answer_question(
+     db: Session,
+     user_id: uuid.UUID,
+@@ -1787,6 +1889,7 @@
+     # มากที่สุด จึงต้องพิมพ์บรรทัด timing ใน finally ไม่ใช่หลังทุกอย่างสำเร็จ
+     p: Prepared | None = None
+     outcome = "ok"
++    rag_sources: list[dict] = []
+     try:
+         p = _with_structured(prepare_answer(db, user_id, session_id, message, prior), message)
+         outer.mark("prepare")
+@@ -1804,6 +1907,9 @@
+             ).strip()
+         outer.mark("write_answer")
+ 
++        # เติมที่มาที่รองรับคำตอบก่อนเก็บ/เข้าแคช เพื่อให้คำตอบที่หยิบจากแคชมีที่มาเหมือนกัน
++        reply_text, rag_sources = _with_rag_sources(db, p, reply_text)
++
+         _persist(db, p.session_id, message, reply_text)
+         if p.cacheable:
+             cache_store(
+@@ -1834,7 +1940,8 @@
+         # ให้บอกที่มา — ก่อนหน้านี้ /chat ไม่ได้ส่งสองช่องนี้ออกมาเลย ทั้งที่ /chat/stream
+         # ส่งอยู่แล้วใน meta ผู้ที่เรียก /chat จึงมองไม่เห็นว่าคำตอบอ้างอิงเอกสารใดหน้าใด
+         source=p.source,
+-        sources=p.sources,
++        # คำตอบจากฐานหลักสูตรใช้ p.sources เดิม · คำตอบจากการค้นเอกสารใช้ชิ้นที่รองรับคำตอบจริง
++        sources=rag_sources,
+     )
+ 
+ 
+@@ -1952,6 +2059,15 @@
+         outer.mark("write_answer")
+ 
+         with SessionLocal() as fresh:
++            # คัดที่มาที่รองรับคำตอบ แล้วส่งส่วนที่เติมเป็น token ก้อนสุดท้าย
++            # ทำหลังโมเดลเขียนจบ เพราะต้องรู้ข้อความคำตอบทั้งหมดก่อนจึงรู้ว่าหน้าไหนรองรับ
++            # header ส่งไม่ได้แล้วเพราะ header ออกไปกับไบต์แรก จึงส่งเป็นเหตุการณ์ sources แทน
++            augmented, rag_sources = _with_rag_sources(fresh, p, reply_text)
++            if augmented != reply_text:
++                yield _sse("token", {"t": augmented[len(reply_text.rstrip()):]})
++                reply_text = augmented
++            if rag_sources:
++                yield _sse("sources", {"sources": rag_sources})
+             _persist(fresh, p.session_id, message, reply_text)
+             if p.cacheable:
+                 cache_store(
+--- a/backend/app/services/tuition.py (image ที่รันอยู่)
++++ b/backend/app/services/tuition.py (รอบนี้)
+@@ -130,10 +130,16 @@
+ 
+ 
+ def describe(item: dict) -> str:
+-    """แปลงหนึ่งแถวเป็นข้อความสั้นสำหรับใส่ในตารางเปรียบเทียบ"""
+-    parts = [f"ภาคปกติ {item['regular']:,} บาท"]
+-    parts.append(f"ภาคเสาร์-อาทิตย์ {item['weekend']:,} บาท" if item["weekend"] else "ไม่เปิดรับภาคเสาร์-อาทิตย์")
+-    return " · ".join(parts)
++    """
++    แปลงหนึ่งแถวเป็นข้อความสั้นสำหรับใส่ในตารางเปรียบเทียบ
++
++    **ห้ามสรุปจากอัตราว่าสาขานั้นเปิดรับภาค กศ.พบ หรือไม่** — ตารางประกาศให้อัตราของ
++    ภาคนั้นไว้ทุกสาขา แต่ไม่ได้บอกสถานะการเปิดรับ · รอบก่อนระบบเคยตอบว่า
++    "ไม่เปิดรับภาคเสาร์-อาทิตย์" เพราะช่องอัตราว่าง ซึ่งเป็นการสรุปเกินหลักฐาน
++    (ตรวจเมื่อ 14 ต.ค. 2569 เทียบกับประกาศจริง 9 สาขาถูกบอกผิดแบบนี้)
++    """
++    return (f"ภาคปกติ {item['regular']:,} บาท · "
++            f"ภาค กศ.พบ (เสาร์-อาทิตย์) {item['kor_sor_por']:,} บาท")
+ 
+ 
+ def answer(question: str) -> str:
+@@ -145,7 +151,12 @@
+     """
+     data = _data()
+     item = find_program(question)
+-    tail = f"\n\nที่มา: {data['_source']} — {data['_disclaimer']}"
++    # ที่มาต้องมีวันที่ของข้อมูลและลิงก์ต้นทาง เพราะอัตราเปลี่ยนได้ตามประกาศใหม่
++    # และระบบไม่มีทางรู้เองว่าตัวเลขล้าสมัย · ห้ามเรียกวันนี้ว่าเป็นวันที่ออกประกาศ
++    tail = (f"\n\nที่มา: {data['_source']}"
++            f"\n{data['_as_of']} (วันที่ของข้อมูลในตาราง ไม่ใช่วันที่ออกประกาศ)"
++            f"\n{data['_source_url']}"
++            f"\n{data['_disclaimer']}")
+ 
+     if item is None:
+         names = ", ".join(p["name"] for p in data["programs"][:4])
+@@ -161,7 +172,12 @@
+     current = next((a for a in item.get("aliases", []) if _normalise(a) in asked), None)
+     shown = current or item["name"]
+ 
+-    lines = [f"สาขา{shown} ({item['degree']}) ค่าเทอม{describe(item)}"]
++    lines = [f"สาขา{shown} ({item['degree']}) ค่าเทอม ({data['_unit']}) {describe(item)}"]
++    lines.append(f"ค่าธรรมเนียมแรกเข้า {item['first_fee']:,} บาท ชำระในภาคการศึกษาแรกที่เข้าศึกษาเท่านั้น")
++    # แยก "อัตราของภาค กศ.พบ" ออกจาก "สาขานี้เปิดรับภาคนั้นหรือไม่" ซึ่งประกาศไม่ได้บอก
++    if item.get("weekend_admission") is None:
++        lines.append("ตารางให้อัตราภาค กศ.พบ ไว้ทุกสาขา แต่ไม่ได้ระบุว่าสาขานี้เปิดรับภาคนั้นหรือไม่ "
++                     "ต้องตรวจกับประกาศรับสมัครของมหาวิทยาลัยอีกครั้งครับ")
+     if current:
+         lines.append(f"(ประกาศค่าเทอมยังใช้ชื่อเดิมว่า \"{item['name']}\" ซึ่งเป็นหลักสูตรเดียวกันที่ปรับปรุงมา)")
+     if item["regular"] >= 20000:
+--- a/backend/app/services/program_match.py (image ที่รันอยู่)
++++ b/backend/app/services/program_match.py (รอบนี้)
+@@ -69,7 +69,12 @@
+ 
+ from llm.connector import ChatMessage as LLMMessage, LLMConnectionError  # noqa: E402
+ 
+-from llm.prompts import MATCH_RATIONALE_SYSTEM_PROMPT, build_match_rationale_prompt  # noqa: E402
++from app.services.answer_evidence import quote_is_supported  # noqa: E402
++from llm.prompts import (  # noqa: E402
++    MATCH_RATIONALE_SYSTEM_PROMPT,
++    NO_EVIDENCE_MARKER,
++    build_match_rationale_prompt,
++)
+ 
+ logger = logging.getLogger("course_advisor")
+ 
+@@ -525,6 +530,54 @@
+     ]
+ 
+ 
++def _verified_rationales(raw: dict, evidence: list[dict]) -> dict[str, str]:
++    """
++    รับเฉพาะเหตุผลที่มีข้อความอ้างอิงซึ่งอยู่ในเนื้อหาของหลักสูตรนั้นจริง
++
++    ตรวจเมื่อ 14 ต.ค. 2569 (ข้อ a1-05): คำแนะนำอ้างว่าวิทยาการคอมพิวเตอร์สอน
++    "ทั้งภาคทฤษฎีและปฏิบัติเพื่อพัฒนานวัตกรรมทางคอมพิวเตอร์" ซึ่งไม่ปรากฏใน cs66.pdf เลย
++    (วลี "ภาคทฤษฎีและปฏิบัติ" อยู่ในเอกสารของเทคโนโลยีสารสนเทศ) และอ้างว่าเทคโนโลยี
++    สารสนเทศเน้น "การออกแบบพัฒนาระบบสารสนเทศและคอมพิวเตอร์" ซึ่งก็ไม่ใช่ถ้อยคำในเล่มนั้น
++    อาการนี้คือการยืมข้อมูลข้ามหลักสูตรและการเติมถ้อยคำเกินเอกสาร
++
++    อนุญาตให้สรุปความได้ (ไม่บังคับให้ลอก) แต่ข้อความอ้างอิงต้องตรวจได้ · เหตุผลที่ไม่มี
++    ข้อความอ้างอิงหรืออ้างแล้วไม่ตรงจะถูกทิ้ง แล้วผู้เรียกใช้ข้อความมาตรฐานแทน
++    ซึ่งไม่เพิ่มข้อเท็จจริงใดที่เอกสารไม่ได้เขียนไว้
++    """
++    excerpt_of = {str(e["title"]): str(e.get("excerpt") or "") for e in evidence}
++    out: dict[str, str] = {}
++    for title, value in (raw or {}).items():
++        key = str(title)
++        if isinstance(value, dict):
++            reason = str(value.get("เหตุผล") or value.get("rationale") or "").strip()
++            quote = str(value.get("ข้อความอ้างอิง") or value.get("quote") or "").strip()
++        else:
++            reason, quote = str(value).strip(), ""
++        if not reason:
++            continue
++        if NO_EVIDENCE_MARKER in reason:
++            out[key] = reason
++            continue
++        source = excerpt_of.get(key) or _excerpt_like(key, excerpt_of)
++        if source is None:
++            logger.warning("เหตุผลอ้างหลักสูตรที่ไม่ได้ส่งหลักฐานไป: %r", key[:60])
++            continue
++        if not quote_is_supported(quote, source):
++            logger.warning("ทิ้งเหตุผลที่ข้อความอ้างอิงไม่อยู่ในเอกสารของหลักสูตรนั้น: %r", key[:60])
++            continue
++        out[key] = reason
++    return out
++
++
++def _excerpt_like(title: str, excerpt_of: dict[str, str]) -> str | None:
++    """เทียบชื่อหลักสูตรแบบหลวมเหมือน _rationale_for เพราะโมเดลเติม/ตัดคำนำหน้าได้"""
++    want = _rationale_key(title)
++    for k, v in excerpt_of.items():
++        if _rationale_key(k) == want:
++            return v
++    return None
++
++
+ def _generate_rationales(connector, profile_text: str, evidence: list[dict]) -> dict[str, str]:
+     """
+     ให้โมเดลเขียนเหตุผลของแต่ละหลักสูตร คืน dict ว่างถ้าล้ม
+@@ -566,7 +619,7 @@
+             num_predict=connector.answer_token_cap,
+         )
+         data = json.loads(raw)
+-        out = {str(k): str(v) for k, v in data.get("rationales", {}).items()}
++        out = _verified_rationales(data.get("rationales", {}), evidence)
+         if not out:
+             # JSON ถูกต้องแต่ไม่มีเนื้อหา — คนละอาการกับเรียกโมเดลไม่ได้ และเป็นอาการ
+             # ที่เคยเกิดจริงประมาณหนึ่งในสี่ของการเรียก โดยไม่มีร่องรอยอะไรทิ้งไว้เลย
+--- a/backend/app/schemas/chat.py (image ที่รันอยู่)
++++ b/backend/app/schemas/chat.py (รอบนี้)
+@@ -25,6 +25,10 @@
+     # คำถามที่ถูกเขียนใหม่ก่อนนำไปค้นหา — เปิดเผยไว้เพื่อให้ตรวจสอบและ debug ได้
+     # ว่าระบบตีความคำถามต่อเนื่องถูกหรือไม่ (มีประโยชน์มากตอนสาธิต)
+     search_query: str
++    # คะแนนความใกล้ของชิ้นเอกสารที่ใกล้คำถามมากสุด (1 - cosine distance)
++    # **ไม่ใช่ความมั่นใจว่าคำตอบถูก** และไม่ใช่สัดส่วนข้อความที่มีหลักฐานรองรับ
++    # สัดส่วนที่รองรับคำตอบอยู่ในช่อง answer_coverage ของแต่ละรายใน sources
++    # คำตอบที่ไม่ได้ค้นเอกสาร (ทักทาย ตอบจากฐาน หรือปฏิเสธ) ค่านี้เป็น 0.0 เพราะไม่ได้ค้น
+     top_score: float
+     # แยกสามสถานะให้ชัด เพราะ "ปฏิเสธเพราะนอกเรื่อง" กับ "อยู่ในเรื่องแต่เอกสาร
+     # ไม่มีคำตอบ" เป็นคนละกรณีที่ผู้ใช้ควรได้ข้อความต่างกัน และตอนวัดผลก็ต้อง
+@@ -39,6 +43,9 @@
+     #   sources  ครบทุกฉบับที่คำตอบอ้างถึง ใช้ตรวจความถูกต้องของแหล่งอ้างอิง
+     #
+     # เพิ่มเข้ามาเป็นค่าตั้งต้น ผู้เรียกเดิมที่ไม่รู้จักสองคีย์นี้ทำงานได้เหมือนเดิม
++    #
++    # ตั้งแต่ 14 ต.ค. 2569 คำตอบที่มาจากการค้นเอกสารก็มี sources ด้วย โดยเป็นชิ้นที่รองรับ
++    # ข้อความคำตอบจริง ซึ่งเป็นชุดย่อยของ citations · สองช่องมีพร้อมกันได้สำหรับคำตอบสายนี้
+     source: dict | None = None
+     sources: list[dict] = Field(default_factory=list)
+ 
+--- a/backend/app/data/tuition.json (image ที่รันอยู่)
++++ b/backend/app/data/tuition.json (รอบนี้)
+@@ -1,100 +1,164 @@
+ {
+-  "_source": "ประกาศรายละเอียดค่าเทอมของคณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพระนคร",
++  "_source": "ตารางสรุปอัตราค่าธรรมเนียมการศึกษาระดับปริญญาตรี แบบเหมาจ่าย คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพระนคร (สำนักส่งเสริมวิชาการและงานทะเบียน)",
++  "_source_url": "https://acade.pnru.ac.th/files/NewWeb/Fee/001.pdf",
++  "_source_refers_to": "ตารางระบุว่าอ้างอิงประกาศมหาวิทยาลัยราชภัฏพระนคร เรื่อง กำหนดอัตราค่าธรรมเนียมการศึกษาสำหรับนักศึกษา โดยไม่ได้พิมพ์วันที่หรือเลขที่ของประกาศไว้ในตาราง",
++  "_as_of": "ข้อมูล ณ วันที่ 13 พฤศจิกายน 2568",
++  "_as_of_note": "วันที่นี้เป็นวันที่ของข้อมูลในตาราง ไม่ใช่วันที่ออกประกาศ · ตารางระบุว่าหากมีประกาศเพิ่มเติมหรือเปลี่ยนแปลงจะปรับตารางให้เป็นข้อมูลปัจจุบัน จึงต้องกลับไปตรวจลิงก์ต้นทางเป็นระยะ",
++  "_unit": "บาทต่อภาคการศึกษา",
++  "_first_fee_note": "ค่าธรรมเนียมแรกเข้าชำระเงินในภาคการศึกษาแรกที่เข้าศึกษาเท่านั้น",
++  "_weekend_note": "ตารางให้อัตราของภาค กศ.พบ (โครงการจัดการศึกษาสำหรับพัฒนาบุคลากร ซึ่งเรียนเสาร์-อาทิตย์) ไว้ทุกสาขา แต่ไม่ได้ระบุว่าสาขาใดเปิดรับภาคนั้นจริง จึงห้ามสรุปสถานะเปิดรับจากการมีอัตรา — ช่อง weekend_admission จึงเป็น null (ยังไม่มีหลักฐาน)",
+   "_note": "ข้อมูลนี้ไม่ได้มาจากเอกสาร มคอ.2 จึงเก็บแยกและต้องระบุที่มาทุกครั้งที่นำไปตอบ เอกสาร มคอ.2 ระบุเพียงงบประมาณที่มหาวิทยาลัยใช้ต่อนักศึกษาหนึ่งคน (ราว 22,000 บาท) ซึ่งเป็นคนละเรื่องกับค่าเทอมที่นักศึกษาจ่ายจริง และเคยทำให้ระบบตอบผิดมาแล้ว",
+   "_disclaimer": "สาขาวิชาที่เปิดรับหรือไม่เปิดรับอาจมีการเปลี่ยนแปลง ให้ติดตามประกาศของมหาวิทยาลัยอีกครั้ง",
+-  "_currency": "บาทต่อภาคการศึกษา",
+-  "_academic_year_note": "อัตรานี้ใช้เหมือนกันทุกปีการศึกษา ไม่ได้ผูกกับปีใดปีหนึ่ง (ยืนยันโดยผู้ดูแลโปรเจค) จึงไม่ต้องแก้ทุกปี แต่ถ้าคณะประกาศปรับอัตราเมื่อใดต้องมาแก้ไฟล์นี้ เพราะระบบตอบจากที่นี่โดยตรงและไม่มีทางรู้เองว่าตัวเลขล้าสมัย",
+   "_renamed_note": "คณะปรับปรุงหลักสูตรและเปลี่ยนชื่อบางสาขา ตารางค่าเทอมยังใช้ชื่อเดิม จึงผูกชื่อใหม่ไว้ในช่อง aliases เพื่อให้ค้นเจอจากทั้งสองชื่อ",
+   "programs": [
+     {
++      "name": "การแพทย์แผนไทยประยุกต์บัณฑิต",
++      "degree": "พทป.บ. 4 ปี",
++      "first_fee": 4500,
++      "regular": 30000,
++      "kor_sor_por": 32000,
++      "weekend_admission": null,
++      "aliases": [
++        "การแพทย์แผนไทยประยุกต์"
++      ]
++    },
++    {
++      "name": "คหกรรมศาสตร์",
++      "degree": "ศศ.บ. 4 ปี",
++      "first_fee": 4500,
++      "regular": 11000,
++      "kor_sor_por": 13000,
++      "weekend_admission": null
++    },
++    {
+       "name": "คณิตศาสตร์",
+-      "degree": "วท.บ.",
++      "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": null
++      "kor_sor_por": 14000,
++      "weekend_admission": null
+     },
+     {
+       "name": "เทคโนโลยีสารสนเทศ",
+       "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": 14000
++      "kor_sor_por": 14000,
++      "weekend_admission": null
+     },
+     {
+       "name": "วิทยาการคอมพิวเตอร์",
+       "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": 14000
++      "kor_sor_por": 14000,
++      "weekend_admission": null
+     },
+     {
+-      "name": "วิทยาศาสตร์และเทคโนโลยีการอาหาร",
++      "name": "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่",
+       "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": null,
++      "kor_sor_por": 14000,
++      "weekend_admission": null,
+       "aliases": [
++        "วิทยาศาสตร์และเทคโนโลยีการอาหาร",
+         "เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่"
+       ]
+     },
+     {
+       "name": "เทคโนโลยีการจัดการสุขภาพ",
+       "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": null
++      "kor_sor_por": 14000,
++      "weekend_admission": null
+     },
+     {
+       "name": "วิทยาศาสตร์เครื่องสำอาง",
+       "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": null
++      "kor_sor_por": 14000,
++      "weekend_admission": null
+     },
+     {
+-      "name": "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย",
++      "name": "คอมพิวเตอร์แอนิเมชั่นและมัลติมีเดีย",
+       "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": 14000
+-    },
+-    {
+-      "name": "การแพทย์แผนไทยประยุกต์",
+-      "degree": "พทป.บ. 4 ปี",
+-      "regular": 30000,
+-      "weekend": null
++      "kor_sor_por": 14000,
++      "weekend_admission": null,
++      "aliases": [
++        "คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย"
++      ]
+     },
+     {
+       "name": "นวัตกรรมและเทคโนโลยีผลิตภัณฑ์",
+       "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": 14000,
++      "kor_sor_por": 14000,
++      "weekend_admission": null,
+       "aliases": [
+         "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ"
+       ]
+     },
+     {
+-      "name": "คหกรรมศาสตร์",
+-      "degree": "ศศ.บ. 4 ปี",
+-      "regular": 11000,
+-      "weekend": null
+-    },
+-    {
+       "name": "การจัดการเทคโนโลยีการเกษตรสมัยใหม่",
+       "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": 14000
++      "kor_sor_por": 14000,
++      "weekend_admission": null
+     },
+     {
+       "name": "การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ",
+       "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
++      "regular": 12000,
++      "kor_sor_por": 14000,
++      "weekend_admission": null
++    },
++    {
++      "name": "วิทยาการการผลิตผลิตภัณฑ์ชุมชนท้องถิ่น",
++      "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": null
++      "kor_sor_por": 14000,
++      "weekend_admission": null
+     },
+     {
+       "name": "วิทยาศาสตร์สำหรับอุตสาหกรรมท้องถิ่น",
+       "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": null
++      "kor_sor_por": 14000,
++      "weekend_admission": null
+     },
+     {
+-      "name": "วิทยาการการผลิตผลิตภัณฑ์ชุมชนท้องถิ่น",
++      "name": "เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ",
++      "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
++      "regular": 12000,
++      "kor_sor_por": 14000,
++      "weekend_admission": null
++    },
++    {
++      "name": "การประกอบอาหารและการบริการอาหาร",
++      "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
++      "regular": 12000,
++      "kor_sor_por": 14000,
++      "weekend_admission": null
++    },
++    {
++      "name": "เทคโนโลยีการเกษตรสมัยใหม่",
+       "degree": "วท.บ. 4 ปี",
++      "first_fee": 4500,
+       "regular": 12000,
+-      "weekend": null
++      "kor_sor_por": 14000,
++      "weekend_admission": null
+     }
+   ]
+ }
+--- a/llm/prompts.py (image ที่รันอยู่)
++++ b/llm/prompts.py (รอบนี้)
+@@ -515,8 +515,15 @@
+ - ถ้าเนื้อหาที่ให้มาไม่พอจะบอกได้ว่าเข้ากันตรงไหน ให้ตอบว่า {NO_EVIDENCE_MARKER}
+   เพียงอย่างเดียว ห้ามเขียนอย่างอื่นประกอบ และห้ามพยายามหาเหตุผลให้จนได้
+ 
++ทุกเหตุผลต้องมีข้อความอ้างอิงที่ยกมาแบบตรงตัวอักษร:
++- เหตุผลเขียนสรุปความได้ ไม่ต้องลอกถ้อยคำ แต่ต้องแนบข้อความที่ยกมาตรงตัวอักษรมาด้วย
++- ข้อความที่ยกมาต้องมาจากเนื้อหาของ **หลักสูตรนั้นเอง** ห้ามยกข้ามหลักสูตร
++- ยกมาอย่างน้อย 12 ตัวอักษร และต้องเป็นส่วนที่รองรับเหตุผลที่เขียน ไม่ใช่ชื่อหลักสูตรเฉย ๆ
++- ระบบจะตรวจว่าข้อความที่ยกมาอยู่ในเนื้อหาของหลักสูตรนั้นจริงหรือไม่ ถ้าไม่ตรง เหตุผลนั้นจะถูกทิ้ง
++  และแสดงข้อความมาตรฐานแทน การแต่งข้อความอ้างอิงจึงไม่มีประโยชน์
++
+ ตอบเป็น JSON รูปแบบนี้เท่านั้น โดยคีย์คือชื่อหลักสูตรตามที่ให้มาแบบตรงตัวอักษร:
+-{{"rationales": {{"<ชื่อหลักสูตร>": "<เหตุผล>"}}}}
++{{"rationales": {{"<ชื่อหลักสูตร>": {{"เหตุผล": "<สรุปความได้>", "ข้อความอ้างอิง": "<ยกมาตรงตัวอักษรจากเนื้อหาของหลักสูตรนี้>"}}}}}}
+ """
+ 
+ 
+--- a/backend/app/services/answer_evidence.py (ไฟล์ใหม่)
++++ b/backend/app/services/answer_evidence.py
+@@ -0,0 +1,162 @@
++"""
++คัดว่า "ชิ้นเอกสารไหนรองรับคำตอบนี้จริง" ออกจาก "รายการที่การค้นหยิบมา"
++
++ทำไมต้องแยกสองอย่างนี้
++---------------------
++การค้นด้วยเวกเตอร์คืนชิ้นที่ "ใกล้เคียงคำถาม" มา 20–25 ชิ้นต่อคำถาม ซึ่งไม่ใช่สิ่งเดียวกับ
++ชิ้นที่ "ถูกใช้เขียนคำตอบ" · ตรวจเมื่อ 14 ต.ค. 2569 พบว่าคำถามคุณสมบัติผู้เข้าศึกษาของ
++เทคโนโลยีสารสนเทศได้ citation อันดับหนึ่งเป็น it66.pdf หน้า 161 ซึ่งเป็นภาคผนวกข้อบังคับ
++การรับเข้าของมหาวิทยาลัย (เรื่องประวัติอาชญากรรม) ขณะที่คำตอบจริงมาจากหน้า 16 §2.2
++การหยิบ citation คะแนนสูงสุดมาแสดงเป็น "ที่มา" จึงพาผู้ใช้ไปหน้าที่ไม่ได้รองรับคำตอบ
++
++วิธีที่ใช้
++---------
++เทียบ n-gram ระดับตัวอักษรระหว่างข้อความคำตอบกับเนื้อชิ้นเอกสาร แล้วเลือกชิ้นที่ "ครอบ
++ข้อความคำตอบ" ได้มากที่สุดแบบไล่เก็บ (greedy set cover) จึงรองรับคำตอบที่สังเคราะห์จาก
++หลายเอกสารได้เอง · เป็นการคำนวณด้วยโค้ด ไม่เรียกโมเดล ผลเดิมทุกครั้งสำหรับข้อความเดิม
++
++ข้อความไทยในเอกสารชุดนี้แทรกช่องว่างกลางคำและเก็บวรรณยุกต์ไว้ใน Private Use Area
++(ดู pipeline/mko/extract_list_items.py) จึงต้องตัดสองอย่างนั้นออกก่อนเทียบ ไม่งั้นข้อความ
++เดียวกันจะเทียบไม่ตรงเพราะต่างกันแค่รูปอักขระ
++
++ถ้าไม่มีชิ้นใดครอบคำตอบถึงเกณฑ์ **จะไม่เดาเลขหน้าให้** แต่คืนค่าว่างเพื่อให้ผู้เรียกบอก
++ผู้ใช้ว่ายังชี้หน้าที่รองรับไม่ได้
++"""
++from __future__ import annotations
++
++import re
++from collections import Counter
++from dataclasses import dataclass
++from typing import Protocol, Sequence
++
++# ความยาว n-gram — วัดกับคำตอบจริงห้าข้อเมื่อ 14 ต.ค. 2569 กวาดค่า 5/6/7/10
++#
++# ยาว 10 ตัวอักษรจับรายการแบบตารางไม่ได้ เพราะเล่มมีรหัสวิชาคั่นกลาง — คำตอบ
++# "มีแคลคูลัส 1, 2, 3 และ 4" จึงเทียบไม่ติดกับหน้าที่มีรายชื่อครบทั้งสี่วิชา (ma64.pdf หน้า 142)
++# ยาว 6 จับหน้านั้นได้ และยังเลือกหน้า 16 (ไม่ใช่หน้า 161) ให้คำถามคุณสมบัติผู้เข้าศึกษา
++# สั้นกว่า 5 เริ่มชนพยางค์ทั่วไป
++GRAM = 6
++# ชิ้นแรกต้องครอบคำตอบได้ไม่น้อยกว่านี้ ไม่ถึงเกณฑ์ถือว่ายังยืนยันที่มาไม่ได้
++MIN_COVERAGE = 0.08
++# ชิ้นถัดไปต้องเพิ่มความครอบคลุมได้ไม่น้อยกว่านี้ ไม่งั้นไม่ต้องเพิ่มที่มา
++MIN_GAIN = 0.05
++# พอครอบได้เท่านี้ก็หยุด ไม่ต้องไล่ให้ครบทุกชิ้น
++ENOUGH = 0.90
++MAX_SOURCES = 4
++# ข้อความประจำเล่ม (ชื่อหลักสูตร ชื่อปริญญา หน่วยกิตรวม) โปล่อยู่หลายหน้า ถ้านับรวม
++# ด้วย ชิ้นที่ไม่เกี่ยวกับสาระของคำตอบก็ได้ความครอบคลุมสูง — คำถามวิชาแคลคูลัสเคยเลือกหน้า
++# ตารางเปรียบเทียบหลักสูตรเก่า-ใหม่มาเป็นที่มา เพราะชื่อหลักสูตรกับเลข 130 ซ้ำกับคำตอบ
++# จึงนับเฉพาะ n-gram ที่โปล่ไม่เกินสัดส่วนนี้ของชิ้นที่ค้นได้
++COMMON_SHARE = 0.4
++
++_MARKS = re.compile(r"[ัิ-ฺ็-๎-\s]")
++# บรรทัดที่มาที่ระบบเติมเอง ไม่ใช่เนื้อคำตอบ จึงไม่นับเป็นสิ่งที่ต้องหาหลักฐานรองรับ
++_SOURCE_LINE = re.compile(r"^\s*(ที่มา|หมายเหตุ)\s*:.*$", re.MULTILINE)
++
++
++class Chunk(Protocol):
++    """รูปร่างที่ต้องการจากผลการค้น (SearchResultChunk ใช้ได้ตรงๆ)"""
++
++    chunk_id: object
++    course_id: object
++    course_title: str
++    page_number: int | None
++    content: str
++    score: float
++
++
++@dataclass(frozen=True)
++class Support:
++    chunk_id: object
++    course_id: object
++    course_title: str
++    page_number: int | None
++    # สัดส่วนของข้อความคำตอบที่ชิ้นนี้ครอบได้ (ไม่ใช่คะแนนการค้น และไม่ใช่ความมั่นใจว่าคำตอบถูก)
++    coverage: float
++
++
++def normalise(text: str) -> str:
++    return _MARKS.sub("", text or "")
++
++
++def _grams(text: str, n: int = GRAM) -> set[str]:
++    flat = normalise(text)
++    if len(flat) < n:
++        return {flat} if flat else set()
++    return {flat[i:i + n] for i in range(len(flat) - n + 1)}
++
++
++def answer_body(reply: str) -> str:
++    """ตัดบรรทัดที่มา/หมายเหตุที่ระบบเติมออก เหลือเฉพาะเนื้อคำตอบ"""
++    return _SOURCE_LINE.sub("", reply or "").strip()
++
++
++def supporting(reply: str, chunks: Sequence[Chunk], question: str = "") -> tuple[Support, ...]:
++    """
++    คืนชิ้นที่รองรับคำตอบ เรียงตามลำดับที่เลือกได้ · คืน () เมื่อไม่มีชิ้นใดถึงเกณฑ์
++
++    ไม่เลือกตามคะแนนการค้นโดยเจตนา — เลือกจากข้อความที่รองรับคำตอบจริง
++
++    ตัด "กรอบของคำตอบ" ออกก่อนวัด: ข้อความจากคำถามเอง และชื่อหลักสูตรที่คำตอบ
++    ยกขึ้นนำ ไม่ใช่หลักฐานของข้ออ้าง · วัดกับคำตอบจริงเมื่อ 14 ต.ค. 2569 พบว่าคำตอบ
++    "หลักสูตรคณิตศาสตร์ 2564 มีแคลคูลัส 1-4" มีชื่อหลักสูตรไทย-อังกริษเป็น 56% ของ
++    คำตอบ หน้าผนวกท้ายเล่มที่ทวนชื่อหลักสูตรจึงเอาชนะหน้าที่มีรายชื่อแคลคูลัสครบสี่วิชา
++    """
++    want = _grams(answer_body(reply))
++    if not want or not chunks:
++        return ()
++    # กรอบที่ไม่ใช่สาระ: คำถามเอง กับชื่อหลักสูตรทุกชื่อที่ปรากฏในผลการค้น
++    frame = _grams(question)
++    for c in chunks:
++        frame |= _grams(c.course_title)
++    if (specific := want - frame):
++        want = specific
++    pools = [(c, _grams(c.content)) for c in chunks]
++    # ตัดข้อความประจำเล่มออกก่อนวัด เหลือเฉพาะส่วนที่เป็นสาระของคำตอบนี้
++    df = Counter()
++    for _, pool in pools:
++        df.update(want & pool)
++    cap = max(1, int(len(pools) * COMMON_SHARE))
++    distinctive = {g for g in want if df[g] <= cap}
++    if distinctive:
++        want = distinctive
++    covered: set[str] = set()
++    picked: list[Support] = []
++    while len(picked) < MAX_SOURCES:
++        best, best_gain, best_hits = None, 0.0, set()
++        for c, pool in pools:
++            if any(p.chunk_id == c.chunk_id for p in picked):
++                continue
++            hits = (want & pool) - covered
++            gain = len(hits) / len(want)
++            if gain > best_gain:
++                best, best_gain, best_hits = c, gain, hits
++        if best is None:
++            break
++        floor = MIN_COVERAGE if not picked else MIN_GAIN
++        if best_gain < floor:
++            break
++        covered |= best_hits
++        picked.append(Support(
++            chunk_id=best.chunk_id,
++            course_id=best.course_id,
++            course_title=best.course_title,
++            page_number=best.page_number,
++            coverage=round(best_gain, 4),
++        ))
++        if len(covered) / len(want) >= ENOUGH:
++            break
++    return tuple(picked)
++
++
++def quote_is_supported(quote: str, evidence: str, *, min_chars: int = 12) -> bool:
++    """
++    ข้อความที่ยกมาต้องปรากฏในหลักฐานของหลักสูตรนั้นจริง
++
++    ใช้กับขั้นเขียนเหตุผลของคำแนะนำ: อนุญาตให้สรุปความได้ แต่ส่วนที่ยกมาอ้างต้องตรวจได้
++    และต้องมาจากหลักฐานของหลักสูตรนั้นเอง ไม่ใช่ของหลักสูตรอื่น
++    """
++    q = normalise(quote)
++    if len(q) < min_chars:
++        return False
++    return q in normalise(evidence)
+--- a/backend/tests/test_answer_evidence.py (ไฟล์ใหม่)
++++ b/backend/tests/test_answer_evidence.py
+@@ -0,0 +1,94 @@
++"""
++ตัวคัดหลักฐานต้องชี้หน้าที่รองรับคำตอบ ไม่ใช่หน้าที่คะแนนค้นสูงสุด
++
++    cd backend && python tests/test_answer_evidence.py
++
++ที่มาของชุดนี้ — ตรวจเมื่อ 14 ต.ค. 2569 พบว่าคำถามคุณสมบัติผู้เข้าศึกษาของเทคโนโลยี
++สารสนเทศได้ citation อันดับหนึ่งเป็น it66.pdf หน้า 161 (ภาคผนวกข้อบังคับการรับเข้า
++ของมหาวิทยาลัย เรื่องประวัติอาชญากรรม) ขณะที่คำตอบจริงมาจากหน้า 16 §2.2
++การแสดง citation คะแนนสูงสุดเป็น "ที่มา" จึงพาผู้ใช้ไปหน้าที่ไม่ได้รองรับคำตอบ
++
++ชุดนี้ไม่ต้องใช้ฐานข้อมูลและไม่เรียกโมเดล
++"""
++import sys
++import unittest
++from dataclasses import dataclass
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++
++from app.services.answer_evidence import answer_body, quote_is_supported, supporting
++
++
++@dataclass
++class FakeChunk:
++    chunk_id: str
++    course_id: str
++    course_title: str
++    page_number: int
++    content: str
++    score: float
++
++
++IT_TITLE = "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566)"
++# ข้อความจริงจาก it66.pdf หน้า 16 §2.2 (ตัดมา) และหน้า 161 (ภาคผนวกข้อบังคับ)
++PAGE_16 = ("2.2 คุณสมบัติของผู้เข้าศึกษา 2.2.1 ผู้สำเร็จการศึกษาระดับมัธยมศึกษาตอนปลายหรือเทียบเท่า "
++           "หรือเป็นไปตามประกาศ ระเบียบ และข้อบังคับของมหาวิทยาลัยราชภัฏพระนคร "
++           "2.2.2 ผู้สำเร็จการศึกษาระดับประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.) หรือเทียบเท่าในสาขาทางด้าน"
++           "คอมพิวเตอร์ทุกสาขา 2.2.3 ผู้สำเร็จการศึกษาระดับปริญญาตรี โดยมีคุณสมบัติเป็นไปตามข้อบังคับ")
++PAGE_161 = ("หมวดที่ 1 การรับเข้าศึกษา ข้อ 5 ผู้มีสิทธิสมัครเข้าเป็นนักศึกษา 5.1 คุณสมบัติของผู้สมัคร "
++            "5.1.1 ไม่เคยรับโทษจำคุกโดยคำพิพากษาถึงที่สุดให้จำคุก เว้นแต่ความผิดที่กระทำโดยประมาท")
++REPLY_IT = ("คุณสมบัติผู้เข้าศึกษาหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ ได้แก่ "
++            "ผู้สำเร็จการศึกษาระดับมัธยมศึกษาตอนปลายหรือเทียบเท่า หรือเป็นไปตามประกาศ ระเบียบ "
++            "และข้อบังคับของมหาวิทยาลัยราชภัฏพระนคร นอกจากนี้ยังรับผู้สำเร็จการศึกษาระดับ "
++            "ประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.) หรือเทียบเท่าในสาขาทางด้านคอมพิวเตอร์ทุกสาขา "
++            "และผู้สำเร็จการศึกษาระดับปริญญาตรี")
++
++
++class EvidenceTests(unittest.TestCase):
++    def test_picks_the_page_that_supports_not_the_top_score(self):
++        chunks = [
++            FakeChunk("c161", "it", IT_TITLE, 161, PAGE_161, 0.706),   # คะแนนสูงสุด
++            FakeChunk("c16", "it", IT_TITLE, 16, PAGE_16, 0.614),
++        ]
++        picked = supporting(REPLY_IT, chunks, "คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร")
++        self.assertTrue(picked, "ต้องเลือกหลักฐานได้")
++        self.assertEqual(picked[0].page_number, 16, "ต้องเลือกหน้า 16 ไม่ใช่หน้า 161 ที่คะแนนสูงกว่า")
++        self.assertNotIn(161, [p.page_number for p in picked])
++
++    def test_multiple_documents_when_the_answer_spans_two(self):
++        cs = "ปรัชญา มุ่งผลิตบัณฑิตที่มีความรู้ด้านวิทยาการคอมพิวเตอร์ที่ทันสมัย มีทักษะในการประยุกต์ใช้"
++        it = "ปรัชญา ผลิตบัณฑิตด้านเทคโนโลยีสารสนเทศที่มีความรู้ความเชี่ยวชาญ ตอบสนองแรงงานในยุคดิจิทัล"
++        reply = ("วิทยาการคอมพิวเตอร์มุ่งผลิตบัณฑิตที่มีความรู้ด้านวิทยาการคอมพิวเตอร์ที่ทันสมัย "
++                 "มีทักษะในการประยุกต์ใช้ ส่วนเทคโนโลยีสารสนเทศผลิตบัณฑิตด้านเทคโนโลยีสารสนเทศ"
++                 "ที่มีความรู้ความเชี่ยวชาญ ตอบสนองแรงงานในยุคดิจิทัล")
++        chunks = [
++            FakeChunk("a", "cs", "หลักสูตร...วิทยาการคอมพิวเตอร์ (พ.ศ. 2566)", 10, cs, 0.5),
++            FakeChunk("b", "it", IT_TITLE, 12, it, 0.49),
++        ]
++        picked = supporting(reply, chunks, "วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศต่างกันอย่างไร")
++        self.assertEqual({p.page_number for p in picked}, {10, 12},
++                         "คำตอบที่สังเคราะห์จากสองเล่มต้องได้ที่มาทั้งสองเล่ม")
++
++    def test_no_evidence_returns_empty_not_a_guess(self):
++        chunks = [FakeChunk("x", "it", IT_TITLE, 99, "ตารางงบประมาณตามแผน หมวดเงินเดือน", 0.9)]
++        picked = supporting("หลักสูตรนี้มีทุนการศึกษาสำหรับนักศึกษาชั้นปีที่ 1 จำนวน 20 ทุน", chunks, "มีทุนไหม")
++        self.assertEqual(picked, (), "ไม่มีหลักฐานต้องคืนค่าว่าง ไม่ใช่เดาหน้าให้")
++
++    def test_source_line_is_not_treated_as_answer_content(self):
++        self.assertNotIn("ที่มา", answer_body("คำตอบ\n\nที่มา: cs66.pdf หน้า 16"))
++        self.assertIn("คำตอบ", answer_body("คำตอบ\n\nที่มา: cs66.pdf หน้า 16"))
++
++    def test_quote_must_come_from_that_programmes_evidence(self):
++        self.assertTrue(quote_is_supported("ความรู้ความเชี่ยวชาญ ตอบสนองแรงงานในยุคดิจิทัล",
++                                           "ผลิตบัณฑิตด้านเทคโนโลยีสารสนเทศที่มีความรู้ความเชี่ยวชาญ ตอบสนองแรงงานในยุคดิจิทัล"))
++        self.assertFalse(quote_is_supported("ภาคทฤษฎีและปฏิบัติเพื่อพัฒนานวัตกรรมทางคอมพิวเตอร์",
++                                            "มุ่งผลิตบัณฑิตที่มีความรู้ด้านวิทยาการคอมพิวเตอร์ที่ทันสมัย"),
++                         "ถ้อยคำที่ไม่อยู่ในเอกสารของสาขานั้นต้องไม่ผ่าน")
++        self.assertFalse(quote_is_supported("สั้นไป", "ข้อความยาวที่มีคำว่าสั้นไปอยู่ด้วย"),
++                         "ข้อความสั้นเกินไปไม่ถือเป็นหลักฐาน")
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)
+--- a/backend/tests/test_rag_sources_shown.py (ไฟล์ใหม่)
++++ b/backend/tests/test_rag_sources_shown.py
+@@ -0,0 +1,132 @@
++"""
++คำตอบที่มาจากการค้นเอกสารต้องบอกที่มาที่รองรับคำตอบจริงให้ผู้ใช้เห็น
++
++    cd backend && python tests/test_rag_sources_shown.py
++
++ยิงผ่าน /chat-web (เส้นทางของผู้ใช้หน้าเว็บ) และ /chat (เส้นทางที่ตรวจสิทธิ์) โดย
++**ปิดแคช** เพื่อให้คำตอบมาจากการค้นจริงทุกครั้ง · ใช้โมเดลจริงเพราะคำตอบสาย RAG
++เป็นข้อความที่โมเดลเขียน การแทนด้วยข้อความคงที่จะไม่ได้วัดของจริง
++
++ที่มาของชุดนี้ — ตรวจเมื่อ 14 ต.ค. 2569 พบว่าคำตอบสาย RAG ห้าข้อไม่มีที่มาเลยทั้งใน
++ข้อความและ header ทั้งที่ระบบเลือกชิ้นเอกสารไว้แล้ว 20-25 ชิ้น และ citation อันดับหนึ่ง
++ของคำถามคุณสมบัติผู้เข้าศึกษา (it66.pdf หน้า 161) ไม่ใช่หน้าที่รองรับคำตอบ (หน้า 16)
++"""
++import logging
++import sys
++import time
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
++
++CHECKS = 0
++FAILURES: list[str] = []
++OUTAGES: list[str] = []
++
++
++def check(label: str, ok: bool, detail: str = "") -> None:
++    global CHECKS
++    CHECKS += 1
++    print(("  [ผ่าน] " if ok else "  [ตก]  ") + label + (f" — {detail}" if detail else ""))
++    if not ok:
++        FAILURES.append(f"{label} — {detail}")
++
++
++logging.getLogger("course_advisor").addHandler(logging.NullHandler())
++
++from fastapi.testclient import TestClient  # noqa: E402
++
++from app.services import chat as C  # noqa: E402
++from app.main import app  # noqa: E402
++
++C.cache_lookup = lambda db, q, v: None     # ปิดแคชอ่าน
++C.cache_store = lambda *a, **k: None       # ปิดแคชเขียน
++CLIENT = TestClient(app)
++SENT: list[float] = []
++
++
++def ask(message: str, prior: list[dict] | None = None) -> str:
++    """ยิงผ่าน /chat-web แล้วคืนข้อความคำตอบทั้งก้อน (รอด่านจำกัดอัตราให้เอง)"""
++    while True:
++        SENT[:] = [t for t in SENT if time.monotonic() - t < 60.0]
++        if len(SENT) < 18:
++            break
++        time.sleep(2.0)
++    SENT.append(time.monotonic())
++    msgs = list(prior or []) + [{"role": "user", "content": message}]
++    r = CLIENT.post("/chat-web", json={"messages": msgs})
++    if r.status_code != 200:
++        OUTAGES.append(f"{message[:40]} -> HTTP {r.status_code}")
++        return ""
++    return r.text
++
++
++def source_pages(reply: str, filename: str) -> set[int]:
++    """เลขหน้าที่บรรทัดที่มาอ้างถึงของไฟล์นั้น"""
++    import re
++    out = set()
++    for line in reply.split("\n"):
++        if line.strip().startswith("ที่มา:"):
++            for f, pg in re.findall(r"([a-z0-9_]+\.pdf) หน้า (\d+)", line):
++                if f == filename:
++                    out.add(int(pg))
++    return out
++
++
++print("== 1. คำตอบสาย RAG ต้องมีบรรทัดที่มา และต้องเป็นหน้าที่รองรับคำตอบ ==")
++CASES = [
++    ("คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร", "it66.pdf", {16}, {161}),
++    ("หลักสูตรวิทยาการคอมพิวเตอร์เรียนกี่ปี", "cs61.pdf", {129, 128, 130}, set()),
++]
++for q, fname, want, forbid in CASES:
++    reply = ask(q)
++    if not reply:
++        print(f"  [ข้าม] {q[:46]} — บริการขัดข้อง")
++        continue
++    pages = source_pages(reply, fname)
++    check(f"มีบรรทัดที่มา — {q[:40]}", "ที่มา:" in reply, reply[-120:].replace("\n", " "))
++    check(f"ที่มาอ้าง {fname} หน้าใน {sorted(want)}", bool(pages & want), f"ได้ {sorted(pages) or 'ไม่มี'}")
++    if forbid:
++        check(f"ไม่อ้างหน้า {sorted(forbid)} ที่ไม่ได้รองรับคำตอบ", not (pages & forbid), f"ได้ {sorted(pages)}")
++
++print("== 2. คำตอบที่สังเคราะห์จากหลายเอกสารต้องบอกที่มาหลายเล่ม ==")
++reply = ask("วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศต่างกันอย่างไร")
++if reply:
++    import re
++    files = {f for line in reply.split("\n") if line.strip().startswith("ที่มา:")
++             for f in re.findall(r"([a-z0-9_]+\.pdf)", line)}
++    check("ที่มามีเอกสารของทั้งสองหลักสูตร", len({f[:2] for f in files}) >= 2, f"ได้ {sorted(files)}")
++else:
++    print("  [ข้าม] บริการขัดข้อง")
++
++print("== 3. ค่าเทอมต้องมีหน่วย ค่าแรกเข้า วันที่ข้อมูล และไม่สรุปสถานะเปิดรับ ==")
++fee = ask("ค่าเทอมสาขาวิทยาการคอมพิวเตอร์เท่าไหร่")
++check("มี 12,000 และ 14,000", "12,000" in fee and "14,000" in fee, fee[:80])
++check("บอกหน่วยต่อภาคการศึกษา", "ต่อภาคการศึกษา" in fee)
++check("บอกค่าธรรมเนียมแรกเข้า 4,500", "4,500" in fee)
++check("บอกวันที่ของข้อมูล 13 พฤศจิกายน 2568", "13 พฤศจิกายน 2568" in fee)
++check("ไม่เรียกวันนั้นว่าวันที่ออกประกาศ", "ไม่ใช่วันที่ออกประกาศ" in fee)
++check("มีลิงก์ต้นทาง", "acade.pnru.ac.th" in fee)
++check("ไม่สรุปว่าไม่เปิดรับภาคเสาร์-อาทิตย์", "ไม่เปิดรับภาคเสาร์-อาทิตย์" not in fee)
++check("ไม่มีเลข 22,000 จาก มคอ.", "22,000" not in fee)
++
++print("== 4. สาขาที่ประกาศมีแต่ระบบเคยไม่มีข้อมูล ==")
++cook = ask("ค่าเทอมการประกอบอาหารและการบริการอาหารเท่าไหร่")
++check("ตอบค่าเทอมได้ ไม่บอกว่าไม่มีในประกาศ",
++      "12,000" in cook and "ไม่มีข้อมูลค่าเทอมในประกาศ" not in cook, cook[:90])
++
++print("== 5. คำถามต่อเนื่องเรื่องค่าเทอมต้องไม่ถามกลับว่าสาขาอะไร ==")
++prior = [{"role": "user", "content": "หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 ต้องเรียนกี่หน่วยกิต"},
++         {"role": "assistant", "content": "ไม่น้อยกว่า 130 หน่วยกิต"}]
++follow = ask("แล้วค่าเทอมล่ะ", prior)
++check("ตอบค่าเทอมของสาขาเดิม", "12,000" in follow, follow[:90])
++check("ไม่ถามกลับว่าสาขาอะไร", "สาขาอะไร" not in follow)
++
++print()
++print(f"จุดตรวจ {CHECKS} จุด · ตก {len(FAILURES)} · บริการขัดข้อง {len(OUTAGES)}")
++for f in FAILURES:
++    print("  -", f)
++for o in OUTAGES:
++    print("  (ขัดข้อง)", o)
++raise SystemExit(1 if FAILURES else 0)

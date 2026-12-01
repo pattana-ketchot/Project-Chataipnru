@@ -1,0 +1,74 @@
+######## กรณี 11: ขั้นอ่านแคชล้ม (ชี้ฐานที่ไม่มี) ต้องหยุด ไม่เปลี่ยนไปโชว์ยอดอื่น ########
+ต่างจากของจริงบรรทัดเดียว:
+    17c17
+    < DBNAME=course_advisor
+    ---
+    > DBNAME=course_advisor_NOPE
+ฐานข้อมูลเป้าหมาย: course_advisor_NOPE
+== 1. นับแถวแคชของคำถามในชุด (ไม่เปลี่ยนข้อมูล) ==
+คำถามในชุดที่เลือกมา 37 ข้อ · กุญแจแคชไม่ซ้ำ 37 ค่า
+** หยุด ** อ่านแถวแคชไม่สำเร็จ — ไม่ถือว่าตรวจผ่าน
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 671, in __init__
+    self.__connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 906, in __connect
+    with util.safe_reraise():
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 902, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/psycopg/connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: connection to server at "172.18.0.2", port 5432 failed: FATAL:  database "course_advisor_NOPE" does not exist
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+
+exit=1
+
+######## กรณี 12: ตัวรันไม่ได้เขียน uvicorn.log ต้องตก ไม่นับ cache_hit=0 ว่าผ่าน ########
+ต่างจากของจริง:
+    76,84c76,77
+    < set +e
+    < docker compose -p course-advisor-system $B run --rm --no-deps -T --quiet-pull \
+    <   -e PYTHONPATH=/app/backend -e OUT=/out -e DATABASE_URL="$URL" \
+    <   -v $R/run_suite30.py:/app/eval/run_suite30.py \
+    <   -v $R/suite30.json:/app/eval/suite30.json \
+    <   -v $R/run_suite_in_container.sh:/app/run_suite_in_container.sh \
+    <   -v $R/suite-cacheoff:/out \
+    <   --entrypoint sh backend /app/run_suite_in_container.sh > $R/suite-cacheoff/run.log 2>&1
+    < SUITE_RC=$?
+    ---
+    > : "จำลอง: ตัวรันหยุดก่อนเขียน uvicorn.log"
+    > SUITE_RC=0
+ฐานข้อมูลเป้าหมาย: course_advisor_test
+== 1. นับแถวแคชของคำถามในชุด (ไม่เปลี่ยนข้อมูล) ==
+คำถามในชุดที่เลือกมา 37 ข้อ · กุญแจแคชไม่ซ้ำ 37 ค่า
+ฐานข้อมูล: course_advisor_test
+แถวแคชทั้งตาราง 156 แถว · ตรงกับคำถามในชุด 0 แถว
+โหมดนับอย่างเดียว — ไม่ได้เปลี่ยนข้อมูล
+== 2. สำรองตารางแคชก่อนลบ ==
+  176399 ไบต์ /home/ubuntu/backups/chat_answer_cache_course_advisor_test_20261014T073807Z.dump
+== 3. ลบแถวแคชเป้าหมาย ==
+ Container course-advisor-system-backend-run-f2d72309ea31 Creating 
+ Container course-advisor-system-backend-run-f2d72309ea31 Created 
+คำถามในชุดที่เลือกมา 37 ข้อ · กุญแจแคชไม่ซ้ำ 37 ค่า
+ฐานข้อมูล: course_advisor_test
+แถวแคชทั้งตาราง 156 แถว · ตรงกับคำถามในชุด 0 แถว
+ลบแล้ว 0 แถว · เหลือที่ตรงกับคำถามในชุด 0 แถว · ทั้งตารางเหลือ 156 แถว
+สำเร็จ
+== 4. รันชุด 37 ข้อผ่าน /chat-web ==
+sed: can't read /home/ubuntu/release-fix-8c3cfbe/suite-cacheoff/run.log: No such file or directory
+  สถานะออกของตัวรันชุด: 0
+== 5. ยืนยันว่าไม่ได้ตอบจากแคช และไม่มีคำขอล้มกลางสตรีม ==
+** ตก ** ไม่พบ (หรือว่าง) /home/ubuntu/release-fix-8c3cfbe/suite-cacheoff/uvicorn.log — ยืนยันไม่ได้ว่าไม่ได้ตอบจากแคช
+  สถานะออกของตัวรันชุด: 0
+exit=1
+
+---- แคชฐานทดสอบและ production หลังจบกรณีทดสอบ ----
+  course_advisor_test: 156 แถว
+  course_advisor: 168 แถว

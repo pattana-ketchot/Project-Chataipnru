@@ -1,0 +1,7 @@
+# ตรึงอิมเมจ backend เป็นอิมเมจของ release รอบ 15
+# (ที่มาที่รองรับคำตอบ + ตรวจข้ออ้าง + ค่าเทอมตามประกาศ + คุณสมบัติผู้เข้าศึกษาจากข้อมูลที่ตรวจรับแล้ว)
+# operational artifact ของการ deploy ไม่ใช่ source ที่ commit และไม่มีค่าลับใด
+# ใช้ร่วมกับ docker-compose.prod.yml + docker-compose.staging.yml และต้องสั่ง --no-build
+services:
+  backend:
+    image: course-advisor-system-backend:adm-round15

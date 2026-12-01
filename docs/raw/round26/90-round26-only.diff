@@ -1,0 +1,91 @@
+--- a/src/pages/CourseDetail.jsx
++++ b/src/pages/CourseDetail.jsx
+@@ -540,18 +540,30 @@
+                               </p>
+                             )}
+ 
++                            {/* ตำแหน่งบริหาร เช่น ประธานสาขาวิชา มาจากช่องของตัวเองในหน้าแอดมิน
++                                ไม่ได้แยกมาจากข้อความตำแหน่งทางวิชาการด้วยการเดา อาจารย์ที่ไม่มี
++                                ตำแหน่งนี้การ์ดจะไม่มีบรรทัดนี้เลย ไม่ใช่เว้นที่ว่างไว้ */}
++                            {hasText(teacher.roleTh) && (
++                              <p className="mt-1 w-full whitespace-pre-line break-words text-sm font-bold leading-relaxed text-pnru">
++                                {teacher.roleTh}
++                              </p>
++                            )}
++
+                             {hasText(teacher.positionEn) && (
+                               <p className="mt-1 w-full whitespace-pre-line break-words text-xs italic leading-relaxed text-pnru">
+                                 {teacher.positionEn}
+                               </p>
+                             )}
+ 
+-                            {/* อีเมลอยู่ท้ายการ์ดเสมอ (mt-auto) การ์ดในแถวเดียวกันจึงเรียงระยะตรงกัน
+-                                และกดส่งเมลได้ · break-all เพราะอีเมลยาวไม่มีช่องว่างให้ตัด */}
++                            {/* อีเมลต่อจากตำแหน่งด้วยระยะเท่ากับช่องอื่น ไม่ดันไปติดขอบล่าง
++                                เดิมใช้ mt-auto ให้อีเมลทุกใบอยู่แนวเดียวกัน แต่ใบที่ข้อความสั้น
++                                จะเหลือช่องว่างกลางการ์ดถึง 61px ซึ่งดูห่างเกินไป
++                                การ์ดยังสูงเท่ากันทั้งแถวเหมือนเดิม (h-full) ที่ว่างไปอยู่ใต้อีเมลแทน
++                                break-all เพราะอีเมลยาวไม่มีช่องว่างให้ตัด */}
+                             {hasText(teacher.email) && (
+                               <a
+                                 href={`mailto:${teacher.email}`}
+-                                className="mt-auto block w-full break-all pt-3 text-xs font-bold text-pnru underline-offset-2 hover:underline"
++                                className="mt-3 block w-full break-all text-xs font-bold text-pnru underline-offset-2 hover:underline"
+                               >
+                                 {teacher.email}
+                               </a>
+--- a/src/pages/Admin/CourseForm.jsx
++++ b/src/pages/Admin/CourseForm.jsx
+@@ -44,6 +44,8 @@
+     name: item?.name || '',
+     nameEn: item?.nameEn || '',
+     positionTh: item?.positionTh || item?.expertise || '',
++    // ตำแหน่งบริหารเพิ่มเติม เช่น ประธานสาขาวิชา — แยกจากตำแหน่งทางวิชาการ
++    roleTh: item?.roleTh || '',
+     positionEn: item?.positionEn || '',
+     email: item?.email || '',
+     image: item?.image || '',
+@@ -207,6 +209,7 @@
+         name: f.name.trim(),
+         nameEn: f.nameEn.trim() || undefined,
+         positionTh: f.positionTh.trim() || undefined,
++        roleTh: f.roleTh.trim() || undefined,
+         positionEn: f.positionEn.trim() || undefined,
+         email: f.email.trim() || undefined,
+         image: f.image || undefined,
+@@ -572,7 +575,7 @@
+             <label className="block text-sm font-medium text-gray-700">คณาจารย์</label>
+             <button
+               type="button"
+-              onClick={() => addRow('faculty', { name: '', nameEn: '', positionTh: '', positionEn: '', email: '', image: '', image_path: '', _uploading: false })}
++              onClick={() => addRow('faculty', { name: '', nameEn: '', positionTh: '', roleTh: '', positionEn: '', email: '', image: '', image_path: '', _uploading: false })}
+               className="inline-flex items-center gap-1 text-xs font-medium text-pnru hover:underline"
+             >
+               <Plus className="w-3.5 h-3.5" />
+@@ -622,15 +625,23 @@
+                   placeholder="ชื่อ-นามสกุล (อังกฤษ, ไม่บังคับ)"
+                   className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-center focus:outline-none focus:ring-2 focus:ring-pnru mb-2"
+                 />
+-                {/* ตำแหน่งไทยรองรับหลายบรรทัด เช่น บรรทัดแรก "ผศ." บรรทัดถัดไป "ประธานสาขาวิชา…"
+-                    หน้าเว็บแสดงตามที่เคาะบรรทัดมาจริง ไม่ได้แยกข้อความเองภายหลัง */}
++                {/* ตำแหน่งทางวิชาการ — ยังรองรับหลายบรรทัดเหมือนเดิม ข้อมูลเก่าที่เคาะบรรทัดไว้
++                    จึงแสดงเหมือนเดิมทุกประการ หน้าเว็บแสดงตามที่กรอก ไม่ได้แยกข้อความเอง */}
+                 <textarea
+                   value={row.positionTh}
+                   onChange={(e) => updateRow('faculty', index, 'positionTh', e.target.value)}
+                   rows={2}
+-                  placeholder={'ตำแหน่ง (ไทย, ไม่บังคับ)\nขึ้นบรรทัดใหม่ได้ เช่น ผศ. แล้วบรรทัดถัดไปเป็นประธานสาขาวิชา'}
++                  placeholder={'ตำแหน่งทางวิชาการ (ไทย, ไม่บังคับ)\nเช่น ผศ. หรือ รศ. ดร. — ขึ้นบรรทัดใหม่ได้'}
+                   className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-center leading-relaxed resize-y focus:outline-none focus:ring-2 focus:ring-pnru mb-2"
+                 />
++                {/* ตำแหน่งบริหารแยกเป็นช่องของตัวเอง เพราะเป็นคนละเรื่องกับตำแหน่งทางวิชาการ
++                    แยกเก็บไว้แล้วค้นหาหรือเรียงตามบทบาทภายหลังได้ ไม่ต้องเดาจากข้อความรวม */}
++                <input
++                  value={row.roleTh}
++                  onChange={(e) => updateRow('faculty', index, 'roleTh', e.target.value)}
++                  placeholder="ตำแหน่งเสริม (ไม่บังคับ) เช่น ประธานสาขาวิชา"
++                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-center focus:outline-none focus:ring-2 focus:ring-pnru mb-2"
++                />
+                 <input
+                   value={row.positionEn}
+                   onChange={(e) => updateRow('faculty', index, 'positionEn', e.target.value)}

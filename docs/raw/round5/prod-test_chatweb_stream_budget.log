@@ -1,0 +1,45 @@
+ Container course-advisor-system-backend-run-8a8d70718e79 Creating 
+ Container course-advisor-system-backend-run-8a8d70718e79 Created 
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+1. คำถามที่ตอบจากฐานข้อมูล ต้องไม่มีข้อความบริการขัดข้องต่อท้าย
+   (บั๊กเดิมทำให้ทุกคำขอมีข้อความนี้ต่อท้ายคำตอบที่ถูกต้องแล้ว)
+INFO:course_advisor:timing /chat-web total=60ms prepare=55ms write_answer=1ms persist=4ms | corpus_version=37ms structured_fast_early=18ms | source=structured status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] ได้สถานะ 200 — code=200
+  [ผ่าน] มีตัวเลขหน่วยกิตถูกต้อง — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+  [ผ่าน] ยังมีคำว่าไม่น้อยกว่า — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+  [ผ่าน] มีที่มา — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+  [ผ่าน] ไม่มีข้อความบริการขัดข้องต่อท้าย — เจอ [] · กสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: cs61.pdf หน้า 6
+  [ผ่าน] ไม่มี log ว่าล้มกลางสตรีม
+  [ผ่าน] ตอบเร็วตามเป้าคำถามจากฐาน (<=5s) — 0.11s
+
+2. เพดานเวลาต้องถูกบังคับข้าม step ของการสตรีม (ปลายทางสตรีมจริงไม่หยุด)
+WARNING:course_advisor:ยังไม่มี mko.v_live_subjects ในฐานนี้ — ข้ามการตอบรายวิชา (ต้องรัน db/migrations/002_mko_subjects_published.sql ก่อน)
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:40589/api/chat "HTTP/1.1 200 OK"
+WARNING:course_advisor:เจ้าหลักตอบไม่ได้ (ระบบใช้เวลาตอบเกินเพดานที่ตั้งไว้ขณะที่ผู้ให้บริการโมเดลขัดข้อง จึงหยุดรอ (ขั้นที่กำลังทำ: เรียกโมเดลในเครื่อง /api/chat)) — ใช้โมเดลในเครื่องแทน
+INFO:course_advisor:timing /chat-web total=6233ms prepare=6233ms | corpus_version=7ms gates=6ms structured_miss=2ms retrieve1=206ms decide=6008ms | source=rag status=answered outcome=ล้ม:LLMConnectionError q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 มีวิชาบังคับอะไรบ้าง ('
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] ไม่ได้ผ่านเพราะแคช — ต้องไม่มี cache_hit ใน timing log
+  [ผ่าน] ได้สถานะ 200 (ไม่ใช่ 500) — code=200
+  [ผ่าน] จบภายในเพดาน 6s + ผ่อน 4s — 6.24s
+  [ผ่าน] ไม่จบเร็วกว่าเพดานอย่างผิดสังเกต — 6.24s
+  [ผ่าน] บอกผู้ใช้ว่าบริการขัดข้อง ไม่เงียบและไม่เดาคำตอบ — 
+
+ขออภัยครับ ระบบตอบไม่ได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง
+  [ผ่าน] ไม่มี ValueError เรื่องข้ามบริบท
+  [ผ่าน] สาเหตุที่บันทึกคือเกินเพดานเวลา — INFO:timing /chat-web total=6233ms prepare=6233ms | corpus_version=7ms gates=6ms structured_miss=2ms retrieve1=206ms decide=6008ms | source=rag status=answered outcome=ล้ม:LLMConnectionError q='หลักสู
+  [ผ่าน] ลองโมเดลสำรองหลังหมดเพดานแล้วไม่ยืดเวลาออกไป — 6.24s
+
+3. หลังเคสเกินเพดาน คำขอถัดไปต้องกลับมาตอบได้ปกติ (เพดานไม่รั่วข้ามคำขอ)
+INFO:course_advisor:timing /chat-web total=15ms prepare=12ms persist=2ms | corpus_version=6ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 เรียนกี่หน่วยกิต'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] ได้สถานะ 200 — code=200
+  [ผ่าน] ตอบได้ มีที่มา — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ท
+  [ผ่าน] ไม่มีข้อความบริการขัดข้อง — เจอ []
+
+จุดตรวจ 18 จุด
+ผ่านทั้งหมด

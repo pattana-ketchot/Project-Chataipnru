@@ -1,0 +1,145 @@
+--- image/app/data/tuition.json
++++ release/app/data/tuition.json
+@@ -146,7 +146,10 @@
+     },
+     {
+       "name": "การประกอบอาหารและการบริการอาหาร",
+-      "degree": "วท.บ. 4 ปี",
++      "degree": "ศศ.บ. 4 ปี",
++      "degree_note": "ชื่อปริญญาอ้างอิงหลักสูตร พ.ศ. 2569 ส่วนอัตราค่าเล่าเรียนอ้างอิงตารางค่าธรรมเนียม",
++      "_degree_source": "มคอ.2 หลักสูตรปรับปรุง พ.ศ. 2569 หน้าปกและหน้า 1 — หลักสูตรศิลปศาสตรบัณฑิต ศศ.บ. (การประกอบอาหารและการบริการอาหาร) · B.A. (Culinary Arts and Service)",
++      "_degree_conflict": "ตารางค่าธรรมเนียมจัดสาขานี้ไว้ใต้หัวข้อ \"3. หลักสูตรวิทยาศาสตรบัณฑิต (วท.บ.)\" ข้อ 3.14 ซึ่งขัดกับเอกสารหลักสูตร ที่นี่ใช้ตามเอกสารหลักสูตรเพราะเป็นเอกสารที่กำหนดชื่อปริญญา รายละเอียดอยู่ในรายงาน QA_FIX_RESULT_2569-10-16",
+       "first_fee": 4500,
+       "regular": 12000,
+       "kor_sor_por": 14000,
+--- image/app/data/program_facts.json
++++ release/app/data/program_facts.json
+@@ -19,7 +19,8 @@
+     },
+     "คณิตศาสตร์": {
+       "credits": 130,
+-      "language": "ภาษาไทย"
++      "language": "ภาษาไทย",
++      "_source": "ma64.pdf หน้า 6 และ 16 — ไม่น้อยกว่า 130 หน่วยกิต (ฉบับ พ.ศ. 2564)"
+     },
+     "วิทยาศาสตร์เครื่องสำอาง": {
+       "credits": 130,
+@@ -68,6 +69,12 @@
+     "สาธารณสุขศาสตร์": {
+       "credits": 129,
+       "language": "ภาษาไทย"
++    },
++    "คณิตศาสตร์ 2569": {
++      "credits": 124,
++      "language": "ภาษาไทย",
++      "_source": "ma69.pdf หน้า 1 — จำนวนหน่วยกิตรวมตลอดหลักสูตรไม่น้อยกว่า 124 หน่วยกิต"
+     }
+-  }
++  },
++  "_edition_key_note": "คีย์ที่มีปีต่อท้าย เช่น \"คณิตศาสตร์ 2569\" ใช้เฉพาะฉบับนั้น และชนะคีย์รวมเมื่อชื่อหลักสูตรระบุปีไว้ (services/program_names.py::_edition_key)"
+ }
+--- image/app/services/tuition.py
++++ release/app/services/tuition.py
+@@ -173,6 +173,12 @@
+     shown = current or item["name"]
+ 
+     lines = [f"สาขา{shown} ({item['degree']}) ค่าเทอม ({data['_unit']}) {describe(item)}"]
++    # ชื่อปริญญาบางสาขาขัดกับตารางค่าเทอม เพราะตารางจัดกลุ่มตามอัตราค่าธรรมเนียม
++    # ไม่ใช่ตามชื่อปริญญาในเอกสารหลักสูตร · ที่มาท้ายคำตอบอ้างตารางค่าเทอมอย่างเดียว
++    # ถ้าไม่บอกตรงนี้ ผู้อ่านจะเข้าใจว่าชื่อปริญญาก็มาจากตารางนั้นด้วย
++    # รายละเอียดว่าขัดกันอย่างไรอยู่ใน _degree_conflict ของข้อมูล ไม่พิมพ์ออกมาให้รก
++    if item.get("degree_note"):
++        lines.append(f"({item['degree_note']})")
+     lines.append(f"ค่าธรรมเนียมแรกเข้า {item['first_fee']:,} บาท ชำระในภาคการศึกษาแรกที่เข้าศึกษาเท่านั้น")
+     # แยก "อัตราของภาค กศ.พบ" ออกจาก "สาขานี้เปิดรับภาคนั้นหรือไม่" ซึ่งประกาศไม่ได้บอก
+     if item.get("weekend_admission") is None:
+--- image/app/services/program_names.py
++++ release/app/services/program_names.py
+@@ -16,6 +16,7 @@
+ from __future__ import annotations
+ 
+ import json
++import re
+ from functools import lru_cache
+ from pathlib import Path
+ 
+@@ -49,6 +50,25 @@
+     return {normalise_title(k): v for k, v in raw.items()}
+ 
+ 
++# ปี พ.ศ. ของฉบับ ที่เขียนไว้ในชื่อหลักสูตร เช่น "…สาขาวิชาคณิตศาสตร์ (พ.ศ. 2569)"
++_EDITION = re.compile(r"\(\s*พ\s*\.?\s*ศ\s*\.?\s*(25\d\d)\s*\)")
++
++
++def _edition_key(course_title: str) -> str | None:
++    """
++    คีย์เฉพาะฉบับ เช่น "คณิตศาสตร์2569" — ใช้เมื่อฉบับหนึ่งมีค่าต่างจากฉบับอื่นจริง
++
++    ค่าส่วนใหญ่ของหลักสูตรเดียวกันเหมือนกันทุกฉบับ จึงใช้คีย์รวม (ไม่มีปี) เป็นหลัก
++    แต่บางหลักสูตรแก้จำนวนหน่วยกิตตอนปรับปรุง เช่น คณิตศาสตร์ 2564 = 130 หน่วยกิต
++    ส่วนฉบับ 2569 = 124 หน่วยกิต · ถ้าใช้ค่าร่วมค่าเดียว หน้าเว็บจะแสดงเลขของอีกฉบับ
++    ข้างเอกสารที่ลิงก์ไว้ (ตรวจพบ 15 ต.ค. 2569)
++    """
++    found = _EDITION.search(course_title or "")
++    if not found:
++        return None
++    return normalise_title(f"{course_title} {found.group(1)}")
++
++
+ def program_facts(course_title: str) -> dict:
+     """
+     ข้อมูลสรุปของหลักสูตรสำหรับหน้ารายละเอียด — ประกอบจากสามแหล่งที่ตรวจแล้ว
+@@ -64,7 +84,12 @@
+     """
+     from app.services.tuition import describe, fee_for
+ 
+-    facts = _facts().get(normalise_title(course_title))
++    # ฉบับที่ระบุปีไว้ชนะคีย์รวม เพื่อให้ตัวเลขตรงกับเล่มที่หน้านั้นลิงก์ไว้
++    table = _facts()
++    edition_key = _edition_key(course_title)
++    facts = (table.get(edition_key) if edition_key else None)
++    if facts is None:
++        facts = table.get(normalise_title(course_title))
+     if facts is None:
+         return {}
+ 
+--- image/app/services/web_compat.py
++++ release/app/services/web_compat.py
+@@ -198,12 +198,21 @@
+ 
+     เมื่อสาขาหนึ่งมีเอกสารสองฉบับ เลือกฉบับปีล่าสุด เพราะเป็นหลักสูตรที่ใช้อยู่จริง
+ 
++    **ยกเว้นผู้เรียกระบุปีมาในชื่อ** เช่น "…สาขาวิชาคณิตศาสตร์ (พ.ศ. 2564)" — กรณีนั้น
++    ต้องได้เล่มปีนั้นเท่านั้น เพราะค่าบางอย่างต่างกันจริงระหว่างฉบับ (คณิตศาสตร์
++    2564 = 130 หน่วยกิต · 2569 = 124 หน่วยกิต) การถอยไปใช้ฉบับล่าสุดทั้งที่ผู้เรียก
++    ระบุปีไว้ ทำให้ได้ตัวเลขของอีกเล่มโดยไม่มีอะไรบอก (พบจากการตรวจ 16 ต.ค. 2569)
++
++    ถ้าระบุปีมาแล้วไม่มีเล่มของปีนั้น จะถือว่า "จับคู่ไม่ได้" ไม่ใช่ถอยไปเล่มอื่นเงียบๆ
++
+     คืนทั้งรายการที่จับคู่ได้และไม่ได้ ผู้เรียกต้องบอกผู้ใช้ว่าสาขาไหนไม่มีเอกสาร
+     ไม่ใช่เงียบๆ แล้วตอบเฉพาะที่เหลือ
+     """
+     latest: dict[str, Course] = {}
++    by_edition: dict[tuple[str, int], Course] = {}
+     for c in db.scalars(select(Course).where(Course.is_active)).all():
+         key = normalise_title(c.title)
++        by_edition[(key, _edition_year(c.title))] = c
+         seen = latest.get(key)
+         if seen is None or _edition_year(c.title) > _edition_year(seen.title):
+             latest[key] = c
+@@ -211,7 +220,14 @@
+     matched: list[tuple[dict, Course]] = []
+     unmatched: list[dict] = []
+     for item in sent:
+-        hit = next((latest[k] for k in _keys_for(item.get("title", "")) if k in latest), None)
++        title = item.get("title", "")
++        year = _edition_year(title)
++        if year:
++            # ระบุปีมา → หาเฉพาะเล่มปีนั้น ไม่มีก็ถือว่าจับคู่ไม่ได้
++            hit = next((by_edition[(k, year)] for k in _keys_for(title)
++                        if (k, year) in by_edition), None)
++        else:
++            hit = next((latest[k] for k in _keys_for(title) if k in latest), None)
+         if hit is not None:
+             matched.append((item, hit))
+         else:

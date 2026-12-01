@@ -1,0 +1,22 @@
+--- สิทธิ์ของวัตถุเผยแพร่เดิมและใหม่ (ชื่อวัตถุ | ผู้รับ | สิทธิ์) ---
+publications | advisor_ingest | DELETE,INSERT,SELECT,UPDATE
+publications | postgres | DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+published_list_items | advisor_ingest | DELETE,INSERT,SELECT,UPDATE
+published_list_items | postgres | DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+published_subject_prerequisites | postgres | DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+published_subjects | postgres | DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+published_values | advisor_ingest | DELETE,INSERT,SELECT,UPDATE
+published_values | postgres | DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+v_live_list_items | advisor_api | SELECT
+v_live_list_items | advisor_ingest | DELETE,INSERT,SELECT,UPDATE
+v_live_list_items | postgres | DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+v_live_publication | advisor_api | SELECT
+v_live_publication | advisor_ingest | DELETE,INSERT,SELECT,UPDATE
+v_live_publication | postgres | DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+v_live_subject_prerequisites | postgres | DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+v_live_subjects | postgres | DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+v_live_values | advisor_api | SELECT
+v_live_values | advisor_ingest | DELETE,INSERT,SELECT,UPDATE
+v_live_values | postgres | DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+--- สิทธิ์ของ advisor_api บน schema mko ---
+USAGE on schema mko: true

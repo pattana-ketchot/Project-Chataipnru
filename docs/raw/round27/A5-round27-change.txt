@@ -1,0 +1,5 @@
+250:          <div key={index} className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
+402:                            <div key={index} className="flex items-start gap-2 text-sm text-gray-700 lg:text-base">
+434:                            <div key={index} className="flex items-start gap-2 text-sm text-gray-700">
+495:                    <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+502:                            className="flex flex-col items-center rounded-[20px] border border-pnru/20 bg-cream p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"

@@ -1,0 +1,22 @@
+== IMAGE_ID ของ release รอบ 20 ==
+sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+== tag relevance-round20 ชี้ ==
+sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40  สร้างเมื่อ 2026-10-15T08:19:46.927751274Z  ขนาด 110781872 ไบต์
+== ปลายทางของการย้อนกลับ (ต้องยังอยู่) ==
+items-round17 = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+== image ที่ production รันอยู่ตอนนี้ ==
+course-advisor-system-backend:items-round17 | sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+== tag ของ backend ที่มีในเครื่อง ==
+relevance-round20  5c229b028809  13 minutes ago
+items-round17  cbfc020e64e7  9 hours ago
+adm-round15  b09a43f779c4  15 hours ago
+rollback-before-items-round17  b09a43f779c4  15 hours ago
+ev-round14  17e180697294  18 hours ago
+fix-8c3cfbe  b201441a4a51  26 hours ago
+rollback-before-adm-round15  b201441a4a51  26 hours ago
+resil-cd48aaa  e97e132d546a  40 hours ago
+fast-05862ed  8270ebf443d0  42 hours ago
+rollback-before-fix-8c3cfbe  8270ebf443d0  42 hours ago
+rollback-before-resil  8270ebf443d0  42 hours ago
+fast-14d1739  4d311125fd2f  42 hours ago
+== สถานะข้อมูล production (อ่านอย่างเดียว) ==

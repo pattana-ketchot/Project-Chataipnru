@@ -1,0 +1,38 @@
+--- ยอดปัจจุบัน (ต้องเท่าก่อนเผยแพร่) ---
+publications=4
+v_live_values=103
+v_live_list_items=156
+v_live_subjects=0
+--- เจ้าของตารางใน schema mko ---
+crawl_decisions เจ้าของ postgres
+crawl_sources เจ้าของ postgres
+credit_groups เจ้าของ postgres
+curricula เจ้าของ postgres
+document_pages เจ้าของ postgres
+document_sections เจ้าของ postgres
+evidence เจ้าของ postgres
+extraction_runs เจ้าของ postgres
+field_value_evidence เจ้าของ postgres
+field_values เจ้าของ postgres
+learning_outcomes เจ้าของ postgres
+list_items เจ้าของ postgres
+programs เจ้าของ postgres
+publications เจ้าของ postgres
+published_list_items เจ้าของ postgres
+published_subject_prerequisites เจ้าของ postgres
+published_subjects เจ้าของ postgres
+published_values เจ้าของ postgres
+review_decisions เจ้าของ postgres
+schema_migrations เจ้าของ postgres
+shadow_answers เจ้าของ postgres
+subjects เจ้าของ postgres
+--- บทบาทในฐาน ---
+advisor_api (superuser=false)
+advisor_ingest (superuser=false)
+advisor_web (superuser=false)
+postgres (superuser=true)
+--- สิทธิ์ที่ให้ไว้บน mko.publications ---
+advisor_ingest : DELETE,INSERT,SELECT,UPDATE
+postgres : DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE
+--- สิทธิ์บน mko.published_subjects ---
+postgres : DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE

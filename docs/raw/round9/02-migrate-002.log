@@ -1,0 +1,31 @@
+== 1. สำรองฐานข้อมูลก่อน ==
+  54103448 ไบต์ /home/ubuntu/backups/prod_pre_migrate002_20261014T091203Z.dump
+== 2. สถานะก่อนรัน ==
+  แถวของ 002_mko_subjects_published ก่อนรัน: 0 (คาดว่า 0)
+== 3. รัน migration ==
+CREATE VIEW
+CREATE VIEW
+INSERT 0 1
+COMMIT
+== 4. ตรวจรับโครงสร้างที่ migration สร้าง ==
+  ตารางและวิวที่ชื่อเกี่ยวกับรายวิชา:
+    ตาราง published_subject_prerequisites
+    ตาราง published_subjects
+    ตาราง subjects
+    วิว v_live_subject_prerequisites
+    วิว v_live_subjects
+  ตารางใหม่ = 2 (ต้องได้ 2) · วิวใหม่ = 2 (ต้องได้ 2)
+  คอลัมน์ prereq_checked_page: ในตาราง = 1 · ในวิว = 1 (ต้องได้ 1 ทั้งคู่) · CHECK = 1 (ต้องได้ 1)
+  แถว migration ที่บันทึก = 1 (ต้องได้ 1) · แถวใน schema_migrations ทั้งหมด = 8 (เดิม 7 จึงต้องได้ 8)
+  แถวในวิว v_live_subjects = 0 · v_live_subject_prerequisites = 0
+  (ทั้งสองวิวต้องเป็น 0 แถว — ยังไม่ได้เผยแพร่ข้อมูล ซึ่งเป็นขั้นถัดไป)
+== 5. ของเดิมต้องไม่ถูกแตะ ==
+    mko.publications             4
+    mko.published_values         398
+    mko.published_list_items     330
+    courses                      24
+    course_documents             31
+    course_chunks                9039
+    chat_answer_cache            168
+เสร็จ — ตรวจรับขั้น B ผ่าน · ขั้นต่อไป (ยังไม่อนุมัติ) คือ publish_data.sh
+exit=0

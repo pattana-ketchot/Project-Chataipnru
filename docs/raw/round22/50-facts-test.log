@@ -1,0 +1,58 @@
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B9%81%E0%B8%A7%E0%B8%94%E0%B8%A5%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%97%E0%B8%A3%E0%B8%B1%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4 "HTTP/1.1 200 OK"
+การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ
+   สถานะ 200 · ช่องที่ได้ 11 · เอกสาร 2 · อาจารย์ 3 · หน่วยกิต 135 หน่วยกิต
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาการจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (พ.ศ. 2565) (ฉบับย่อ) | ไฟล์ en65_brief.pdf | 27 หน้า | /api/documents/7f496955-1ed7-435a-bc44-9b593d187196/pdf
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาการจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (พ.ศ. 2565) | ไฟล์ en65.pdf | 202 หน้า | /api/documents/ec535a16-5bc5-41f5-9115-5ef6a4ef76de/pdf
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%B8%E0%B8%81%E0%B8%95%E0%B9%8C "HTTP/1.1 200 OK"
+การแพทย์แผนไทยประยุกต์
+   สถานะ 200 · ช่องที่ได้ 11 · เอกสาร 2 · อาจารย์ 4 · หน่วยกิต 147 หน่วยกิต
+      - หลักสูตรการแพทย์แผนไทยประยุกต์บัณฑิต (พ.ศ. 2565) (ฉบับย่อ) | ไฟล์ attm65_brief.pdf | 30 หน้า | /api/documents/df8e769b-2760-4251-8e65-a63f75a78735/pdf
+      - หลักสูตรการแพทย์แผนไทยประยุกต์บัณฑิต (พ.ศ. 2565) | ไฟล์ attm65.pdf | 225 หน้า | /api/documents/2c079b84-e333-44c2-a44a-b0896db03f16/pdf
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B8%84%E0%B8%93%E0%B8%B4%E0%B8%95%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C "HTTP/1.1 200 OK"
+คณิตศาสตร์
+   สถานะ 200 · ช่องที่ได้ 10 · เอกสาร 1 · อาจารย์ 0 · หน่วยกิต 130 หน่วยกิต
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2569) | ไฟล์ ma69.pdf | 32 หน้า | /api/documents/fb2279ac-3139-449f-87dc-51c8e970bcd4/pdf
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%9E%E0%B8%B4%E0%B8%A7%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%81%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%8A%E0%B8%B1%E0%B8%99%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%A5%E0%B8%95%E0%B8%B4%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2 "HTTP/1.1 200 OK"
+คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย
+   สถานะ 200 · ช่องที่ได้ 11 · เอกสาร 1 · อาจารย์ 3 · หน่วยกิต 127 หน่วยกิต
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (พ.ศ. 2569) | ไฟล์ animation69.pdf | 36 หน้า | /api/documents/454cf2bd-aa31-4ccf-a10f-56146a3f8f2f/pdf
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B9%80%E0%B8%97%E0%B8%84%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A5%E0%B8%A2%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%81%E0%B8%A9%E0%B8%95%E0%B8%A3%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%A2%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88 "HTTP/1.1 200 OK"
+เทคโนโลยีการเกษตรสมัยใหม่
+   สถานะ 200 · ช่องที่ได้ 10 · เอกสาร 1 · อาจารย์ 1 · หน่วยกิต 130 หน่วยกิต
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรสมัยใหม่ (พ.ศ. 2564) | ไฟล์ atm.pdf | 255 หน้า | /api/documents/68f72b12-b8ba-4db9-b2e1-8c57f0f768bc/pdf
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B9%80%E0%B8%97%E0%B8%84%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A5%E0%B8%A2%E0%B8%B5%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B8%A0%E0%B8%B1%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%AD%E0%B8%9A%E0%B8%98%E0%B8%B8%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88 "HTTP/1.1 200 OK"
+เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ
+   สถานะ 200 · ช่องที่ได้ 11 · เอกสาร 2 · อาจารย์ 6 · หน่วยกิต 127 หน่วยกิต
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568) (ฉบับย่อ) | ไฟล์ bio2568_brief.pdf | 47 หน้า | /api/documents/b4e81810-7942-4692-aac7-a78baf5ee8dd/pdf
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (พ.ศ. 2568) | ไฟล์ bio2568.pdf | 252 หน้า | /api/documents/526d2910-ca54-4c2b-ad66-6be2bb007bf0/pdf
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B9%80%E0%B8%97%E0%B8%84%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A5%E0%B8%A2%E0%B8%B5%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%A8 "HTTP/1.1 200 OK"
+เทคโนโลยีสารสนเทศ
+   สถานะ 200 · ช่องที่ได้ 11 · เอกสาร 2 · อาจารย์ 3 · หน่วยกิต 130 หน่วยกิต
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566) (ฉบับย่อ) | ไฟล์ it66_brief.pdf | 29 หน้า | /api/documents/f697be3f-cce0-4061-97a5-feacb27604bd/pdf
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566) | ไฟล์ it66.pdf | 293 หน้า | /api/documents/9403a438-bf26-47fa-9f70-9354e1451916/pdf
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%9E%E0%B8%B4%E0%B8%A7%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C "HTTP/1.1 200 OK"
+วิทยาการคอมพิวเตอร์
+   สถานะ 200 · ช่องที่ได้ 11 · เอกสาร 2 · อาจารย์ 3 · หน่วยกิต 130 หน่วยกิต
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566) (ฉบับย่อ) | ไฟล์ cs66_brief.pdf | 31 หน้า | /api/documents/50a085cb-e258-4c85-9433-51fcfc177606/pdf
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566) | ไฟล์ cs66.pdf | 55 หน้า | /api/documents/7e06cd12-87ee-49ab-9687-c5dc51114474/pdf
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B3%E0%B8%AD%E0%B8%B2%E0%B8%87 "HTTP/1.1 200 OK"
+วิทยาศาสตร์เครื่องสำอาง
+   สถานะ 200 · ช่องที่ได้ 10 · เอกสาร 2 · อาจารย์ 3 · หน่วยกิต 130 หน่วยกิต
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์เครื่องสำอาง (พ.ศ. 2566) (ฉบับย่อ) | ไฟล์ cos66_brief.pdf | 24 หน้า | /api/documents/70b0c7c1-08c9-4699-9458-5ed5a6cd3ad8/pdf
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาศาสตร์เครื่องสำอาง (พ.ศ. 2566) | ไฟล์ cos66.pdf | 195 หน้า | /api/documents/53e1b3c2-9e83-42f1-942f-231595bb658a/pdf
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%8A%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%AD%E0%B8%9A%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3 "HTTP/1.1 200 OK"
+สาขาวิชาการประกอบอาหารและการบริการอาหาร
+   สถานะ 200 · ช่องที่ได้ 11 · เอกสาร 1 · อาจารย์ 0 · หน่วยกิต 128 หน่วยกิต
+      - หลักสูตรศิลปศาสตรบัณฑิต สาขาวิชาการประกอบอาหารและการบริการอาหาร (พ.ศ. 2569) | ไฟล์ cook69.pdf | 31 หน้า | /api/documents/0ed72329-c1ef-4168-855c-6e10662a691e/pdf
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%8A%E0%B8%B2%E0%B9%80%E0%B8%97%E0%B8%84%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A5%E0%B8%A2%E0%B8%B5%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%AD%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%A2%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88 "HTTP/1.1 200 OK"
+สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่
+   สถานะ 200 · ช่องที่ได้ 11 · เอกสาร 2 · อาจารย์ 3 · หน่วยกิต 124 หน่วยกิต
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566) (ฉบับย่อ) | ไฟล์ food66_brief.pdf | 30 หน้า | /api/documents/db833fbf-a251-45bb-8337-914f721f2a5a/pdf
+      - หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (พ.ศ. 2566) | ไฟล์ food66.pdf | 209 หน้า | /api/documents/f87802b9-6da1-4920-bd75-c32f22aa0137/pdf
+INFO:httpx:HTTP Request: GET http://testserver/course-facts?title=%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%8A%E0%B8%B2%E0%B8%AA%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C "HTTP/1.1 200 OK"
+สาขาวิชาสาธารณสุขศาสตร์
+   สถานะ 200 · ช่องที่ได้ 7 · เอกสาร 0 · อาจารย์ 5 · หน่วยกิต 129 หน่วยกิต
+
+หลักสูตรที่ยังไม่ได้ข้อมูลเลย = 0 (ต้องเป็น 0)

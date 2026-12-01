@@ -1,0 +1,14 @@
+== course_advisor_test ==
+publications=5
+live=ac82441e-7d05-4d21-a569-da298acea3f6
+values=103 list_items=161
+subjects=82
+cache=156
+== course_advisor ==
+publications=4
+live=7999a1c2-e2fd-4b19-98d1-b50b3212f8d9
+values=103 list_items=156
+                                            ^
+cache=168
+== ฐานชั่วคราวค้าง (ต้องเป็น 0) ==
+0

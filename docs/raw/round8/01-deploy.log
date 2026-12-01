@@ -1,0 +1,22 @@
+== 1. ยืนยัน image ที่จะขึ้น ==
+  tag course-advisor-system-backend:fix-8c3cfbe
+  image_id ที่พบ    = sha256:b201441a4a5150db3ab8b7e6ba862abf9e9331648c9bc781c1d6a5d914058542
+  image_id ที่อนุมัติ = sha256:b201441a4a5150db3ab8b7e6ba862abf9e9331648c9bc781c1d6a5d914058542
+  ตรงกัน ผ่าน
+== 2. ตั้ง tag ย้อนกลับจาก container ที่รันอยู่ ==
+  rollback-before-fix-8c3cfbe = sha256:8270ebf443d0a6ab0ddb03e37d18e65c58c32ad7d5aa0ae20281ac4ed51ea025
+== 3. สำรองฐานข้อมูล ==
+  54095438 ไบต์ /home/ubuntu/backups/prod_pre_fix-8c3cfbe_20261014T083842Z.dump
+== 4. พิสูจน์ว่าแตะเฉพาะ backend (dry-run) ==
+   Container course-advisor-system-backend-1 Recreate 
+   Container course-advisor-system-backend-1 Recreated 
+   Container ace26af4cc49_course-advisor-system-backend-1 Starting 
+   Container ace26af4cc49_course-advisor-system-backend-1 Started 
+== 5. ขึ้นจริง ==
+   Container course-advisor-system-backend-1 Recreate 
+   Container course-advisor-system-backend-1 Recreated 
+   Container course-advisor-system-backend-1 Starting 
+   Container course-advisor-system-backend-1 Started 
+== 6. image ที่รันอยู่หลังขึ้น ==
+  course-advisor-system-backend:fix-8c3cfbe | sha256:b201441a4a5150db3ab8b7e6ba862abf9e9331648c9bc781c1d6a5d914058542
+เสร็จ — ขั้นต่อไปรัน ~/release-fix-8c3cfbe/verify.sh

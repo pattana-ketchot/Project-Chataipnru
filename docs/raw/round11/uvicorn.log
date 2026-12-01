@@ -1,0 +1,138 @@
+INFO:     Started server process [8]
+INFO:     Waiting for application startup.
+INFO:course_advisor:embedding dim = 1024 ตรงกับ bge-m3
+INFO:course_advisor:เปิด warmup ทุก 20 นาที
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:49820 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=25ms prepare=21ms persist=3ms | ไม่ได้จับเวลารายขั้น | source=rag status=small_talk outcome=ok q='สวัสดี'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=22ms prepare=19ms write_answer=1ms persist=2ms | corpus_version=9ms structured_fast_early=10ms | source=structured status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=15ms prepare=12ms write_answer=1ms persist=2ms | corpus_version=6ms structured_fast_early=7ms | source=structured status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 ต้องเรียนทั้งหมดกี่หน่'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=14ms prepare=12ms persist=2ms | corpus_version=6ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ต้องเรียนทั้งหมดกี่หน่วยกิต'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=17ms prepare=14ms persist=2ms | corpus_version=6ms structured_fast_early=7ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 เรียนกี่หน่วยกิต'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=15ms prepare=12ms persist=2ms | corpus_version=6ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2561 เรียนกี่หน่วยกิต'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=14ms prepare=12ms persist=2ms | corpus_version=6ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='การแพทย์แผนไทยประยุกต์ พ.ศ. 2565 เรียนกี่หน่วยกิต'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=15ms prepare=12ms persist=2ms | corpus_version=6ms structured_fast_early=7ms | source=structured status=answered outcome=ok q='หลักสูตรปริญญาโทการจัดการเทคโนโลยีการเกษตรเรียนกี่หน่วยกิต'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=14ms prepare=12ms persist=2ms | corpus_version=6ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์มีฉบับปีอะไรบ้าง'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=16ms prepare=13ms write_answer=1ms persist=2ms | corpus_version=6ms structured_fast_early=7ms | source=structured status=answered outcome=ok q='จบวิทยาการคอมพิวเตอร์แล้วทำงานอะไรได้บ้าง'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=15ms prepare=12ms persist=2ms | corpus_version=6ms structured_fast_early=7ms | source=structured status=answered outcome=ok q='จบเทคโนโลยีสารสนเทศแล้วทำอาชีพอะไรได้'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=14ms prepare=11ms persist=2ms | corpus_version=5ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='วัตถุประสงค์ของหลักสูตรคณิตศาสตร์คืออะไร'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=16ms prepare=13ms persist=2ms | corpus_version=6ms structured_fast_early=7ms | source=structured status=answered outcome=ok q='วัตถุประสงค์ของหลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 มีอะไร'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=11ms prepare=9ms persist=2ms | ไม่ได้จับเวลารายขั้น | source=rag status=answered outcome=ok q='คณะวิทยาศาสตร์และเทคโนโลยีเปิดสอนสาขาอะไรบ้าง'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=11ms prepare=9ms persist=2ms | ไม่ได้จับเวลารายขั้น | source=rag status=answered outcome=ok q='ค่าเทอมสาขาวิทยาการคอมพิวเตอร์เท่าไหร่'
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=1197ms prepare=1195ms persist=2ms | ไม่ได้จับเวลารายขั้น | source=rag status=answered outcome=ok q='คณะมีสาขาวิศวกรรมโยธาไหม'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=9ms prepare=7ms persist=2ms | ไม่ได้จับเวลารายขั้น | source=rag status=small_talk outcome=ok q='สวัสดีครับ'
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=18ms prepare=15ms persist=2ms | corpus_version=6ms subjects=8ms | source=rag status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 มีวิชาบังคับอะไรบ้าง'
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:49828 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=3637ms prepare=2413ms write_answer=1220ms persist=4ms | corpus_version=5ms gates=1081ms structured_miss=2ms retrieve1=184ms decide=1138ms | source=rag status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 โครงสร้างหลักสูตรแบ่งเ'
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=14ms prepare=11ms persist=2ms | corpus_version=6ms subjects=4ms | source=rag status=answered outcome=ok q='วิชา 4121202 ชื่อว่าอะไร'
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=15ms prepare=13ms persist=2ms | corpus_version=6ms subjects=6ms | source=rag status=answered outcome=ok q='วิชาระบบฐานข้อมูลของวิทยาการคอมพิวเตอร์มีวิชาบังคับก่อนไหม'
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=3545ms prepare=2486ms write_answer=1055ms persist=4ms | corpus_version=6ms gates=815ms structured_miss=3ms retrieve1=184ms decide=1475ms | source=rag status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาแคลคูลัสไหม'
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=2949ms prepare=1650ms write_answer=1295ms persist=5ms | corpus_version=6ms gates=4ms structured_miss=2ms retrieve1=177ms decide=1459ms | source=rag status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์เรียนกี่ปี'
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=3815ms prepare=2538ms write_answer=1273ms persist=4ms | corpus_version=6ms gates=891ms structured_miss=4ms retrieve1=189ms decide=1444ms | source=rag status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=3576ms prepare=1232ms write_answer=2340ms persist=4ms | corpus_version=6ms gates=953ms structured_miss=2ms retrieve1=265ms decide=4ms | source=rag status=answered outcome=ok q='วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศต่างกันอย่างไร'
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=18ms prepare=16ms persist=2ms | corpus_version=6ms structured_fast_early=10ms | source=structured status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ฉบับ 2561 กับ 2566 หน่วยกิตต่างกั'
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=20ms prepare=17ms persist=2ms | corpus_version=5ms structured_fast_early=12ms | source=structured status=answered outcome=ok q='แล้วปี 2566 ล่ะ'
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=14ms prepare=12ms persist=2ms | corpus_version=5ms structured_fast_early=7ms | source=structured status=answered outcome=ok q='สาขานี้เรียนกี่หน่วยกิต'
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=10ms prepare=7ms persist=2ms | ไม่ได้จับเวลารายขั้น | source=rag status=answered outcome=ok q='แล้วค่าเทอมล่ะ'
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=1123ms prepare=1120ms persist=2ms | ไม่ได้จับเวลารายขั้น | source=rag status=answered outcome=ok q='เรียนกี่หน่วยกิต'
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=13ms prepare=11ms persist=2ms | corpus_version=5ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='วิทคอมเรียนกี่หน่วยกิต'
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=14ms prepare=12ms persist=1ms | corpus_version=6ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='วิทยาการคอมพิวเตอ เรียนกี่หน่วยกิต'
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=2ms | corpus_version=6ms | source=rag status=answered outcome=ok q='คณิตศาสตร์ กับ คณิตศาสตร์ประยุกต์ ต่างกันไหม'
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=6950ms prepare=6947ms persist=2ms | ไม่ได้จับเวลารายขั้น | source=rag status=answered outcome=ok q='อยากทำงานสายคอมพิวเตอร์ ควรเรียนสาขาไหนดี'
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=2418ms prepare=2415ms persist=2ms | corpus_version=6ms gates=788ms structured_miss=3ms retrieve1=186ms decide=1430ms | source=rag status=not_found outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์มีทุนการศึกษาอะไรบ้าง'
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=2130ms prepare=2126ms persist=3ms | corpus_version=6ms gates=944ms structured_miss=2ms retrieve1=178ms decide=994ms | source=rag status=out_of_scope outcome=ok q='พรุ่งนี้ฝนจะตกไหม'
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:45218 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=2138ms prepare=2134ms persist=3ms | corpus_version=6ms gates=1036ms structured_miss=2ms retrieve1=184ms decide=903ms | source=rag status=out_of_scope outcome=ok q='ช่วยเขียนโปรแกรม Python คำนวณเกรดให้หน่อย'
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:40846 - "POST /chat-web HTTP/1.1" 200 OK
+INFO:course_advisor:timing /chat-web total=1028ms prepare=1025ms persist=2ms | ไม่ได้จับเวลารายขั้น | source=rag status=answered outcome=ok q='หลักสูตรวิศวกรรมการบินเรียนกี่หน่วยกิต'

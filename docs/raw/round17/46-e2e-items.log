@@ -1,0 +1,95 @@
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=5376ms prepare=3315ms write_answer=2048ms persist=13ms | corpus_version=36ms gates=1408ms structured_miss=2ms retrieve1=193ms decide=1672ms | source=rag status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาแคลคูลัสไหม'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[5.43s] หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาแคลคูลัสไหม
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 มีรายวิชาแคลคูลัสเปิดสอน ได้แก่ แคลคูลัส 1, แคลคูลัส 2, แคลคูลัส 3 และแคลคูลัส 4 ซึ่งจัดอยู่ในกลุ่มวิชาแกนและหมวดวิชาเฉพาะ
+  บรรทัดที่มา: ที่มา (ตรวจแล้วรองรับบางส่วน): ma64.pdf หน้า 142 / ยังยืนยันไม่ได้จากหน้าที่อ้าง: มีรายวิชาแคลคูลัสเปิดสอน; แคลคูลัส 4 ซึ่งจัดอยู่ในกลุ่มวิชาแกน; หมวดวิชาเฉพาะ
+  รายการที่คำตอบไล่ชื่อ (5): ['แคลคูลัส 1', 'แคลคูลัส 2', 'แคลคูลัส 3', 'แคลคูลัส 4 ซึ่งจัดอยู่ในกลุ่มวิชาแกน', 'หมวดวิชาเฉพาะ']
+  -- หลักฐานในหน้า ma64.pdf หน้า 142 (1653 ตัวอักษรหลังตัดสระ) --
+     ✓ แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 2: …(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 3: …(3-0-6)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคลส33(…
+     · แคลคูลัส 4 ซึ่งจัดอยู่ในกลุ่มวิชาแกน: ไม่พบในหน้านี้
+     · หมวดวิชาเฉพาะ: ไม่พบในหน้านี้
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=3416ms prepare=2368ms write_answer=1036ms persist=13ms | corpus_version=5ms gates=995ms structured_miss=2ms retrieve1=183ms decide=1180ms | source=rag status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[3.42s] หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 มีรายวิชาแคลคูลัส ได้แก่ แคลคูลัส 1 (Calculus 1), แคลคูลัส 2 (Calculus 2), แคลคูลัส 3 (Calculus 3) และแคลคูลัส 4 (Calculus 4)
+  บรรทัดที่มา: ที่มา: ma64.pdf หน้า 142
+  รายการที่คำตอบไล่ชื่อ (4): ['แคลคูลัส 1', 'แคลคูลัส 2', 'แคลคูลัส 3', 'แคลคูลัส 4']
+  -- หลักฐานในหน้า ma64.pdf หน้า 142 (1653 ตัวอักษรหลังตัดสระ) --
+     ✓ แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 2: …(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 3: …(3-0-6)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคลส33(…
+     ✓ แคลคูลัส 4: …6)4092601พชคณตเชงเสน13(3-0-6)4093408แคลคลส43(3-0-6)4093307พชคณตนามธ…
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=3730ms prepare=2628ms write_answer=1093ms persist=9ms | corpus_version=5ms gates=1045ms structured_miss=3ms retrieve1=185ms decide=1388ms | source=rag status=answered outcome=ok q='คณิตศาสตร์ 2564 เรียนแคลคูลัสกี่ตัว'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[3.73s] คณิตศาสตร์ 2564 เรียนแคลคูลัสกี่ตัว
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 มีรายวิชาแคลคูลัสจำนวน 4 ตัว ได้แก่ แคลคูลัส 1, แคลคูลัส 2, แคลคูลัส 3 และแคลคูลัส 4
+  บรรทัดที่มา: ที่มา (ตรวจแล้วรองรับบางส่วน): ma64.pdf หน้า 142 / ยังยืนยันไม่ได้จากหน้าที่อ้าง: มีรายวิชาแคลคูลัสจำนวน
+  รายการที่คำตอบไล่ชื่อ (4): ['แคลคูลัส 1', 'แคลคูลัส 2', 'แคลคูลัส 3', 'แคลคูลัส 4']
+  -- หลักฐานในหน้า ma64.pdf หน้า 142 (1653 ตัวอักษรหลังตัดสระ) --
+     ✓ แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 2: …(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 3: …(3-0-6)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคลส33(…
+     ✓ แคลคูลัส 4: …6)4092601พชคณตเชงเสน13(3-0-6)4093408แคลคลส43(3-0-6)4093307พชคณตนามธ…
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=2618ms prepare=1414ms write_answer=1194ms persist=10ms | corpus_version=5ms gates=6ms structured_miss=2ms retrieve1=186ms decide=1213ms | source=rag status=answered outcome=ok q='วิชาแคลคูลัสของหลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาอะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[2.62s] วิชาแคลคูลัสของหลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาอะไร
+  คำตอบ: วิชาแคลคูลัสในหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 ประกอบด้วย แคลคูลัส 1 (4091403), แคลคูลัส 2 (4092403), แคลคูลัส 3 (4093407) และแคลคูลัส 4 (4093408)
+  บรรทัดที่มา: ที่มา: ma64.pdf หน้า 142
+  รายการที่คำตอบไล่ชื่อ (4): ['แคลคูลัส 1', 'แคลคูลัส 2', 'แคลคูลัส 3', 'แคลคูลัส 4']
+  -- หลักฐานในหน้า ma64.pdf หน้า 142 (1653 ตัวอักษรหลังตัดสระ) --
+     ✓ แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 2: …(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 3: …(3-0-6)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคลส33(…
+     ✓ แคลคูลัส 4: …6)4092601พชคณตเชงเสน13(3-0-6)4093408แคลคลส43(3-0-6)4093307พชคณตนามธ…
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=3570ms prepare=2479ms write_answer=1083ms persist=9ms | corpus_version=4ms gates=1222ms structured_miss=3ms retrieve1=182ms decide=1065ms | source=rag status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 โครงสร้างหลักสูตรแบ่งเ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[3.58s] หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 โครงสร้างหลักสูตรแบ่งเป็นหมวดอะไร
+  คำตอบ: โครงสร้างหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science) พ.ศ. 2566 แบ่งเป็นหมวดวิชาหลัก ได้แก่ หมวดวิชาศึกษาทั่วไป หมวดวิชาเฉพาะ และหมวดวิชาเลือกเสรี โดยมีจำนวนหน่วยกิตรวมตลอดหลักสูตรไม่น้อยกว่า 130 หน่วยกิต
+  บรรทัดที่มา: ที่มา: cs66_brief.pdf หน้า 1; cs66_brief.pdf หน้า 5
+  รายการที่คำตอบไล่ชื่อ (0): []
+  -- หลักฐานในหน้า cs66_brief.pdf หน้า 1 (1677 ตัวอักษรหลังตัดสระ) --
+     (คำตอบความเรียง — ดูสถานะข้ออ้างจากบรรทัดที่มา)
+  -- หลักฐานในหน้า cs66_brief.pdf หน้า 5 (1113 ตัวอักษรหลังตัดสระ) --
+     (คำตอบความเรียง — ดูสถานะข้ออ้างจากบรรทัดที่มา)
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=4718ms prepare=1835ms write_answer=2872ms persist=11ms | corpus_version=5ms gates=1552ms structured_miss=2ms retrieve1=269ms decide=5ms | source=rag status=answered outcome=ok q='วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศต่างกันอย่างไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[4.72s] วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศต่างกันอย่างไร
+  คำตอบ: **หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science) พ.ศ. 2566** - **ปรัชญา:** มุ่งผลิตบัณฑิตที่มีความรู้ด้านวิทยาการคอมพิวเตอร์ที่ทันสมัย มีทักษะในการประยุกต์ใช้ในสถานการณ์ที่หลากหลาย โดยยึดมั่นในคุณธรรมจริยธรรม - **วัตถุประสงค์:** ผลิตบัณฑิตให้มีความรู้ทักษะด้านวิทยาการคอมพิวเตอร์ คิดวิเคราะห์อย่างมีวิจารณญาณ และทำงานร่วมกับผู้อื่นได้ - **อาชีพหลังสำเร็จการศึกษา:*
+  บรรทัดที่มา: ที่มา: cs66_brief.pdf หน้า 1
+  รายการที่คำตอบไล่ชื่อ (3): ['หมวดวิชาศึกษาทั่วไป', 'หมวดวิชาเฉพาะ', 'หมวดวิชาเลือกเสรี']
+  -- หลักฐานในหน้า cs66_brief.pdf หน้า 1 (1677 ตัวอักษรหลังตัดสระ) --
+     ✓ หมวดวิชาศึกษาทั่วไป: …สตรไมนอยกวา130หนวยกตโครงสรางหลกสตร1.หมวดวชาศกษาทวไปไมนอยกวา30หนวยกต1.1กลมวช…
+     ✓ หมวดวิชาเฉพาะ: …ารจดการ4หนวยกต1.2กลมวชาเลอก6หนวยกต2.หมวดวชาเฉพาะไมนอยกวา94หนวยกต2.1กลมวช…
+     ✓ หมวดวิชาเลือกเสรี: …ารณวชาชพหรอสหกจศกษาไมนอยกวา7หนวยกต3.หมวดวชาเลอกเสรไมนอยกวา6หนวยกต…

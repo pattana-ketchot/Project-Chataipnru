@@ -1,0 +1,13 @@
+--- publication_id ที่ใช้อยู่ก่อนเผยแพร่ ---
+id          = 7999a1c2-e2fd-4b19-98d1-b50b3212f8d9
+published_at= 2026-09-17 04:40:11.007116+07
+published_by= project-owner
+--- ยอดก่อนเผยแพร่ ---
+publications     = 4
+v_live_values    = 103
+v_live_list_items= 156
+v_live_subjects  = 0
+v_live_subject_prerequisites = 0
+chat_answer_cache= 168
+--- รายการอาชีพของคณิตศาสตร์ก่อนเผยแพร่ (ต้องยังไม่มี) ---
+career ของ ma = 0

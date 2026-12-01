@@ -1,0 +1,7 @@
+ Container course-advisor-system-backend-run-bb69e515146f Creating 
+ Container course-advisor-system-backend-run-bb69e515146f Created 
+คำถามในชุดที่เลือกมา 37 ข้อ · กุญแจแคชไม่ซ้ำ 37 ค่า
+ฐานข้อมูล: course_advisor
+** หยุด ** จะลบแถวในฐาน course_advisor ต้องส่ง --allow-production อย่างตั้งใจ
+
+  exit=2 (ต้องไม่เป็น 0)

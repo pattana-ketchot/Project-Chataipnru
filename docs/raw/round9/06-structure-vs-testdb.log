@@ -1,0 +1,6 @@
+จำนวนคอลัมน์ที่อ่านได้: production = 57 · ฐานทดสอบ = 57
+ตรงกันทุกคอลัมน์ทั้งสองตารางสองวิว ระหว่าง production และฐานทดสอบที่ตรวจรับไว้
+ตัวอย่างสามบรรทัดแรกของ production:
+  published_subject_prerequisites | 1 | publication_id | uuid
+  published_subject_prerequisites | 2 | course_id | uuid
+  published_subject_prerequisites | 3 | subject_code | text

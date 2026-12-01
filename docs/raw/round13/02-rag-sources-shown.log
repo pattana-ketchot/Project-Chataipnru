@@ -1,0 +1,50 @@
+ Container course-advisor-system-backend-run-43a9b4176a93 Creating 
+ Container course-advisor-system-backend-run-43a9b4176a93 Created 
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+== 1. คำตอบสาย RAG ต้องมีบรรทัดที่มา และต้องเป็นหน้าที่รองรับคำตอบ ==
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=4333ms prepare=3201ms write_answer=1122ms persist=10ms | corpus_version=42ms gates=1780ms structured_miss=4ms retrieve1=208ms decide=1164ms | source=rag status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] มีบรรทัดที่มา — คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเท — าคอมพิวเตอร์ทุกสาขา และผู้สำเร็จการศึกษาระดับปริญญาตรีตามระเบียบของมหาวิทยาลัย  ที่มา: it66.pdf หน้า 16; it61.pdf หน้า 8
+  [ผ่าน] ที่มาอ้าง it66.pdf หน้าใน [16] — ได้ [16]
+  [ผ่าน] ไม่อ้างหน้า [161] ที่ไม่ได้รองรับคำตอบ — ได้ [16]
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=2425ms prepare=1415ms write_answer=1002ms persist=7ms | corpus_version=7ms gates=3ms structured_miss=2ms retrieve1=179ms decide=1222ms | source=rag status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์เรียนกี่ปี'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] มีบรรทัดที่มา — หลักสูตรวิทยาการคอมพิวเตอร์เรียนกี่ปี — ปกติหลักสูตรปริญญาตรี 4 ปี จะใช้เวลาศึกษาไม่น้อยกว่า 6 ภาคการศึกษาปกติ และไม่เกิน 8 ปีการศึกษา  ที่มา: cs61.pdf หน้า 129
+  [ผ่าน] ที่มาอ้าง cs61.pdf หน้าใน [128, 129, 130] — ได้ [129]
+== 2. คำตอบที่สังเคราะห์จากหลายเอกสารต้องบอกที่มาหลายเล่ม ==
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=2836ms prepare=1355ms write_answer=1473ms persist=7ms | corpus_version=5ms gates=1072ms structured_miss=2ms retrieve1=270ms decide=4ms | source=rag status=answered outcome=ok q='วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศต่างกันอย่างไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] ที่มามีเอกสารของทั้งสองหลักสูตร — ได้ ['cs66_brief.pdf', 'it66_brief.pdf']
+== 3. ค่าเทอมต้องมีหน่วย ค่าแรกเข้า วันที่ข้อมูล และไม่สรุปสถานะเปิดรับ ==
+INFO:course_advisor:timing /chat-web total=11ms prepare=9ms persist=2ms | ไม่ได้จับเวลารายขั้น | source=rag status=answered outcome=ok q='ค่าเทอมสาขาวิทยาการคอมพิวเตอร์เท่าไหร่'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] มี 12,000 และ 14,000 — สาขาวิทยาการคอมพิวเตอร์ (วท.บ. 4 ปี) ค่าเทอม (บาทต่อภาคการศึกษา) ภาคปกติ 12,000 
+  [ผ่าน] บอกหน่วยต่อภาคการศึกษา
+  [ผ่าน] บอกค่าธรรมเนียมแรกเข้า 4,500
+  [ผ่าน] บอกวันที่ของข้อมูล 13 พฤศจิกายน 2568
+  [ผ่าน] ไม่เรียกวันนั้นว่าวันที่ออกประกาศ
+  [ผ่าน] มีลิงก์ต้นทาง
+  [ผ่าน] ไม่สรุปว่าไม่เปิดรับภาคเสาร์-อาทิตย์
+  [ผ่าน] ไม่มีเลข 22,000 จาก มคอ.
+== 4. สาขาที่ประกาศมีแต่ระบบเคยไม่มีข้อมูล ==
+INFO:course_advisor:timing /chat-web total=11ms prepare=9ms persist=2ms | ไม่ได้จับเวลารายขั้น | source=rag status=answered outcome=ok q='ค่าเทอมการประกอบอาหารและการบริการอาหารเท่าไหร่'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] ตอบค่าเทอมได้ ไม่บอกว่าไม่มีในประกาศ — สาขาการประกอบอาหารและการบริการอาหาร (วท.บ. 4 ปี) ค่าเทอม (บาทต่อภาคการศึกษา) ภาคปกติ 12,00
+== 5. คำถามต่อเนื่องเรื่องค่าเทอมต้องไม่ถามกลับว่าสาขาอะไร ==
+INFO:course_advisor:timing /chat-web total=13ms prepare=11ms persist=2ms | ไม่ได้จับเวลารายขั้น | source=rag status=answered outcome=ok q='แล้วค่าเทอมล่ะ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] ตอบค่าเทอมของสาขาเดิม — สาขาวิทยาการคอมพิวเตอร์ (วท.บ. 4 ปี) ค่าเทอม (บาทต่อภาคการศึกษา) ภาคปกติ 12,000 บาท · ภาค 
+  [ผ่าน] ไม่ถามกลับว่าสาขาอะไร
+
+จุดตรวจ 17 จุด · ตก 0 · บริการขัดข้อง 0

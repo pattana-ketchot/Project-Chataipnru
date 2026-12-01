@@ -1,0 +1,36 @@
+### หลักสูตรคณิตศาสตร์ พ.ศ. 2564 เปิดสอนรายวิชาแคลคูลัสตัวใดบ้าง
+หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 เปิดสอนรายวิชาแคลคูลัส ได้แก่ แคลคูลัส 1, แคลคูลัส 2, แคลคูลัส 3 และแคลคูลัส 4
+
+ที่มา: ma64.pdf หน้า 142
+--- timing: INFO:course_advisor:timing /chat-web total=3527ms prepare=2021ms write_answer=1488ms persist=19ms | corpus_version=6ms gates=5ms structured_miss=2ms retrieve1=198ms decide=1808ms | source=rag status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 เปิดสอนรายวิชาแคลคูลัสตัวใดบ้าง'
+
+### อยากทราบว่าคณิตศาสตร์ ฉบับ พ.ศ. 2564 มีวิชาแคลคูลัสกี่รายวิชา ชื่ออะไร
+หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) ฉบับ พ.ศ. 2564 มีรายวิชาแคลคูลัสทั้งหมด 4 รายวิชา ได้แก่ 4091403 แคลคูลัส 1, 4092403 แคลคูลัส 2, 4093407 แคลคูลัส 3 และ 4093408 แคลคูลัส 4
+
+ที่มา: ma64.pdf หน้า 142
+--- timing: INFO:course_advisor:timing /chat-web total=5794ms prepare=3227ms write_answer=2547ms persist=20ms | corpus_version=6ms gates=5ms structured_miss=2ms retrieve1=198ms decide=3013ms | source=rag status=answered outcome=ok q='อยากทราบว่าคณิตศาสตร์ ฉบับ พ.ศ. 2564 มีวิชาแคลคูลัสกี่รายวิช'
+
+### หลักสูตรคณิตศาสตร์ พ.ศ. 2564 หมวดวิชาเฉพาะมีกลุ่มวิชาอะไรบ้าง
+ในหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 หมวดวิชาเฉพาะ (ไม่น้อยกว่า 94 หน่วยกิต) ประกอบด้วยกลุ่มวิชาดังนี้:
+1. กลุ่มวิชาแกน (30 หน่วยกิต)
+2. กลุ่มวิชาเฉพาะด้าน (57 หน่วยกิต) ซึ่งแบ่งเป็น กลุ่มวิชาบังคับ (39 หน่วยกิต) และกลุ่มวิชาเลือกเรียน (18 หน่วยกิต)
+3. กลุ่มวิชาฝึกประสบการณ์วิชาชีพหรือสหกิจศึกษา (ไม่น้อยกว่า 7 หน่วยกิต)
+
+ที่มา: ma64.pdf หน้า 140
+--- timing: INFO:course_advisor:timing /chat-web total=4440ms prepare=3258ms write_answer=1161ms persist=21ms | corpus_version=6ms gates=1633ms structured_miss=2ms retrieve1=186ms decide=1429ms | source=rag status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 หมวดวิชาเฉพาะมีกลุ่มวิชาอะไรบ้า'
+
+### หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 โครงสร้างหลักสูตรมีหมวดวิชาใดบ้าง
+หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) พ.ศ. 2566 มีโครงสร้างหลักสูตรประกอบด้วย 3 หมวดวิชาหลัก ดังนี้ครับ:
+1. หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต
+2. หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต
+3. หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต
+
+ที่มา (ตรวจแล้วรองรับบางส่วน): it66.pdf หน้า 19; it66.pdf หน้า 137
+ยังยืนยันไม่ได้จากหน้าที่อ้าง: มีโครงสร้างหลักสูตรประกอบด้วย
+--- timing: INFO:course_advisor:timing /chat-web total=3317ms prepare=2127ms write_answer=1167ms persist=23ms | corpus_version=6ms gates=843ms structured_miss=2ms retrieve1=186ms decide=1087ms | source=rag status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 โครงสร้างหลักสูตรมีหมวดว'
+
+### หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 กับ 2566 โครงสร้างหมวดวิชาต่างกันอย่างไร
+ผมไม่พบข้อมูลนี้ในเอกสารหลักสูตร (มคอ.2) ที่มีอยู่ครับ จึงยังตอบให้ไม่ได้ แนะนำให้ติดต่อหน่วยงานที่เกี่ยวข้องโดยตรง เช่น ฝ่ายวิชาการของคณะ สำนักส่งเสริมวิชาการและงานทะเบียน หรือกองพัฒนานักศึกษา แล้วแต่เรื่องที่สอบถาม หรือจะลองถามในมุมที่เอกสารหลักสูตรระบุไว้ก็ได้ครับ เช่น โครงสร้างหลักสูตร รายวิชาที่ต้องเรียน จำนวนหน่วยกิต คุณสมบัติผู้เข้าศึกษา หรืออาชีพหลังสำเร็จการศึกษา
+--- timing: INFO:course_advisor:timing /chat-web total=2538ms prepare=2535ms persist=2ms | corpus_version=6ms gates=1520ms structured_miss=2ms retrieve1=183ms decide=822ms | source=rag status=not_found outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 กับ 2566 โครงสร้างหมวด'
+
+เขียนคำตอบไว้ที่ /home/ubuntu/release-round17/raw/15-answers.json

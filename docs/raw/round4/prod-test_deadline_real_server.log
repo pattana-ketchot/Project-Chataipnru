@@ -1,0 +1,41 @@
+ Container course-advisor-system-backend-run-9a560d15071e Creating 
+ Container course-advisor-system-backend-run-9a560d15071e Created 
+เปิดเซิร์ฟเวอร์ทดสอบที่ http://127.0.0.1:42609
+
+test_hanging_server_stops_near_the_budget
+  [ผ่าน] ปลายทางค้าง: หยุดใกล้เพดาน — ใช้ 2.5s (เพดาน 3.0s เผื่อ 2.5s)
+  [ผ่าน] ปลายทางค้าง: ไม่รอ timeout 120 วินาที — ใช้ 2.5s
+  [ผ่าน] ปลายทางค้าง: โยนข้อผิดพลาดออกมา — LLMConnectionError
+
+test_trickling_stream_stops_near_the_budget
+ollama /api/chat attempt 1/1 failed: ReadTimeout
+  [ผ่าน] สตรีมต่อเนื่อง: หยุดใกล้เพดาน — ใช้ 3.0s · ได้ 15 ชิ้น
+  [ผ่าน] สตรีมต่อเนื่อง: ได้ข้อมูลจริงก่อนถูกตัด — 15 ชิ้น
+  [ผ่าน] สตรีมต่อเนื่อง: โยนข้อผิดพลาดออกมา — LLMBudgetExceeded
+
+test_non_streaming_call_against_trickle
+  [ผ่าน] ไม่สตรีม (chat): หยุดใกล้เพดาน — ใช้ 3.0s (เพดาน 3.0s เผื่อ 2.5s)
+  [ผ่าน] ไม่สตรีม (chat): ไม่รอ timeout 120 วินาที — ใช้ 3.0s
+  [ผ่าน] ไม่สตรีม (chat): โยนข้อผิดพลาดออกมา — LLMBudgetExceeded
+  [ผ่าน] ไม่สตรีม (embed): หยุดใกล้เพดาน — ใช้ 3.0s
+  [ผ่าน] ไม่สตรีม (embed): โยนข้อผิดพลาดออกมา — LLMBudgetExceeded
+
+test_stream_that_goes_silent_after_first_chunk
+  [ผ่าน] ส่งแล้วเงียบ: ได้ก้อนแรกจริง — ได้ ['ก้อนแรก']
+  [ผ่าน] ส่งแล้วเงียบ: หยุดใกล้เพดาน — ใช้ 2.5s (เพดาน 3.0s เผื่อ 2.5s)
+  [ผ่าน] ส่งแล้วเงียบ: ไม่รอ timeout 120 วินาที — ใช้ 2.5s
+
+test_no_budget_means_the_connector_timeout_applies
+  [ผ่าน] ไม่มีเพดานค้างจากเทสต์ก่อน — None
+ollama /api/chat attempt 1/1 failed: ReadTimeout
+  [ผ่าน] ไม่ตั้งเพดาน: เลิกตาม timeout ของตัวเชื่อมต่อ — ใช้ 2.0s
+  [ผ่าน] ไม่ตั้งเพดาน: ยังโยนข้อผิดพลาด — LLMConnectionError
+
+test_real_thirty_second_budget
+  [ผ่าน] เพดาน 30 วินาที: จบไม่เกิน 33 วินาที — ใช้ 29.5s
+  [ผ่าน] เพดาน 30 วินาที: ไม่เลิกเร็วกว่า 27 วินาที (ไม่ตัดก่อนเวลา) — ใช้ 29.5s
+  [ผ่าน] เพดาน 30 วินาที: โยนข้อผิดพลาด — LLMConnectionError
+
+ollama /api/chat attempt 1/1 failed: ReadTimeout
+ชุดทดสอบ 6 ชุด · จุดตรวจ 20 จุด
+ผ่านทั้งหมด

@@ -1,0 +1,5 @@
+== 0. image ที่รันอยู่ ==
+  course-advisor-system-backend:items-round17 | sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+  image_id ของ release นี้ = sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+  เวลาเริ่มตรวจ 2026-10-15T08:32:07Z
+** หยุด ** รุ่นที่รันอยู่ไม่ใช่ image ของ release รอบ 20 — ให้ deploy ก่อนจึงตรวจรับด้วยสคริปต์นี้

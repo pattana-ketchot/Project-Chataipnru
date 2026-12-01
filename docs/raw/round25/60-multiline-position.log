@@ -1,0 +1,26 @@
+อิมเมจที่ใช้ (เท่ากับที่ production รันอยู่): sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+ฐานข้อมูลที่ต่ออยู่: course_advisor_test
+หลักสูตรที่ใช้ทดสอบ: วิทยาการคอมพิวเตอร์  (20c3ca9c-ff08-4e0a-8685-f782fafdc580)
+ผู้ดูแลที่ใช้ยืนยันตัวตน: 6610122115004@pnru.ac.th
+INFO:httpx:HTTP Request: GET http://testserver/site-admin/courses/20c3ca9c-ff08-4e0a-8685-f782fafdc580 "HTTP/1.1 200 OK"
+ผ่าน  GET /site-admin/courses/{id} อ่านค่าเดิมได้  — HTTP 200
+ตำแหน่งเดิมของคนแรก: 'sadsadsa'
+INFO:httpx:HTTP Request: PUT http://testserver/site-admin/courses/20c3ca9c-ff08-4e0a-8685-f782fafdc580 "HTTP/1.1 200 OK"
+ผ่าน  PUT /site-admin/courses/{id} บันทึกสำเร็จ  — HTTP 200
+ผ่าน  คำตอบของ PUT คืนค่าตำแหน่งครบทุกบรรทัด  — 'ผศ.\nประธานสาขาวิชา\nอาจารย์ผู้รับผิดชอบหลักสูตร ฉบับ พ.ศ. 2566'
+INFO:httpx:HTTP Request: GET http://testserver/site-admin/courses/20c3ca9c-ff08-4e0a-8685-f782fafdc580 "HTTP/1.1 200 OK"
+ผ่าน  GET /site-admin/courses/{id} หลังบันทึก  — HTTP 200
+ผ่าน  เปิดแก้ไขกลับมาได้ครบ 3 บรรทัด  — 'ผศ.\nประธานสาขาวิชา\nอาจารย์ผู้รับผิดชอบหลักสูตร ฉบับ พ.ศ. 2566'
+ผ่าน  มีอักขระขึ้นบรรทัดใหม่ 2 ตัวจริงในค่าที่เก็บ  — 2
+ผ่าน  แต่ละบรรทัดตรงกับที่กรอก  — ['ผศ.', 'ประธานสาขาวิชา', 'อาจารย์ผู้รับผิดชอบหลักสูตร ฉบับ พ.ศ. 2566']
+INFO:httpx:HTTP Request: GET http://testserver/site/courses/20c3ca9c-ff08-4e0a-8685-f782fafdc580 "HTTP/1.1 200 OK"
+ผ่าน  GET /site/courses/{id} (เส้นทางของหน้าเว็บ)  — HTTP 200
+ผ่าน  หน้าเว็บสาธารณะได้ค่าครบทุกบรรทัด  — 'ผศ.\nประธานสาขาวิชา\nอาจารย์ผู้รับผิดชอบหลักสูตร ฉบับ พ.ศ. 2566'
+ผ่าน  ค่าใน PostgreSQL เป็นข้อความหลายบรรทัดจริง  — 'ผศ.\nประธานสาขาวิชา\nอาจารย์ผู้รับผิดชอบหลักสูตร ฉบับ พ.ศ. 2566'
+INFO:httpx:HTTP Request: PUT http://testserver/site-admin/courses/20c3ca9c-ff08-4e0a-8685-f782fafdc580 "HTTP/1.1 200 OK"
+ผ่าน  ตำแหน่งบรรทัดเดียวยังบันทึกและอ่านกลับได้เหมือนเดิม  — 'อาจารย์ผู้รับผิดชอบหลักสูตร'
+คืนค่า detail เดิมของแถวทดสอบแล้ว
+
+สรุป: ตก 0 ข้อ

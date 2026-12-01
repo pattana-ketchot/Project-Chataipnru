@@ -1,0 +1,33 @@
+=== ผลตรวจรับหลัง deploy  2026-10-15T22:45:56Z ===
+
+-- HTTP ของเส้นทางหลัก --
+/                      HTTP 200
+/courses               HTTP 200
+/compare               HTTP 200
+/chat                  HTTP 200
+/find-major            HTTP 200
+/api/site/courses      HTTP 200
+
+-- ไฟล์เอกสารคณิตศาสตร์ --
+4d0f18fce1         HTTP 200  1801912 ไบต์
+7556134941         HTTP 200  677183 ไบต์
+
+-- /api/course-facts ตามปี --
+   ศาสตร์ (พ.ศ. 2564)   credits = '130 หน่วยกิต'
+   ศาสตร์ (พ.ศ. 2569)   credits = '124 หน่วยกิต'
+   คณิตศาสตร์           credits = '124 หน่วยกิต'
+   ศาสตร์ (พ.ศ. 2570)   credits = None
+
+-- ข้อมูลหน้าเว็บ --
+   การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ    Environmental and Natural Resource   12,000 บาท   ประมาณ 96,000 บาท
+   การแพทย์แผนไทยประยุกต์                     Applied Thai Traditional Medicine    None         ประมาณ 240,000 บาท
+   คณิตศาสตร์                                 Mathematics                          None         ประมาณ 96,000 บาท
+   คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย         Computer Animation and Multimedia    None         None
+   วิทยาการคอมพิวเตอร์                        Computer Science                     None         ประมาณ 96,000 บาท
+   วิทยาศาสตร์เครื่องสำอาง                    Cosmetic Science                     None         ประมาณ 96,000 บาท
+   สาขาวิชาการประกอบอาหารและการบริการอาหาร    Culinary Arts and Service            None         ประมาณ 96,000 บาท
+   สาขาวิชาสาธารณสุขศาสตร์                    Bachelor of Public Health Program    None         None
+   สาขาวิชาเทคโนโลยีอาหารและความเป็นผู้ประก   Food Technology and Modern Entrepr   None         ประมาณ 96,000 บาท
+   เทคโนโลยีการเกษตรสมัยใหม่                  Modern Agricultural Technology       12,000 บาท   ประมาณ 96,000 บาท
+   เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรก   Biological Product Technology and    None         ประมาณ 96,000 บาท
+   เทคโนโลยีสารสนเทศ                          Information Technology               None         ประมาณ 96,000 บาท

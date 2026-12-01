@@ -1,0 +1,77 @@
+--- a/src/pages/Admin/CourseForm.jsx
++++ b/src/pages/Admin/CourseForm.jsx
+@@ -621,11 +622,14 @@ const CourseFormContent = ({ user }) => {
+                   placeholder="ชื่อ-นามสกุล (อังกฤษ, ไม่บังคับ)"
+                   className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-center focus:outline-none focus:ring-2 focus:ring-pnru mb-2"
+                 />
+-                <input
++                {/* ตำแหน่งไทยรองรับหลายบรรทัด เช่น บรรทัดแรก "ผศ." บรรทัดถัดไป "ประธานสาขาวิชา…"
++                    หน้าเว็บแสดงตามที่เคาะบรรทัดมาจริง ไม่ได้แยกข้อความเองภายหลัง */}
++                <textarea
+                   value={row.positionTh}
+                   onChange={(e) => updateRow('faculty', index, 'positionTh', e.target.value)}
+-                  placeholder="ตำแหน่ง (ไทย, ไม่บังคับ)"
+-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-center focus:outline-none focus:ring-2 focus:ring-pnru mb-2"
++                  rows={2}
++                  placeholder={'ตำแหน่ง (ไทย, ไม่บังคับ)\nขึ้นบรรทัดใหม่ได้ เช่น ผศ. แล้วบรรทัดถัดไปเป็นประธานสาขาวิชา'}
++                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm text-center leading-relaxed resize-y focus:outline-none focus:ring-2 focus:ring-pnru mb-2"
+                 />
+                 <input
+                   value={row.positionEn}
+--- a/src/pages/CourseDetail.jsx
++++ b/src/pages/CourseDetail.jsx
+@@ -512,22 +513,48 @@ const CourseDetail = () => {
+                               )}
+                             </div>
+ 
+-                            <h3 className="text-base font-bold leading-snug text-gray-900">{nameTh}</h3>
++                            {/* ชื่อไทยไม่มีช่องว่างระหว่างคำ เบราว์เซอร์จึงตัดกลางชื่อหรือกลางนามสกุลได้
++                                แยกเป็นคำ ๆ ตามช่องว่างที่ผู้กรอกใส่มา แล้วให้แต่ละคำเป็นก้อนเดียว
++                                บรรทัดจึงขึ้นใหม่ "ระหว่างชื่อกับนามสกุล" ก่อนเสมอ และตัดในคำเฉพาะ
++                                เมื่อคำเดียวยาวเกินความกว้างการ์ดจริง ๆ (กันข้อความล้น) */}
++                            <h3 className="flex w-full flex-wrap justify-center gap-x-1 text-base font-bold leading-snug text-gray-900">
++                              {nameTh.split(/\s+/).filter(Boolean).map((part, partIndex) => (
++                                <span key={partIndex} className="inline-block max-w-full break-words">
++                                  {part}
++                                </span>
++                              ))}
++                            </h3>
+ 
+                             {hasText(teacher.nameEn) && (
+-                              <p className="mt-1 text-sm italic text-gray-500">{teacher.nameEn}</p>
++                              <p className="mt-1 w-full break-words text-sm italic text-gray-500">
++                                {teacher.nameEn}
++                              </p>
+                             )}
+ 
++                            {/* แสดงตามที่กรอกมา ขึ้นบรรทัดใหม่ตามที่ผู้กรอกเคาะ (whitespace-pre-line)
++                                ไม่แยกข้อความเองด้วยการเดาว่าท่อนไหนเป็นตำแหน่งวิชาการหรือหน้าที่บริหาร
++                                ข้อมูลเดิมที่เป็นบรรทัดเดียวจึงแสดงเหมือนเดิมทุกประการ */}
+                             {hasText(positionTh) && positionTh !== 'ไม่ระบุ' && (
+-                              <p className="mt-3 text-sm font-bold text-pnru">{positionTh}</p>
++                              <p className="mt-3 w-full whitespace-pre-line break-words text-sm font-bold leading-relaxed text-pnru">
++                                {positionTh}
++                              </p>
+                             )}
+ 
+                             {hasText(teacher.positionEn) && (
+-                              <p className="mt-0.5 text-xs italic text-pnru">{teacher.positionEn}</p>
++                              <p className="mt-1 w-full whitespace-pre-line break-words text-xs italic leading-relaxed text-pnru">
++                                {teacher.positionEn}
++                              </p>
+                             )}
+ 
++                            {/* อีเมลอยู่ท้ายการ์ดเสมอ (mt-auto) การ์ดในแถวเดียวกันจึงเรียงระยะตรงกัน
++                                และกดส่งเมลได้ · break-all เพราะอีเมลยาวไม่มีช่องว่างให้ตัด */}
+                             {hasText(teacher.email) && (
+-                              <p className="mt-3 text-xs font-bold text-pnru">{teacher.email}</p>
++                              <a
++                                href={`mailto:${teacher.email}`}
++                                className="mt-auto block w-full break-all pt-3 text-xs font-bold text-pnru underline-offset-2 hover:underline"
++                              >
++                                {teacher.email}
++                              </a>
+                             )}
+                           </div>
+                         )
+

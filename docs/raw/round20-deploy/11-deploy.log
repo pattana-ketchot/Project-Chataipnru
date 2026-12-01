@@ -1,0 +1,26 @@
+== 1. ยืนยัน image ที่จะขึ้น ==
+  tag course-advisor-system-backend:relevance-round20
+  image_id ที่พบ    = sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+  image_id ที่อนุมัติ = sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+  ตรงกัน ผ่าน
+== 2. ยืนยันว่ารุ่นที่รันอยู่คือรุ่นที่แผนย้อนกลับเขียนไว้ ==
+  image ที่รันอยู่ = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+  ที่แผนเขียนไว้  = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+  ตั้ง tag rollback-before-relevance-round20 = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+== 3. สำรองฐานข้อมูล ==
+  ไฟล์สำรอง /home/ubuntu/backups/prod_pre_relevance-round20_20261015T092126Z.dump (54237954 ไบต์)
+== 4. พิสูจน์ว่าแตะเฉพาะ backend (dry-run) ==
+   Container course-advisor-system-backend-1 Recreate 
+   Container course-advisor-system-backend-1 Recreated 
+   Container e56bc92575ae_course-advisor-system-backend-1 Starting 
+   Container e56bc92575ae_course-advisor-system-backend-1 Started 
+  dry-run แตะเฉพาะ course-advisor-system-backend-1 ผ่าน
+== 5. ขึ้นจริง ==
+   Container course-advisor-system-backend-1 Recreate 
+   Container course-advisor-system-backend-1 Recreated 
+   Container course-advisor-system-backend-1 Starting 
+   Container course-advisor-system-backend-1 Started 
+== 6. image ที่รันอยู่หลังขึ้น ==
+  course-advisor-system-backend:relevance-round20 | sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+  ตรงกับที่อนุมัติ ผ่าน
+เสร็จ — ขั้นต่อไปรัน /home/ubuntu/release-round20/verify.sh · /home/ubuntu/release-round20/verify_subjects.sh · /home/ubuntu/release-round20/verify_round17.sh · /home/ubuntu/release-round20/verify_round20.sh

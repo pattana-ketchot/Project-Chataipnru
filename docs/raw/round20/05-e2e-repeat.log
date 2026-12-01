@@ -1,0 +1,97 @@
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12775ms prepare=7604ms write_answer=5148ms persist=23ms | corpus_version=36ms gates=2535ms structured_miss=2ms retrieve1=205ms decide=4824ms | source=rag status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[1] [12.83s] หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 มีรายวิชาแคลคูลัส ได้แก่ แคลคูลัส 1 (Calculus 1), แคลคูลัส 2 (Calculus 2), แคลคูลัส 3 (Calculus 3) และ แคลคูลัส 4 (Calculus 4)
+  บรรทัดที่มา: ที่มา: ma64.pdf หน้า 142
+  รายการที่คำตอบไล่ชื่อ (4): ['แคลคูลัส 1', 'แคลคูลัส 2', 'แคลคูลัส 3', 'แคลคูลัส 4']
+  [ผ่าน] ma64.pdf หน้า 142: รองรับสาระ 4 ข้อ · ข้อมูลกำกับ 1 ข้อ
+         สาระที่รองรับ: แคลคูลัส 1
+         สาระที่รองรับ: แคลคูลัส 2
+         สาระที่รองรับ: แคลคูลัส 3
+         สาระที่รองรับ: แคลคูลัส 4
+         พบ    แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคล…
+         พบ    แคลคูลัส 2: …)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคล…
+         พบ    แคลคูลัส 3: …)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคล…
+         พบ    แคลคูลัส 4: …601พชคณตเชงเสน13(3-0-6)4093408แคลคลส43(3-0-6)4093307พชคณต…
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=14263ms prepare=9047ms write_answer=5195ms persist=21ms | corpus_version=5ms gates=3579ms structured_miss=2ms retrieve1=192ms decide=5266ms | source=rag status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[2] [14.27s] หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 มีรายวิชาแคลคูลัส ได้แก่ แคลคูลัส 1 (Calculus 1), แคลคูลัส 2 (Calculus 2), แคลคูลัส 3 (Calculus 3) และแคลคูลัส 4 (Calculus 4)
+  บรรทัดที่มา: ที่มา: ma64.pdf หน้า 142
+  รายการที่คำตอบไล่ชื่อ (4): ['แคลคูลัส 1', 'แคลคูลัส 2', 'แคลคูลัส 3', 'แคลคูลัส 4']
+  [ผ่าน] ma64.pdf หน้า 142: รองรับสาระ 4 ข้อ · ข้อมูลกำกับ 1 ข้อ
+         สาระที่รองรับ: แคลคูลัส 1
+         สาระที่รองรับ: แคลคูลัส 2
+         สาระที่รองรับ: แคลคูลัส 3
+         สาระที่รองรับ: แคลคูลัส 4
+         พบ    แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคล…
+         พบ    แคลคูลัส 2: …)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคล…
+         พบ    แคลคูลัส 3: …)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคล…
+         พบ    แคลคูลัส 4: …601พชคณตเชงเสน13(3-0-6)4093408แคลคลส43(3-0-6)4093307พชคณต…
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=8761ms prepare=4359ms write_answer=4382ms persist=20ms | corpus_version=5ms gates=6ms structured_miss=2ms retrieve1=202ms decide=4142ms | source=rag status=answered outcome=ok q='วิชาแคลคูลัสของหลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาอะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[3] [8.77s] วิชาแคลคูลัสของหลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาอะไร
+  คำตอบ: รายวิชาแคลคูลัสในหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 ที่ปรากฏในข้อมูล ได้แก่ แคลคูลัส 1 (Calculus 1), แคลคูลัส 2 (Calculus 2), แคลคูลัส 3 (Calculus 3) และแคลคูลัส 4 (Calculus 4)
+  บรรทัดที่มา: ที่มา: ma64.pdf หน้า 142
+  รายการที่คำตอบไล่ชื่อ (4): ['แคลคูลัส 1', 'แคลคูลัส 2', 'แคลคูลัส 3', 'แคลคูลัส 4']
+  [ผ่าน] ma64.pdf หน้า 142: รองรับสาระ 4 ข้อ · ข้อมูลกำกับ 1 ข้อ
+         สาระที่รองรับ: แคลคูลัส 1
+         สาระที่รองรับ: แคลคูลัส 2
+         สาระที่รองรับ: แคลคูลัส 3
+         สาระที่รองรับ: แคลคูลัส 4
+         พบ    แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคล…
+         พบ    แคลคูลัส 2: …)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคล…
+         พบ    แคลคูลัส 3: …)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคล…
+         พบ    แคลคูลัส 4: …601พชคณตเชงเสน13(3-0-6)4093408แคลคลส43(3-0-6)4093307พชคณต…
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=9630ms prepare=9627ms persist=2ms | corpus_version=4ms gates=4100ms structured_miss=3ms retrieve1=187ms decide=5331ms | source=rag status=not_found outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีทุนการศึกษาหรือไม่'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[4] [9.64s] หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีทุนการศึกษาหรือไม่
+  คำตอบ: ผมไม่พบข้อมูลนี้ในเอกสารหลักสูตร (มคอ.2) ที่มีอยู่ครับ จึงยังตอบให้ไม่ได้ แนะนำให้ติดต่อหน่วยงานที่เกี่ยวข้องโดยตรง เช่น ฝ่ายวิชาการของคณะ สำนักส่งเสริมวิชาการและงานทะเบียน หรือกองพัฒนานักศึกษา แล้วแต่เรื่องที่สอบถาม หรือจะลองถามในมุมที่เอกสารหลักสูตรระบุไว้ก็ได้ครับ เช่น โครงสร้างหลักสูตร รายวิชาที่ต้องเรียน จำนวนหน่วยกิต คุณสมบัติผู้เข้าศึกษา หรืออาชีพหลังสำเร็จการศึกษา
+  บรรทัดที่มา: (ไม่มี)
+  รายการที่คำตอบไล่ชื่อ (4): ['ฝ่ายวิชาการของคณะ สำนักส่งเสริมวิชาการ', 'งานทะเบียน', 'กองพัฒนานักศึกษา แล้วแต่เรื่องที่สอบถาม', 'อาชีพหลังสำเร็จการศึกษา']
+  !! ไม่มีหน้าที่อ้างในคำตอบนี้
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=20706ms prepare=10425ms write_answer=10271ms persist=10ms | corpus_version=5ms gates=5332ms structured_miss=2ms retrieve1=195ms decide=4888ms | source=rag status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 โครงสร้างหลักสูตรมีหมวดว'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[5] [20.71s] หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 โครงสร้างหลักสูตรมีหมวดวิชาใดบ้าง
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) พ.ศ. 2566 มีโครงสร้างหลักสูตรประกอบด้วยหมวดวิชาต่างๆ ดังนี้: 1. หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต 2. หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต 3. หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต
+  บรรทัดที่มา: ที่มา: it66.pdf หน้า 19
+  รายการที่คำตอบไล่ชื่อ (3): ['หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต', 'หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต', 'หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต']
+  [ผ่าน] it66.pdf หน้า 19: รองรับสาระ 6 ข้อ · ข้อมูลกำกับ 0 ข้อ
+         สาระที่รองรับ: ไม่น้อยกว่า 30 หน่วยกิต
+         สาระที่รองรับ: ไม่น้อยกว่า 94 หน่วยกิต
+         สาระที่รองรับ: ไม่น้อยกว่า 6 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต
+         พบ    หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต: …สรไมนอยกวา6หนวยกต3.1.3รายวชา1.หมวดวชาศกษาทวไปไมนอยกวา30หนวยกต1.1กลมวชาบงคบ24หนวยก…
+         พบ    หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต: …ร4หนวยกต1.2กลมวชาเลอก6หนวยกต2.หมวดวชาเฉพาะไมนอยกวา94หนวยกต2.1กลมวชาแกน15หนวยกต…
+         พบ    หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต: …ชพหรอสหกจศกษาไมนอยกวา7หนวยกต3.หมวดวชาเลอกเสรไมนอยกวา6หนวยกต3.1.3รายวชา1.หมวดวชา…
+============================================================================================================
+สรุป: หน้าที่แสดงเป็นที่มาแต่ไม่รองรับสาระ = 0 (ต้องเป็น 0)
+คำตอบที่ไม่มีหน้าอ้างเลย = 1
+   ไม่มีที่มา: [4] หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีทุนการศึกษาหรือไม่

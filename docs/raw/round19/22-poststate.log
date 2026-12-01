@@ -1,0 +1,21 @@
+== image ที่รันอยู่
+course-advisor-system-backend:items-round17 | sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+== สถานะข้อมูล (อ่านอย่างเดียว)
+ERROR:  relation "answer_cache" does not exist
+LINE 1: select (select count(*) from answer_cache), (select id from ...
+                                     ^
+== migration
+ERROR:  relation "schema_migrations" does not exist
+LINE 1: select name from schema_migrations order by name
+                         ^
+แคช=174 publication=0c41ca46-5944-43e6-b861-92371d96af92 live_values=103 list_items=161 subjects=82 prereq=6
+migration=007_web_auth
+แคชที่เพิ่มใน 60 นาที=9
+001_mko_structured  2026-09-15 08:34:52.110157+07
+002_mko_review_publish  2026-09-15 08:34:52.255179+07
+003_crawl_sources  2026-09-28 01:56:01.289187+07
+004_crawl_decisions  2026-09-29 08:00:44.735393+07
+005_web_schema  2026-10-03 12:27:49.939771+07
+006_web_identity_mapping  2026-10-03 17:21:42.879403+07
+007_web_auth  2026-10-12 01:47:29.639246+07
+002_mko_subjects_published  2026-10-14 16:12:12.108954+07

@@ -1,0 +1,6 @@
+# ตรึงอิมเมจ backend เป็นอิมเมจของ release รอบ 17 (แหล่งอ้างอิงของคำตอบแบบไล่รายการ)
+# operational artifact ของการ deploy ไม่ใช่ source ที่ commit และไม่มีค่าลับใด
+# ใช้ร่วมกับ docker-compose.prod.yml + docker-compose.staging.yml และต้องสั่ง --no-build
+services:
+  backend:
+    image: course-advisor-system-backend:items-round17

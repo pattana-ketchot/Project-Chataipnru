@@ -1,0 +1,22 @@
+== 1. ยืนยันว่าฐานคือ image ที่รัน production อยู่จริง ==
+  tag ฐาน      course-advisor-system-backend:items-round17 = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+  image ที่รันอยู่            = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+  image ที่คาดไว้ (production) = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+== 2. เตรียม build context จากโค้ดในอิมเมจฐาน ==
+  ฐาน 99 ไฟล์
+== 3. ซ้อนเฉพาะไฟล์ของรอบ 20 (แปลง CRLF เป็น LF ก่อน) ==
+  backend/app/services/answer_evidence.py  md5=b5042610442c33cf1a077b80c71807d3
+  backend/app/services/answer_claims.py  md5=5058b44940c1ec7497235d992ced1b27
+  backend/app/services/chat.py  md5=5d7bb7caa3708a71242944c40134d0a0
+  backend/tests/test_source_relevance.py  md5=0da5ede4d8f02087f628ac33ecb56bf0
+  backend/tests/fixtures/round20_pages.json  md5=54367928d66d63df9b6102d0f47f4688
+== 4. build ==
+  image_id ใหม่ = sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+== 5. ไฟล์ที่ต่างจาก image ของ production (ต้องมีเฉพาะห้าไฟล์ข้างบน) ==
+  backend/app/services/answer_claims.py
+  backend/app/services/answer_evidence.py
+  backend/app/services/chat.py
+  backend/tests/fixtures/round20_pages.json
+  backend/tests/test_source_relevance.py
+  รวม 5 ไฟล์ (ต้องเป็น 5)
+  ตรงกับงานที่รายงาน ผ่าน

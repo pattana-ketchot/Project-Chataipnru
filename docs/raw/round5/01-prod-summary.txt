@@ -1,0 +1,14 @@
+ฐาน: course_advisor (production · ยังไม่ได้รัน migration 002)
+test_credit_phrase_and_sources             29 จุด  ผ่าน
+test_gemini_overload_fallback              20 จุด  ผ่าน
+test_request_budget                        41 จุด  ผ่าน
+test_deadline_real_server                  20 จุด  ผ่าน
+test_structured_fast_path                  47 จุด  ผ่าน
+test_degree_level_and_gate_order           77 จุด  ผ่าน
+test_chatweb_stream_budget                 18 จุด  ผ่าน
+test_tuition_plus_other_part               26 จุด  ผ่าน
+test_audit_fixes_round2                    39 จุด  ผ่าน
+test_compare_from_db                       24 จุด  ผ่าน
+test_model_outage_n1                       13 จุด  ผ่าน
+test_chat_structured_sources               21 จุด  ผ่าน
+รวม                                 375 จุด

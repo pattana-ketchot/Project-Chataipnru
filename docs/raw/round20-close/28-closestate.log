@@ -1,0 +1,11 @@
+== สถานะปิดงาน (2026-10-15T09:50:43Z) ==
+image: course-advisor-system-backend:relevance-round20 | sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+แคชตอนนี้=182
+publication=0c41ca46-5944-43e6-b861-92371d96af92
+ข้อมูล 103/161/82/6
+migration ล่าสุด=002_mko_subjects_published
+แถวที่ยังอ้างหน้า 137 = 1
+คำถามของแถวนั้น (question_key) = หลักสูตรเทคโนโลยีสารสนเทศพศ2566โครงสร้างหลักสูตรมีหมวดวิชาใดบ้าง
+สามแถวที่ลบแล้วถูกเขียนใหม่เมื่อ 16:48:57, 16:49:06, 16:49:20
+-rw-rw-r-- 1 ubuntu ubuntu 30839 Oct 15 09:48 raw/23-cache-backup.csv
+เว็บตอบ HTTP 200

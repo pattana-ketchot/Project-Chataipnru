@@ -1,0 +1,31 @@
+== 1. image ที่รันอยู่ ==
+  course-advisor-system-backend:fix-8c3cfbe | sha256:b201441a4a5150db3ab8b7e6ba862abf9e9331648c9bc781c1d6a5d914058542
+== 2. ชื่อโมเดลจาก config (ไม่แสดงคีย์) ==
+  LLM_PROVIDER=gemini
+  GEMINI_MODEL=gemini-3.5-flash-lite
+  RAG_TIME_BUDGET_S=ค่าตั้งต้น 30
+  มีคีย์ไหม: ใช่
+== 3. ห้าคำถามผ่านโดเมนจริง (เป้า 5 วินาทีต่อข้อ) ==
+  หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่วยกิต   0.55s  หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาว
+  หลักสูตรคณิตศาสตร์ต้องเรียนทั้งหมดกี่หน่วยกิต   0.05s  จำนวนหน่วยกิตรวมตลอดหลักสูตรของคณ�
+  หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 เรียนกี่หน่วยกิต   0.05s  หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเ
+  หลักสูตรปริญญาโทการจัดการเทคโนโลยีการเกษตรเรียนกี่หน่วยกิต   0.06s  หลักสูตรวิทยาศาสตรมหาบัณฑิต สาขาวิ
+  หลักสูตรปริญญาเอกวิทยาการคอมพิวเตอร์เรียนกี่หน่วยกิต   0.05s  ยังไม่พบหลักสูตรวิทยาการคอมพิวเตอ�
+== 4. timing log ของคำขอล่าสุด — ต้องตอบจากข้อมูล ไม่ใช่เรียกโมเดลหรือแคช ==
+  INFO:course_advisor:timing /chat-web total=18ms prepare=15ms write_answer=1ms persist=2ms | corpus_version=7ms structured_fast_early=8ms | source=structured status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่'
+  INFO:course_advisor:timing /chat-web total=14ms prepare=12ms persist=2ms | corpus_version=6ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ต้องเรียนทั้งหมดกี่หน่วยกิต'
+  INFO:course_advisor:timing /chat-web total=15ms prepare=12ms persist=2ms | corpus_version=5ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 เรียนกี่หน่วยกิต'
+  INFO:course_advisor:timing /chat-web total=14ms prepare=11ms write_answer=1ms persist=2ms | corpus_version=5ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรปริญญาโทการจัดการเทคโนโลยีการเกษตรเรียนกี่หน่วยกิต'
+  INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=2ms | corpus_version=5ms | source=rag status=answered outcome=ok q='หลักสูตรปริญญาเอกวิทยาการคอมพิวเตอร์เรียนกี่หน่วยกิต'
+  บรรทัด timing ของรอบนี้ = 5 (ต้องได้ 5) · เรียกโมเดล = 0 (ต้องเป็น 0) · ตอบจากแคช = 0 (ต้องเป็น 0)
+  status=answered = 5 · source=structured = 4 (ข้อที่ห้าเป็น rag เพราะตอบจากด่านระดับปริญญา)
+== 5. ต้องไม่มีคำขอล้มกลางสตรีม ==
+  ล้มกลางคัน = 0 ครั้ง (ต้องเป็น 0)
+  ValueError ข้ามบริบท = 0 ครั้ง (ต้องเป็น 0)
+
+== 6. สรุปเกณฑ์ตรวจรับ ==
+  เนื้อหาไม่ตรงเกณฑ์ (BAD) = 0
+  เกิน 5 วินาที (SLOW)      = 0
+  บริการขัดข้อง (DOWN)      = 0  — แยกจากคะแนนเนื้อหา
+ตรวจรับผ่าน
+exit=0

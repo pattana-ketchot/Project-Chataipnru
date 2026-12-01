@@ -1,0 +1,7 @@
+== สถานะหลังตรวจรับ (2026-10-15T09:32:43Z) ==
+image ที่รันอยู่: course-advisor-system-backend:relevance-round20 | sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+แคช=182 publication=0c41ca46-5944-43e6-b861-92371d96af92 live_values=103 list_items=161 subjects=82 prereq=6
+migration ล่าสุด = 002_mko_subjects_published
+แถวแคชที่เขียนหลัง deploy (09:21Z) = 8
+แถวแคชที่ถูกลบ = 0 (ไม่ได้ลบ) · แถวที่อ้างหน้า 137 ยังอยู่ = 1
+เว็บตอบ HTTP 200 ใน 0.026621s

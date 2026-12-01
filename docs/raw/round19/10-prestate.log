@@ -1,0 +1,19 @@
+== สถานะก่อน deploy (2026-10-15T00:04:09Z) ==
+-- ค่าที่อนุมัติ --
+  image ที่อนุมัติ    = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+  production ที่คาดไว้ = sha256:b09a43f779c4c7f2a4e7945b6012767795221f5e5dc0bc89035dba6e158dbe00
+-- ที่พบจริง --
+  IMAGE_ID ในโฟลเดอร์ release = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+  tag items-round17 ชี้        = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+  image ที่รัน production      = sha256:b09a43f779c4c7f2a4e7945b6012767795221f5e5dc0bc89035dba6e158dbe00
+  tag ที่รันอยู่                = course-advisor-system-backend:adm-round15
+-- ฐานข้อมูล --
+ERROR:  column "แคช=" does not exist
+LINE 1: select "แคช="||(select count(*) from chat_answer_cache)||" p...
+               ^
+ERROR:  column "migration=" does not exist
+LINE 1: select "migration="||version from mko.schema_migrations orde...
+               ^
+-- ฐานข้อมูลก่อน deploy --
+165|0c41ca46-5944-43e6-b861-92371d96af92|103|161|82|6
+002_mko_subjects_published

@@ -1,0 +1,114 @@
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=17749ms prepare=11960ms write_answer=5768ms persist=21ms | corpus_version=36ms gates=6857ms structured_miss=2ms retrieve1=187ms decide=4874ms | source=rag status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาแคลคูลัสไหม'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[17.81s] หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาแคลคูลัสไหม
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 มีรายวิชาแคลคูลัส ได้แก่ แคลคูลัส 1 (Calculus 1), แคลคูลัส 2 (Calculus 2), แคลคูลัส 3 (Calculus 3) และแคลคูลัส 4 (Calculus 4)
+  บรรทัดที่มา: ที่มา: ma64.pdf หน้า 142
+  รายการที่คำตอบไล่ชื่อ (4): ['แคลคูลัส 1', 'แคลคูลัส 2', 'แคลคูลัส 3', 'แคลคูลัส 4']
+  -- หลักฐานในหน้า ma64.pdf หน้า 142 (1653 ตัวอักษรหลังตัดสระ) --
+     ✓ แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 2: …(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 3: …(3-0-6)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคลส33(…
+     ✓ แคลคูลัส 4: …6)4092601พชคณตเชงเสน13(3-0-6)4093408แคลคลส43(3-0-6)4093307พชคณตนามธ…
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=18523ms prepare=13033ms write_answer=5470ms persist=20ms | corpus_version=5ms gates=6952ms structured_miss=3ms retrieve1=184ms decide=5886ms | source=rag status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[18.53s] หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 มีรายวิชาแคลคูลัส ได้แก่ แคลคูลัส 1, แคลคูลัส 2, แคลคูลัส 3 และแคลคูลัส 4
+  บรรทัดที่มา: ที่มา: ma64.pdf หน้า 142
+  รายการที่คำตอบไล่ชื่อ (4): ['แคลคูลัส 1', 'แคลคูลัส 2', 'แคลคูลัส 3', 'แคลคูลัส 4']
+  -- หลักฐานในหน้า ma64.pdf หน้า 142 (1653 ตัวอักษรหลังตัดสระ) --
+     ✓ แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 2: …(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 3: …(3-0-6)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคลส33(…
+     ✓ แคลคูลัส 4: …6)4092601พชคณตเชงเสน13(3-0-6)4093408แคลคลส43(3-0-6)4093307พชคณตนามธ…
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING:llm.gemini:gemini HTTP 503 ที่โมเดล gemini-3.5-flash-lite
+WARNING:llm.gemini:พักโมเดล gemini-3.5-flash-lite ไว้ 60 วินาที จะไปใช้ตัวถัดไปก่อน
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:llm.gemini:ตอบด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:llm.gemini:สตรีมด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:course_advisor:timing /chat-web total=11388ms prepare=8052ms write_answer=3317ms persist=19ms | corpus_version=5ms gates=4631ms structured_miss=3ms retrieve1=184ms decide=3227ms | source=rag status=answered outcome=ok q='คณิตศาสตร์ 2564 เรียนแคลคูลัสกี่ตัว'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[11.39s] คณิตศาสตร์ 2564 เรียนแคลคูลัสกี่ตัว
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 มีการเรียนการสอนรายวิชาแคลคูลัสทั้งหมด 4 ตัว ได้แก่ แคลคูลัส 1 (4091403), แคลคูลัส 2 (4092403), แคลคูลัส 3 (4093407) และแคลคูลัส 4 (4093408) ครับ
+  บรรทัดที่มา: ที่มา: ma64.pdf หน้า 142; ma64.pdf หน้า 108
+  รายการที่คำตอบไล่ชื่อ (4): ['แคลคูลัส 1', 'แคลคูลัส 2', 'แคลคูลัส 3', 'แคลคูลัส 4']
+  -- หลักฐานในหน้า ma64.pdf หน้า 142 (1653 ตัวอักษรหลังตัดสระ) --
+     ✓ แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 2: …(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคลส23(…
+     ✓ แคลคูลัส 3: …(3-0-6)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคลส33(…
+     ✓ แคลคูลัส 4: …6)4092601พชคณตเชงเสน13(3-0-6)4093408แคลคลส43(3-0-6)4093307พชคณตนามธ…
+  -- หลักฐานในหน้า ma64.pdf หน้า 108 (2115 ตัวอักษรหลังตัดสระ) --
+     · แคลคูลัส 1: ไม่พบในหน้านี้
+     · แคลคูลัส 2: ไม่พบในหน้านี้
+     · แคลคูลัส 3: ไม่พบในหน้านี้
+     · แคลคูลัส 4: ไม่พบในหน้านี้
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:llm.gemini:ตอบด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:llm.gemini:สตรีมด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:course_advisor:timing /chat-web total=4308ms prepare=2314ms write_answer=1974ms persist=20ms | corpus_version=5ms gates=6ms structured_miss=2ms retrieve1=190ms decide=2109ms | source=rag status=answered outcome=ok q='วิชาแคลคูลัสของหลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาอะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[4.31s] วิชาแคลคูลัสของหลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาอะไร
+  คำตอบ: วิชาในกลุ่มแคลคูลัสของหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 ที่ปรากฏในเอกสาร ได้แก่: - 4091403 แคลคูลัส 1 (Calculus 1) - 4092403 แคลคูลัส 2 (Calculus 2) - 4093407 แคลคูลัส 3 (Calculus 3) - 4093408 แคลคูลัส 4 (Calculus 4) นี่เป็นส่วนหนึ่งของรายวิชาทั้งหมดในหลักสูตร สำหรับรายการวิชาเต็มสามารถดูได้จากเอกสารหลักสูตรหรือสอบถามฝ่ายวิชาการของคณะวิทยาศาสตร์และเทคโน
+  บรรทัดที่มา: ที่มา: ma64.pdf หน้า 142; ma64.pdf หน้า 10
+  รายการที่คำตอบไล่ชื่อ (4): ['4091403 แคลคูลัส 1', '4092403 แคลคูลัส 2', '4093407 แคลคูลัส 3', '4093408 แคลคูลัส 4']
+  -- หลักฐานในหน้า ma64.pdf หน้า 142 (1653 ตัวอักษรหลังตัดสระ) --
+     ✓ 4091403 แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(…
+     ✓ 4092403 แคลคูลัส 2: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคลส23(…
+     ✓ 4093407 แคลคูลัส 3: …คลคลส23(3-0-6)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคลส33(…
+     ✓ 4093408 แคลคูลัส 4: …ธ3(3-0-6)4092601พชคณตเชงเสน13(3-0-6)4093408แคลคลส43(3-0-6)4093307พชคณตนามธ…
+  -- หลักฐานในหน้า ma64.pdf หน้า 10 (1146 ตัวอักษรหลังตัดสระ) --
+     · 4091403 แคลคูลัส 1: ไม่พบในหน้านี้
+     · 4092403 แคลคูลัส 2: ไม่พบในหน้านี้
+     · 4093407 แคลคูลัส 3: ไม่พบในหน้านี้
+     · 4093408 แคลคูลัส 4: ไม่พบในหน้านี้
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:llm.gemini:ตอบด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:llm.gemini:ตอบด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:llm.gemini:สตรีมด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:course_advisor:timing /chat-web total=9015ms prepare=5328ms write_answer=3669ms persist=17ms | corpus_version=4ms gates=1715ms structured_miss=2ms retrieve1=181ms decide=3423ms | source=rag status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 โครงสร้างหลักสูตรแบ่งเ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[9.02s] หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 โครงสร้างหลักสูตรแบ่งเป็นหมวดอะไร
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science) พ.ศ. 2566 มีโครงสร้างหลักสูตรแบ่งเป็น 3 หมวดวิชา ดังนี้: 1. หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต 2. หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต 3. หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต
+  บรรทัดที่มา: ที่มา (ตรวจแล้วรองรับบางส่วน): cs66_brief.pdf หน้า 1 / ยังยืนยันไม่ได้จากหน้าที่อ้าง: มีโครงสร้างหลักสูตรแบ่งเป็น
+  รายการที่คำตอบไล่ชื่อ (3): ['หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต', 'หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต', 'หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต']
+  -- หลักฐานในหน้า cs66_brief.pdf หน้า 1 (1677 ตัวอักษรหลังตัดสระ) --
+     ✓ หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต: …สตรไมนอยกวา130หนวยกตโครงสรางหลกสตร1.หมวดวชาศกษาทวไปไมนอยกวา30หนวยกต1.1กลมวชาบงคบ24หนวยกต1.1…
+     ✓ หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต: …ารจดการ4หนวยกต1.2กลมวชาเลอก6หนวยกต2.หมวดวชาเฉพาะไมนอยกวา94หนวยกต2.1กลมวชาแกน18หนวยกต2.2ก…
+     ✓ หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต: …ารณวชาชพหรอสหกจศกษาไมนอยกวา7หนวยกต3.หมวดวชาเลอกเสรไมนอยกวา6หนวยกต…
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:llm.gemini:ตอบด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:llm.gemini:สตรีมด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:course_advisor:timing /chat-web total=4124ms prepare=1555ms write_answer=2561ms persist=8ms | corpus_version=5ms gates=1267ms structured_miss=2ms retrieve1=273ms decide=5ms | source=rag status=answered outcome=ok q='วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศต่างกันอย่างไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[4.13s] วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศต่างกันอย่างไร
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science) และสาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) ฉบับ พ.ศ. 2566 มีความแตกต่างกันในด้านโครงสร้างหมวดวิชาเฉพาะ ดังนี้: * **วิทยาการคอมพิวเตอร์:** มีกลุ่มวิชาแกน 18 หน่วยกิต และกลุ่มวิชาเฉพาะด้าน 54 หน่วยกิต โดยเน้นกลุ่มเทคโนโลยีและวิธีการทางซอฟต์แวร์เป็นหลักถึง 24 หน่วยกิต * **เทคโน
+  บรรทัดที่มา: ที่มา (ตรวจแล้วรองรับบางส่วน): cs66_brief.pdf หน้า 1 / ยังยืนยันไม่ได้จากหน้าที่อ้าง: 57 หน่วยกิต; 21 หน่วยกิต
+  รายการที่คำตอบไล่ชื่อ (0): []
+  -- หลักฐานในหน้า cs66_brief.pdf หน้า 1 (1677 ตัวอักษรหลังตัดสระ) --
+     (คำตอบความเรียง — ดูสถานะข้ออ้างจากบรรทัดที่มา)

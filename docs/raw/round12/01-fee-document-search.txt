@@ -1,0 +1,60 @@
+--- เอกสารในระบบที่ชื่อเกี่ยวกับค่าเทอม/ประกาศ ---
+psql:/tmp/find_fee.sql:4: ERROR:  column "filename" does not exist
+LINE 1: SELECT filename || ' | ' || coalesce(title,'-') FROM course_...
+               ^
+--- เอกสารทั้งหมดที่ระบบมี ---
+psql:/tmp/find_fee.sql:6: ERROR:  column "filename" does not exist
+LINE 1: SELECT filename FROM course_documents ORDER BY filename;
+               ^
+--- ชิ้นเนื้อหาที่พูดถึงค่าเทอมหรือ 12,000 ---
+4 ชิ้น
+--- แหล่งที่ crawl มา (ถ้ามีตาราง) ---
+psql:/tmp/find_fee.sql:11: ERROR:  column "url" does not exist
+LINE 1: SELECT url || ' | ' || coalesce(title,'-') FROM mko.crawl_so...
+               ^
+--- คอลัมน์ของ course_documents ---
+id, course_id, original_filename, file_sha256, storage_path, page_count, extraction_status, extraction_error, uploaded_by, uploaded_at
+--- คอลัมน์ของ mko.crawl_sources ---
+id, source_url, page_url, page_title, link_text, course_code, course_label, match_confidence, match_score, match_candidates, needs_review, review_reason, status, last_checked_at, last_error, error_count, http_etag, http_last_modified, content_length, file_sha256, previous_sha256, staging_path, document_id, approved_at, approved_by, approval_note, first_seen_at, created_at, updated_at
+--- ชิ้นเนื้อหาที่พูดถึงค่าเทอม/12,000 มาจากเอกสารอะไร หน้าไหน ---
+psql:/tmp/find_fee2.sql:10: ERROR:  column d.source_filename does not exist
+LINE 1: SELECT d.source_filename || ' หน้า ' || coalesce(ch.page_num...
+               ^
+--- เอกสารทั้งหมดที่ระบบมี ---
+agri68_master.pdf
+agri68_phd.pdf
+animation64.pdf
+animation69.pdf
+atm.pdf
+attm65_brief.pdf
+attm65.pdf
+attm.pdf
+bio2568_brief.pdf
+bio2568.pdf
+cook69.pdf
+cos66_brief.pdf
+cos66.pdf
+cosmetic61.pdf
+cs61.pdf
+cs66_brief.pdf
+cs66.pdf
+ds2564.pdf
+en60.pdf
+en65_brief.pdf
+en65.pdf
+food66_brief.pdf
+food66.pdf
+fs61.pdf
+ht61.pdf
+it61.pdf
+it66_brief.pdf
+it66.pdf
+ma64.pdf
+ma69.pdf
+ph_web.txt
+--- ชิ้นเนื้อหาที่พูดถึงค่าเทอม/12,000 มาจากเอกสารอะไร ---
+cos66.pdf หน้า 20 | คณะวิทยาศาสตร-และเทคโนโลยี มหาวิทยาลัยราชภัฏพระนคร 15      หมวดเงิน  ปีงบประมาณ  2566  2567  2568  2569  2570  จำนวนนักศึกษาที่รับใหม่ (คน)  40  80  120  160  160  จำนวนนักศึกษาที่คงอยู่ (คน)  105  87
+en65.pdf หน้า 20 | มคอ.2       15      2.6 งบประมาณตามแผน  หมวดเงิน  ปีงบประมาณ  2565  2566  2567  2568  2569  งบบุคลากร            หมวดเงินเดือน  2,016,000  2,136,960 2,265,178  2,401,089  2,545,154  หมวดค่าจ้างประจำ  
+ht61.pdf หน้า 18 | 2.6 งบประมาณตามแผน    หมวดเงิน  ปีงบประมาณ  2561  2562  2563  2564  2565  งบบุคลากร   หมวดเงินเดือน  1,680,000 1,780,800 1,887,648 2,000,906 2,120,961   หมวดค่าจ้างประจำ  -  -  -  -  -  งบดำเนินงาน   
+ht61.pdf หน้า 117 | คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพระนคร    ตารางที่ 25 ค่าความถี่ (Frequency) และค่าร้อยละ (Percentage) ข้อมูลทั่วไปของผู้ตอบ แบบสอบถาม จำแนกรายได้เฉลี่ยต่อเดือน  รายได้  จำนวน  ร้อยละ  ต่ 
+--- แหล่ง crawl ที่ชื่อเกี่ยวกับค่าเทอม ---

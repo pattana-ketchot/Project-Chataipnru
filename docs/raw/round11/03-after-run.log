@@ -1,0 +1,19 @@
+=== แคชหลังรันชุด ===
+  ทั้งตาราง: 163
+=== ข้อมูลอื่นต้องไม่ถูกแตะ ===
+  --- publication หลังเผยแพร่ ---
+  live id       = 0c41ca46-5944-43e6-b861-92371d96af92
+  live by       = เผยแพร่ course_advisor
+  live at       = 2026-10-14 16:51:23.321404+07
+  publications  = 5
+  --- ยอดหลังเผยแพร่ ---
+  v_live_values = 103
+  v_live_list_items = 161
+  v_live_subjects = 82
+=== ไฟล์สำรองแคช ===
+  187079 ไบต์ /home/ubuntu/backups/chat_answer_cache_course_advisor_20261014T113753Z.dump
+  sha256 24 ตัวแรก: 90f9a381a6966b8d44cf22e6
+=== uvicorn.log: มี traceback หรือข้อผิดพลาดไหม ===
+  บรรทัดที่มี traceback/exception: 0
+  cache_hit: 0
+  บรรทัด timing: 38

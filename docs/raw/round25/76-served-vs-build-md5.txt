@@ -1,0 +1,55 @@
+=== md5 ของไฟล์ที่เสิร์ฟอยู่บนเซิร์ฟเวอร์ (/home/ubuntu/course-advisor-system/web) ===
+cb42691188b1f8e2400b17b41b5dcb46  ./assets/README.md
+6236108fa595d151e6b5313209aedf63  ./assets/courses/1.png
+a51a71da1f71692e31a55eaa175d7553  ./assets/courses/10.png
+a256d53b005c53ef456b985942dbb475  ./assets/courses/11.png
+8b7341697a9f0e29f9c9701b7a606097  ./assets/courses/12.png
+0ee32ff2bbf14fbd690bf955e11b5701  ./assets/courses/13.png
+e9f599ab957a83bf8a2b96463c4825fb  ./assets/courses/2.png
+e02895dc39a1539c5f9504338c9cb829  ./assets/courses/3.png
+c14ccaa760d081a79c4a781bedaf90fb  ./assets/courses/4.png
+41252aa1bde05ca36c11718cd8b14d4d  ./assets/courses/5.png
+b53c1efd6b5bc6c9b4b22c622240c929  ./assets/courses/6.png
+ddc2f9ae8aaab3e58fc5b6de3adc96af  ./assets/courses/7.png
+19074527373fce6f66b8b1ec0d71f836  ./assets/courses/8.png
+17a2beb1fe74135c64f923f5f1cea7b9  ./assets/courses/9.png
+f8061c6755cf615c0183ae47573d722f  ./assets/hero-building3.webp
+2f41847c372537891cf79bf2fe721106  ./assets/index-BHkpgChU.css
+9060bc4eb1352ed7aca8f6db16ce970a  ./assets/index-BJ4iLcmO.js
+ac7adff6feba0fae28654bd5c9d2220b  ./assets/logo.png
+bcb353876555ab3dd767becf436c9335  ./index.html
+
+=== md5 ของ build รอบนี้ (dist/) ===
+cb42691188b1f8e2400b17b41b5dcb46  ./assets/README.md
+6236108fa595d151e6b5313209aedf63  ./assets/courses/1.png
+a51a71da1f71692e31a55eaa175d7553  ./assets/courses/10.png
+a256d53b005c53ef456b985942dbb475  ./assets/courses/11.png
+8b7341697a9f0e29f9c9701b7a606097  ./assets/courses/12.png
+0ee32ff2bbf14fbd690bf955e11b5701  ./assets/courses/13.png
+e9f599ab957a83bf8a2b96463c4825fb  ./assets/courses/2.png
+e02895dc39a1539c5f9504338c9cb829  ./assets/courses/3.png
+c14ccaa760d081a79c4a781bedaf90fb  ./assets/courses/4.png
+41252aa1bde05ca36c11718cd8b14d4d  ./assets/courses/5.png
+b53c1efd6b5bc6c9b4b22c622240c929  ./assets/courses/6.png
+ddc2f9ae8aaab3e58fc5b6de3adc96af  ./assets/courses/7.png
+19074527373fce6f66b8b1ec0d71f836  ./assets/courses/8.png
+17a2beb1fe74135c64f923f5f1cea7b9  ./assets/courses/9.png
+f8061c6755cf615c0183ae47573d722f  ./assets/hero-building3.webp
+1fd8282873781d95b013565cf561f5c4  ./assets/index-3zGc5QkB.js
+e5a22d4a3373fd061a06431e1b9b661c  ./assets/index-CmT3E8tu.css
+ac7adff6feba0fae28654bd5c9d2220b  ./assets/logo.png
+0b52eec66380b96ae4bc12c9be13745f  ./index.html
+
+=== ไฟล์ที่ค่าต่างกัน ===
+0a1
+> 0b52eec66380b96ae4bc12c9be13745f|index.html
+4c5
+< 2f41847c372537891cf79bf2fe721106|index-BHkpgChU.css
+---
+> 1fd8282873781d95b013565cf561f5c4|index-3zGc5QkB.js
+8d8
+< 9060bc4eb1352ed7aca8f6db16ce970a|index-BJ4iLcmO.js
+13d12
+< bcb353876555ab3dd767becf436c9335|index.html
+17a17
+> e5a22d4a3373fd061a06431e1b9b661c|index-CmT3E8tu.css

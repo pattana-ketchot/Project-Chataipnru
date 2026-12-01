@@ -1,0 +1,24 @@
+== B.1.1 สำรองฐาน production ==
+  สถานะออกของ pg_dump = 0
+  54103448 ไบต์ /home/ubuntu/backups/prod_pre_migrate002_20261014T091133Z.dump
+== B.1.2 ทดสอบกู้คืน dump นี้ลงฐานชั่วคราว ==
+== 1. ไฟล์ที่จะตรวจ ==
+  54103448 ไบต์ /home/ubuntu/backups/prod_pre_migrate002_20261014T091133Z.dump
+  sha256 24 ตัวแรก: 95e3c9e8518a203481416c04
+== 2. อ่านสารบัญ dump (ยังไม่เขียนอะไร) ==
+  จำนวนรายการในสารบัญ: 340 · ตารางหลักที่พบ: 3 (ต้องได้ 3)
+== 3. กู้ลงฐานชั่วคราว restore_check_20261014091141 ==
+  สถานะออกของ pg_restore: 0 · บรรทัด error: 0 · warning: 0
+== 4. เทียบยอดกับฐาน course_advisor (อ่านอย่างเดียวทั้งสองฝั่ง) ==
+  courses                        ต้นทาง=24        กู้คืน=24        ตรง
+  course_documents               ต้นทาง=31        กู้คืน=31        ตรง
+  course_chunks                  ต้นทาง=9039      กู้คืน=9039      ตรง
+  mko.publications               ต้นทาง=4         กู้คืน=4         ตรง
+  mko.published_values           ต้นทาง=398       กู้คืน=398       ตรง
+  mko.published_list_items       ต้นทาง=330       กู้คืน=330       ตรง
+== 5. ลบฐานชั่วคราว ==
+  ลบ restore_check_20261014091141 แล้ว
+สรุป: กู้คืนขึ้นจริง ยอดตรงทุกตาราง — dump นี้ใช้กู้คืนได้
+  สถานะออกของ verify_backup.sh = 0
+ไฟล์สำรองที่ตรวจแล้ว: /home/ubuntu/backups/prod_pre_migrate002_20261014T091133Z.dump
+ผ่าน — พร้อมรัน migration

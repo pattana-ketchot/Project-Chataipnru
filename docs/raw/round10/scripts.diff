@@ -1,0 +1,171 @@
+--- docs/raw/round7/scripts/publish_data.sh	2026-10-14 14:41:37.596725100 +0700
++++ docs/raw/round10/scripts/publish_data.sh	2026-10-14 17:04:08.959394100 +0700
+@@ -25,6 +25,28 @@
+ BASEURL=$(docker exec -i course-advisor-system-backend-1 sh -lc 'echo $DATABASE_URL')
+ URL=$(printf '%s' "$BASEURL" | sed "s|/course_advisor$|/$DBNAME|")
+ echo "ฐานข้อมูลเป้าหมาย: $DBNAME"
++# ด่านของ subjects_db.py ห้ามเผยแพร่ลง production เว้นแต่ส่งคำยืนยันเจตนา
++# สคริปต์นี้ส่งให้เมื่อเลือกฐาน production อย่างชัดเท่านั้น การรันกับฐานทดสอบไม่ส่ง
++PRODFLAG=""
++# ใช้ if ไม่ใช่ [ ... ] && VAR=... เพราะรูปหลังคืนสถานะ 1 เมื่อเงื่อนไขเป็นเท่า
++# แล้ว set -e จะหยุดสคริปต์กลางทางตอนรันกับฐานทดสอบ
++if [ "$DBNAME" = "course_advisor" ]; then PRODFLAG="--allow-production"; fi
++
++# บทบาทที่ใช้เขียนข้อมูล: advisor_api ของแอป **อ่านได้อย่างเดียว** บน production
++# งานเผยแพร่ต้องใช้ advisor_ingest ตามที่ระบบออกแบบไว้ ค่าอยู่ใน .env
++# ส่วนขั้นตรวจเนื้อหาหลังเผยแพร่ใช้ URL ของแอปต่อไป
++# เพื่อพิสูจน์ด้วยว่าบทบาทของแอปอ่านวิวใหม่ได้จริง (ไม่พิมพ์ค่าเชื่อมต่อใด ๆ)
++WRITEURL="$URL"
++if [ "$DBNAME" = "course_advisor" ]; then
++  WRITEURL=$(grep -E "^INGEST_DATABASE_URL=" /home/ubuntu/course-advisor-system/.env | head -1 | cut -d= -f2-)
++  if [ -z "$WRITEURL" ]; then echo "** หยุด ** หา INGEST_DATABASE_URL ใน .env ไม่พบ"; exit 1; fi
++  # กันชี้ผิดฐาน: URL ที่อ่านมาต้องลงท้ายด้วยชื่อฐานเป้าหมายเท่านั้น
++  case "$WRITEURL" in
++    */"$DBNAME") ;;
++    *) echo "** หยุด ** INGEST_DATABASE_URL ไม่ได้ชี้ฐาน $DBNAME"; exit 1 ;;
++  esac
++  echo "บทบาทที่ใช้เขียน: advisor_ingest"
++fi
+ 
+ echo "== 1. สำรองฐานข้อมูลก่อน =="
+ mkdir -p ~/backups
+@@ -41,10 +63,10 @@
+ docker compose -p course-advisor-system $B run --rm --no-deps -T --quiet-pull \
+   -v /home/ubuntu/mkoload/pipeline:/app/pipeline_in -e PYTHONPATH=/app/backend \
+   --entrypoint python backend /app/pipeline_in/mko/subjects_db.py \
+-  --database-url "$URL" \
++  --database-url "$WRITEURL" \
+   --subjects /app/pipeline_in/mko/out/cs66_subjects.json \
+   --list-items /app/pipeline_in/mko/out/ma64_careers.json \
+-  --reviewer "เผยแพร่ $DBNAME" --publish
++  --reviewer "เผยแพร่ $DBNAME" --publish $PRODFLAG
+ 
+ echo "== 3.5 จด id ของการเผยแพร่ใหม่ไว้ให้ rollback ใช้ =="
+ # จำเป็นเพราะ rollback ต้องลบ "ชุดนี้" ไม่ใช่ "ชุดล่าสุด" — ถ้ามีการเผยแพร่อื่น
+@@ -59,7 +81,9 @@
+ 
+ echo "== 4. ตรวจเนื้อหาหลังเผยแพร่ (ไม่ใช่นับแถวอย่างเดียว) =="
+ docker compose -p course-advisor-system $B run --rm --no-deps -T --quiet-pull \
++# ตัวตรวจเนื้อหาอ่านตาราง mko.publications โดยตรง ซึ่งบทบาทของแอปไม่มีสิทธิ์ (อ่านได้เฉพาะวิว)
++# จึงใช้บทบาทงานข้อมูล ส่วนการพิสูจน์ว่าแอปอ่านวิวได้ อยู่ใน verify_subjects.sh และ auth_sources_check.py
+   -v /home/ubuntu/mkoload/pipeline:/app/pipeline_in -e PYTHONPATH=/app/backend \
+-  --entrypoint python backend /app/pipeline_in/mko/verify_publish_content.py --database-url "$URL"
++  --entrypoint python backend /app/pipeline_in/mko/verify_publish_content.py --database-url "$WRITEURL"
+ echo "เสร็จ — ขั้นต่อไป verify.sh และ verify_subjects.sh เพื่อวัดคำตอบผ่านโดเมนจริง"
+ echo "ย้อนกลับขั้นนี้: bash rollback_publish.sh --db $DBLABEL   (ใช้ id ที่จดไว้ ไม่ลบชุดล่าสุดของคนอื่น)"
+--- docs/raw/round7/scripts/verify_subjects.sh	2026-10-14 14:41:45.244698700 +0700
++++ docs/raw/round10/scripts/verify_subjects.sh	2026-10-14 17:04:09.940974800 +0700
+@@ -5,25 +5,46 @@
+ #       แหล่งอ้างอิง (header X-Source-*) · การรักษาข้อมูลเดิม
+ #
+ # ไม่เขียนอะไรลงฐาน นอกจากบทสนทนาที่ระบบบันทึกตามปกติของการใช้งาน
+-set -e
++set -uo pipefail
+ D=https://stpnru-advisor.duckdns.org
+ C=course-advisor-system-postgres-1
+-PASS=0; FAIL=0
++PASS=0; FAIL=0; THROTTLE=0
++
++# ด่านจำกัดอัตรายอม 20 คำขอ/นาที/IP · การโดนจำกัดคือ "บริการขัดข้องชั่วคราว"
++# ไม่ใช่ "เนื้อหาผิด" — จึงรอแล้วลองอีกครั้ง แล้วนับแยกถ้ายังโดนอยู่
++hit() {  # hit "<คำถาม>" -> พิมพ์เนื้อคำตอบออก stdout
++  local body out
++  body=$(printf '{"messages":[{"role":"user","content":"%s"}]}' "$1")
++  out=$(curl -s -m 90 -H 'content-type: application/json' --data-binary "$body" "$D/api/chat" || echo "คำขอล้ม")
++  case "$out" in
++    *ถี่เกินไป*)
++      sleep 65
++      out=$(curl -s -m 90 -H 'content-type: application/json' --data-binary "$body" "$D/api/chat" || echo "คำขอล้ม") ;;
++  esac
++  printf '%s' "$out"
++}
+ 
+ ask() {  # ask "<คำถาม>" "<ข้อความที่ต้องมี>" ["<ข้อความที่ต้องไม่มี>"]
+   local q="$1" need="$2" avoid="${3:-}"
+-  local out t0 t1
++  local out t0 t1 ok
+   t0=$(date +%s.%N)
+-  out=$(curl -s -m 90 -H 'content-type: application/json' \
+-        --data-binary "{\"messages\":[{\"role\":\"user\",\"content\":\"$q\"}]}" "$D/api/chat" || echo "คำขอล้ม")
++  out=$(hit "$q")
+   t1=$(date +%s.%N)
+-  local ok=1
++  case "$out" in
++    *ถี่เกินไป*)
++      THROTTLE=$((THROTTLE+1)); printf "  [โดนจำกัดอัตรา] %s\n" "$q"; return ;;
++  esac
++  ok=1
+   case "$out" in *"$need"*) ;; *) ok=0 ;; esac
+   if [ -n "$avoid" ]; then case "$out" in *"$avoid"*) ok=0 ;; esac; fi
+   if [ $ok -eq 1 ]; then PASS=$((PASS+1)); printf "  [ผ่าน] "; else FAIL=$((FAIL+1)); printf "  [ตก]  "; fi
+   printf "%.2fs  %s\n" "$(echo "$t1 - $t0" | bc)" "$q"
+-  [ $ok -eq 0 ] && { echo "        ต้องมี: $need"; [ -n "$avoid" ] && echo "        ต้องไม่มี: $avoid"; echo "        ได้: $(echo "$out" | head -c 220 | tr '\n' ' ')"; }
+-  sleep 3   # ด่านจำกัดอัตรายอม 20 คำขอ/นาที/IP
++  if [ $ok -eq 0 ]; then
++    echo "        ต้องมี: $need"
++    [ -n "$avoid" ] && echo "        ต้องไม่มี: $avoid"
++    echo "        ได้: $(echo "$out" | head -c 220)"
++  fi
++  sleep 4
+ }
+ 
+ echo "== 1. รายวิชา =="
+@@ -57,7 +78,9 @@
+ 
+ echo "== 7. คำถามต่อเนื่อง (ส่งประวัติไปด้วย) =="
+ FU=$(curl -s -m 90 -H 'content-type: application/json' --data-binary '{"messages":[{"role":"user","content":"หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 ต้องเรียนกี่หน่วยกิต"},{"role":"assistant","content":"หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต"},{"role":"user","content":"สาขานี้มีวิชาบังคับอะไรบ้าง"}]}' "$D/api/chat" || echo "คำขอล้ม")
+-case "$FU" in *"กลุ่มวิชาบังคับ"*) PASS=$((PASS+1)); echo "  [ผ่าน] คำถามต่อเนื่องได้รายการวิชาบังคับของหลักสูตรที่คุยอยู่" ;;
++case "$FU" in
++  *ถี่เกินไป*) THROTTLE=$((THROTTLE+1)); echo "  [โดนจำกัดอัตรา] คำถามต่อเนื่อง" ;;
++  *"กลุ่มวิชาบังคับ"*) PASS=$((PASS+1)); echo "  [ผ่าน] คำถามต่อเนื่องได้รายการวิชาบังคับของหลักสูตรที่คุยอยู่" ;;
+   *) FAIL=$((FAIL+1)); echo "  [ตก]  คำถามต่อเนื่อง — ได้: $(echo "$FU" | head -c 200 | tr '\n' ' ')" ;; esac
+ sleep 3
+ 
+@@ -65,18 +88,37 @@
+ H=$(curl -s -D- -o /dev/null -m 90 -H 'content-type: application/json' \
+    --data-binary '{"messages":[{"role":"user","content":"หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่วยกิต"}]}' "$D/api/chat" | tr -d '\r')
+ echo "$H" | grep -i "^x-source" | sed 's/^/    /' || true
+-case "$H" in *[Xx]-[Ss]ource-[Dd]ocument*) PASS=$((PASS+1)); echo "  [ผ่าน] ส่ง header X-Source-Document" ;;
++case "$H" in
++  *ถี่เกินไป*|*"429 Too Many"*) THROTTLE=$((THROTTLE+1)); echo "  [โดนจำกัดอัตรา] header X-Source-Document" ;;
++  *[Xx]-[Ss]ource-[Dd]ocument*) PASS=$((PASS+1)); echo "  [ผ่าน] ส่ง header X-Source-Document" ;;
+   *) FAIL=$((FAIL+1)); echo "  [ตก]  ไม่พบ header X-Source-Document" ;; esac
+ 
+-echo "== 9. การรักษาข้อมูลเดิม (อ่านฐานอย่างเดียว) =="
+-docker exec $C psql -U postgres -d course_advisor -At -c \
+- "select 'ค่าเดี่ยว='||(select count(*) from mko.v_live_values)
+-      ||' รายการ='||(select count(*) from mko.v_live_list_items)
+-      ||' รายวิชา='||(select count(*) from mko.v_live_subjects)
+-      ||' วิชาบังคับก่อน='||(select count(*) from mko.v_live_subject_prerequisites)" | sed 's/^/    /'
+-echo "    เกณฑ์: ค่าเดี่ยว 103 · รายการ 161 (156 เดิม + 5 อาชีพ) · รายวิชา 82 · วิชาบังคับก่อน 6"
++echo "== 9. การรักษาข้อมูลเดิมและข้อมูลใหม่ (อ่านฐานอย่างเดียว) =="
++# ข้อนี้เดิมพิมพ์ยอดออกมาแล้วให้คนเทียบเกณฑ์เอง — ตอนนี้ยืนยันเองแล้วคืนสถานะ
++dbq() { docker exec -i $C psql -U postgres -d course_advisor -At -c "$1"; }
++chk() {  # chk <ชื่อ> <ค่าที่ได้> <ค่าที่ต้องได้>
++  if [ "$2" = "$3" ]; then PASS=$((PASS+1)); printf "  [ผ่าน] %-34s %s\n" "$1" "$2"
++  else FAIL=$((FAIL+1)); printf "  [ตก]  %-34s ได้ %s ต้องได้ %s\n" "$1" "$2" "$3"; fi
++}
++chk "ค่าเดี่ยวเดิม (v_live_values)" "$(dbq 'select count(*) from mko.v_live_values')" "103"
++chk "รายการ (156 เดิม + 5 อาชีพ)" "$(dbq 'select count(*) from mko.v_live_list_items')" "161"
++chk "รายวิชา (รหัสไม่ซ้ำ)" "$(dbq 'select count(*) from mko.v_live_subjects')" "82"
++chk "วิชาบังคับก่อน" "$(dbq 'select count(*) from mko.v_live_subject_prerequisites')" "6"
++chk "อาชีพคณิตศาสตร์" "$(dbq 'select count(*) from mko.v_live_list_items i join courses c on c.id=i.course_id where i.item_type=$$career$$ and c.title like $$%คณิตศาสตร์%$$')" "5"
++chk "ตรวจคำอธิบายแล้ว (มีเลขหน้า)" "$(dbq 'select count(*) from mko.v_live_subjects where prereq_checked_page is not null')" "49"
++chk "ยังไม่ตรวจคำอธิบาย" "$(dbq 'select count(*) from mko.v_live_subjects where prereq_checked_page is null')" "33"
++chk "วิชาบังคับ (requirement=required)" "$(dbq 'select count(*) from mko.v_live_subjects where requirement=$$required$$')" "35"
++chk "วิชาเลือก (elective)" "$(dbq 'select count(*) from mko.v_live_subjects where requirement=$$elective$$')" "44"
++chk "วิชาเลือกจากกลุ่ม (choose_group)" "$(dbq 'select count(*) from mko.v_live_subjects where requirement=$$choose_group$$')" "3"
++chk "หน่วยกิตรวมวิชาบังคับ" "$(dbq 'select coalesce(sum(credits),0) from mko.v_live_subjects where requirement=$$required$$')" "96"
+ 
+ echo
+-echo "สรุป: ผ่าน $PASS · ตก $FAIL"
+-[ $FAIL -eq 0 ] || { echo "** มีข้อตก — ให้ย้อนกลับขั้นที่เกี่ยวข้องและรายงาน **"; exit 1; }
++echo "สรุป: ผ่าน $PASS · เนื้อหาไม่ตรงเกณฑ์ $FAIL · ถูกจำกัดอัตรา $THROTTLE"
++echo "(ถูกจำกัดอัตรา = ด่าน 20 คำขอ/นาที/IP ไม่ใช่เนื้อหาผิด แต่ก็ยังถือว่าตรวจไม่ครบ)"
++if [ $FAIL -ne 0 ]; then
++  echo "** มีข้อเนื้อหาไม่ตรงเกณฑ์ — ให้ย้อนกลับขั้นที่เกี่ยวข้องและรายงาน **"; exit 1
++fi
++if [ $THROTTLE -ne 0 ]; then
++  echo "** ยังตรวจไม่ครบ — รอให้ด่านจำกัดอัตราผ่อนแล้วรันซ้ำ อย่าสรุปว่าผ่าน **"; exit 2
++fi
+ echo "ตรวจรับผ่านทั้งหมด"

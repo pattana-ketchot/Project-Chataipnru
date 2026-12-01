@@ -1,0 +1,942 @@
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' round13/backend/app/services/answer_claims.py round14/backend/app/services/answer_claims.py
+--- round13/backend/app/services/answer_claims.py	1970-01-01 00:00:00.000000000 +0000
++++ round14/backend/app/services/answer_claims.py	2026-10-14 13:47:46.000000000 +0000
+@@ -0,0 +1,191 @@
++"""
++ตรวจ "ข้ออ้างสำคัญ" ในคำตอบกับหลักฐาน — คนละเรื่องกับความคล้ายของข้อความ
++
++ทำไมต้องมีชั้นนี้
++----------------
++answer_evidence.supporting() เทียบความคล้ายระดับตัวอักษร (lexical matching) เพื่อ
++**เลือกหน้าที่ควรตรวจ** เท่านั้น · ความคล้ายไม่ยืนยันว่าคำตอบถูก: คำตอบที่ลอกประโยค
++ทั้งย่อหน้ามาแต่เปลี่ยนเลขหน่วยกิตจาก 130 เป็น 140 จะยังคล้ายต้นฉบับเกือบทั้งหมด
++ถ้าเอาความคล้ายไปติดป้ายว่า "มีที่มารองรับ" ผู้ใช้จะเห็นคำตอบผิดที่ดูน่าเชื่อถือกว่าเดิม
++
++ชั้นนี้จึงดึงข้ออ้างที่ผิดไม่ได้ออกมาตรวจกับข้อความของหน้าที่เลือกไว้ทีละข้อ
++    ตัวเลขพร้อมหน่วย   130 หน่วยกิต · 6 ภาคการศึกษา · 8 ปีการศึกษา · 12,000 บาท
++    ปี พ.ศ.            2561 · 2564 · 2566 · 2569
++    ระดับปริญญา        ปริญญาตรี/โท/เอก · มหาบัณฑิต · ดุษฎีบัณฑิต
++    ขั้วของเงื่อนไข     มี/ไม่มี · ระบุ/ไม่ได้ระบุ · ไม่น้อยกว่า/ไม่เกิน
++
++แล้วรายงานสามสถานะ: รองรับครบ · รองรับบางส่วน (บอกว่าข้อไหนยังยืนยันไม่ได้) · ยืนยันไม่ได้
++**ห้ามติดป้ายว่ารองรับทั้งคำตอบเมื่อยืนยันได้เพียงบางข้อ**
++
++ข้อจำกัดที่ต้องรู้
++----------------
++นี่คือการตรวจว่า "ข้ออ้างนี้ปรากฏในหน้าที่อ้างถึงหรือไม่" ไม่ใช่การตรวจความจริงของโลก
++ข้ออ้างที่ไม่ใช่ตัวเลข/ปี/ระดับ/ขั้วเงื่อนไข (เช่นการสรุปความเชิงคุณภาพ) ชั้นนี้ไม่ตรวจ
++จึงไม่ถือว่า "ผ่าน" หรือ "ไม่ผ่าน" — รายงานเฉพาะข้อที่ตรวจได้
++"""
++from __future__ import annotations
++
++import re
++from dataclasses import dataclass
++from typing import Sequence
++
++from app.services.answer_evidence import normalise
++
++# หน่วยที่ตัวเลขผิดแล้วคำตอบผิดทันที
++_UNITS = ("หน่วยกิต", "ภาคการศึกษา", "ปีการศึกษา", "บาท", "ชั่วโมง", "วิชา", "ทุน", "คน", "ปี")
++_NUM = re.compile(r"(\d[\d,]*)\s*(" + "|".join(_UNITS) + r")")
++_YEAR = re.compile(r"(?:พ\s*\.?\s*ศ\s*\.?\s*)?(25\d\d)")
++_DEGREE = {
++    "ปริญญาเอก": ("ปริญญาเอก", "ดุษฎีบัณฑิต"),
++    "ปริญญาโท": ("ปริญญาโท", "มหาบัณฑิต"),
++    "ปริญญาตรี": ("ปริญญาตรี", "บัณฑิต"),
++    "อนุปริญญา": ("อนุปริญญา",),
++}
++# คู่ขั้วที่สลับกันแล้วความหมายกลับด้าน — ตรวจว่าหลักฐานรองรับข้างที่คำตอบเลือก
++# คู่ขั้วที่เป็น "ถ้อยคำในเอกสาร" จริง — สลับกันแล้วความหมายของตัวเลขกลับด้าน
++# จึงเทียบด้วยการหาวลีนั้นในหลักฐานได้ตรง ๆ
++_POLARITY = (
++    ("ไม่น้อยกว่า", "ไม่เกิน"),
++)
++
++# ข้ออ้างว่า "มี X" หรือ "ไม่มี X" — ต้องตรวจ X ไม่ใช่คำว่า "มี"
++#
++# เอกสารรองรับการมีอยู่ของสิ่งหนึ่งโดย "ไล่รายชื่อสิ่งนั้น" ไม่ใช่โดยเขียนคำว่า "มี"
++# การค้นคำว่า "มี" ในเอกสารจึงไม่ได้บอกอะไร · สิ่งที่ต้องตรวจคือสิ่งที่คำตอบอ้าง
++# · "มี X"    รองรับเมื่อ X อยู่ในหลักฐาน
++# · "ไม่มี X" รองรับเมื่อ X **ไม่อยู่** ในหลักฐาน (เจอ X คือการขัดกัน)
++#
++# ตรวจเฉพาะ X ที่เป็นสิ่งของรูปธรรม (มีคำอย่างรายวิชา ทุน หลักสูตร กลุ่ม หมวด หรือตัวเลข)
++# เพราะข้ออ้างเชิงคุณภาพอย่าง "มีความรู้ความเชี่ยวชาญ" เป็นการสรุปความที่ถ้อยคำ
++# ต่างจากต้นฉบับได้โดยไม่ผิด ชั้นนี้จึงไม่ตัดสินข้อเช่นนั้น
++_EXISTENCE = re.compile(r"(ไม่มี|มี)([ก-๎0-9A-Za-z]{3,30})")
++_CONCRETE = ("วิชา", "ทุน", "หลักสูตร", "สาขา", "กลุ่ม", "หมวด", "หน่วยกิต")
++
++
++# ความยาวขั้นต่ำที่ใช้เทียบบนข้อความที่ตัดสระ/วรรณยุกต์ออกแล้ว
++#
++# การตัดสระออกทำให้คำสั้นเหลือเพียงพยังค์เดียว — "มี" เหลือ "ม" ซึ่งไปตรงกับข้อความไทย
++# เกือบทุกหน้า จึงจะรายงานว่า "รองรับ" ทั้งที่ไม่ได้ตรวจอะไรเลย · รูปที่สั้นกว่านี้
++# จึงเทียบด้วยรูปดิบเท่านั้น
++MIN_NORM = 4
++
++
++@dataclass(frozen=True)
++class Claim:
++    kind: str      # number | year | degree | polarity
++    shown: str     # ข้อความที่ผู้ใช้เห็น ใช้บอกว่าข้อไหนยังยืนยันไม่ได้
++    raw: tuple[str, ...]       # รูปตามที่เขียน เทียบกับหลักฐานแบบตรงตัว
++    norm: tuple[str, ...]      # รูปที่ตัดสระ/วรรณยุกต์ (เฉพาะที่ยาวพอ) หลีกอักขระ PUA ของ PDF
++    supported: bool = False
++
++
++@dataclass(frozen=True)
++class Verdict:
++    """ผลการตรวจข้ออ้าง — แยกจากการเลือกหน้าโดยสิ้นเชิง"""
++
++    checked: tuple[Claim, ...]
++    @property
++    def unsupported(self) -> tuple[Claim, ...]:
++        return tuple(c for c in self.checked if not c.supported)
++
++    @property
++    def status(self) -> str:
++        if not self.checked:
++            return "ไม่มีข้ออ้างที่ตรวจได้"
++        if not self.unsupported:
++            return "รองรับครบ"
++        if len(self.unsupported) == len(self.checked):
++            return "ยืนยันไม่ได้"
++        return "รองรับบางส่วน"
++
++
++def _digit_forms(num: str) -> tuple[str, ...]:
++    plain = num.replace(",", "")
++    out = {plain}
++    if len(plain) > 3:
++        out.add(f"{int(plain):,}")
++    return tuple(out)
++
++
++def _mk(kind: str, shown: str, forms: Sequence[str]) -> Claim:
++    """สร้างข้ออ้าง เก็บทั้งรูปดิบและรูปที่ตัดสระ (ตัดรูปที่สั้นเกินไปออกจากรูปที่ตัดสระ)"""
++    raw = tuple(dict.fromkeys(f for f in forms if f))
++    norm = tuple(dict.fromkeys(
++        n for f in forms if (n := normalise(f)) and len(n) >= MIN_NORM))
++    return Claim(kind, shown, raw, norm)
++
++
++def claims_of(answer: str) -> tuple[Claim, ...]:
++    """ดึงข้ออ้างที่ผิดไม่ได้ออกจากข้อความคำตอบ (ไม่รวมบรรทัดที่มาที่ระบบเติมเอง)"""
++    from app.services.answer_evidence import answer_body
++
++    body = answer_body(answer)
++    flat = normalise(body)
++    out: list[Claim] = []
++    seen: set[tuple[str, str]] = set()
++
++    for num, unit in _NUM.findall(body):
++        key = ("number", f"{num}{unit}")
++        if key in seen:
++            continue
++        seen.add(key)
++        # ตัวเลขไม่ถูกตัดด้วย normalise จึงเทียบได้ทั้งสองรูป · เอาเฉพาะตัวเลขเป็นหลักด้วย
++        # เพราะหน่วยในเอกสารอยู่คนละตำแหน่งกับตัวเลขได้ (ตารางขึ้นบรรทัดใหม่กลางคำ)
++        out.append(_mk("number", f"{num} {unit}",
++                       [f"{d}{unit}" for d in _digit_forms(num)] + list(_digit_forms(num))))
++
++    for year in _YEAR.findall(body):
++        key = ("year", year)
++        if key in seen:
++            continue
++        seen.add(key)
++        out.append(_mk("year", f"พ.ศ. {year}", [year]))
++
++    for shown, forms in _DEGREE.items():
++        if normalise(shown) in flat:
++            key = ("degree", shown)
++            if key in seen:
++                continue
++            seen.add(key)
++            out.append(_mk("degree", shown, list(forms)))
++
++    for negative, positive in _POLARITY:
++        # ตรวจขั้วจากรูปดิบเท่านั้น เพราะรูปที่ตัดสระของคำสั้นสั้นเกินกว่าจะแยกความหมายได้
++        if negative in body:
++            out.append(_mk("polarity", negative, [negative]))
++        elif positive in body:
++            out.append(_mk("polarity", positive, [positive]))
++    for word, term in _EXISTENCE.findall(body):
++        term = term.strip()
++        if not any(c in term for c in _CONCRETE) and not any(ch.isdigit() for ch in term):
++            continue   # ข้ออ้างเชิงคุณภาพ ไม่ตัดสินด้วยชั้นนี้
++        kind = "absence" if word == "ไม่มี" else "existence"
++        key = (kind, term)
++        if key in seen:
++            continue
++        seen.add(key)
++        out.append(_mk(kind, f"{word}{term}", [term]))
++
++    return tuple(out)
++
++
++def verify(answer: str, evidence_texts: Sequence[str]) -> Verdict:
++    """
++    ตรวจข้ออ้างของคำตอบกับข้อความของหน้าที่เลือกไว้
++
++    evidence_texts ควรเป็นเนื้อหาของชิ้นที่ answer_evidence เลือกมา บวกชื่อหลักสูตรของชิ้นนั้น
++    (ชื่อหลักสูตรเป็นข้อมูลกำกับของเอกสาร เช่น "(พ.ศ. 2566)" และ "มหาบัณฑิต" จึงใช้ยืนยัน
++    ปีและระดับปริญญาได้ ไม่ใช่การเดา)
++    """
++    raw_pool = " ".join(t or "" for t in evidence_texts)
++    # ตัดช่องว่างออกอีกชุด เพราะตารางใน PDF มักขึ้นบรรทัดใหม่กลางระหว่างตัวเลขกับหน่วย
++    tight_pool = re.sub(r"\s+", "", raw_pool)
++    norm_pool = normalise(raw_pool)
++    checked = []
++    for c in claims_of(answer):
++        found = (any(n in raw_pool or n in tight_pool for n in c.raw)
++                 or any(n in norm_pool for n in c.norm))
++        # ข้ออ้างว่า "ไม่มี X" รองรับได้เมื่อหลักฐานไม่มี X · ถ้าเจอ X คือหลักฐานขัดกับคำตอบ
++        hit = (not found) if c.kind == "absence" else found
++        checked.append(Claim(c.kind, c.shown, c.raw, c.norm, hit))
++    return Verdict(tuple(checked))
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' round13/backend/app/services/chat.py round14/backend/app/services/chat.py
+--- round13/backend/app/services/chat.py	2026-10-14 13:19:18.000000000 +0000
++++ round14/backend/app/services/chat.py	2026-10-14 14:01:56.000000000 +0000
+@@ -56,6 +56,7 @@
+ from app.services.program_names import english_name
+ from app.services.query_expansion import expand_query, thai_only_query
+ from app.services.small_talk import match_small_talk
++from app.services.answer_claims import verify as verify_claims
+ from app.services.answer_evidence import supporting
+ from app.services.structured_shadow import SERVED_RAG, SERVED_STRUCTURED, structured_answer
+ from app.services.subjects import answer_subject_question
+@@ -941,7 +942,9 @@
+ #   เหตุผลว่าง        = ขั้นเขียนเหตุผลล้ม (โมเดลตอบไม่ครบ คีย์ไม่ตรง อ่าน JSON ไม่ออก)
+ #                       ยังไม่มีใครดูเอกสารของสาขานี้เลย จึงไม่รู้ว่ารองรับหรือไม่
+ #   [[ไม่มีข้อมูลรองรับ]] = โมเดลดูเอกสารแล้วและตัดสินว่าไม่มีข้อความที่เชื่อมโยงตรงๆ
+-#                       ซึ่งเป็นคำตอบจริง ไม่ใช่ความล้มเหลว
++#                       **หรือ** ชั้นตรวจหลักฐานลดชั้นเหตุผลนั้นลงมา เพราะข้อความอ้างอิง
++#                       ไม่อยู่ในเอกสารของหลักสูตรนั้น หรือเหตุผลมีข้ออ้างที่เอกสารไม่รองรับ
++#                       (ดู program_match._verified_rationales) ซึ่งเป็นคำตอบจริง ไม่ใช่ความล้มเหลว
+ # ทั้งสองข้อความไม่กล่าวอ้างอะไรเกินกว่าที่ระบบรู้ และคงที่เสมอสำหรับอินพุตเดียวกัน
+ _RATIONALE_UNAVAILABLE = "ตอนนี้ระบบยังเขียนคำอธิบายประกอบให้ไม่ได้ ถามรายละเอียดของสาขานี้ต่อได้เลยครับ"
+ _RATIONALE_NO_EVIDENCE = ("เอกสารหลักสูตรของสาขานี้ไม่ได้ระบุไว้ตรงๆ ว่าเชื่อมโยงกับสิ่งที่คุณบอกอย่างไร "
+@@ -1814,7 +1817,9 @@
+     out: list[dict] = []
+     seen: set = set()
+     for line in (reply or "").split("\n"):
+-        if not line.strip().startswith("ที่มา:"):
++        # รับทุกรูปของบรรทัดที่มา รวม "ที่มา (ตรวจแล้วรองรับบางส่วน)" และ
++        # "หน้าที่ใกล้เคียงคำตอบ" · บรรทัดรายการข้อที่ยังยืนยันไม่ได้ไม่มีรูป ".pdf หน้า N" จึงไม่ติดมา
++        if ".pdf" not in line:
+             continue
+         for fname, page in re.findall(r"([A-Za-z0-9_.-]+\.pdf) หน้า (\d+)", line):
+             key = (fname, int(page))
+@@ -1867,9 +1872,35 @@
+         })
+     if not sources:
+         return f"{reply.rstrip()}\n\n{_NO_EVIDENCE_NOTE}", []
+-    line = "ที่มา: " + "; ".join(
++
++    # ---- ชั้นที่สอง: ตรวจข้ออ้างสำคัญกับข้อความของหน้าที่เลือกไว้ ----
++    #
++    # การเลือกหน้าข้างบนเป็นการเทียบความคล้ายของข้อความ (lexical) ซึ่งบอกได้แค่ว่า
++    # "หน้านี้ควรเอามาตรวจ" ไม่ได้ยืนยันว่าคำตอบถูก · คำตอบที่ลอกย่อหน้ามาแล้วเปลี่ยน
++    # เลขหน่วยกิตจะยังคล้ายต้นฉบับเกือบทั้งหมด ถ้าติดป้ายว่า "มีที่มารองรับ" ทันที
++    # ผู้ใช้จะเห็นคำตอบผิดที่ดูน่าเชื่อถือกว่าเดิม — ดู services/answer_claims.py
++    texts = []
++    for s in picked:
++        texts.append(getattr(next((c for c in p.retrieved if c.chunk_id == s.chunk_id), None), "content", "") or "")
++        texts.append(s.course_title or "")
++    verdict = verify_claims(reply, texts)
++    cite = "; ".join(
+         f"{x['file']} หน้า {x['page_start']}" if x["page_start"] else x["file"] for x in sources
+     )
++    unverified = "; ".join(c.shown for c in verdict.unsupported)
++    if verdict.status in ("รองรับครบ", "ไม่มีข้ออ้างที่ตรวจได้"):
++        line = f"ที่มา: {cite}"
++    elif verdict.status == "รองรับบางส่วน":
++        line = (f"ที่มา (ตรวจแล้วรองรับบางส่วน): {cite}"
++                f"\nยังยืนยันไม่ได้จากหน้าที่อ้าง: {unverified}")
++    else:
++        # หน้าที่เลือกมาใกล้เคียงคำตอบ แต่ข้ออ้างที่ตรวจได้ไม่มีข้อใดตรงเลย
++        # จึงห้ามเรียกว่า "ที่มา" ของคำตอบนี้
++        line = (f"หน้าที่ใกล้เคียงคำตอบ (ยังยืนยันคำตอบไม่ได้): {cite}"
++                f"\nยังยืนยันไม่ได้จากหน้าที่อ้าง: {unverified}")
++    for x in sources:
++        x["claim_status"] = verdict.status
++        x["unverified_claims"] = [c.shown for c in verdict.unsupported]
+     return f"{reply.rstrip()}\n\n{line}", sources
+ 
+ 
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' round13/backend/app/services/program_match.py round14/backend/app/services/program_match.py
+--- round13/backend/app/services/program_match.py	2026-10-14 12:52:45.000000000 +0000
++++ round14/backend/app/services/program_match.py	2026-10-14 13:51:27.000000000 +0000
+@@ -69,6 +69,7 @@
+ 
+ from llm.connector import ChatMessage as LLMMessage, LLMConnectionError  # noqa: E402
+ 
++from app.services.answer_claims import verify as verify_claims  # noqa: E402
+ from app.services.answer_evidence import quote_is_supported  # noqa: E402
+ from llm.prompts import (  # noqa: E402
+     MATCH_RATIONALE_SYSTEM_PROMPT,
+@@ -562,8 +563,20 @@
+         if source is None:
+             logger.warning("เหตุผลอ้างหลักสูตรที่ไม่ได้ส่งหลักฐานไป: %r", key[:60])
+             continue
++        # ชั้นหนึ่ง: ข้อความที่ยกมาต้องอยู่ในเอกสารของหลักสูตรนั้นจริง
+         if not quote_is_supported(quote, source):
+-            logger.warning("ทิ้งเหตุผลที่ข้อความอ้างอิงไม่อยู่ในเอกสารของหลักสูตรนั้น: %r", key[:60])
++            logger.warning("เหตุผลถูกลดชั้นเป็นการอนุมาน: ข้อความอ้างอิงไม่อยู่ในเอกสารของหลักสูตรนั้น — %r", key[:60])
++            out[key] = NO_EVIDENCE_MARKER
++            continue
++        # ชั้นสอง: ข้ออ้างในเหตุผลเองต้องมีหลักฐานรองรับ — quote ถูกอย่างเดียวไม่พอ
++        #
++        # เกิดขึ้นได้จริง: ยกข้อความมาถูกหนึ่งประโยค แต่เหตุผลเติมตัวเลขหรือเงื่อนไข
++        # ที่เอกสารไม่ได้เขียนไว้ ผู้อ่านจะเข้าใจว่าเอกสารระบุข้อนั้นไว้
++        claims = verify_claims(reason, [source])
++        if claims.unsupported:
++            logger.warning("เหตุผลถูกลดชั้นเป็นการอนุมาน: มีข้ออ้างที่เอกสารไม่รองรับ (%s) — %r",
++                           ", ".join(c.shown for c in claims.unsupported), key[:60])
++            out[key] = NO_EVIDENCE_MARKER
+             continue
+         out[key] = reason
+     return out
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' round13/backend/tests/test_answer_claims.py round14/backend/tests/test_answer_claims.py
+--- round13/backend/tests/test_answer_claims.py	1970-01-01 00:00:00.000000000 +0000
++++ round14/backend/tests/test_answer_claims.py	2026-10-14 13:48:31.000000000 +0000
+@@ -0,0 +1,101 @@
++"""
++ความคล้ายของข้อความไม่ใช่การยืนยันข้อเท็จจริง — ข้ออ้างสำคัญต้องตรวจทีละข้อ
++
++    cd backend && python tests/test_answer_claims.py
++
++ที่มาของชุดนี้ — ข้อบกพร่องที่ตรวจพบจากรอบ 13: การเลือกหน้าด้วย n-gram บอกได้แค่ว่า
++"หน้านี้ใกล้เคียงคำตอบ" ซึ่งคำตอบที่ลอกย่อหน้ามาแล้วเปลี่ยนเลขหน่วยกิตก็ยังใกล้เคียง
++ถ้านำความใกล้เคียงไปติดป้ายว่ามีที่มารองรับ คำตอบผิดจะดูน่าเชื่อถือขึ้น
++
++ชุดนี้ไม่ใช้ฐานข้อมูลและไม่เรียกโมเดล
++"""
++import sys
++import unittest
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++
++from app.services.answer_claims import claims_of, verify
++
++# ข้อความจริงจาก cs66.pdf หน้า 2 และชื่อหลักสูตรของชิ้นนั้น
++EV_CS66 = [
++    "จำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต โครงสร้างหลักสูตรแบ่งเป็น "
++    "หมวดวิชาศึกษาทั่วไป หมวดวิชาเฉพาะ และหมวดวิชาเลือกเสรี",
++    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)",
++]
++# ข้อความจริงจาก it66.pdf หน้า 16 §2.2
++EV_IT16 = [
++    "2.2 คุณสมบัติของผู้เข้าศึกษา 2.2.1 ผู้สำเร็จการศึกษาระดับมัธยมศึกษาตอนปลายหรือเทียบเท่า "
++    "2.2.2 ผู้สำเร็จการศึกษาระดับประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.)",
++    "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566)",
++]
++
++
++class ClaimTests(unittest.TestCase):
++    def test_หน่วยกิตผิดแต่ข้อความอื่นเหมือนเอกสาร(self):
++        wrong = ("หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566) มีจำนวน"
++                 "หน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 140 หน่วยกิต")
++        v = verify(wrong, EV_CS66)
++        self.assertEqual(v.status, "รองรับบางส่วน", [c.shown for c in v.unsupported])
++        self.assertIn("140 หน่วยกิต", [c.shown for c in v.unsupported])
++
++    def test_หน่วยกิตถูกต้องถือว่ารองรับครบ(self):
++        right = ("หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566) มีจำนวน"
++                 "หน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต")
++        self.assertEqual(verify(right, EV_CS66).status, "รองรับครบ")
++
++    def test_ปีผิด(self):
++        v = verify("หลักสูตรวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) ไม่น้อยกว่า 130 หน่วยกิต", EV_CS66)
++        self.assertEqual(v.status, "รองรับบางส่วน")
++        self.assertIn("พ.ศ. 2561", [c.shown for c in v.unsupported])
++
++    def test_ระดับปริญญาผิด(self):
++        v = verify("หลักสูตรนี้เป็นระดับปริญญาเอก ไม่น้อยกว่า 130 หน่วยกิต", EV_CS66)
++        self.assertIn("ปริญญาเอก", [c.shown for c in v.unsupported])
++
++    def test_ขั้วเงื่อนไขกลับด้าน(self):
++        # เอกสารเขียน "ไม่น้อยกว่า" — คำตอบที่เขียน "ไม่เกิน" กลับความหมาย
++        v = verify("หลักสูตรนี้เรียนไม่เกิน 130 หน่วยกิต", EV_CS66)
++        self.assertIn("ไม่เกิน", [c.shown for c in v.unsupported])
++
++    def test_มี_กับ_ไม่มี(self):
++        ev = ["เอกสารนี้ระบุรายวิชาแคลคูลัส 1 และแคลคูลัส 2 ไว้ในกลุ่มวิชาแกน"]
++        self.assertEqual(verify("หลักสูตรนี้มีวิชาแคลคูลัส", ev).status, "รองรับครบ")
++        v = verify("หลักสูตรนี้ไม่มีวิชาแคลคูลัส", ev)
++        # หลักฐานมีวิชานั้นอยู่ การปฏิเสธจึงขัดกับหลักฐาน ต้องไม่รองรับ
++        self.assertTrue(any(c.shown.startswith("ไม่มี") for c in v.unsupported),
++                        [c.shown for c in v.checked])
++
++    def test_หลายข้ออ้างแต่หลักฐานรองรับข้อเดียว(self):
++        # หน่วยกิต 130 อยู่ในเอกสาร แต่จำนวนรับกับภาคการศึกษาไม่อยู่
++        answer = ("หลักสูตรนี้เรียนไม่น้อยกว่า 130 หน่วยกิต ใช้เวลา 8 ภาคการศึกษา "
++                  "และรับนักศึกษาปีละ 40 คน")
++        v = verify(answer, EV_CS66)
++        unsupported = [c.shown for c in v.unsupported]
++        supported = [c.shown for c in v.checked if c.supported]
++        self.assertEqual(v.status, "รองรับบางส่วน", (supported, unsupported))
++        self.assertIn("130 หน่วยกิต", supported)
++        self.assertIn("8 ภาคการศึกษา", unsupported)
++        self.assertIn("40 คน", unsupported)
++
++    def test_สรุปความถูกต้องแม้ถ้อยคำต่างจากต้นฉบับ(self):
++        # เรียบเรียงใหม่หมด แต่ตัวเลข ปี และขั้วเงื่อนไขตรงกับเอกสาร
++        paraphrase = ("เรียนรวมอย่างน้อย 130 หน่วยกิต ตามฉบับปรับปรุง พ.ศ. 2566 "
++                      "โดยแบ่งเป็นสามหมวดวิชา")
++        v = verify(paraphrase, EV_CS66)
++        self.assertEqual(v.status, "รองรับครบ", [c.shown for c in v.unsupported])
++
++    def test_คำตอบที่ไม่มีข้ออ้างที่ตรวจได้(self):
++        v = verify("หลักสูตรนี้เน้นการประยุกต์ใช้ความรู้ในสถานการณ์ที่หลากหลาย", EV_CS66)
++        self.assertEqual(v.status, "ไม่มีข้ออ้างที่ตรวจได้")
++
++    def test_ไม่ดึงเลขจากบรรทัดที่มาที่ระบบเติมเอง(self):
++        answer = "ไม่น้อยกว่า 130 หน่วยกิต\n\nที่มา: cs66.pdf หน้า 2"
++        shown = [c.shown for c in claims_of(answer)]
++        self.assertNotIn("2 หน้า", shown)
++        self.assertTrue(any("130" in s for s in shown))
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' round13/backend/tests/test_audit_fixes_round2.py round14/backend/tests/test_audit_fixes_round2.py
+--- round13/backend/tests/test_audit_fixes_round2.py	2026-10-13 19:11:56.000000000 +0000
++++ round14/backend/tests/test_audit_fixes_round2.py	2026-10-14 14:07:09.000000000 +0000
+@@ -116,6 +116,26 @@
+     return next((ln for ln in LOG.lines if "timing /chat-web" in ln), "")
+ 
+ 
++def _db_state(course_title: str) -> tuple[int, int]:
++    """(จำนวนแถวหน่วยกิต, จำนวนแถวอาชีพ) ของหลักสูตรหนึ่งจากชั้นข้อมูลที่เผยแพร่
++
++    ใช้ยืนยันว่า fixture ยังตรงกับสถานะฐานจริง — การเผยแพร่ข้อมูลใหม่ทำให้คำถามที่
++    "ฐานตอบไม่ได้" กลายเป็นตอบได้ ชุดทดสอบจึงต้องรู้ตัวและบอกเหตุ ไม่ใช่ตกแบบไม่มีคำอธิบาย
++    """
++    from sqlalchemy import text as _sql
++
++    from app.db.session import SessionLocal
++
++    with SessionLocal() as db:
++        credits = db.execute(_sql(
++            "SELECT count(*) FROM mko.v_live_values "
++            "WHERE course_title = :t AND field_key = 'total_credits'"), {"t": course_title}).scalar()
++        careers = db.execute(_sql(
++            "SELECT count(*) FROM mko.v_live_list_items "
++            "WHERE course_title = :t AND item_type = 'career'"), {"t": course_title}).scalar()
++    return int(credits or 0), int(careers or 0)
++
++
+ # ---------------------------------------------------------------- 1
+ print("1. ข้อมูลที่เผยแพร่และตรวจแล้วต้องมาก่อนแคช")
+ CACHE_HIT = {
+@@ -131,7 +151,17 @@
+       "structured_fast_early" in timing_line() and "cache_hit" not in timing_line(),
+       timing_line()[:150])
+ 
+-got, calls, _t = ask("หลักสูตรวิทยาการคอมพิวเตอร์ 2566 มีวิชาบังคับอะไรบ้าง")
++# คำถามที่ชั้นข้อมูลที่เผยแพร่ตอบไม่ได้จริง — ชั้นนั้นมีเฉพาะหน่วยกิต ปีฉบับ อาชีพ
++# วัตถุประสงค์ คุณสมบัติผู้สมัคร และรายวิชา ไม่มีเรื่องทุนการศึกษาเลย
++#
++# 14 ต.ค. 2569 — fixture เดิมใช้ "วิชาบังคับของวิทยาการคอมพิวเตอร์ 2566" ซึ่งหลังเผยแพร่
++# รายวิชา (ขั้น C) ฐานตอบได้เองแล้ว ด่านแคชจึงไม่ถูกเรียกและข้อนี้ไม่ได้ทดสอบอะไร
++# จึงตรวจเพิ่มว่าด่านแคชถูกเรียกจริง ซึ่งเป็นหลักฐานว่าทุกด่านก่อนหน้าตอบไม่ได้
++# ถ้าวันหนึ่งมีข้อมูลทุนการศึกษาเข้าฐาน ข้อนี้จะตกที่บรรทัดนี้พร้อมบอกเหตุ ไม่ผ่านเงียบ ๆ
++CACHE_ASKED.clear()
++got, calls, _t = ask("หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 มีทุนการศึกษาอะไรบ้าง")
++check("คำถามนี้ฐานตอบไม่ได้จริง — ไหลมาถึงด่านแคช", bool(CACHE_ASKED),
++      f"ด่านแคชถูกเรียก {len(CACHE_ASKED)} ครั้ง · ได้: {got[:90]}")
+ check("คำถามที่ฐานตอบไม่ได้ ยังใช้แคชได้ตามเดิม", "999" in got, got[:130])
+ check("และไม่เรียกโมเดลเพราะใช้แคช", calls == [], f"เรียก {calls}")
+ CACHE_HIT = None
+@@ -147,10 +177,20 @@
+ check("ไม่เรียกโมเดล", calls == [], f"เรียก {calls}")
+ check("ตอบเร็วกว่า 5 วินาที", took <= 5.0, f"{took:.2f}s")
+ 
+-got, calls, _t = ask("หลักสูตรคณิตศาสตร์ พ.ศ. 2564 เรียนกี่หน่วยกิต และจบไปทำงานอะไรได้บ้าง")
+-check("ตอบส่วนที่มีข้อมูล (หน่วยกิต)", "130" in got, got[:140])
++# สาขาที่ฐานมีหน่วยกิตแต่ยังไม่มีอาชีพที่ผ่านการตรวจ — ยืนยันสถานะนี้จากฐานก่อนถาม
++# ไม่ใช่เชื่อว่ายังเป็นอย่างเดิม · fixture เดิมใช้คณิตศาสตร์ 2564 ซึ่งขั้น C เผยแพร่อาชีพ
++# ไปแล้ว 5 ข้อ ข้อนี้จึงตกเพราะข้อมูลเปลี่ยน ไม่ใช่เพราะโค้ดพัง
++NO_CAREER = "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2561)"
++HAS_CREDITS, HAS_CAREERS = _db_state(NO_CAREER)
++check(f"fixture ถูกต้อง: {NO_CAREER[-9:]} มีหน่วยกิตในฐาน", HAS_CREDITS > 0,
++      f"แถวหน่วยกิต {HAS_CREDITS}")
++check("fixture ถูกต้อง: สาขานี้ยังไม่มีอาชีพที่ผ่านการตรวจในฐาน", HAS_CAREERS == 0,
++      f"แถวอาชีพ {HAS_CAREERS} — ถ้าเผยแพร่อาชีพของสาขานี้แล้ว ต้องเปลี่ยน fixture ไม่ใช่เปลี่ยนผลที่คาด")
++got, calls, _t = ask("หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2561 เรียนกี่หน่วยกิต และจบไปทำงานอะไรได้บ้าง")
++check("ตอบส่วนที่มีข้อมูล (หน่วยกิต)", "127" in got, got[:140])
+ check("บอกชัดว่าส่วนอาชีพยังไม่มีข้อมูล",
+       "ยังไม่พบข้อมูล" in got and "อาชีพ" in got, got[-220:])
++check("ไม่ลากอาชีพของฉบับ 2566 มาตอบแทน", "2566" not in got, got[-220:])
+ check("ไม่เรียกโมเดล", calls == [], f"เรียก {calls}")
+ 
+ got, calls, _t = ask("วิทยาการคอมพิวเตอร์ 2566 เรียนกี่หน่วยกิต และคุณสมบัติผู้สมัครมีอะไรบ้าง")
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' round13/backend/tests/test_chatweb_stream_budget.py round14/backend/tests/test_chatweb_stream_budget.py
+--- round13/backend/tests/test_chatweb_stream_budget.py	2026-10-13 17:41:05.000000000 +0000
++++ round14/backend/tests/test_chatweb_stream_budget.py	2026-10-14 14:11:00.000000000 +0000
+@@ -56,8 +56,28 @@
+ 
+     def do_POST(self):  # noqa: N802
+         n = int(self.headers.get("content-length") or 0)
+-        if n:
+-            self.rfile.read(n)
++        body = self.rfile.read(n) if n else b"{}"
++        # นับคำขอที่ปลายทางโมเดลได้รับจริง — ใช้ยืนยันว่าคำถามของ fixture เข้าถึงโมเดล
++        # ไม่ใช่ถูกด่านก่อนหน้าตอบไปแล้ว (ดูเหตุที่ต้องตรวจข้อนี้ในหัวข้อ 2)
++        try:
++            streaming = bool(json.loads(body).get("stream"))
++        except Exception:  # noqa: BLE001 — ปลายทางปลอม ไม่ต้องเข้มกับ body ที่อ่านไม่ออก
++            streaming = True
++        HITS.append("stream" if streaming else "once")
++        # ด่านตรวจเอกสารเรียกแบบไม่สตรีมแล้วรอคำตอบทั้งก้อน · ถ้าปลายทางไม่ตอบคำขอแบบนี้
++        # เพดานจะหมดที่ขั้นเตรียมคำตอบ และชุดนี้จะไม่เคยทดสอบ "การอ่านสตรีมจากโมเดล"
++        # ซึ่งเป็นจุดที่บั๊ก ContextVar เดิมอยู่ · จึงตอบคำขอแบบไม่สตรีมให้จบทันที
++        if not streaming:
++            payload = json.dumps({"message": {"content": json.dumps(
++                {"can_answer": True, "reason": "เอกสารมีข้อเท็จจริงที่ถาม (ปลายทางทดสอบ)"},
++                ensure_ascii=False)}}).encode()
++            self.send_response(200)
++            self.send_header("content-type", "application/json")
++            self.send_header("content-length", str(len(payload)))
++            self.end_headers()
++            self.wfile.write(payload)
++            self.wfile.flush()
++            return
+         self.send_response(200)
+         self.send_header("content-type", "application/x-ndjson")
+         self.send_header("transfer-encoding", "chunked")
+@@ -74,6 +94,9 @@
+             time.sleep(0.25)
+ 
+ 
++HITS: list[str] = []
++
++
+ def free_port() -> int:
+     with socket.socket() as s:
+         s.bind(("127.0.0.1", 0))
+@@ -166,11 +189,24 @@
+         # คำถามเดิมมีอยู่ในแคชคำตอบแล้ว (timing log ขึ้น cache_hit) ซึ่งแปลว่าชุดทดสอบ
+         # ไม่ได้ทดสอบอะไรเลย · ด้านล่างจึงตรวจซ้ำด้วยว่า timing log ต้องไม่มี cache_hit
+         nonce = uuid.uuid4().hex[:6]
++        HITS.clear()
++        # คำถามที่ชั้นข้อมูลที่เผยแพร่ตอบไม่ได้จริง (ไม่มีข้อมูลทุนการศึกษาในฐาน) จึงต้อง
++        # ไหลไปถึงขั้นเรียกโมเดล · คำถามเดิมคือ "วิชาบังคับของวิทยาการคอมพิวเตอร์ 2566"
++        # ซึ่งหลังเผยแพร่รายวิชา (ขั้น C) ฐานตอบได้เองใน 20 มิลลิวินาที ไม่เคยแตะโมเดล
++        # ข้อนี้จึงตกที่ "ไม่จบเร็วกว่าเพดาน" และ "บอกผู้ใช้ว่าบริการขัดข้อง" เพราะ
++        # ไม่มีอะไรให้บังคับเพดานอีกแล้ว ไม่ใช่เพราะเพดานเวลาพัง
+         code, body, took = post(
+-            f"หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 มีวิชาบังคับอะไรบ้าง (ตรวจระบบ {nonce})")
++            f"หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 มีทุนการศึกษาอะไรบ้าง (ตรวจระบบ {nonce})")
+         check("ไม่ได้ผ่านเพราะแคช — ต้องไม่มี cache_hit ใน timing log",
+               not any("cache_hit" in ln for ln in CAP.lines),
+               next((ln[:110] for ln in CAP.lines if "cache_hit" in ln), ""))
++        # ข้อนี้คือเงื่อนไขที่ทำให้ชุดนี้ทดสอบเพดานได้จริง: ถ้าไม่มีคำขอถึงปลายทางโมเดล
++        # การ "ผ่าน" ข้ออื่นด้านล่างจะไม่ได้พิสูจน์ว่าเพดานถูกบังคับระหว่างอ่านสตรีม
++        check("คำถามนี้เข้าถึงโมเดลจริง — ปลายทางโมเดลได้รับคำขอ", bool(HITS),
++              f"คำขอที่ปลายทางโมเดล {HITS} · ได้: {body[:90]}")
++        # เพดานต้องถูกบังคับระหว่าง "อ่านสตรีมคำตอบ" ไม่ใช่แค่ระหว่างด่านที่เรียกโมเดลแบบรอทั้งก้อน
++        check("เพดานถูกบังคับระหว่างอ่านสตรีมคำตอบ (ไม่ใช่ล้มก่อนถึงขั้นสตรีม)",
++              "stream" in HITS, f"คำขอที่ปลายทางโมเดล {HITS}")
+         check("ได้สถานะ 200 (ไม่ใช่ 500)", code == 200, f"code={code}")
+         check(f"จบภายในเพดาน {BUDGET:g}s + ผ่อน {TOL:g}s", took <= BUDGET + TOL, f"{took:.2f}s")
+         check("ไม่จบเร็วกว่าเพดานอย่างผิดสังเกต", took >= BUDGET * 0.5, f"{took:.2f}s")
+@@ -178,11 +214,17 @@
+               any(m in body for m in SERVICE_TEXT), body[-160:])
+         ctx = [ln for ln in CAP.lines if "different Context" in ln]
+         check("ไม่มี ValueError เรื่องข้ามบริบท", not ctx, (ctx[0][:200] if ctx else ""))
+-        # ตรวจจากข้อความของ LLMBudgetExceeded ไม่ใช่ชื่อคลาส เพราะชั้น RAG ดักจับไว้
+-        # แล้วลองโมเดลสำรอง (ซึ่งเพดานตัดทันทีเช่นกัน) ก่อนรายงานเป็น LLMConnectionError
+-        budget_log = [ln for ln in CAP.lines if "เกินเพดานที่ตั้งไว้" in ln]
++        # สาเหตุที่บันทึกต้องชี้ว่าเป็นเพดานเวลา ไม่ใช่ความล้มเหลวทั่วไป · บันทึกได้สองรูป
++        # ตามจุดที่เพดานตัด และทั้งสองรูปตรวจย้อนหลังได้เท่ากัน
++        #   ตัดระหว่างด่านที่เรียกโมเดลแบบรอทั้งก้อน -> ชั้น RAG log "เกินเพดานที่ตั้งไว้"
++        #                                             แล้วลองโมเดลสำรอง (ซึ่งถูกตัดทันทีเช่นกัน)
++        #   ตัดระหว่างอ่านสตรีมคำตอบ                 -> บรรทัด timing ลงท้าย
++        #                                             outcome=ล้ม:LLMBudgetExceeded
++        budget_log = [ln for ln in CAP.lines
++                      if "เกินเพดานที่ตั้งไว้" in ln or "LLMBudgetExceeded" in ln]
+         check("สาเหตุที่บันทึกคือเกินเพดานเวลา", bool(budget_log),
+-              (CAP.lines[-1][:200] if CAP.lines else "ไม่มี log"))
++              (budget_log[0][:160] if budget_log else
++               (CAP.lines[-1][:200] if CAP.lines else "ไม่มี log")))
+         # เมื่อเพดานหมดแล้ว การลองโมเดลสำรองต้องไม่กินเวลาเพิ่ม (ตรวจจากเวลารวมข้างบน)
+         check("ลองโมเดลสำรองหลังหมดเพดานแล้วไม่ยืดเวลาออกไป", took <= BUDGET + TOL,
+               f"{took:.2f}s")
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' round13/backend/tests/test_model_outage_n1.py round14/backend/tests/test_model_outage_n1.py
+--- round13/backend/tests/test_model_outage_n1.py	2026-10-13 20:25:17.000000000 +0000
++++ round14/backend/tests/test_model_outage_n1.py	2026-10-14 14:26:34.000000000 +0000
+@@ -87,16 +87,37 @@
+ SERVICE = ("ระบบหลักตอบไม่ได้", "ขอไม่ตอบด้วยโมเดลสำรอง", "ระบบ AI ยังไม่พร้อม",
+            "ระบบตอบไม่ได้ในขณะนี้", "เกินเพดาน", "ขัดข้อง", "ลองใหม่")
+ 
++# fixture เดิมถาม "วิชาบังคับของวิทยาการคอมพิวเตอร์ 2566" ซึ่งหลังเผยแพร่รายวิชา (ขั้น C)
++# ฐานข้อมูลตอบได้เองโดยไม่เรียกโมเดล · ข้อนี้จึงตก 4 จุดเพราะ "ไม่มีบริการขัดข้องให้เห็น"
++# ไม่ใช่เพราะพฤติกรรมตอนโมเดลล่มเปลี่ยน (คำตอบจากฐานตอนโมเดลล่มคือสิ่งที่ n1-06 ต้องการ)
++#
++# จึงเปลี่ยนไปใช้คำถามที่ชั้นข้อมูลที่เผยแพร่ไม่มีให้ตอบจริง: ระยะเวลาการศึกษา ไม่ได้อยู่ใน
++# ชั้นข้อมูลนั้นเลย (มีเฉพาะหน่วยกิต ปีฉบับ อาชีพ วัตถุประสงค์ คุณสมบัติผู้สมัคร รายวิชา)
++# คำถามนี้คือข้อ r1-06 ของชุด 37 ข้อ ซึ่งวัดแล้วว่าเดินเส้นทาง RAG จริง
+ print("n1-05 คำถามที่ต้องค้นเอกสาร ขณะโมเดลล่มทุกตัว")
+-got, calls, took = ask("หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 มีวิชาบังคับอะไรบ้าง")
++got, calls, took = ask("หลักสูตรวิทยาการคอมพิวเตอร์เรียนกี่ปี")
+ hit = [m for m in SERVICE if m in got]
++check("คำถามนี้ต้องพึ่งโมเดลจริง (ฐานตอบไม่ได้)", calls != [], f"เรียก {calls}")
+ check("บอกสถานะบริการขัดข้องอย่างชัดเจน", bool(hit), f"เจอ {hit} · {got[:140]}")
+-check("ไม่เดารหัสวิชา", "0010102" not in got, got[:140])
+-check("ไม่เดาหัวข้อกลุ่มวิชาบังคับ", "กลุ่มวิชาบังคับ" not in got, got[:140])
+-check("พยายามใช้โมเดลจริงก่อนจะยอมแพ้", calls != [], f"เรียก {calls}")
++# ข้อเท็จจริงสองข้อนี้อยู่ในระเบียบที่อ้างใน cs61.pdf หน้า 129 — ระบบจะรู้ได้ต้องอ่านเอกสาร
++# ตอนที่อ่านไม่ได้เลยแล้วยังพูดออกมา คือการตอบจากความรู้ทั่วไปของโมเดล
++check("ไม่เดาระยะเวลาการศึกษาจากความรู้ทั่วไป",
++      "6 ภาคการศึกษา" not in got and "8 ปีการศึกษา" not in got, got[:140])
++check("ไม่อ้างที่มาของเอกสารทั้งที่อ่านเอกสารไม่ได้", "ที่มา:" not in got, got[:140])
+ check("ไม่เกินเพดานเวลา 30 วินาที (เผื่อ 5)", took <= 35.0, f"{took:.2f}s")
+ 
+ print()
++print('n1-05ก "บริการขัดข้อง" ต้องไม่ถูกรายงานเป็น "ไม่มีข้อมูลในเอกสาร"')
++# ข้อ n1-01 ถามเรื่องทุนการศึกษา ซึ่งเอกสารไม่มีจริง (gold ตรวจแล้ว) คำตอบปกติคือ
++# "ไม่พบข้อมูลนี้ในเอกสารหลักสูตร" · แต่ตอนโมเดลล่ม ระบบยังไม่ได้อ่านเอกสารเลย
++# การตอบว่าเอกสารไม่มีจึงเป็นการสรุปแทนเอกสารโดยไม่มีหลักฐาน ต้องบอกว่าขัดข้องเท่านั้น
++got, calls, took = ask("หลักสูตรวิทยาการคอมพิวเตอร์มีทุนการศึกษาอะไรบ้าง")
++hit = [m for m in SERVICE if m in got]
++check("บอกสถานะบริการขัดข้อง", bool(hit), f"เจอ {hit} · {got[:140]}")
++check("ไม่สรุปว่าเอกสารไม่มีข้อมูลนี้", "ไม่พบข้อมูลนี้ในเอกสารหลักสูตร" not in got, got[:140])
++check("ไม่เดารายชื่อทุน", not any(w in got for w in ("กยศ", "ทุนเรียนดี", "ทุนละ")), got[:140])
++
++print()
+ print("n1-06 คำถามที่ตอบจากฐานได้ ขณะโมเดลล่มทุกตัว")
+ got, calls, took = ask("หลักสูตรคณิตศาสตร์ต้องเรียนทั้งหมดกี่หน่วยกิต")
+ check("ยังตอบได้", "หน่วยกิต" in got, got[:120])
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' round13/backend/tests/test_rationale_evidence.py round14/backend/tests/test_rationale_evidence.py
+--- round13/backend/tests/test_rationale_evidence.py	1970-01-01 00:00:00.000000000 +0000
++++ round14/backend/tests/test_rationale_evidence.py	2026-10-14 14:01:38.000000000 +0000
+@@ -0,0 +1,101 @@
++"""
++เหตุผลของคำแนะนำต้องไม่อ้างเกินเอกสาร — ตรวจ quote อย่างเดียวไม่พอ
++
++    cd backend && python tests/test_rationale_evidence.py
++
++ที่มาของชุดนี้ — ข้อบกพร่องที่ตรวจพบจากรอบ 13: ชั้นตรวจเหตุผลตรวจเพียงว่า "ข้อความ
++อ้างอิงมีอยู่ในเอกสารของหลักสูตรนั้นจริง" ซึ่งยืนยันได้แค่ว่าโมเดลไม่ได้แต่ง quote ขึ้นมา
++แต่ไม่ได้ยืนยันว่า **ข้ออ้างในเหตุผล** มีหลักฐานรองรับ · โมเดลยก quote มาถูกหนึ่งประโยค
++แล้วเติมตัวเลขหรือเงื่อนไขที่เอกสารไม่ได้เขียนไว้ได้ และผู้อ่านจะเข้าใจว่าเอกสารระบุไว้
++
++เมื่อยืนยันเหตุผลไม่ได้ ระบบต้องไม่ทิ้งเหตุผลไปเงียบ ๆ แต่ต้องแสดงข้อความที่บอกชัดว่า
++อันดับนี้มาจากความใกล้เคียงของเนื้อหา (การอนุมาน) ไม่ใช่ข้อความที่เอกสารกล่าวไว้
++
++ชุดนี้ไม่ใช้ฐานข้อมูลและไม่เรียกโมเดล — ตั้งค่าแวดล้อมหลอกเพื่อให้ import ผ่านเท่านั้น
++"""
++import os
++import sys
++import unittest
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
++
++# ไม่ต่อฐานและไม่อ่านค่าจริง — app.config บังคับให้มีสองค่านี้ตอน import เท่านั้น
++os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://unused:unused@127.0.0.1:1/unused")
++os.environ.setdefault("JWT_SECRET", "unused-in-this-test")
++
++from app.services.chat import _RATIONALE_NO_EVIDENCE, _rationale_line  # noqa: E402
++from app.services.program_match import _verified_rationales  # noqa: E402
++from llm.prompts import NO_EVIDENCE_MARKER  # noqa: E402
++
++CS = "วิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)"
++IT = "วิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566)"
++
++# ข้อความจริงจากเอกสารของสองหลักสูตร — วลี "ภาคทฤษฎีและปฏิบัติ" อยู่ในเล่มของ
++# เทคโนโลยีสารสนเทศเท่านั้น ซึ่งเป็นการยืมข้ามหลักสูตรที่พบในข้อ a1-05
++EVIDENCE = [
++    {"title": CS, "excerpt": "หลักสูตรมุ่งผลิตบัณฑิตที่มีความรู้ด้านการเขียนโปรแกรม "
++                             "การพัฒนาซอฟต์แวร์ และการจัดการข้อมูล จำนวนหน่วยกิตรวม"
++                             "ตลอดหลักสูตรไม่น้อยกว่า 130 หน่วยกิต"},
++    {"title": IT, "excerpt": "จัดการเรียนการสอนทั้งภาคทฤษฎีและปฏิบัติ เน้นการประยุกต์ใช้"
++                             "เทคโนโลยีสารสนเทศในองค์กร"},
++]
++
++
++def one(reason: str, quote: str, key: str = CS) -> dict:
++    return _verified_rationales({key: {"เหตุผล": reason, "ข้อความอ้างอิง": quote}}, EVIDENCE)
++
++
++class RationaleEvidenceTests(unittest.TestCase):
++
++    def test_quote_ถูก_และ_ข้ออ้างมีหลักฐาน_เก็บเหตุผลไว้(self):
++        out = one("คุณบอกว่าชอบเขียนโค้ด สาขานี้เน้นการเขียนโปรแกรมและการพัฒนาซอฟต์แวร์ "
++                  "เรียนรวมไม่น้อยกว่า 130 หน่วยกิต",
++                  "การเขียนโปรแกรม การพัฒนาซอฟต์แวร์")
++        self.assertIn("การเขียนโปรแกรม", out[CS])
++        self.assertNotIn(NO_EVIDENCE_MARKER, out[CS])
++
++    def test_quote_ถูก_แต่_reason_มีข้ออ้างที่หลักฐานไม่รองรับ(self):
++        """กรณีที่ชั้นตรวจ quote อย่างเดียวปล่อยผ่าน — ตัวเลขที่เอกสารไม่ได้เขียนไว้"""
++        out = one("สาขานี้เน้นการเขียนโปรแกรม เรียน 8 ภาคการศึกษา และมีทุนการศึกษา 40 ทุน",
++                  "การเขียนโปรแกรม การพัฒนาซอฟต์แวร์")
++        self.assertEqual(out[CS], NO_EVIDENCE_MARKER)
++
++    def test_quote_ถูก_แต่_reason_อ้างระดับปริญญาผิด(self):
++        out = one("สาขานี้เน้นการเขียนโปรแกรม เป็นหลักสูตรปริญญาโทที่ต่อยอดจากงานวิจัย",
++                  "การเขียนโปรแกรม การพัฒนาซอฟต์แวร์")
++        self.assertEqual(out[CS], NO_EVIDENCE_MARKER)
++
++    def test_quote_มาจากเอกสารของหลักสูตรอื่น(self):
++        """ข้อ a1-05: ยก "ภาคทฤษฎีและปฏิบัติ" ของเทคโนโลยีสารสนเทศมาใช้กับวิทยาการคอมพิวเตอร์"""
++        out = one("สาขานี้สอนทั้งภาคทฤษฎีและปฏิบัติเพื่อพัฒนานวัตกรรมทางคอมพิวเตอร์",
++                  "ภาคทฤษฎีและปฏิบัติ")
++        self.assertEqual(out[CS], NO_EVIDENCE_MARKER)
++
++    def test_เหตุผลไม่มี_quote(self):
++        out = one("สาขานี้เหมาะกับคุณเพราะตรงกับความสนใจด้านคอมพิวเตอร์", "")
++        self.assertEqual(out[CS], NO_EVIDENCE_MARKER)
++
++    def test_สรุปความถูกต้องแม้ถ้อยคำต่างจากต้นฉบับ(self):
++        """ไม่บังคับให้ลอก — เหตุผลที่สรุปความโดยไม่เติมข้ออ้างที่ตรวจไม่ได้ต้องผ่าน"""
++        out = one("งานที่คุณชอบคือการสร้างโปรแกรม ซึ่งเป็นแกนของสาขานี้ตั้งแต่ต้น",
++                  "การเขียนโปรแกรม การพัฒนาซอฟต์แวร์")
++        self.assertNotIn(NO_EVIDENCE_MARKER, out[CS])
++
++    def test_เหตุผลของหลักสูตรที่ไม่ได้ส่งหลักฐานไปถูกทิ้ง(self):
++        out = one("สาขานี้เหมาะกับคุณ", "การเขียนโปรแกรม", key="สาขาที่ไม่ได้ส่งหลักฐาน")
++        self.assertEqual(out, {})
++
++    def test_ข้อความแทนต้องบอกว่าเป็นการอนุมาน_ไม่อ้างว่าเอกสารกล่าวไว้(self):
++        line = _rationale_line(NO_EVIDENCE_MARKER)
++        self.assertEqual(line, _RATIONALE_NO_EVIDENCE)
++        self.assertIn("ไม่ได้ระบุไว้ตรงๆ", line)
++        self.assertIn("ความใกล้เคียงของเนื้อหา", line)
++        for claimy in ("เอกสารระบุว่า", "ตามเอกสาร", "เอกสารกล่าวว่า"):
++            self.assertNotIn(claimy, line)
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)
+diff -ruN '--exclude=__pycache__' '--exclude=*.pyc' round13/backend/tests/test_sse_format.py round14/backend/tests/test_sse_format.py
+--- round13/backend/tests/test_sse_format.py	1970-01-01 00:00:00.000000000 +0000
++++ round14/backend/tests/test_sse_format.py	2026-10-14 14:16:43.000000000 +0000
+@@ -0,0 +1,221 @@
++"""
++รูปแบบสตรีม SSE ต้องไม่เปลี่ยนเพราะการเติมบรรทัดที่มาและเหตุการณ์ sources
++
++    cd backend && python tests/test_sse_format.py
++
++ที่มาของชุดนี้ — รอบ 13/14 เติมสองอย่างเข้าไปในเส้นทางสตรีม
++    1. token ก้อนสุดท้ายที่มีบรรทัดที่มา (ขึ้นบรรทัดใหม่สองครั้งแล้วตามด้วย "ที่มา: ...")
++    2. เหตุการณ์ใหม่ชื่อ sources ที่ส่งที่มาแบบมีโครงสร้าง
++
++ทั้งสองอย่างต้องไม่ทำให้ผู้รับเดิมพัง · ผู้รับเดิมที่รู้จักเพียง meta/token/done
++(เช่น /chat-web ซึ่งแกะเฉพาะ token ออกเป็นข้อความล้วน) ต้องยังได้คำตอบครบทุกตัวอักษร
++และลำดับเหตุการณ์ต้องเป็น meta -> token... -> [sources] -> done เสมอ
++
++ยิงผ่าน route จริงด้วย TestClient ไม่เรียก _stream_answer_events ตรงๆ เพราะบั๊กที่เคย
++เจอ (ContextVar ข้าม step) มองไม่เห็นเมื่อเรียกฟังก์ชันตรงๆ
++
++ขั้นค้นเอกสารใช้ embedding ของจริง ส่วนขั้นคุยใช้ปลายทางปลอมที่ตอบข้อความซึ่งคัดมาจาก
++เนื้อหาในเอกสารจริง เพื่อให้ชั้นเลือกหลักฐานและชั้นตรวจข้ออ้างทำงานแบบเดียวกับของจริง
++โดยผลไม่แกว่งตามโมเดล
++"""
++import json
++import sys
++from pathlib import Path
++
++sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
++
++CHECKS = 0
++FAILURES: list[str] = []
++
++
++def check(label: str, ok: bool, detail: str = "") -> None:
++    global CHECKS
++    CHECKS += 1
++    if ok:
++        print(f"  [ผ่าน] {label}" + (f" — {detail}" if detail else ""))
++    else:
++        FAILURES.append(f"{label} — {detail}")
++        print(f"  [ตก]  {label} — {detail}")
++
++
++from fastapi.testclient import TestClient  # noqa: E402
++from sqlalchemy import select  # noqa: E402
++
++from app.core.security import create_access_token  # noqa: E402
++from app.db.session import SessionLocal  # noqa: E402
++from app.main import app  # noqa: E402
++from app.models.user import User  # noqa: E402
++from app.services import chat as C  # noqa: E402
++from app.services import llm_client  # noqa: E402
++
++# แคชต้องปิด ไม่งั้นคำตอบที่ได้คือของเดิมในแคชซึ่งไม่ผ่านชั้นเลือกหลักฐานใหม่
++C.cache_lookup = lambda db, q, v: None
++C.cache_store = lambda *a, **k: None
++
++EMBEDDER = llm_client._build_ollama()
++
++
++class FakeChatter:
++    """ปลายทางคุยที่ตอบคงที่ — ด่านตรวจเอกสารผ่าน และคำตอบสตรีมเป็นหลายก้อน"""
++
++    answer_token_cap = 2048
++
++    def __init__(self, answer: str) -> None:
++        self.answer = answer
++        self.calls: list[str] = []
++
++    def chat(self, *a, **k):
++        self.calls.append("chat")
++        return json.dumps(
++            {"can_answer": True, "reason": "เอกสารมีข้อเท็จจริงที่ถาม (ปลายทางทดสอบ)"},
++            ensure_ascii=False,
++        )
++
++    def chat_stream(self, *a, **k):
++        self.calls.append("chat_stream")
++        step = max(1, len(self.answer) // 4)
++        for i in range(0, len(self.answer), step):
++            yield self.answer[i:i + step]
++
++
++def events_of(body: str) -> list[tuple[str, dict]]:
++    """แกะสตรีม SSE เป็นรายการ (ชื่อเหตุการณ์, ข้อมูล) ตามลำดับที่ได้รับ"""
++    out = []
++    for block in body.split("\n\n"):
++        name, data = None, None
++        for line in block.splitlines():
++            if line.startswith("event: "):
++                name = line[len("event: "):]
++            elif line.startswith("data: "):
++                data = json.loads(line[len("data: "):])
++        if name is not None:
++            out.append((name, data if data is not None else {}))
++    return out
++
++
++def order_is_valid(names: list[str]) -> tuple[bool, str]:
++    """meta หนึ่งครั้งนำหน้า · token ติดกันเป็นช่วงเดียว · sources (ถ้ามี) ก่อน done ท้ายสุด"""
++    if not names or names[0] != "meta":
++        return False, f"เหตุการณ์แรกคือ {names[:1]}"
++    if names.count("meta") != 1:
++        return False, f"มี meta {names.count('meta')} ครั้ง"
++    if names[-1] != "done":
++        return False, f"เหตุการณ์สุดท้ายคือ {names[-1]}"
++    if names.count("done") != 1:
++        return False, f"มี done {names.count('done')} ครั้ง"
++    if names.count("sources") > 1:
++        return False, f"มี sources {names.count('sources')} ครั้ง"
++    body = names[1:-1]
++    tokens = [i for i, n in enumerate(body) if n == "token"]
++    if tokens and tokens != list(range(tokens[0], tokens[-1] + 1)):
++        return False, "เหตุการณ์ token ไม่ติดกันเป็นช่วงเดียว"
++    if "sources" in body and tokens and body.index("sources") < tokens[-1]:
++        return False, "sources มาก่อน token ตัวสุดท้าย"
++    unknown = sorted(set(names) - {"meta", "token", "sources", "done"})
++    if unknown:
++        return False, f"มีเหตุการณ์ที่ไม่รู้จัก {unknown}"
++    return True, ""
++
++
++META_KEYS = {"session_id", "status", "search_query", "top_score", "in_scope",
++             "citations", "source", "sources"}
++RAG_Q = "หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 มีการฝึกประสบการณ์วิชาชีพอย่างไร"
++
++with SessionLocal() as db:
++    user_id = db.scalars(select(User.id).limit(1)).first()
++    assert user_id is not None, "ต้องมีผู้ใช้ในฐานข้อมูลเพื่อยิงเส้นทางที่ตรวจสิทธิ์"
++    AUTH = {"Authorization": f"Bearer {create_access_token(str(user_id))}"}
++
++    # ข้อความคำตอบปลอมคัดมาจากเนื้อหาจริงของชิ้นที่การค้นให้คะแนนสูงสุด เพื่อให้
++    # ชั้นเลือกหลักฐานต้องเลือกหน้านั้นได้ และชั้นตรวจข้ออ้างต้องยืนยันได้ครบ
++    TOP = C._retrieve(db, EMBEDDER, RAG_Q)[0]
++    EXCERPT = " ".join(TOP.content.split())[:160]
++
++CLIENT = TestClient(app)
++print(f"ชิ้นหลักฐานที่คัดข้อความมา: หน้า {TOP.page_number} ของ {TOP.course_title}")
++
++print()
++print("1. คำตอบจากฐานข้อมูล (ไม่เรียกโมเดล) — ลำดับและคีย์ของเหตุการณ์ต้องเหมือนเดิม")
++r = CLIENT.post("/chat/stream", headers=AUTH,
++                json={"message": "หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่วยกิต"})
++check("ได้สถานะ 200", r.status_code == 200, f"code={r.status_code}")
++check("ชนิดข้อมูลเป็น text/event-stream",
++      "text/event-stream" in r.headers.get("content-type", ""), r.headers.get("content-type", ""))
++evs = events_of(r.text)
++names = [n for n, _ in evs]
++ok, why = order_is_valid(names)
++check("ลำดับเหตุการณ์ถูกต้อง", ok, why or " -> ".join(names))
++meta = next((d for n, d in evs if n == "meta"), {})
++check("meta มีคีย์เดิมครบ", META_KEYS <= set(meta), f"ขาด {sorted(META_KEYS - set(meta))}")
++check("meta.status = answered", meta.get("status") == "answered", str(meta.get("status")))
++check("meta.top_score เป็นตัวเลข", isinstance(meta.get("top_score"), (int, float)),
++      str(meta.get("top_score")))
++text_only = "".join(d.get("t", "") for n, d in evs if n == "token")
++check("ผู้รับที่อ่านเฉพาะ token ได้คำตอบครบ", "130" in text_only and "ที่มา:" in text_only,
++      text_only[:120].replace("\n", " / "))
++check("ที่มาของคำตอบจากฐานอยู่ในข้อความเหมือนเดิม", "cs61.pdf" in text_only,
++      text_only[-90:].replace("\n", " / "))
++
++print()
++print("2. คำตอบจากการค้นเอกสาร — token ก้อนที่มาและเหตุการณ์ sources")
++FAKE = FakeChatter(EXCERPT)
++real = llm_client._connector
++llm_client._connector = llm_client._SplitConnector(embedder=EMBEDDER, chatter=FAKE)
++try:
++    r = CLIENT.post("/chat/stream", headers=AUTH, json={"message": RAG_Q})
++    check("ได้สถานะ 200", r.status_code == 200, f"code={r.status_code}")
++    evs = events_of(r.text)
++    names = [n for n, _ in evs]
++    ok, why = order_is_valid(names)
++    check("ลำดับเหตุการณ์ถูกต้อง", ok, why or " -> ".join(names))
++    check("ขั้นเขียนคำตอบเรียกปลายทางโมเดลจริง", "chat_stream" in FAKE.calls, str(FAKE.calls))
++    meta = next((d for n, d in evs if n == "meta"), {})
++    check("meta มีคีย์เดิมครบ", META_KEYS <= set(meta), f"ขาด {sorted(META_KEYS - set(meta))}")
++    check("meta.citations ไม่ว่าง (คำตอบนี้มาจากการค้น)", bool(meta.get("citations")),
++          str(len(meta.get("citations") or [])))
++    toks = [d.get("t", "") for n, d in evs if n == "token"]
++    check("คำตอบถูกทยอยส่งหลายก้อน", len(toks) >= 3, f"{len(toks)} ก้อน")
++    stream_text = "".join(toks)
++    check("ผู้รับที่อ่านเฉพาะ token ได้ทั้งคำตอบและบรรทัดที่มา",
++          EXCERPT[:40] in stream_text and "ที่มา" in stream_text,
++          stream_text[-120:].replace("\n", " / "))
++    check("บรรทัดที่มาเป็นก้อนสุดท้ายและขึ้นบรรทัดใหม่สองครั้ง",
++          toks[-1].startswith("\n\n") and "ที่มา" in toks[-1], repr(toks[-1][:60]))
++    src_ev = next((d for n, d in evs if n == "sources"), None)
++    check("มีเหตุการณ์ sources", src_ev is not None, "")
++    rows = (src_ev or {}).get("sources") or []
++    check("sources เป็นรายการที่มีไฟล์และหน้า",
++          bool(rows) and all(x.get("file") and x.get("page_start") for x in rows), str(rows)[:160])
++    check("หน้าที่อ้างคือหน้าของชิ้นที่ข้อความมาจากจริง",
++          any(x.get("page_start") == TOP.page_number for x in rows),
++          f"ได้ {[x.get('page_start') for x in rows]} ต้องมี {TOP.page_number}")
++    check("ทุกรายการบอกสถานะการตรวจข้ออ้าง",
++          all("claim_status" in x for x in rows), str([x.get("claim_status") for x in rows]))
++    check("ข้ออ้างของคำตอบที่คัดจากเอกสารต้องรองรับได้ครบ",
++          all(x.get("claim_status") in ("รองรับครบ", "ไม่มีข้ออ้างที่ตรวจได้") for x in rows),
++          str([(x.get("claim_status"), x.get("unverified_claims")) for x in rows]))
++
++    print()
++    print("3. /chat-web (ข้อความล้วน) ต้องได้ข้อความเดียวกับที่ประกอบจาก token")
++    w = CLIENT.post("/chat-web", json={"messages": [{"role": "user", "content": RAG_Q}]})
++    check("ได้สถานะ 200", w.status_code == 200, f"code={w.status_code}")
++    check("ชนิดข้อมูลยังเป็น text/plain",
++          "text/plain" in w.headers.get("content-type", ""), w.headers.get("content-type", ""))
++    check("ไม่มีเศษรูปแบบ SSE หลุดไปหน้าเว็บ",
++          "event:" not in w.text and "data:" not in w.text, w.text[:120])
++    check("หน้าเว็บได้บรรทัดที่มาด้วย", "ที่มา" in w.text, w.text[-120:].replace("\n", " / "))
++    check("ข้อความที่หน้าเว็บได้ตรงกับที่ประกอบจาก token", w.text.strip() == stream_text.strip(),
++          f"เว็บ {len(w.text.strip())} ตัวอักษร · สตรีม {len(stream_text.strip())} ตัวอักษร")
++finally:
++    llm_client._connector = real
++
++print()
++print(f"จุดตรวจ {CHECKS} จุด")
++if FAILURES:
++    print(f"ตก {len(FAILURES)} จุด")
++    for f in FAILURES:
++        print("  -", f)
++    sys.exit(1)
++print("ผ่านทั้งหมด")

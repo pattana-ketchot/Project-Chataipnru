@@ -1,0 +1,18 @@
+=== ให้สิทธิ์ตามรูปแบบเดิม ===
+BEGIN
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+=== สิทธิ์หลังให้ ===
+published_subject_prerequisites | advisor_ingest | DELETE,INSERT,SELECT,UPDATE
+published_subjects | advisor_ingest | DELETE,INSERT,SELECT,UPDATE
+v_live_subject_prerequisites | advisor_api | SELECT
+v_live_subject_prerequisites | advisor_ingest | DELETE,INSERT,SELECT,UPDATE
+v_live_subjects | advisor_api | SELECT
+v_live_subjects | advisor_ingest | DELETE,INSERT,SELECT,UPDATE
+advisor_api อ่าน v_live_subjects ได้: true
+advisor_ingest เขียน published_subjects ได้: true

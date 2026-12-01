@@ -1,0 +1,213 @@
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=16426ms prepare=12094ms write_answer=4318ms persist=15ms | corpus_version=36ms gates=2692ms structured_miss=3ms retrieve1=198ms decide=9162ms | source=rag status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 โครงสร้างหลักสูตรมีหมวดว'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[1] [16.48s] หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 โครงสร้างหลักสูตรมีหมวดวิชาใดบ้าง
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) พ.ศ. 2566 มีโครงสร้างหลักสูตรประกอบด้วย 3 หมวดวิชาหลัก ดังนี้ครับ 1. หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต 2. หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต 3. หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต
+  บรรทัดที่มา: ที่มา: it66.pdf หน้า 19
+  รายการที่คำตอบไล่ชื่อ (3): ['หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต', 'หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต', 'หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต']
+  [ผ่าน] it66.pdf หน้า 19: รองรับสาระ 6 ข้อ · ข้อมูลกำกับ 0 ข้อ
+         สาระที่รองรับ: ไม่น้อยกว่า 30 หน่วยกิต
+         สาระที่รองรับ: ไม่น้อยกว่า 94 หน่วยกิต
+         สาระที่รองรับ: ไม่น้อยกว่า 6 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต
+         พบ    หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต: …สรไมนอยกวา6หนวยกต3.1.3รายวชา1.หมวดวชาศกษาทวไปไมนอยกวา30หนวยกต1.1กลมวชาบงคบ24หนวยก…
+         พบ    หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต: …ร4หนวยกต1.2กลมวชาเลอก6หนวยกต2.หมวดวชาเฉพาะไมนอยกวา94หนวยกต2.1กลมวชาแกน15หนวยกต…
+         พบ    หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต: …ชพหรอสหกจศกษาไมนอยกวา7หนวยกต3.หมวดวชาเลอกเสรไมนอยกวา6หนวยกต3.1.3รายวชา1.หมวดวชา…
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=20867ms prepare=16926ms write_answer=3927ms persist=13ms | corpus_version=5ms gates=5504ms structured_miss=2ms retrieve1=200ms decide=11212ms | source=rag status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 โครงสร้างหลักสูตรมีหมวดว'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[2] [20.87s] หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 โครงสร้างหลักสูตรมีหมวดวิชาใดบ้าง
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) พ.ศ. 2566 มีโครงสร้างหลักสูตรประกอบด้วยหมวดวิชาต่างๆ ดังนี้: 1. หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต 2. หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต 3. หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต
+  บรรทัดที่มา: ที่มา: it66.pdf หน้า 19
+  รายการที่คำตอบไล่ชื่อ (3): ['หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต', 'หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต', 'หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต']
+  [ผ่าน] it66.pdf หน้า 19: รองรับสาระ 6 ข้อ · ข้อมูลกำกับ 0 ข้อ
+         สาระที่รองรับ: ไม่น้อยกว่า 30 หน่วยกิต
+         สาระที่รองรับ: ไม่น้อยกว่า 94 หน่วยกิต
+         สาระที่รองรับ: ไม่น้อยกว่า 6 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต
+         พบ    หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต: …สรไมนอยกวา6หนวยกต3.1.3รายวชา1.หมวดวชาศกษาทวไปไมนอยกวา30หนวยกต1.1กลมวชาบงคบ24หนวยก…
+         พบ    หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต: …ร4หนวยกต1.2กลมวชาเลอก6หนวยกต2.หมวดวชาเฉพาะไมนอยกวา94หนวยกต2.1กลมวชาแกน15หนวยกต…
+         พบ    หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต: …ชพหรอสหกจศกษาไมนอยกวา7หนวยกต3.หมวดวชาเลอกเสรไมนอยกวา6หนวยกต3.1.3รายวชา1.หมวดวชา…
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 503 Service Unavailable"
+WARNING:llm.gemini:พักโมเดล gemini-3.5-flash-lite ไว้ 60 วินาที จะไปใช้ตัวถัดไปก่อน
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:llm.gemini:สตรีมด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:course_advisor:timing /chat-web total=14512ms prepare=7166ms write_answer=7325ms persist=21ms | corpus_version=4ms gates=6ms structured_miss=2ms retrieve1=208ms decide=6944ms | source=rag status=answered outcome=ok q='โครงสร้างหลักสูตรเทคโนโลยีสารสนเทศ ฉบับ พ.ศ. 2566 แบ่งเป็นหม'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[3] [14.52s] โครงสร้างหลักสูตรเทคโนโลยีสารสนเทศ ฉบับ พ.ศ. 2566 แบ่งเป็นหมวดวิชาอะไร กี่หน่วยกิต
+  คำตอบ: โครงสร้างหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) พ.ศ. 2566 มีจำนวนหน่วยกิตรวมตลอดหลักสูตรไม่น้อยกว่า 130 หน่วยกิต โดยแบ่งเป็น 3 หมวดวิชา ดังนี้: 1. หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต 2. หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต 3. หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต
+  บรรทัดที่มา: ที่มา: it66.pdf หน้า 19
+  รายการที่คำตอบไล่ชื่อ (3): ['หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต', 'หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต', 'หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต']
+  [ผ่าน] it66.pdf หน้า 19: รองรับสาระ 7 ข้อ · ข้อมูลกำกับ 0 ข้อ
+         สาระที่รองรับ: ไม่น้อยกว่า 130 หน่วยกิต
+         สาระที่รองรับ: ไม่น้อยกว่า 30 หน่วยกิต
+         สาระที่รองรับ: ไม่น้อยกว่า 94 หน่วยกิต
+         สาระที่รองรับ: ไม่น้อยกว่า 6 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต
+         สาระที่รองรับ: หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต
+         พบ    หมวดวิชาศึกษาทั่วไป ไม่น้อยกว่า 30 หน่วยกิต: …สรไมนอยกวา6หนวยกต3.1.3รายวชา1.หมวดวชาศกษาทวไปไมนอยกวา30หนวยกต1.1กลมวชาบงคบ24หนวยก…
+         พบ    หมวดวิชาเฉพาะ ไม่น้อยกว่า 94 หน่วยกิต: …ร4หนวยกต1.2กลมวชาเลอก6หนวยกต2.หมวดวชาเฉพาะไมนอยกวา94หนวยกต2.1กลมวชาแกน15หนวยกต…
+         พบ    หมวดวิชาเลือกเสรี ไม่น้อยกว่า 6 หน่วยกิต: …ชพหรอสหกจศกษาไมนอยกวา7หนวยกต3.หมวดวชาเลอกเสรไมนอยกวา6หนวยกต3.1.3รายวชา1.หมวดวชา…
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:llm.gemini:ตอบด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:llm.gemini:ตอบด้วยโมเดลสำรอง gemini-3.1-flash-lite
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 503 Service Unavailable"
+WARNING:llm.gemini:พักโมเดล gemini-3.1-flash-lite ไว้ 60 วินาที จะไปใช้ตัวถัดไปก่อน
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:streamGenerateContent?alt=sse "HTTP/1.1 503 Service Unavailable"
+WARNING:llm.gemini:พักโมเดล gemini-3.5-flash ไว้ 60 วินาที จะไปใช้ตัวถัดไปก่อน
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:llm.gemini:สตรีมด้วยโมเดลสำรอง gemini-3.6-flash
+INFO:course_advisor:timing /chat-web total=16582ms prepare=3956ms write_answer=12607ms persist=19ms | corpus_version=4ms gates=1241ms structured_miss=2ms retrieve1=191ms decide=2515ms | source=rag status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[4] [16.59s] หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง
+  คำตอบ: ในหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 มีรายวิชาแคลคูลัสที่ปรากฏในเอกสาร ได้แก่ 4091403 แคลคูลัส 1, 4092403 แคลคูลัส 2, 4093407 แคลคูลัส 3 และ 4093408 แคลคูลัส 4 รายวิชาเหล่านี้เป็นเพียงส่วนหนึ่งของรายวิชา
+  บรรทัดที่มา: ที่มา: ma64.pdf หน้า 45; ma64.pdf หน้า 146
+  รายการที่คำตอบไล่ชื่อ (3): ['4091403 แคลคูลัส 1', '4092403 แคลคูลัส 2', '4093407 แคลคูลัส 3']
+  [ผ่าน] ma64.pdf หน้า 45: รองรับสาระ 3 ข้อ · ข้อมูลกำกับ 0 ข้อ
+         สาระที่รองรับ: 4091403 แคลคูลัส 1
+         สาระที่รองรับ: 4092403 แคลคูลัส 2
+         สาระที่รองรับ: 4093407 แคลคูลัส 3
+         พบ    4091403 แคลคูลัส 1: …Calculus23(3-0-6)วชาบงคบกอน:4091403แคลคลส1ปรพนธเทคนคการหาปรพนธ…
+         พบ    4092403 แคลคูลัส 2: …ส3Calculus33(3-0-6)วชาบงคบกอน:4092403แคลคลส2ปรภมยคลดการหาอนพนธขอ…
+         พบ    4093407 แคลคูลัส 3: …alvariables,partialderivatives4093407แคลคลส3Calculus33(3-0-6)วชา…
+  [ผ่าน] ma64.pdf หน้า 146: รองรับสาระ 1 ข้อ · ข้อมูลกำกับ 1 ข้อ
+         สาระที่รองรับ: 4092403 แคลคูลัส 2
+         ไม่พบ 4091403 แคลคูลัส 1
+         พบ    4092403 แคลคูลัส 2: …lesComplexVariablesวชาบงคบกอน:4092403แคลคลส2วชาบงคบกอน:4092403แค…
+         ไม่พบ 4093407 แคลคูลัส 3
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent "HTTP/1.1 200 OK"
+INFO:llm.gemini:ตอบด้วยโมเดลสำรอง gemini-3.6-flash
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+WARNING:llm.gemini:gemini HTTP 503 ที่โมเดล gemini-3.6-flash
+WARNING:llm.gemini:พักโมเดล gemini-3.6-flash ไว้ 60 วินาที จะไปใช้ตัวถัดไปก่อน
+WARNING:course_advisor:เจ้าหลักตอบไม่ได้ (โมเดล Gemini ทุกตัวใช้ไม่ได้ (โควตาหมดหรือรับไม่ไหว) ล่าสุด: Server error '503 Service Unavailable' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503) — ใช้โมเดลในเครื่องแทน
+WARNING:llm.connector:ollama /api/chat attempt 1/3 failed: ReadTimeout
+WARNING:llm.connector:ollama /api/chat attempt 2/3 failed: ReadTimeout
+WARNING:llm.connector:ollama /api/chat attempt 3/3 failed: ReadTimeout
+INFO:course_advisor:timing /chat-web total=29932ms prepare=29931ms | corpus_version=5ms gates=1649ms structured_miss=2ms retrieve1=192ms decide=28078ms | source=rag status=answered outcome=ล้ม:LLMConnectionError q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[5] [29.94s] หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง
+  คำตอบ: ขออภัยครับ ระบบตอบไม่ได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง
+  บรรทัดที่มา: (ไม่มี)
+  รายการที่คำตอบไล่ชื่อ (0): []
+  !! ไม่มีหน้าที่อ้างในคำตอบนี้
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+WARNING:llm.gemini:ทุกโมเดลติดเพดานชั่วคราว รออีก 9 วินาที
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=20544ms prepare=15817ms write_answer=4717ms persist=10ms | corpus_version=11ms gates=9ms structured_miss=3ms retrieve1=345ms decide=15447ms | source=rag status=answered outcome=ok q='วิชาแคลคูลัสของหลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาอะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[6] [20.55s] วิชาแคลคูลัสของหลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีวิชาอะไร
+  คำตอบ: วิชาแคลคูลัสในหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (Bachelor of Science Program in Mathematics) พ.ศ. 2564 ประกอบด้วย แคลคูลัส 1 (4091403), แคลคูลัส 2 (4092403), แคลคูลัส 3 (4093407) และแคลคูลัส 4 (4093408)
+  บรรทัดที่มา: ที่มา: ma64.pdf หน้า 142
+  รายการที่คำตอบไล่ชื่อ (4): ['แคลคูลัส 1', 'แคลคูลัส 2', 'แคลคูลัส 3', 'แคลคูลัส 4']
+  [ผ่าน] ma64.pdf หน้า 142: รองรับสาระ 4 ข้อ · ข้อมูลกำกับ 1 ข้อ
+         สาระที่รองรับ: แคลคูลัส 1
+         สาระที่รองรับ: แคลคูลัส 2
+         สาระที่รองรับ: แคลคูลัส 3
+         สาระที่รองรับ: แคลคูลัส 4
+         พบ    แคลคูลัส 1: …3(3-0-6)4091403แคลคลส13(3-0-6)4092403แคลคล…
+         พบ    แคลคูลัส 2: …)4091403แคลคลส13(3-0-6)4092403แคลคลส23(3-0-6)4092403แคลคล…
+         พบ    แคลคูลัส 3: …)4092403แคลคลส23(3-0-6)4093407แคลคลส33(3-0-6)4093407แคลคล…
+         พบ    แคลคูลัส 4: …601พชคณตเชงเสน13(3-0-6)4093408แคลคลส43(3-0-6)4093307พชคณต…
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=19739ms prepare=11239ms write_answer=8480ms persist=20ms | corpus_version=4ms gates=4614ms structured_miss=2ms retrieve1=192ms decide=6423ms | source=rag status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 กลุ่มวิชาเฉพาะด้านแบ่ง'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[7] [19.74s] หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 กลุ่มวิชาเฉพาะด้านแบ่งเป็นกลุ่มย่อยอะไร
+  คำตอบ: ในหลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science) พ.ศ. 2566 กลุ่มวิชาเฉพาะด้านแบ่งออกเป็น 5 กลุ่มย่อย ได้แก่ กลุ่มประเด็นด้านองค์การและระบบสารสนเทศ, กลุ่มเทคโนโลยีเพื่องานประยุกต์, กลุ่มเทคโนโลยีและวิธีการทางซอฟต์แวร์, กลุ่มโครงสร้างพื้นฐานของระบบ และกลุ่มฮาร์ดแวร์และสถาปัตยกรรมคอมพิวเตอร์
+  บรรทัดที่มา: ที่มา: cs66.pdf หน้า 22
+  รายการที่คำตอบไล่ชื่อ (3): ['กลุ่มประเด็นด้านองค์การ', 'ระบบสารสนเทศ', 'กลุ่มเทคโนโลยี']
+  [ผ่าน] cs66.pdf หน้า 22: รองรับสาระ 3 ข้อ · ข้อมูลกำกับ 0 ข้อ
+         สาระที่รองรับ: กลุ่มประเด็นด้านองค์การ
+         สาระที่รองรับ: ระบบสารสนเทศ
+         สาระที่รองรับ: กลุ่มเทคโนโลยี
+         พบ    กลุ่มประเด็นด้านองค์การ: …มลและเครอขายคอมพวเตอร3(2-2-5)-กลมประเดนดานองคการและระบบสารสนเทศ41221…
+         พบ    ระบบสารสนเทศ: …3(2-2-5)-กลมประเดนดานองคการและระบบสารสนเทศ4122109จรยธรรมและกฎห…
+         พบ    กลุ่มเทคโนโลยี: …นทองถน3(1-4-4)-กลมเทคโนโลยและวธการทางซอฟตแวร41…
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=15568ms prepare=11000ms write_answer=4558ms persist=9ms | corpus_version=5ms gates=5326ms structured_miss=2ms retrieve1=284ms decide=5380ms | source=rag status=answered outcome=ok q='วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศ ต่างกันที่โครงสร้างห'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[8] [15.57s] วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศ ต่างกันที่โครงสร้างหลักสูตรอย่างไร
+  คำตอบ: - หลักสูตรวิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science) พ.ศ. 2566 มีกลุ่มวิชาแกน 18 หน่วยกิต และกลุ่มวิชาเฉพาะด้าน 54 หน่วยกิต - หลักสูตรเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) พ.ศ. 2566 มีกลุ่มวิชาแกน 15 หน่วยกิต และกลุ่มวิชาเฉพาะด้าน 57 หน่วยกิต
+  บรรทัดที่มา: ที่มา: it66_brief.pdf หน้า 1; cs66_brief.pdf หน้า 1; cs61.pdf หน้า 164
+  รายการที่คำตอบไล่ชื่อ (0): []
+  [ผ่าน] it66_brief.pdf หน้า 1: รองรับสาระ 3 ข้อ · ข้อมูลกำกับ 1 ข้อ
+         สาระที่รองรับ: มีกลุ่มวิชาแกน
+         สาระที่รองรับ: 15 หน่วยกิต
+         สาระที่รองรับ: 57 หน่วยกิต
+  [ผ่าน] cs66_brief.pdf หน้า 1: รองรับสาระ 4 ข้อ · ข้อมูลกำกับ 1 ข้อ
+         สาระที่รองรับ: 18 หน่วยกิต
+         สาระที่รองรับ: 54 หน่วยกิต
+         สาระที่รองรับ: มีกลุ่มวิชาแกน
+         สาระที่รองรับ: 15 หน่วยกิต
+  [ผ่าน] cs61.pdf หน้า 164: รองรับสาระ 4 ข้อ · ข้อมูลกำกับ 0 ข้อ
+         สาระที่รองรับ: 18 หน่วยกิต
+         สาระที่รองรับ: 54 หน่วยกิต
+         สาระที่รองรับ: มีกลุ่มวิชาแกน
+         สาระที่รองรับ: 15 หน่วยกิต
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=17070ms prepare=9108ms write_answer=7951ms persist=11ms | corpus_version=5ms gates=3667ms structured_miss=2ms retrieve1=289ms decide=5142ms | source=rag status=answered outcome=ok q='วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศ ต่างกันที่โครงสร้างห'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+============================================================================================================
+[9] [17.07s] วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศ ต่างกันที่โครงสร้างหลักสูตรอย่างไร
+  คำตอบ: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science) ฉบับปี พ.ศ. 2566 มีกลุ่มวิชาแกน 18 หน่วยกิต และกลุ่มวิชาเฉพาะด้าน 54 หน่วยกิต (แยกเป็นกลุ่มประเด็นด้านองค์การและระบบสารสนเทศ 9 หน่วยกิต, กลุ่มเทคโนโลยีเพื่องานประยุกต์ 6 หน่วยกิต, กลุ่มเทคโนโลยีและวิธีการทางซอฟต์แวร์ 24 หน่วยกิต, กลุ่มโครงสร้างพื้นฐานของระบบ 12 หน่วยกิต และกลุ่มฮาร์ดแวร์และสถาปัตยกรรมคอมพิวเตอร์ 3 หน่วยกิต) ส่วนหลักสูตรวิทยาศาสตรบัณฑิต สา
+  บรรทัดที่มา: ที่มา: it66.pdf หน้า 19; cs66_brief.pdf หน้า 1
+  รายการที่คำตอบไล่ชื่อ (0): []
+  [ผ่าน] it66.pdf หน้า 19: รองรับสาระ 13 ข้อ · ข้อมูลกำกับ 0 ข้อ
+         สาระที่รองรับ: 9 หน่วยกิต
+         สาระที่รองรับ: 6 หน่วยกิต
+         สาระที่รองรับ: 24 หน่วยกิต
+         สาระที่รองรับ: 12 หน่วยกิต
+         สาระที่รองรับ: 3 หน่วยกิต
+         สาระที่รองรับ: มีกลุ่มวิชาแกน
+         สาระที่รองรับ: 15 หน่วยกิต
+         สาระที่รองรับ: 57 หน่วยกิต
+  [ผ่าน] cs66_brief.pdf หน้า 1: รองรับสาระ 13 ข้อ · ข้อมูลกำกับ 1 ข้อ
+         สาระที่รองรับ: 18 หน่วยกิต
+         สาระที่รองรับ: 54 หน่วยกิต
+         สาระที่รองรับ: 9 หน่วยกิต
+         สาระที่รองรับ: 6 หน่วยกิต
+         สาระที่รองรับ: 24 หน่วยกิต
+         สาระที่รองรับ: 12 หน่วยกิต
+         สาระที่รองรับ: 3 หน่วยกิต
+         สาระที่รองรับ: มีกลุ่มวิชาแกน
+============================================================================================================
+สรุป: หน้าที่แสดงเป็นที่มาแต่ไม่รองรับสาระ = 0 (ต้องเป็น 0)
+คำตอบที่ไม่มีหน้าอ้างเลย = 1
+   ไม่มีที่มา: [5] หลักสูตรคณิตศาสตร์ พ.ศ. 2564 มีแคลคูลัสอะไรบ้าง

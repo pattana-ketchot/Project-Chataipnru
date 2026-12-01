@@ -1,0 +1,14 @@
+=== HTTP และ checksum ที่เสิร์ฟจริงหลังขึ้นรอบ 26  2026-10-15T13:24:55Z ===
+/                                  HTTP 200
+/courses                           HTTP 200
+/admin/login                       HTTP 200
+/chat                              HTTP 200
+/assets/index-B071A5UG.js          HTTP 200
+/assets/index-CmT3E8tu.css         HTTP 200
+/assets/index-3zGc5QkB.js          HTTP 200
+
+/                                  f44232014d849ded046419c6efbc0ecd
+/assets/index-B071A5UG.js          cbe603f0f849527a4f6fbf8ae5031946
+/assets/index-CmT3E8tu.css         e5a22d4a3373fd061a06431e1b9b661c
+
+ค่าที่อนุมัติ: index.html f44232014d849ded046419c6efbc0ecd · js cbe603f0f849527a4f6fbf8ae5031946 · css e5a22d4a3373fd061a06431e1b9b661c (เดิม)

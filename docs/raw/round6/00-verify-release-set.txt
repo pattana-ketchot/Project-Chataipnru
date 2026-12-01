@@ -1,0 +1,54 @@
+# ตรวจชุดขึ้นระบบบนเซิร์ฟเวอร์ — อ่านอย่างเดียว
+# เวลา (UTC) 2026-10-14 07:13:16
+
+## image_id ของ tag ที่จะ deploy
+sha256:b201441a4a5150db3ab8b7e6ba862abf9e9331648c9bc781c1d6a5d914058542
+คาดว่า sha256:b201441a4a5150db3ab8b7e6ba862abf9e9331648c9bc781c1d6a5d914058542
+
+## image ที่รันอยู่จริง (ยังไม่เปลี่ยน)
+course-advisor-system-backend:fast-05862ed | sha256:8270ebf443d0a6ab0ddb03e37d18e65c58c32ad7d5aa0ae20281ac4ed51ea025
+
+## ไฟล์ในชุด (ขนาด เวลาแก้)
+9069 2026-10-14T06:23 
+2983 2026-10-14T07:07 
+2427 2026-10-13T21:05 
+4056 2026-10-14T07:07 
+1018 2026-10-13T18:08 
+942 2026-10-13T21:05 
+3859 2026-10-14T07:07 
+30746 2026-10-13T20:31 
+2236 2026-10-13T17:17 
+64290 2026-10-14T06:31 
+5643 2026-10-14T07:10 
+3017 2026-10-13T18:08 
+2705 2026-10-14T07:07 
+9082 2026-10-14T07:09 
+
+## ข้อมูลที่สคริปต์จะใช้ (sha256 ย่อ)
+9dea44e5c01c5cd0e1d624df  /home/ubuntu/mkoload/pipeline/mko/out/cs66_subjects.json
+d04edd80e3b0a0f1e3120b09  /home/ubuntu/mkoload/pipeline/mko/out/ma64_careers.json
+
+## ตรวจไวยากรณ์ทุกสคริปต์ (bash -n)
+deploy.sh                  ผ่าน
+verify.sh                  ผ่าน
+rollback.sh                ผ่าน
+migrate_002.sh             ผ่าน
+rollback_002.sh            ผ่าน
+publish_data.sh            ผ่าน
+rollback_publish.sh        ผ่าน
+verify_backup.sh           ผ่าน
+verify_subjects.sh         ผ่าน
+suite37_cacheoff.sh        ผ่าน
+run_suite_in_container.sh  ผ่าน
+
+## deploy.sh ตรึง image_id ที่อนุมัติหรือไม่
+13:APPROVED=sha256:b201441a4a5150db3ab8b7e6ba862abf9e9331648c9bc781c1d6a5d914058542
+19:  echo "** หยุด ** image_id ไม่ตรงกับที่อนุมัติ — อย่าขึ้นระบบ ให้ตรวจว่ามีการ build ทับหรือไม่"
+
+## rollback_publish.sh เจาะจง id หรือไม่
+12:REC=~/backups/published_publication_latest.txt
+35:DELETE FROM mko.publications WHERE id = :'pub';
+
+## publish_data.sh จด id ของการเผยแพร่ใหม่หรือไม่
+38:echo "$NEWPUB" | tee ~/backups/published_publication_$STAMP.txt > ~/backups/published_publication_latest.txt
+39:echo "  การเผยแพร่ใหม่: $NEWPUB (จดไว้ที่ ~/backups/published_publication_latest.txt)"

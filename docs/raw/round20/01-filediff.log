@@ -1,0 +1,6 @@
+== ไฟล์ที่ต่างจากโค้ดใน image ของ production ==
+backend/app/services/answer_claims.py
+backend/app/services/answer_evidence.py
+backend/app/services/chat.py
+backend/tests/fixtures/round20_pages.json
+backend/tests/test_source_relevance.py

@@ -1,0 +1,111 @@
+ฐานข้อมูลเป้าหมาย: course_advisor
+บทบาทที่ใช้เขียน: advisor_ingest
+== 1. สำรองฐานข้อมูลก่อน ==
+  54116146 ไบต์ /home/ubuntu/backups/course_advisor_pre_publish_subjects_20261014T095113Z.dump
+== 2. จดการเผยแพร่ปัจจุบันไว้สำหรับย้อนกลับ ==
+  การเผยแพร่เดิม: 7999a1c2-e2fd-4b19-98d1-b50b3212f8d9
+== 3. ตรวจรับแล้วเผยแพร่ ==
+ Container course-advisor-system-backend-run-ffe39cd0504d Creating 
+ Container course-advisor-system-backend-run-ffe39cd0504d Created 
+================================================================================================
+ตรวจรับรายวิชา
+  [ผ่าน] ทุกแถวมีไฟล์ หน้า และข้อความหลักฐาน — แถวที่หลักฐานไม่ครบ 0 แถว
+  [ผ่าน] ทุกแถวมีรหัส ชื่อไทย และหน่วยกิต — []
+  [ผ่าน] ไม่มีแถวค้างสถานะ needs_review — []
+  [ผ่าน] ข้อกำหนดอยู่ในสามค่าที่กำหนด
+  [ผ่าน] รหัสซ้ำถูกรายงานไว้ ไม่ปล่อยเงียบ — ซ้ำ ['0010302']
+  [ผ่าน] หน่วยกิตรวมของวิชาบังคับตรงกับหน่วยกิตกลุ่มที่เล่มระบุ (24+18+54) — ได้ 96
+  [ผ่าน] วิชาบังคับก่อนทุกรายการอ้างรหัสที่อยู่ในรายการวิชา — []
+  [ผ่าน] วิชาบังคับก่อนทุกรายการมีหลักฐาน
+  [ผ่าน] ไม่มีวิชาที่เป็นวิชาบังคับก่อนของตัวเอง
+  [ผ่าน] ทุกวิชาที่มีวิชาบังคับก่อน ต้องมีหลักฐานว่าตรวจคำอธิบายของวิชานั้นแล้ว — วิชาบังคับก่อนที่เจ้าของยังไม่มีหลักฐานการตรวจ 0 แถว
+  [ผ่าน] หน้าที่บันทึกว่าตรวจแล้วอยู่ในช่วงหน้าคำอธิบายรายวิชา
+  (หลักฐานการตรวจคำอธิบาย — นับตามรหัสไม่ซ้ำ: ตรวจแล้ว 49 จาก 82 รหัส · ยังไม่ได้ตรวจ 33 รหัส | นับตามแถวในไฟล์ที่สกัดได้ 83 แถว: ตรวจแล้ว 49 · ยังไม่ได้ตรวจ 34)
+   วิชาที่ยังไม่ได้ตรวจ ระบบจะตอบว่าข้อมูลยังไม่ครบ ไม่ใช่ว่าเอกสารไม่ได้ระบุ
+
+ตรวจรับรายการ (อาชีพ)
+  [ผ่าน] มีอย่างน้อยหนึ่งข้อ — จำนวนข้อ 5
+  [ผ่าน] ทุกข้อมีไฟล์ หน้า และข้อความหลักฐาน
+  [ผ่าน] ลำดับข้อไม่ซ้ำและเรียงต่อเนื่อง — [1, 2, 3, 4, 5]
+  [ผ่าน] ทุกข้อมีข้อความ
+
+ฐานข้อมูลที่ต่ออยู่: course_advisor
+  [ผ่าน] เผยแพร่ลงฐาน production อย่างตั้งใจ — ยืนยันเจตนาแล้ว (course_advisor)
+  [ผ่าน] หาหลักสูตรของรายวิชาได้: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)
+  [ผ่าน] หาหลักสูตรของรายการอาชีพได้: หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2564)
+ก่อนเผยแพร่: v_live_values 103 แถว · v_live_list_items 156 แถว
+
+เผยแพร่ (คัดลอกของเดิมมาทั้งชุดก่อน แล้วเพิ่มของใหม่)
+  การเผยแพร่ใหม่: 0c41ca46-5944-43e6-b861-92371d96af92 (คัดลอกนโยบายจาก 7999a1c2-e2fd-4b19-98d1-b50b3212f8d9)
+  คัดลอก mko.published_values: 103 แถว
+  คัดลอก mko.published_list_items: 156 แถว
+  เพิ่มรายการ career: 5 ข้อ (ต่อจาก seq 0)
+  เพิ่มรายวิชา: 82 แถว (ยุบรหัสซ้ำที่เล่มพิมพ์ซ้ำ 1 แถว)
+  เพิ่มวิชาบังคับก่อน: 6 รายการ
+
+ตรวจหลังเผยแพร่
+  [ผ่าน] ค่าเดี่ยวที่เผยแพร่ไว้แล้วไม่หาย — ก่อน 103 หลัง 103
+  [ผ่าน] รายการที่เผยแพร่ไว้แล้วไม่หาย และเพิ่มขึ้นตามจำนวนที่เพิ่ม — ก่อน 156 หลัง 161 เพิ่ม 5
+  [ผ่าน] รายวิชาปรากฏในวิวที่ระบบอ่าน — 82 แถว
+  [ผ่าน] วิชาบังคับก่อนปรากฏในวิวที่ระบบอ่าน — 6 แถว
+  [ผ่าน] หารายวิชา 4121202 ได้จากวิวพร้อมที่มา — {'code': '4121202', 'name_th': 'การเขียนโปรแกรมภาษาคอมพิวเตอร์ 1', 'credits': 3, 'requirement': 'required', 'source_filename': 'cs66.pdf', 'page_start': 16}
+  [ผ่าน] หาวิชาบังคับก่อนของ 4121204 ได้พร้อมชื่อวิชาที่ต้องเรียนมาก่อน — {'subject_code': '4121204', 'prerequisite_code': '4121202', 'prerequisite_name_th': 'การเขียนโปรแกรมภาษาคอมพิวเตอร์ 1', 'page_start': 40}
+  [ผ่าน] คณิตศาสตร์มีรายการอาชีพแล้ว (เดิมยังไม่พบในข้อมูลของระบบ) — 5 ข้อ
+
+จุดตรวจ 25 จุด
+ผ่านทั้งหมด — การเผยแพร่ในฐานทดสอบสำเร็จ
+== 3.5 จด id ของการเผยแพร่ใหม่ไว้ให้ rollback ใช้ ==
+  การเผยแพร่ใหม่: 0c41ca46-5944-43e6-b861-92371d96af92 (จดไว้ที่ /home/ubuntu/backups/published_publication_latest.txt)
+== 4. ตรวจเนื้อหาหลังเผยแพร่ (ไม่ใช่นับแถวอย่างเดียว) ==
+ Container course-advisor-system-backend-run-514219699c25 Creating 
+ Container course-advisor-system-backend-run-514219699c25 Created 
+ฐานข้อมูล: course_advisor
+  [ผ่าน] ระบุฐานที่ตรวจได้ชัด — ต่ออยู่กับ course_advisor
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1946, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "/usr/local/lib/python3.11/site-packages/psycopg/cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.InsufficientPrivilege: permission denied for table publications
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/pipeline_in/mko/verify_publish_content.py", line 144, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/app/pipeline_in/mko/verify_publish_content.py", line 63, in main
+    pubs = conn.execute(text("""
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1451, in execute
+    return meth(
+           ^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 533, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1671, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1825, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2335, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1946, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "/usr/local/lib/python3.11/site-packages/psycopg/cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.InsufficientPrivilege) permission denied for table publications
+[SQL: 
+            SELECT id, published_at, published_by FROM mko.publications
+             ORDER BY published_at DESC LIMIT 2
+        ]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+
+exit=1

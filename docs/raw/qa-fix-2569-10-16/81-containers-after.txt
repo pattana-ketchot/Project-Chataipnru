@@ -1,0 +1,7 @@
+course-advisor-system-backend-1 | course-advisor-system-backend:qafix-2569-10-16 | up Up 5 minutes
+course-advisor-system-webapi-1 | course-advisor-system-webapi | up Up 4 days (healthy)
+course-advisor-system-frontend-1 | course-advisor-system-frontend:2fdc6f2 | up Up 2 weeks
+db-viewer | adminer:latest | up Up 4 weeks
+course-advisor-system-caddy-1 | caddy:2-alpine | up Up 3 weeks
+course-advisor-system-postgres-1 | pgvector/pgvector:pg16 | up Up 8 weeks (healthy)
+course-advisor-system-ollama-1 | ollama/ollama:latest | up Up 8 weeks (healthy)

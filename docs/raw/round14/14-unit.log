@@ -1,0 +1,52 @@
+######## test_answer_evidence ########
+test_multiple_documents_when_the_answer_spans_two (__main__.EvidenceTests.test_multiple_documents_when_the_answer_spans_two) ... ok
+test_no_evidence_returns_empty_not_a_guess (__main__.EvidenceTests.test_no_evidence_returns_empty_not_a_guess) ... ok
+test_picks_the_page_that_supports_not_the_top_score (__main__.EvidenceTests.test_picks_the_page_that_supports_not_the_top_score) ... ok
+test_quote_must_come_from_that_programmes_evidence (__main__.EvidenceTests.test_quote_must_come_from_that_programmes_evidence) ... ok
+test_source_line_is_not_treated_as_answer_content (__main__.EvidenceTests.test_source_line_is_not_treated_as_answer_content) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+exit=0
+######## test_answer_claims ########
+test_ขั้วเงื่อนไขกลับด้าน (__main__.ClaimTests.test_ขั้วเงื่อนไขกลับด้าน) ... ok
+test_คําตอบที่ไม่มีข้ออ้างที่ตรวจได้ (__main__.ClaimTests.test_คําตอบที่ไม่มีข้ออ้างที่ตรวจได้) ... ok
+test_ปีผิด (__main__.ClaimTests.test_ปีผิด) ... ok
+test_มี_กับ_ไม่มี (__main__.ClaimTests.test_มี_กับ_ไม่มี) ... ok
+test_ระดับปริญญาผิด (__main__.ClaimTests.test_ระดับปริญญาผิด) ... ok
+test_สรุปความถูกต้องแม้ถ้อยคําต่างจากต้นฉบับ (__main__.ClaimTests.test_สรุปความถูกต้องแม้ถ้อยคําต่างจากต้นฉบับ) ... ok
+test_หน่วยกิตถูกต้องถือว่ารองรับครบ (__main__.ClaimTests.test_หน่วยกิตถูกต้องถือว่ารองรับครบ) ... ok
+test_หน่วยกิตผิดแต่ข้อความอื่นเหมือนเอกสาร (__main__.ClaimTests.test_หน่วยกิตผิดแต่ข้อความอื่นเหมือนเอกสาร) ... ok
+test_หลายข้ออ้างแต่หลักฐานรองรับข้อเดียว (__main__.ClaimTests.test_หลายข้ออ้างแต่หลักฐานรองรับข้อเดียว) ... ok
+test_ไม่ดึงเลขจากบรรทัดที่มาที่ระบบเติมเอง (__main__.ClaimTests.test_ไม่ดึงเลขจากบรรทัดที่มาที่ระบบเติมเอง) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+exit=0
+######## test_rationale_evidence ########
+test_quote_ถูก_แต่_reason_มีข้ออ้างที่หลักฐานไม่รองรับ (__main__.RationaleEvidenceTests.test_quote_ถูก_แต่_reason_มีข้ออ้างที่หลักฐานไม่รองรับ)
+กรณีที่ชั้นตรวจ quote อย่างเดียวปล่อยผ่าน — ตัวเลขที่เอกสารไม่ได้เขียนไว้ ... เหตุผลถูกลดชั้นเป็นการอนุมาน: มีข้ออ้างที่เอกสารไม่รองรับ (8 ภาคการศึกษา, 40 ทุน, มีทุนการศึกษา) — 'วิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)'
+ok
+test_quote_ถูก_แต่_reason_อ้างระดับปริญญาผิด (__main__.RationaleEvidenceTests.test_quote_ถูก_แต่_reason_อ้างระดับปริญญาผิด) ... เหตุผลถูกลดชั้นเป็นการอนุมาน: มีข้ออ้างที่เอกสารไม่รองรับ (ปริญญาโท) — 'วิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)'
+ok
+test_quote_ถูก_และ_ข้ออ้างมีหลักฐาน_เก็บเหตุผลไว้ (__main__.RationaleEvidenceTests.test_quote_ถูก_และ_ข้ออ้างมีหลักฐาน_เก็บเหตุผลไว้) ... ok
+test_quote_มาจากเอกสารของหลักสูตรอื่น (__main__.RationaleEvidenceTests.test_quote_มาจากเอกสารของหลักสูตรอื่น)
+ข้อ a1-05: ยก "ภาคทฤษฎีและปฏิบัติ" ของเทคโนโลยีสารสนเทศมาใช้กับวิทยาการคอมพิวเตอร์ ... เหตุผลถูกลดชั้นเป็นการอนุมาน: ข้อความอ้างอิงไม่อยู่ในเอกสารของหลักสูตรนั้น — 'วิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)'
+ok
+test_ข้อความแทนต้องบอกว่าเป็นการอนุมาน_ไม่อ้างว่าเอกสารกล่าวไว้ (__main__.RationaleEvidenceTests.test_ข้อความแทนต้องบอกว่าเป็นการอนุมาน_ไม่อ้างว่าเอกสารกล่าวไว้) ... ok
+test_สรุปความถูกต้องแม้ถ้อยคําต่างจากต้นฉบับ (__main__.RationaleEvidenceTests.test_สรุปความถูกต้องแม้ถ้อยคําต่างจากต้นฉบับ)
+ไม่บังคับให้ลอก — เหตุผลที่สรุปความโดยไม่เติมข้ออ้างที่ตรวจไม่ได้ต้องผ่าน ... ok
+test_เหตุผลของหลักสูตรที่ไม่ได้ส่งหลักฐานไปถูกทิ้ง (__main__.RationaleEvidenceTests.test_เหตุผลของหลักสูตรที่ไม่ได้ส่งหลักฐานไปถูกทิ้ง) ... เหตุผลอ้างหลักสูตรที่ไม่ได้ส่งหลักฐานไป: 'สาขาที่ไม่ได้ส่งหลักฐาน'
+ok
+test_เหตุผลไม่มี_quote (__main__.RationaleEvidenceTests.test_เหตุผลไม่มี_quote) ... เหตุผลถูกลดชั้นเป็นการอนุมาน: ข้อความอ้างอิงไม่อยู่ในเอกสารของหลักสูตรนั้น — 'วิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)'
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+exit=0

@@ -1,0 +1,7 @@
+sha256:62ff8b1c5642bafaaa23b2b409e74c56ac1b90e701303a9ea70e56f8d64f742e
+--- ไฟล์ที่ต่างจากอิมเมจฐาน ---
+backend/app/data/program_facts.json
+backend/app/data/tuition.json
+backend/app/services/program_names.py
+backend/app/services/tuition.py
+backend/app/services/web_compat.py

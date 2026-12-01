@@ -1,0 +1,13 @@
+== สถานะก่อน deploy (2026-10-15T09:21:20Z) ==
+-- ค่าที่อนุมัติ --
+  image ที่อนุมัติ     = sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+  production ที่คาดไว้ = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+-- ที่พบจริง --
+  IMAGE_ID ในโฟลเดอร์ release = sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+  tag relevance-round20 ชี้    = sha256:5c229b02880977cbfd1d0f8f4ff9e5b36566ebdd22c023d295e5add22dda2c40
+  image ที่รัน production      = sha256:cbfc020e64e77a1febbf5381677304b876558415bf0cf8624c2ba580ab8e8778
+  tag ที่รันอยู่                = course-advisor-system-backend:items-round17
+  ตรงทั้งสามค่า ผ่าน — เดินต่อได้
+-- ฐานข้อมูลก่อน deploy (แคช|publication|ค่าเดี่ยว|รายการ|รายวิชา|บังคับก่อน) --
+174|0c41ca46-5944-43e6-b861-92371d96af92|103|161|82|6
+migration ล่าสุด = 002_mko_subjects_published

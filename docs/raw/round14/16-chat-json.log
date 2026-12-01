@@ -1,0 +1,38 @@
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:course_advisor:timing /chat total=56ms prepare=54ms persist=2ms | corpus_version=36ms structured_fast_early=18ms | source=structured status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่'
+INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 200 OK"
+===============================================================================================
+[คำตอบจากฐาน] หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่วยกิต
+  HTTP 200
+  คีย์ที่ได้: ['citations', 'in_scope', 'reply', 'search_query', 'session_id', 'source', 'sources', 'status', 'top_score']
+  status: answered · top_score: 0.0 · citations: 0
+  reply (ท้าย 180 ตัวอักษร): หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต ที่มา: cs61.pdf หน้า 6
+   source: {"file": "cs61.pdf", "page_start": 6, "claim_status": null, "unverified_claims": null, "answer_coverage": null}
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat total=4294ms prepare=3031ms write_answer=1253ms persist=10ms | corpus_version=7ms gates=1166ms structured_miss=4ms retrieve1=206ms decide=1644ms | source=rag status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 200 OK"
+===============================================================================================
+[คำตอบสาย RAG] คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร
+  HTTP 200
+  คีย์ที่ได้: ['citations', 'in_scope', 'reply', 'search_query', 'session_id', 'source', 'sources', 'status', 'top_score']
+  status: answered · top_score: 0.7055 · citations: 25
+  reply (ท้าย 180 ตัวอักษร): ่าในสาขาทางด้านคอมพิวเตอร์ทุกสาขา หรือระดับปริญญาตรี นอกจากนี้ต้องมีคุณสมบัติเป็นไปตามประกาศ ระเบียบ และข้อบังคับของมหาวิทยาลัยราชภัฏพระนคร ที่มา: it66.pdf หน้า 16; it61.pdf หน้า 8
+   source: {"file": "it66.pdf", "page_start": 16, "claim_status": "รองรับครบ", "unverified_claims": [], "answer_coverage": 0.5982}
+   source: {"file": "it61.pdf", "page_start": 8, "claim_status": "รองรับครบ", "unverified_claims": [], "answer_coverage": 0.0804}
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat total=5216ms prepare=1507ms write_answer=3700ms persist=9ms | corpus_version=5ms gates=1233ms structured_miss=2ms retrieve1=260ms decide=4ms | source=rag status=answered outcome=ok q='วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศต่างกันอย่างไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 200 OK"
+===============================================================================================
+[คำตอบหลายเอกสาร] วิทยาการคอมพิวเตอร์กับเทคโนโลยีสารสนเทศต่างกันอย่างไร
+  HTTP 200
+  คีย์ที่ได้: ['citations', 'in_scope', 'reply', 'search_query', 'session_id', 'source', 'sources', 'status', 'top_score']
+  status: answered · top_score: 0.5008 · citations: 20
+  reply (ท้าย 180 ตัวอักษร): ชาญด้านการออกแบบและพัฒนาระบบสารสนเทศ เครือข่ายการสื่อสาร ความปลอดภัย และการบริหารจัดการเทคโนโลยีสารสนเทศเพื่องานในชุมชนและธุรกิจ ที่มา: it66_brief.pdf หน้า 1; cs66_brief.pdf หน้า 1
+   source: {"file": "it66_brief.pdf", "page_start": 1, "claim_status": "รองรับครบ", "unverified_claims": [], "answer_coverage": 0.4305}
+   source: {"file": "cs66_brief.pdf", "page_start": 1, "claim_status": "รองรับครบ", "unverified_claims": [], "answer_coverage": 0.2295}

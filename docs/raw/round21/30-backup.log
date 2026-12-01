@@ -1,0 +1,5 @@
+ไฟล์สำรอง CSV: /home/ubuntu/backups/site_courses_cs_row_pre_fix_20261015T105614Z.csv (2864 ไบต์)
+  แถวข้อมูลในไฟล์ (csv.reader) = 1 · คอลัมน์ = 13
+ไฟล์สำรอง detail: /home/ubuntu/backups/site_courses_cs_detail_pre_fix_20261015T105614Z.json (571 ไบต์) · คีย์ ['about', 'duration', 'faculty', 'highlights', 'level']
+ไฟล์สำรองทั้งตาราง: /home/ubuntu/backups/site_courses_table_pre_fix_20261015T105614Z.dump (6139 ไบต์)
+สำรองครบและตรวจแล้ว ผ่าน

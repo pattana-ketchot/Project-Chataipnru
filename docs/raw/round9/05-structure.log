@@ -1,0 +1,84 @@
+--- คอลัมน์ของ mko.published_subjects ---
+1. publication_id uuid
+2. course_id uuid
+3. code text
+4. name_th text
+5. name_en text
+6. credits smallint
+7. hours_pattern text
+8. requirement text
+9. section text
+10. category_path ARRAY
+11. document_id uuid
+12. source_filename text
+13. page_start integer
+14. page_end integer
+15. quote text
+16. reviewed_by text
+17. prereq_checked_page integer
+--- คอลัมน์ของ mko.published_subject_prerequisites ---
+1. publication_id uuid
+2. course_id uuid
+3. subject_code text
+4. prerequisite_code text
+5. document_id uuid
+6. source_filename text
+7. page_start integer
+8. page_end integer
+9. quote text
+10. reviewed_by text
+--- คอลัมน์ของวิว mko.v_live_subjects (prereq_checked_page ต้องอยู่ท้ายสุด) ---
+1. publication_id
+2. course_id
+3. course_title
+4. code
+5. name_th
+6. name_en
+7. credits
+8. hours_pattern
+9. requirement
+10. section
+11. category_path
+12. document_id
+13. source_filename
+14. page_start
+15. page_end
+16. quote
+17. reviewed_by
+18. prereq_checked_page
+--- คอลัมน์ของวิว mko.v_live_subject_prerequisites ---
+1. publication_id
+2. course_id
+3. course_title
+4. subject_code
+5. prerequisite_code
+6. prerequisite_name_th
+7. document_id
+8. source_filename
+9. page_start
+10. page_end
+11. quote
+12. reviewed_by
+--- ข้อบังคับ CHECK ของ published_subjects ---
+published_subjects_check : CHECK ((page_end >= page_start))
+published_subjects_course_id_fkey : FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
+published_subjects_credits_check : CHECK (((credits >= 0) AND (credits <= 60)))
+published_subjects_document_id_fkey : FOREIGN KEY (document_id) REFERENCES course_documents(id) ON DELETE SET NULL
+published_subjects_page_end_check : CHECK ((page_end >= 1))
+published_subjects_page_start_check : CHECK ((page_start >= 1))
+published_subjects_pkey : PRIMARY KEY (publication_id, course_id, code)
+published_subjects_prereq_checked_page_check : CHECK ((prereq_checked_page >= 1))
+published_subjects_publication_id_fkey : FOREIGN KEY (publication_id) REFERENCES mko.publications(id) ON DELETE CASCADE
+published_subjects_quote_check : CHECK ((length(btrim(quote)) > 0))
+published_subjects_requirement_check : CHECK ((requirement = ANY (ARRAY['required'::text, 'elective'::text, 'choose_group'::text])))
+--- schema_migrations ทั้งหมด ---
+001_mko_structured | 2026-09-15 08:34:52.110157+07
+002_mko_review_publish | 2026-09-15 08:34:52.255179+07
+003_crawl_sources | 2026-09-28 01:56:01.289187+07
+004_crawl_decisions | 2026-09-29 08:00:44.735393+07
+005_web_schema | 2026-10-03 12:27:49.939771+07
+006_web_identity_mapping | 2026-10-03 17:21:42.879403+07
+007_web_auth | 2026-10-12 01:47:29.639246+07
+002_mko_subjects_published | 2026-10-14 16:12:12.108954+07
+--- จำนวนแถวในวิวใหม่ (ต้องเป็น 0 ทั้งคู่) ---
+v_live_subjects=0 v_live_subject_prerequisites=0

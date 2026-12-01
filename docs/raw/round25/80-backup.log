@@ -1,0 +1,10 @@
+== 1. คัดลอกทั้งโฟลเดอร์ ==
+== 2. ตรวจว่าสำรองครบทุกไฟล์และตรงกันทุกไบต์ ==
+   ตรงกันครบ 19 ไฟล์
+== 3. ตรวจว่าไฟล์บีบอัดเปิดได้และมีไฟล์ครบ ==
+
+สำรองไว้ที่ /home/ubuntu/web-backup-2569-10-15 และ /home/ubuntu/web-backup-2569-10-15.tar.gz — ตรวจครบแล้ว
+--- md5 ของรุ่นที่ให้บริการอยู่ (ก่อนขึ้นรุ่นใหม่) ---
+bcb353876555ab3dd767becf436c9335  /home/ubuntu/web-backup-2569-10-15/index.html
+9060bc4eb1352ed7aca8f6db16ce970a  /home/ubuntu/web-backup-2569-10-15/assets/index-BJ4iLcmO.js
+2f41847c372537891cf79bf2fe721106  /home/ubuntu/web-backup-2569-10-15/assets/index-BHkpgChU.css

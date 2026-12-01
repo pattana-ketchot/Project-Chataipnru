@@ -1,0 +1,21 @@
+== สถานะก่อน deploy (2026-10-14T17:43:49Z) ==
+-- image ที่รันอยู่ --
+course-advisor-system-backend:fix-8c3cfbe | sha256:b201441a4a5150db3ab8b7e6ba862abf9e9331648c9bc781c1d6a5d914058542
+-- แถวในตารางแคชของ production --
+163
+-- publication ล่าสุด --
+ERROR:  column " | " does not exist
+LINE 1: select id::text||" | "||published_at::text from mko.publicat...
+                         ^
+-- จำนวนแถวข้อมูลที่เผยแพร่ --
+ERROR:  column "ค่าเดี่ยว=" does not exist
+LINE 1: select "ค่าเดี่ยว="||(select count(*) from mko.v_live_values...
+               ^
+-- migration --
+002_mko_subjects_published
+007_web_auth
+006_web_identity_mapping
+-- publication ล่าสุด --
+0c41ca46-5944-43e6-b861-92371d96af92|2026-10-14 16:51:23.321404+07
+-- จำนวนแถวข้อมูลที่เผยแพร่ (ค่าเดี่ยว/รายการ/รายวิชา/วิชาบังคับก่อน) --
+103|161|82|6

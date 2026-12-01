@@ -1,0 +1,15 @@
+[ผ่าน] test_source_relevance              Ran 13 tests in 0.010s OK 
+[ผ่าน] test_source_items                  Ran 13 tests in 0.003s OK 
+[ผ่าน] test_answer_evidence               Ran 5 tests in 0.001s OK 
+[ผ่าน] test_answer_claims                 Ran 17 tests in 0.003s OK 
+[ผ่าน] test_rationale_evidence            Ran 8 tests in 0.001s OK 
+[ผ่าน] test_rag_sources_shown             
+[ผ่าน] test_credit_phrase_and_sources     
+[ผ่าน] test_sse_format                    
+[ผ่าน] test_subjects_from_db              สรุป: จำนวนหน่วยกิตเท่ากันทั้งสองฝั่ง (130) 
+[ผ่าน] test_admission_from_db             
+[ผ่าน] test_compare_from_db               สรุป: จำนวนหน่วยกิตเท่ากันทั้งสองฝั่ง (130) สรุป: จำนวนหน่วยกิตเท่ากันทั้งสองฝั่ง (130) 
+[ผ่าน] test_structured_fast_path          
+[ผ่าน] test_degree_level_and_gate_order   
+[ผ่าน] test_tuition_plus_other_part       
+รวม: ผ่าน 14 · ตก 0

@@ -1,0 +1,102 @@
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+== /chat-web · 7 สำนวน × 5 รอบ (ปิดแคช) ==
+INFO:course_advisor:timing /chat-web total=59ms prepare=55ms write_answer=1ms persist=3ms | corpus_version=37ms structured_fast_early=18ms | source=structured status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=17ms prepare=14ms persist=2ms | corpus_version=7ms structured_fast_early=7ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=13ms prepare=10ms persist=2ms | corpus_version=5ms structured_fast_early=5ms | source=structured status=answered outcome=ok q='ใครสมัครเรียนเทคโนโลยีสารสนเทศได้'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=2ms | corpus_version=4ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='สมัครเรียนเทคโนโลยีสารสนเทศ ต้องจบอะไรมา'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=2ms | corpus_version=4ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศรับผู้จบ ปวส. ไหม'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=21ms prepare=19ms persist=2ms | corpus_version=4ms admission_gap=11ms | source=rag status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2561 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=19ms prepare=17ms persist=2ms | corpus_version=4ms admission_gap=8ms | source=rag status=answered outcome=ok q='คุณสมบัติของผู้เข้าศึกษาหลักสูตรวิทยาการคอมพิวเตอร์มีอะไรบ้า'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=1ms | corpus_version=4ms structured_fast_early=5ms | source=structured status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=2ms | corpus_version=4ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=14ms prepare=11ms persist=2ms | corpus_version=5ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='ใครสมัครเรียนเทคโนโลยีสารสนเทศได้'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=13ms prepare=10ms persist=1ms | corpus_version=5ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='สมัครเรียนเทคโนโลยีสารสนเทศ ต้องจบอะไรมา'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=2ms | corpus_version=4ms structured_fast_early=5ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศรับผู้จบ ปวส. ไหม'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=25ms prepare=22ms persist=2ms | corpus_version=5ms admission_gap=12ms | source=rag status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2561 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=21ms prepare=19ms persist=2ms | corpus_version=5ms admission_gap=9ms | source=rag status=answered outcome=ok q='คุณสมบัติของผู้เข้าศึกษาหลักสูตรวิทยาการคอมพิวเตอร์มีอะไรบ้า'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=2ms | corpus_version=5ms structured_fast_early=5ms | source=structured status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=13ms prepare=10ms persist=2ms | corpus_version=4ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=9ms persist=2ms | corpus_version=4ms structured_fast_early=5ms | source=structured status=answered outcome=ok q='ใครสมัครเรียนเทคโนโลยีสารสนเทศได้'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=16ms prepare=13ms persist=2ms | corpus_version=6ms structured_fast_early=7ms | source=structured status=answered outcome=ok q='สมัครเรียนเทคโนโลยีสารสนเทศ ต้องจบอะไรมา'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=13ms prepare=10ms persist=1ms | corpus_version=5ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศรับผู้จบ ปวส. ไหม'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=22ms prepare=20ms persist=2ms | corpus_version=4ms admission_gap=11ms | source=rag status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2561 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=20ms prepare=18ms persist=2ms | corpus_version=5ms admission_gap=8ms | source=rag status=answered outcome=ok q='คุณสมบัติของผู้เข้าศึกษาหลักสูตรวิทยาการคอมพิวเตอร์มีอะไรบ้า'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=1ms | corpus_version=5ms structured_fast_early=5ms | source=structured status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=1ms | corpus_version=4ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=11ms prepare=9ms persist=1ms | corpus_version=3ms structured_fast_early=5ms | source=structured status=answered outcome=ok q='ใครสมัครเรียนเทคโนโลยีสารสนเทศได้'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=11ms prepare=9ms persist=1ms | corpus_version=4ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='สมัครเรียนเทคโนโลยีสารสนเทศ ต้องจบอะไรมา'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=9ms persist=2ms | corpus_version=4ms structured_fast_early=5ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศรับผู้จบ ปวส. ไหม'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=21ms prepare=19ms persist=1ms | corpus_version=4ms admission_gap=11ms | source=rag status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2561 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=19ms prepare=17ms persist=1ms | corpus_version=4ms admission_gap=8ms | source=rag status=answered outcome=ok q='คุณสมบัติของผู้เข้าศึกษาหลักสูตรวิทยาการคอมพิวเตอร์มีอะไรบ้า'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=11ms prepare=9ms persist=1ms | corpus_version=4ms structured_fast_early=5ms | source=structured status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=1ms | corpus_version=4ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=11ms prepare=9ms persist=1ms | corpus_version=4ms structured_fast_early=5ms | source=structured status=answered outcome=ok q='ใครสมัครเรียนเทคโนโลยีสารสนเทศได้'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=1ms | corpus_version=4ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='สมัครเรียนเทคโนโลยีสารสนเทศ ต้องจบอะไรมา'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=11ms prepare=9ms persist=1ms | corpus_version=4ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศรับผู้จบ ปวส. ไหม'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=21ms prepare=19ms persist=1ms | corpus_version=3ms admission_gap=11ms | source=rag status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2561 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=21ms prepare=19ms persist=2ms | corpus_version=6ms admission_gap=9ms | source=rag status=answered outcome=ok q='คุณสมบัติของผู้เข้าศึกษาหลักสูตรวิทยาการคอมพิวเตอร์มีอะไรบ้า'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  คงที่ทุกรอบ  1 รูปแบบ  คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร
+  คงที่ทุกรอบ  1 รูปแบบ  หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 คุณสมบัติผู้สมัครมีอะไรบ้า
+  คงที่ทุกรอบ  1 รูปแบบ  ใครสมัครเรียนเทคโนโลยีสารสนเทศได้
+  คงที่ทุกรอบ  1 รูปแบบ  สมัครเรียนเทคโนโลยีสารสนเทศ ต้องจบอะไรมา
+  คงที่ทุกรอบ  1 รูปแบบ  หลักสูตรเทคโนโลยีสารสนเทศรับผู้จบ ปวส. ไหม
+  คงที่ทุกรอบ  1 รูปแบบ  หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2561 คุณสมบัติผู้สมัครมีอะไรบ้า
+  คงที่ทุกรอบ  1 รูปแบบ  คุณสมบัติของผู้เข้าศึกษาหลักสูตรวิทยาการคอมพิวเตอร์มีอะไรบ้าง
+
+== /chat (JSON มีการตรวจสิทธิ์) — ช่อง sources ของคำตอบคุณสมบัติ ==
+INFO:course_advisor:timing /chat total=10ms prepare=9ms persist=1ms | corpus_version=4ms structured_fast_early=5ms | source=structured status=answered outcome=ok q='คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 200 OK"
+  [200] คุณสมบัติผู้เข้าศึกษาของเทคโนโลยีสารสนเทศคืออะไร
+     status: answered · citations: 0 · top_score: 0.0
+     source: {"file": "it66.pdf", "page_start": 16, "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566)", "claim_status": null}
+INFO:course_advisor:timing /chat total=11ms prepare=10ms persist=1ms | corpus_version=4ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 200 OK"
+  [200] หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 คุณสมบัติผู้สมัครมีอะไ
+     status: answered · citations: 0 · top_score: 0.0
+     source: {"file": "it66.pdf", "page_start": 16, "course_title": "หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (พ.ศ. 2566)", "claim_status": null}
+INFO:course_advisor:timing /chat total=21ms prepare=20ms persist=1ms | corpus_version=4ms admission_gap=11ms | source=rag status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2561 คุณสมบัติผู้สมัครมีอะไรบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 200 OK"
+  [200] หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2561 คุณสมบัติผู้สมัครมีอะไ
+     status: answered · citations: 0 · top_score: 0.0
+     source: (ว่าง)
+INFO:course_advisor:timing /chat total=19ms prepare=17ms persist=1ms | corpus_version=5ms admission_gap=8ms | source=rag status=answered outcome=ok q='คุณสมบัติของผู้เข้าศึกษาหลักสูตรวิทยาการคอมพิวเตอร์มีอะไรบ้า'
+INFO:httpx:HTTP Request: POST http://testserver/chat "HTTP/1.1 200 OK"
+  [200] คุณสมบัติของผู้เข้าศึกษาหลักสูตรวิทยาการคอมพิวเตอร์มีอะไรบ
+     status: answered · citations: 0 · top_score: 0.0
+     source: (ว่าง)

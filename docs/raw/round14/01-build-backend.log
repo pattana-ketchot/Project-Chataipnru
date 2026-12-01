@@ -1,0 +1,51 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.00kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.11-slim@sha256:9534e5a8e315485d4061ed659af0fd78a284c015f9b73661b41d6bab25604534
+#4 resolve docker.io/library/python:3.11-slim@sha256:9534e5a8e315485d4061ed659af0fd78a284c015f9b73661b41d6bab25604534 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.32MB 0.0s done
+#5 DONE 0.0s
+
+#6 [3/8] COPY backend/requirements.txt backend/requirements.txt
+#6 CACHED
+
+#7 [2/8] WORKDIR /app
+#7 CACHED
+
+#8 [4/8] RUN pip install --no-cache-dir -r backend/requirements.txt
+#8 CACHED
+
+#9 [5/8] COPY backend/ backend/
+#9 DONE 0.0s
+
+#10 [6/8] COPY llm/ llm/
+#10 DONE 0.0s
+
+#11 [7/8] RUN useradd --create-home --uid 1000 appuser && chown -R appuser:appuser /app
+#11 DONE 0.3s
+
+#12 [8/8] WORKDIR /app/backend
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest sha256:07fcd6dc33372275973bbff53d3b8a48e38b04f80f900fbbb7c409a9faa6e3b1 done
+#13 exporting config sha256:8db365a1547b19de5004b96796a4b0b308ee9c2cbd99e7f1b2d0eb46417ba8f9 done
+#13 exporting attestation manifest sha256:0a4998b67059fd1a7353fbd9f69d28f8536c3912f7629a2bc8445ba32f8be672 done
+#13 exporting manifest list sha256:17e180697294b019cd4c7d8b8461bbe2b15d6d644283c42c19ec7996dd7ca006 done
+#13 naming to docker.io/library/course-advisor-system-backend:ev-round14 done
+#13 unpacking to docker.io/library/course-advisor-system-backend:ev-round14 0.1s done
+#13 DONE 0.2s

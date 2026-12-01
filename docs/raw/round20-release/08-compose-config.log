@@ -1,0 +1,19 @@
+== image ที่ compose จะใช้ — ชุดปัจจุบันของ production (ไม่ต่อ pin รอบ 20) ==
+  caddy:2-alpine
+  course-advisor-system-backend:items-round17
+  course-advisor-system-frontend:2fdc6f2
+  course-advisor-system-webapi
+  ollama/ollama:latest
+  pgvector/pgvector:pg16
+== image ที่ compose จะใช้ — เมื่อต่อ pin ของรอบ 20 ==
+  caddy:2-alpine
+  course-advisor-system-backend:relevance-round20
+  course-advisor-system-frontend:2fdc6f2
+  course-advisor-system-webapi
+  ollama/ollama:latest
+  pgvector/pgvector:pg16
+== ต่างกันเฉพาะบรรทัดของ backend ==
+2c2
+< course-advisor-system-backend:items-round17
+---
+> course-advisor-system-backend:relevance-round20

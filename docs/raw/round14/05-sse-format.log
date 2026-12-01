@@ -1,0 +1,47 @@
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+ชิ้นหลักฐานที่คัดข้อความมา: หน้า 31 ของ หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)
+
+1. คำตอบจากฐานข้อมูล (ไม่เรียกโมเดล) — ลำดับและคีย์ของเหตุการณ์ต้องเหมือนเดิม
+INFO:course_advisor:timing /chat-web total=39ms prepare=36ms persist=3ms | corpus_version=19ms structured_fast_early=17ms | source=structured status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่'
+INFO:httpx:HTTP Request: POST http://testserver/chat/stream "HTTP/1.1 200 OK"
+  [ผ่าน] ได้สถานะ 200 — code=200
+  [ผ่าน] ชนิดข้อมูลเป็น text/event-stream — text/event-stream; charset=utf-8
+  [ผ่าน] ลำดับเหตุการณ์ถูกต้อง — meta -> token -> sources -> done
+  [ผ่าน] meta มีคีย์เดิมครบ — ขาด []
+  [ผ่าน] meta.status = answered — answered
+  [ผ่าน] meta.top_score เป็นตัวเลข — 0.0
+  [ผ่าน] ผู้รับที่อ่านเฉพาะ token ได้คำตอบครบ — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+  [ผ่าน] ที่มาของคำตอบจากฐานอยู่ในข้อความเหมือนเดิม — (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต / ที่มา: cs61.pdf หน้า 6
+
+2. คำตอบจากการค้นเอกสาร — token ก้อนที่มาและเหตุการณ์ sources
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=218ms prepare=210ms persist=7ms | corpus_version=7ms gates=4ms structured_miss=2ms retrieve1=192ms decide=1ms | source=rag status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 มีการฝึกประสบการณ์วิชา'
+INFO:httpx:HTTP Request: POST http://testserver/chat/stream "HTTP/1.1 200 OK"
+  [ผ่าน] ได้สถานะ 200 — code=200
+  [ผ่าน] ลำดับเหตุการณ์ถูกต้อง — meta -> token -> token -> token -> token -> token -> sources -> done
+  [ผ่าน] ขั้นเขียนคำตอบเรียกปลายทางโมเดลจริง — ['chat', 'chat', 'chat_stream']
+  [ผ่าน] meta มีคีย์เดิมครบ — ขาด []
+  [ผ่าน] meta.citations ไม่ว่าง (คำตอบนี้มาจากการค้น) — 25
+  [ผ่าน] คำตอบถูกทยอยส่งหลายก้อน — 5 ก้อน
+  [ผ่าน] ผู้รับที่อ่านเฉพาะ token ได้ทั้งคำตอบและบรรทัดที่มา — ศึกษา ปฏิบัติงานในสถานประกอบการเสมือนหนึ่งเป็นพนักงานของสถานประกอบการ ใน ตำแหน่งตามที่ตรง /  / ที่มา: cs66_brief.pdf หน้า 31
+  [ผ่าน] บรรทัดที่มาเป็นก้อนสุดท้ายและขึ้นบรรทัดใหม่สองครั้ง — '\n\nที่มา: cs66_brief.pdf หน้า 31'
+  [ผ่าน] มีเหตุการณ์ sources
+  [ผ่าน] sources เป็นรายการที่มีไฟล์และหน้า — [{'file': 'cs66_brief.pdf', 'page_start': 31, 'page_end': 31, 'course_title': 'หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566)', 'document_id':
+  [ผ่าน] หน้าที่อ้างคือหน้าของชิ้นที่ข้อความมาจากจริง — ได้ [31] ต้องมี 31
+  [ผ่าน] ทุกรายการบอกสถานะการตรวจข้ออ้าง — ['ไม่มีข้ออ้างที่ตรวจได้']
+  [ผ่าน] ข้ออ้างของคำตอบที่คัดจากเอกสารต้องรองรับได้ครบ — [('ไม่มีข้ออ้างที่ตรวจได้', [])]
+
+3. /chat-web (ข้อความล้วน) ต้องได้ข้อความเดียวกับที่ประกอบจาก token
+INFO:httpx:HTTP Request: POST http://ollama:11434/api/embeddings "HTTP/1.1 200 OK"
+INFO:course_advisor:timing /chat-web total=238ms prepare=231ms write_answer=1ms persist=6ms | corpus_version=5ms gates=4ms structured_miss=2ms retrieve1=217ms decide=1ms | source=rag status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 มีการฝึกประสบการณ์วิชา'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] ได้สถานะ 200 — code=200
+  [ผ่าน] ชนิดข้อมูลยังเป็น text/plain — text/plain; charset=utf-8
+  [ผ่าน] ไม่มีเศษรูปแบบ SSE หลุดไปหน้าเว็บ — วิชาบังคับก่อน : 4124813 การเตรียมความพร ้อม ฝกประสบการณวิชาชีพและสหกิจศึกษา ปฏิบัติงานในสถานประกอบการเสมือนหนึ่งเป็นพนั
+  [ผ่าน] หน้าเว็บได้บรรทัดที่มาด้วย — ศึกษา ปฏิบัติงานในสถานประกอบการเสมือนหนึ่งเป็นพนักงานของสถานประกอบการ ใน ตำแหน่งตามที่ตรง /  / ที่มา: cs66_brief.pdf หน้า 31
+  [ผ่าน] ข้อความที่หน้าเว็บได้ตรงกับที่ประกอบจาก token — เว็บ 191 ตัวอักษร · สตรีม 191 ตัวอักษร
+
+จุดตรวจ 26 จุด
+ผ่านทั้งหมด

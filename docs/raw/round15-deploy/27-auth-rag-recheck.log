@@ -1,0 +1,15 @@
+  แถวในแคชที่ตรงกับคำถามนี้ (ประมาณจาก question_key): 0
+  HTTP 200 · status=not_found · top_score=0.5802 · citations=0
+  คำตอบ (ย่อ): ผมไม่พบข้อมูลนี้ในเอกสารหลักสูตร (มคอ.2) ที่มีอยู่ครับ จึงยังตอบให้ไม่ได้ แนะนำให้ติดต่อหน่วยงานที่เกี่ยวข้องโดยตรง เช่น ฝ่ายวิชาการของคณะ สำนักส่งเสริมวิชาการและงานทะเบียน หรือกองพัฒนานักศึกษา แล้วแต่เรื่องที่สอบถาม หรือจะลองถามในมุมที่เอกสารหลักสูตรระบุไว้ก็
+  คำตอบ (ท้าย): าม หรือจะลองถามในมุมที่เอกสารหลักสูตรระบุไว้ก็ได้ครับ เช่น โครงสร้างหลักสูตร รายวิชาที่ต้องเรียน จำนวนหน่วยกิต คุณสมบัติผู้เข้าศึกษา หรืออาชีพหลังสำเร็จการศึกษา
+  source: (ว่าง)
+  คีย์ของรายการแรกใน sources: (ไม่มี)
+INFO:course_advisor:timing /chat total=2558ms prepare=2556ms persist=2ms | corpus_version=6ms gates=1005ms structured_miss=2ms retrieve1=193ms decide=1347ms | source=rag status=not_found outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 วัดและประเมินผลการเรีย'
+  แถวในแคชที่ตรงกับคำถามนี้ (ประมาณจาก question_key): 0
+  HTTP 200 · status=answered · top_score=0.662 · citations=25
+  คำตอบ (ย่อ): หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาเทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology) มีสิ่งสนับสนุนการเรียนรู้ ดังนี้: 1. หนังสือ ตำรา และเอกสารทางวิชาการจากห้องสมุด รวมถึงงบประมาณจัดซื้อหนังสือทั้งภาษาไทยและต่างประเทศ 2. ห้องเรียนที่มีอุ
+  คำตอบ (ท้าย): . ระบบเครือข่ายอินเทอร์เน็ตไร้สาย คอมพิวเตอร์สำหรับสืบค้นข้อมูล และพื้นที่บริการในอาคาร 8 และสำนักวิทยบริการสารสนเทศ ที่มา: it66.pdf หน้า 116; it66.pdf หน้า 141
+  source: {"file": "it66.pdf", "page_start": 116, "claim_status": "ไม่มีข้ออ้างที่ตรวจได้", "unverified_claims": [], "answer_coverage": 0.328}
+  source: {"file": "it66.pdf", "page_start": 141, "claim_status": "ไม่มีข้ออ้างที่ตรวจได้", "unverified_claims": [], "answer_coverage": 0.1465}
+  คีย์ของรายการแรกใน sources: ['answer_coverage', 'claim_status', 'course_title', 'document_id', 'file', 'page_end', 'page_start', 'unverified_claims']
+INFO:course_advisor:timing /chat total=3787ms prepare=2245ms write_answer=1530ms persist=12ms | corpus_version=6ms gates=889ms structured_miss=2ms retrieve1=183ms decide=1161ms | source=rag status=answered outcome=ok q='หลักสูตรเทคโนโลยีสารสนเทศ พ.ศ. 2566 มีสิ่งสนับสนุนการเรียนรู'

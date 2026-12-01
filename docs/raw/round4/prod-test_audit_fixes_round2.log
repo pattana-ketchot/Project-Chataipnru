@@ -1,0 +1,103 @@
+ Container course-advisor-system-backend-run-80297003e586 Creating 
+ Container course-advisor-system-backend-run-80297003e586 Created 
+/usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+1. ข้อมูลที่เผยแพร่และตรวจแล้วต้องมาก่อนแคช
+INFO:course_advisor:timing /chat-web total=30ms prepare=26ms write_answer=1ms persist=3ms | corpus_version=9ms structured_fast_early=17ms | source=structured status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2561 ต้องเรียนทั้งหมดกี่หน่'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] ตอบจากฐานข้อมูล ไม่ใช่คำตอบเก่าในแคช — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: cs
+  [ผ่าน] ได้ตัวเลขจากฐาน — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: cs
+  [ผ่าน] มีที่มาของเอกสาร — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: cs
+  [ผ่าน] timing log บอกว่าใช้ด่านฐาน ไม่ใช่ cache_hit — timing /chat-web total=30ms prepare=26ms write_answer=1ms persist=3ms | corpus_version=9ms structured_fast_early=17ms | source=structured status=answe
+WARNING:course_advisor:ยังไม่มี mko.v_live_subjects ในฐานนี้ — ข้ามการตอบรายวิชา (ต้องรัน db/migrations/002_mko_subjects_published.sql ก่อน)
+INFO:course_advisor:timing /chat-web total=16ms prepare=14ms persist=2ms | corpus_version=7ms cache_hit=4ms | source=rag status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ 2566 มีวิชาบังคับอะไรบ้าง'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] คำถามที่ฐานตอบไม่ได้ ยังใช้แคชได้ตามเดิม — คำตอบเก่าในแคชซึ่งผิดแล้ว: หลักสูตรนี้เรียน 999 หน่วยกิต
+  [ผ่าน] และไม่เรียกโมเดลเพราะใช้แคช — เรียก []
+
+2. คำถามหลายหัวข้อต้องตอบครบจากฐาน
+INFO:course_advisor:timing /chat-web total=18ms prepare=16ms persist=2ms | corpus_version=4ms structured_fast_early=12ms | source=structured status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2566 เรียนกี่หน่วยกิต และจบ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] มีจำนวนหน่วยกิต — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+  [ผ่าน] มีคำว่าไม่น้อยกว่า — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+  [ผ่าน] มีรายการอาชีพ — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: cs66.pdf หน้า 2
+
+อาชีพที่สามารถประกอบได้หลังสำเร็จการศึกษา ตามหลักสูตรวิ
+  [ผ่าน] อ้างที่มาของทั้งสองส่วน — พบ 2 ครั้ง
+  [ผ่าน] ไม่เรียกโมเดล — เรียก []
+  [ผ่าน] ตอบเร็วกว่า 5 วินาที — 0.02s
+INFO:course_advisor:timing /chat-web total=17ms prepare=14ms persist=2ms | corpus_version=4ms structured_fast_early=10ms | source=structured status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 เรียนกี่หน่วยกิต และจบไปทำงานอะ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] ตอบส่วนที่มีข้อมูล (หน่วยกิต) — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2564) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: ma64.pdf หน้า 6
+
+ยังไ
+  [ผ่าน] บอกชัดว่าส่วนอาชีพยังไม่มีข้อมูล — ร์ (พ.ศ. 2564) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: ma64.pdf หน้า 6
+
+ยังไม่พบข้อมูลอาชีพหลังสำเร็จการศึกษาที่ผ่านการตรวจของหลักสูตรนี้ในระบบครับ ถามแยกอีกครั้งได้ เดี๋ยวผมค้นจากเอกสารหลักสูตรให้
+  [ผ่าน] ไม่เรียกโมเดล — เรียก []
+INFO:course_advisor:timing /chat-web total=13ms  | ไม่ได้จับเวลารายขั้น | source=- status=- outcome=ล้มตอนเตรียม:LLMConnectionError q='วิทยาการคอมพิวเตอร์ 2566 เรียนกี่หน่วยกิต และคุณสมบัติผู้สมั'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] มีหัวข้อที่ไม่เปิดให้ตอบจากฐานปนอยู่ -> ไม่ตอบจากฐานเลย — ขออภัยครับ ระบบตอบไม่ได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง
+
+3. คำถามต่อเนื่องต้องจำหลักสูตร ปี และระดับปริญญา โดยไม่เรียกโมเดล
+INFO:course_advisor:timing /chat-web total=17ms prepare=15ms persist=2ms | corpus_version=3ms structured_fast_early=12ms | source=structured status=answered outcome=ok q='แล้วปี 2566 ล่ะ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] "แล้วปี 2566 ล่ะ" ตอบเป็นฉบับ 2566 — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: cs
+  [ผ่าน] ไม่ตอบเป็นฉบับ 2561 — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2566) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: cs
+  [ผ่าน] ไม่เรียกโมเดล (เดิมเสีย 30 วินาทีกับโมเดลก่อน) — เรียก []
+  [ผ่าน] ตอบเร็วกว่า 5 วินาที — 0.02s
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=2ms | corpus_version=3ms structured_fast_early=7ms | source=structured status=answered outcome=ok q='สาขานี้เรียนกี่หน่วยกิต'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] "สาขานี้" ตอบเป็นฉบับ 2561 ตามบริบท — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: cs61.pdf หน้
+  [ผ่าน] "สาขานี้" ไม่ลากฉบับ 2566 เข้ามา (ช่องว่างเดิม) — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาวิทยาการคอมพิวเตอร์ (พ.ศ. 2561) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: cs61.pdf หน้
+  [ผ่าน] ไม่เรียกโมเดล — เรียก []
+INFO:course_advisor:timing /chat-web total=12ms prepare=10ms persist=2ms | corpus_version=3ms structured_fast_early=7ms | source=structured status=answered outcome=ok q='สาขานี้มีวัตถุประสงค์อะไร'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] "สาขานี้" จำระดับปริญญาโทได้ (ไม่ตอบของตรีหรือเอก) — วัตถุประสงค์ของหลักสูตร ตามหลักสูตรวิทยาศาสตรมหาบัณฑิต สาขาวิชาการจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (พ.ศ. 2568)
+1. มีความรู้ความเชียวชาญด้านการจัดกา
+  [ผ่าน] ไม่เรียกโมเดล — เรียก []
+
+4. ปีฉบับที่ไม่มีต้องบอกว่ายังไม่พบในข้อมูลของระบบ พร้อมปีที่มี
+INFO:course_advisor:timing /chat-web total=11ms prepare=9ms persist=1ms | corpus_version=4ms | source=rag status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2554 เรียนกี่หน่วยกิต'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] บอกว่ายังไม่พบในข้อมูลของระบบ — ยังไม่พบหลักสูตรคณิตศาสตร์ ฉบับ พ.ศ. 2554 ในข้อมูลของระบบครับ ฉบับที่มีข้อมูลตรวจรับแล้วคือ พ.ศ. 2564, พ.ศ. 2569 ถามฉบับใดฉบับหนึ่งได้เลย หรือสอบถามฝ่ายวิชาการของคณะสำหรับฉบับอื่น
+  [ผ่าน] บอกปีที่มีข้อมูล — ยังไม่พบหลักสูตรคณิตศาสตร์ ฉบับ พ.ศ. 2554 ในข้อมูลของระบบครับ ฉบับที่มีข้อมูลตรวจรับแล้วคือ พ.ศ. 2564, พ.ศ. 2569 ถามฉบับใดฉบับหนึ่งได้เลย หรือสอบถามฝ่ายวิชาการของคณะสำหรับฉบับอื่น
+  [ผ่าน] ไม่สรุปว่ามหาวิทยาลัยไม่มีหลักสูตรนั้น — ยังไม่พบหลักสูตรคณิตศาสตร์ ฉบับ พ.ศ. 2554 ในข้อมูลของระบบครับ ฉบับที่มีข้อมูลตรวจรับแล้วคือ พ.ศ. 2564, พ.ศ. 2569 ถามฉบับใดฉบับหนึ่งได้เลย หรือสอบถามฝ่ายวิชาการของคณะสำหรับฉบับอื่น
+  [ผ่าน] ไม่เรียกโมเดล — เรียก []
+INFO:course_advisor:timing /chat-web total=10ms prepare=8ms persist=1ms | corpus_version=3ms | source=rag status=answered outcome=ok q='หลักสูตรวิทยาการคอมพิวเตอร์ พ.ศ. 2599 กี่หน่วยกิต'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] ปีในอนาคตก็บอกแบบเดียวกัน — ยังไม่พบหลักสูตรวิทยาการคอมพิวเตอร์ ฉบับ พ.ศ. 2599 ในข้อมูลของระบบครับ ฉบับที่มีข้อมูลตรวจรับแล้วคือ พ.ศ. 2561, พ.ศ. 2566 ถามฉบับใดฉบับหนึ่งได้เลย หรือสอบถามฝ่า
+  [ผ่าน] บอกปีที่มีของวิทยาการคอมพิวเตอร์ — ยังไม่พบหลักสูตรวิทยาการคอมพิวเตอร์ ฉบับ พ.ศ. 2599 ในข้อมูลของระบบครับ ฉบับที่มีข้อมูลตรวจรับแล้วคือ พ.ศ. 2561, พ.ศ. 2566 ถามฉบับใดฉบับหนึ่งได้เลย หรือสอบถามฝ่ายวิชาการของคณะสำหรับ
+INFO:course_advisor:timing /chat-web total=11ms prepare=9ms persist=1ms | corpus_version=3ms structured_fast_early=6ms | source=structured status=answered outcome=ok q='หลักสูตรคณิตศาสตร์ พ.ศ. 2564 เรียนกี่หน่วยกิต'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] ปีที่มีอยู่จริงยังตอบได้ตามปกติ — หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชาคณิตศาสตร์ (พ.ศ. 2564) มีจำนวนหน่วยกิตรวมตลอดหลักสูตร ไม่น้อยกว่า 130 หน่วยกิต
+ที่มา: ma64.pdf หน้า 6
+  [ผ่าน] ไม่เรียกโมเดล — เรียก []
+
+4.1 ระดับปริญญาที่ไม่มีก็ต้องไม่พูดแทนมหาวิทยาลัย
+INFO:course_advisor:timing /chat-web total=9ms prepare=7ms persist=1ms | corpus_version=4ms | source=rag status=answered outcome=ok q='หลักสูตรปริญญาเอกวิทยาการคอมพิวเตอร์เรียนกี่หน่วยกิต'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] บอกว่ายังไม่พบในข้อมูลของระบบ — ยังไม่พบหลักสูตรวิทยาการคอมพิวเตอร์ระดับปริญญาเอกในข้อมูลของระบบครับ กรุณาตรวจชื่อหลักสูตรและระดับที่ต้องการอีกครั้ง หรือสอบถามฝ่ายวิชาการของคณะโดยตรง
+  [ผ่าน] ไม่ยืมตัวเลขของระดับอื่น — ยังไม่พบหลักสูตรวิทยาการคอมพิวเตอร์ระดับปริญญาเอกในข้อมูลของระบบครับ กรุณาตรวจชื่อหลักสูตรและระดับที่ต้องการอีกครั้ง หรือสอบถามฝ่ายวิชาการของคณะโดยตรง
+  [ผ่าน] ไม่เรียกโมเดล — เรียก []
+
+5. timing log ต้องครอบคำขอที่ล้มระหว่างเตรียมคำตอบ
+INFO:course_advisor:timing /chat-web total=10ms  | ไม่ได้จับเวลารายขั้น | source=- status=- outcome=ล้มตอนเตรียม:LLMConnectionError q='หลักสูตรวิทยาการคอมพิวเตอร์มีเงินเดือนเริ่มต้นของบัณฑิตเท่าไ'
+INFO:httpx:HTTP Request: POST http://testserver/chat-web "HTTP/1.1 200 OK"
+  [ผ่าน] คำขอนี้ล้มระหว่างเตรียมคำตอบจริง (เรียกโมเดลแล้วล้ม) — เรียก ['embed']
+  [ผ่าน] มีบรรทัด timing — ไม่มีบรรทัด timing เลย
+  [ผ่าน] บรรทัด timing บอกว่าล้มตอนเตรียม — timing /chat-web total=10ms  | ไม่ได้จับเวลารายขั้น | source=- status=- outcome=ล้มตอนเตรียม:LLMConnectionError q='หลักสูตรวิทยาการคอมพิวเตอร์มีเงินเดือนเริ่มต้นของบัณฑิต
+
+จุดตรวจ 39 จุด
+เรียกแคชทั้งหมด 3 ครั้ง · เรียกโมเดลทั้งหมด 2 ครั้ง
+ผ่านทั้งหมด

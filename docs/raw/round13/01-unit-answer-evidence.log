@@ -1,0 +1,12 @@
+ Container course-advisor-system-backend-run-a5af20a1475f Creating 
+ Container course-advisor-system-backend-run-a5af20a1475f Created 
+test_multiple_documents_when_the_answer_spans_two (__main__.EvidenceTests.test_multiple_documents_when_the_answer_spans_two) ... ok
+test_no_evidence_returns_empty_not_a_guess (__main__.EvidenceTests.test_no_evidence_returns_empty_not_a_guess) ... ok
+test_picks_the_page_that_supports_not_the_top_score (__main__.EvidenceTests.test_picks_the_page_that_supports_not_the_top_score) ... ok
+test_quote_must_come_from_that_programmes_evidence (__main__.EvidenceTests.test_quote_must_come_from_that_programmes_evidence) ... ok
+test_source_line_is_not_treated_as_answer_content (__main__.EvidenceTests.test_source_line_is_not_treated_as_answer_content) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
