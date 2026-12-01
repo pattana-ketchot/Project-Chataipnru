@@ -1,9 +1,23 @@
 # เส้นทางเดียวกับ Caddyfile ของ production ต่างกันแค่ฟังที่พอร์ต 80 แบบ http
 # เพราะ https ทำที่อุโมงค์ด้านนอกแล้ว
 :80 {
+	# IP จริงของผู้ใช้
+	#
+	# backend จำกัดจำนวนคำขอต่อ IP โดยอ่าน "รายการท้ายสุด" ของ X-Forwarded-For
+	# (20 ครั้งต่อนาที 200 ครั้งต่อชั่วโมง) แต่คำขอจากภายนอกทุกคำขอเข้ามาทางอุโมงค์
+	# Cloudflare ตัวเดียว Caddy จึงเห็นทุกคนเป็น IP เดียวกัน และทุกคนจะใช้โควตาร่วมกัน
+	# อุโมงค์ส่ง IP จริงมาใน Cf-Connecting-Ip (ผู้ใช้ปลอมค่านี้ผ่าน Cloudflare ไม่ได้)
+	# จึงใช้ค่านั้นเมื่อมี ไม่มีก็ใช้ IP ของคู่สนทนาตามเดิม (เช่น เปิดจากเครื่องนี้เอง)
+	map {http.request.header.Cf-Connecting-Ip} {real_ip} {
+		"" {remote_host}
+		default {http.request.header.Cf-Connecting-Ip}
+	}
+
 	handle /api/chat {
 		rewrite * /chat-web
-		reverse_proxy backend:8000
+		reverse_proxy backend:8000 {
+			header_up X-Forwarded-For {real_ip}
+		}
 	}
 	handle /api/sci-connect-news* {
 		reverse_proxy webapi:3001
@@ -13,7 +27,9 @@
 	}
 	handle /api/* {
 		uri strip_prefix /api
-		reverse_proxy backend:8000
+		reverse_proxy backend:8000 {
+			header_up X-Forwarded-For {real_ip}
+		}
 	}
 	handle /assets/* {
 		root * /srv/web
