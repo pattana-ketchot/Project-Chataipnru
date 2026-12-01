@@ -1,0 +1,140 @@
+@startuml er-docs
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+
+set separator none
+skinparam dpi 100
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBorderColor black
+skinparam sequenceGroupHeaderFontColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam titleBackgroundColor white
+skinparam legendBackgroundColor white
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam folder {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam usecase {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam participant {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam ranksep 55
+skinparam nodesep 30
+skinparam shadowing false
+skinparam defaultFontSize 13
+hide circle
+
+entity "users" as users {
+  id : uuid <<PK>>
+  ..
+  
+}
+entity "recommendations" as recos {
+  id : uuid <<PK>>
+  ..
+  
+}
+
+package "เอกสาร มคอ.2 และคลังเวกเตอร์" {
+  entity "courses" as courses {
+    id : uuid <<PK>>
+    --
+    title : text
+    is_active : boolean
+  }
+  entity "course_documents" as docs {
+    id : uuid <<PK>>
+    --
+    course_id : uuid <<FK>>
+    uploaded_by : uuid <<FK, null ได้>>
+    original_filename, file_sha256
+    storage_path, extraction_status
+  }
+  entity "course_chunks" as chunks {
+    id : uuid <<PK>>
+    --
+    course_id : uuid <<FK>>
+    document_id : uuid <<FK>>
+    chunk_index : int
+    page_number : int
+    content : text
+    embedding : vector(1024)
+  }
+}
+
+package "แคชและสถิติ (ไม่มี FK)" {
+  entity "chat_answer_cache" as cache {
+    question_key : text <<PK>>
+    --
+    corpus_version : text
+    status, reply
+    citations : jsonb
+    hits, created_at, last_used_at
+  }
+  entity "llm_usage_daily" as usage {
+    day : date <<PK>>
+    event : text <<PK>>
+    --
+    n : bigint
+    updated_at : timestamptz
+  }
+}
+
+courses ||--o{ docs
+courses ||--o{ chunks
+courses ||--o{ recos
+docs ||--o{ chunks
+users |o--o{ docs
+@enduml

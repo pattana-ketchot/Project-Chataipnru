@@ -1,0 +1,75 @@
+@startuml dfd-level1a
+' ===== ฉบับสำหรับสไลด์ =====================================================
+' สร้างจาก source/dfd-level1a.puml ของชุด SCI_ADVISOR_REPORT (31 ต.ค. 2569)
+' ต่างจากฉบับรูปเล่มที่จุดเดียว: ป้ายบนเส้นเป็น "ข้อความ" ไม่ใช่เลขอ้างตาราง
+' เพราะคนดูสไลด์ไม่มีตารางเลขอยู่ในมือ
+' ฉบับรูปเล่มยังเป็นต้นฉบับ — ถ้าแก้โครงภาพ ให้แก้ที่ชุด Downloads แล้วรันสคริปต์นี้ซ้ำ
+' แก้ 1 พ.ย. 2569 รอบตรวจของ Codex — ใช้ทะเบียนหมายเลขกลางชุดเดียว
+'   ทะเบียนอยู่ที่ DFD_REGISTER.md ในโฟลเดอร์เดียวกัน
+'   ก่อนแก้ หมายเลขขัดกันเอง เช่น level1 ใช้ P4 = เปรียบเทียบ แต่ level1a ใช้ P4 = บัญชี
+'   และ D1 เป็นคนละความหมายในสองภาพ
+'   เปลี่ยน P4/P5/P6 เดิม เป็น P5/P6/P7 ตามทะเบียนกลาง เพราะ P4 ถูกใช้โดย
+'     "เปรียบเทียบสาขา" ใน dfd-level1 แล้ว
+'   ข่าวที่ดึงมาเขียนลง D10 ข่าวภายนอก (web.external_news) ไม่ใช่ D5 เนื้อหาเว็บ
+'     ที่มา: backend/app/jobs/sync_sci_news.py บรรทัด 28-33 insert into web.external_news
+'   เปลี่ยนชื่อ actor เป็น E2 ผู้ดูแลระบบ ให้ตรงกับ Context และ use-case-admin
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 14
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+left to right direction
+
+rectangle "E2 ผู้ดูแลระบบ" as u
+rectangle "E4 เว็บไซต์คณะ" as f
+
+usecase "P5\nบัญชีและสิทธิ์" as p5
+usecase "P6\nเนื้อหาและไฟล์" as p6
+usecase "P7\nดึงข่าวจากเว็บคณะ" as p7
+
+database "D1 บัญชีและเซสชัน" as d1
+database "D5 เนื้อหาเว็บ" as d5
+database "D7 ไฟล์บนดิสก์" as d7
+database "D10 ข่าวภายนอก" as d10
+
+u --> p5 : อีเมลและรหัสผ่าน
+p5 --> u : โทเคนและระดับสิทธิ์
+d1 --> p5 : บัญชี role และ status
+p5 --> d1 : เซสชันและผลเข้าใช้
+
+u --> p6 : เนื้อหา · ไฟล์ · ค่าตั้งโมเดล AI
+p6 --> u : ผลการบันทึก
+p5 --> p6 : ระดับสิทธิ์ที่ตรวจแล้ว
+p6 --> d5 : เนื้อหาที่แก้ไข
+p6 --> d7 : ไฟล์ที่อัปโหลด
+
+p7 --> f : คำขอหน้าข่าว
+f --> p7 : เนื้อหาข่าว
+p7 --> d10 : ข่าวที่ดึงมา
+
+caption DFD Level 1 ส่วนผู้ดูแล (P5-P7) — P7 เป็นงานตามเวลา (backend/app/jobs/sync_sci_news.py) ไม่ใช่การกดของผู้ดูแล แม้จะสั่งเองได้ผ่าน /site-admin/sync-news
+@enduml

@@ -1,0 +1,101 @@
+@startuml architecture
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+set separator none
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam folder {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam ranksep 70
+skinparam nodesep 35
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ArrowFontSize 11
+
+actor "ผู้ใช้ทั่วไป" as user
+actor "ผู้ดูแล" as admin
+
+rectangle "เซิร์ฟเวอร์เดียว — Docker Compose" {
+
+  rectangle "1. caddy\nเปิดพอร์ต 80 / 443" as caddy
+  rectangle "2. backend\nFastAPI พอร์ต 8000" as be
+  database "3. postgres\npgvector pg16" as pg
+  rectangle "4. ollama\nbge-m3 / qwen2.5:3b" as ol
+  rectangle "5. webapi\nNode พอร์ต 3001" as webapi
+  rectangle "6. frontend\nNext.js พอร์ต 3000" as oldfe
+  rectangle "7. db-viewer\nadminer 127.0.0.1\nเข้าผ่าน SSH tunnel" as adminer
+
+  folder "หน้าเว็บ (ไฟล์นิ่ง)\n" as web
+  folder "เอกสาร มคอ.2\nและไฟล์อัปโหลด" as files
+  rectangle "ingest-worker\nสั่งรันเมื่อนำเข้าเอกสาร" as worker
+}
+
+rectangle "Google Gemini API" as gemini
+rectangle "เว็บไซต์คณะ" as faculty
+
+user -[#black]-> caddy : 1
+admin -[#black]-> caddy : 2
+
+caddy --> be : 3
+caddy --> webapi : 4
+caddy --> web : 5
+
+be --> pg
+be --> ol
+be --> files
+be --> gemini
+be --> faculty
+
+webapi --> pg
+oldfe --> be
+adminer --> pg
+
+worker --> pg
+worker --> ol
+worker --> files
+@enduml

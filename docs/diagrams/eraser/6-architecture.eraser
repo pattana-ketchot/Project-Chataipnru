@@ -1,0 +1,50 @@
+// สถาปัตยกรรมระบบบนเครื่องจริง — SCI Advisor
+// วางใน eraser.io แล้วเลือกชนิด Cloud Architecture
+// ที่มา: docs/diagrams/slides/architecture.puml
+// ยืนยันกับ production 1 พ.ย. 2569 — docker ps 7 คอนเทนเนอร์
+//   LLM_MODEL=qwen2.5:3b · EMBED_MODEL=bge-m3 · CHAT_TOP_K=25 · STRUCTURED_ANSWERS=on
+
+ผู้ใช้ทั่วไป [icon: user, color: blue]
+ผู้ดูแลระบบ [icon: shield, color: blue]
+
+เซิร์ฟเวอร์เดียว Docker Compose [icon: docker, color: green] {
+  caddy [label: "caddy พอร์ต 80 / 443 ทางเข้าเดียวจากภายนอก", icon: shield-check]
+  หน้าเว็บ React Vite [label: "หน้าเว็บ React + Vite ไฟล์ static ที่ /srv/web", icon: layout]
+  backend [label: "backend FastAPI พอร์ต 8000", icon: server]
+  งานตามเวลา [label: "งานตามเวลา sync_sci_news อยู่ในโค้ดของ backend", icon: clock]
+  webapi [label: "webapi Node พอร์ต 3001 · 5 เส้นทาง", icon: server]
+  postgres [label: "postgres pgvector pg16", icon: database]
+  ollama [label: "ollama bge-m3 · qwen2.5:3b รันบน CPU", icon: cpu]
+  frontend เดิม [label: "frontend Next.js พอร์ต 3000 ของเดิม เว็บปัจจุบันไม่ใช้", icon: archive]
+  ไฟล์เอกสาร [label: "เอกสาร มคอ.2 และไฟล์อัปโหลด", icon: folder]
+  db-viewer [label: "db-viewer adminer ผูกที่ 127.0.0.1 เข้าผ่าน SSH tunnel", icon: eye]
+  ingest-worker [label: "ingest-worker profile worker · restart no สั่งรันเป็นครั้ง ๆ", icon: play]
+}
+
+Google Gemini API [icon: cloud, color: orange]
+เว็บไซต์คณะ [icon: globe, color: orange]
+Supabase [label: "Supabase (ระบบเดิม)", icon: database, color: gray]
+
+ผู้ใช้ทั่วไป > caddy: HTTPS
+ผู้ดูแลระบบ > caddy: HTTPS
+
+caddy > backend: เส้นทางของเว็บปัจจุบัน /api/chat · /api/site/* · /api/* ที่เหลือ
+caddy > หน้าเว็บ React Vite: เส้นทางของเว็บปัจจุบัน /assets/* และทุกเส้นทางที่เหลือ
+caddy --> webapi: เส้นทางของระบบเดิม /api/sci-connect-news* · /api/admin/*
+
+backend > postgres
+backend > ollama: bge-m3 สร้างเวกเตอร์ เฉพาะขั้นที่ต้องค้นด้วยความหมาย
+backend > ollama: qwen2.5:3b เขียนคำตอบแทนเมื่อ Gemini ล้มและอนุญาตให้ใช้ตัวสำรอง
+backend > Google Gemini API: เขียนคำตอบ ตัวหลัก
+backend > ไฟล์เอกสาร
+
+งานตามเวลา > เว็บไซต์คณะ: ดึงหน้าข่าว
+งานตามเวลา > postgres: เขียน web.external_news
+
+webapi > postgres: แปลงตัวตนผู้ใช้
+webapi --> Supabase: ของระบบเดิม อ่านข่าว ตอบ 200 เมื่อเรียกจริง
+
+ingest-worker > postgres
+ingest-worker > ollama: bge-m3 สร้างเวกเตอร์ตอนนำเข้า
+ingest-worker > ไฟล์เอกสาร
+db-viewer > postgres

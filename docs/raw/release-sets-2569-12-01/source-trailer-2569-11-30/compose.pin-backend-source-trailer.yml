@@ -1,0 +1,3 @@
+services:
+  backend:
+    image: course-advisor-system-backend:source-trailer-2569-11-30

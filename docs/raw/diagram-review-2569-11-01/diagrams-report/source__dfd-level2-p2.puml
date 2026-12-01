@@ -1,0 +1,47 @@
+@startuml dfd-level2-p2
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+top to bottom direction
+rectangle "นักเรียน / ผู้สนใจ" as u
+usecase "P2.1\nด่านข้อมูลตรวจรับ" as a
+usecase "P2.2\nตรวจแคช" as b
+usecase "P2.3\nแนะนำ / ถามกลับ" as c
+usecase "P2.4\nค้นเอกสาร / ค้นซ้ำ" as d
+usecase "P2.5\ngrounding / สร้างคำตอบ" as e
+usecase "P2.6\nตรวจหลักฐาน" as f
+usecase "P2.7\nบันทึกผล" as g
+u --> a : 1
+a --> b : 2
+b --> c : 3
+c --> d : 4
+ d --> e : บริบทเอกสาร
+ e --> f : คำตอบที่สร้าง
+ f --> u : คำตอบและที่มา
+ f --> g : ผลที่บันทึกได้
+@enduml

@@ -1,0 +1,26 @@
+%% แผนภาพบริบทของระบบ Context Diagram — SCI Advisor
+%% ที่มา docs/diagrams/slides/dfd-level0.puml
+%% ไม่แสดงฐานข้อมูลและ Ollama เพราะเป็นส่วนภายในระบบ ไม่ใช่ผู้กระทำภายนอก
+flowchart LR
+    USER["ผู้ใช้ทั่วไป"]
+    ADMIN["ผู้ดูแลระบบ"]
+    SYS(("0<br/>SCI Advisor"))
+    GEMINI["Google Gemini API"]
+    FACULTY["เว็บไซต์คณะ"]
+
+    USER -->|"คำถาม · คำตอบแบบสอบถาม<br/>สาขาที่เลือกเทียบ · คำขอดูหลักสูตร ข่าว อาชีพ"| SYS
+    SYS -->|"คำตอบพร้อมชื่อไฟล์และเลขหน้า<br/>อันดับสาขา · ตารางเทียบ · หลักสูตร ข่าว อาชีพ"| USER
+
+    ADMIN -->|"อีเมลและรหัสผ่าน · เนื้อหา<br/>ไฟล์ที่อัปโหลด · ค่าตั้งโมเดล AI"| SYS
+    SYS -->|"ผลการเข้าสู่ระบบ · ผลการบันทึก"| ADMIN
+
+    SYS -->|"คำถามที่เรียบเรียง · ชิ้นส่วนเอกสาร<br/>อันดับที่คำนวณแล้ว · หลักฐานรายหัวข้อ"| GEMINI
+    GEMINI -->|"ข้อความคำตอบ · คำอธิบายเหตุผล<br/>ค่าที่สกัดได้และบทสรุป"| SYS
+
+    SYS -->|"คำขอหน้าข่าว"| FACULTY
+    FACULTY -->|"เนื้อหาข่าว"| SYS
+
+    classDef ext fill:#fff,stroke:#333,stroke-width:2px
+    classDef proc fill:#eef7ee,stroke:#2a7
+    class USER,ADMIN,GEMINI,FACULTY ext
+    class SYS proc

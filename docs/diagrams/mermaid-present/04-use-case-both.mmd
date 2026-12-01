@@ -1,0 +1,116 @@
+---
+title: แผนภาพยูสเคสภาพรวมระบบ (Use Case Diagram — System Overview)
+config:
+  theme: base
+  themeCSS: |
+    .edgePaths path, .edgePath path, g.edgePaths path, path.flowchart-link,
+    .flowchart-link, .edge-thickness-normal, .edge-thickness-thick,
+    line, polyline {
+      stroke: #111111 !important; stroke-width: 1.4px !important; }
+    .edge-thickness-invisible, path.edge-thickness-invisible, .invisible
+      { stroke: none !important; stroke-width: 0 !important; }
+    text, tspan { fill: #111111 !important; }
+    .cluster rect { fill: #ffffff !important; stroke: #111111 !important;
+                    stroke-width: 1.4px !important; }
+    g[id^="flowchart-figU"] path, g[id^="flowchart-figU"] rect,
+    g[id^="flowchart-figA"] path, g[id^="flowchart-figA"] rect
+      { fill: none !important; stroke: none !important; }
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#111111"
+    primaryTextColor: "#111111"
+    lineColor: "#111111"
+    textColor: "#111111"
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 130
+    padding: 12
+---
+%% รูปคนเป็น data URI แบบอ่านออก แก้ตัวเลขในนั้นได้ตรง ๆ
+%%   circle cx cy r      = หัว
+%%   path M31 25 L31 58  = ลำตัว · M12 36 L50 36 = แขน · สองท่อนท้าย = ขา
+%%   stroke-width='3'    = ความหนาเส้น · %23111111 คือสี #111111
+%% figU ~~~ guest และ admin ~~~ figA เป็นเส้นล่องหน บังคับให้รูปคนอยู่ข้างกล่องชื่อ
+%% ผู้ใช้ทั่วไปอยู่ซ้าย ผู้ดูแลระบบอยู่ขวา สองกรอบขอบเขตอยู่กลาง
+%% S ~~~ T เป็นเส้นล่องหน บังคับให้กรอบของผู้ดูแลไปอยู่ขวาของกรอบผู้ใช้
+flowchart LR
+
+    figU@{ img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='62' height='92' viewBox='0 0 62 92'%3E%3Cg fill='none' stroke='%23111111' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='31' cy='14' r='11'/%3E%3Cpath d='M31 25 L31 58 M12 36 L50 36 M31 58 L17 86 M31 58 L45 86'/%3E%3C/g%3E%3C/svg%3E", w: 62, h: 92, constraint: "on" }
+    guest["ผู้ใช้ทั่วไป"]
+
+    subgraph S["ความสามารถของผู้ใช้ทั่วไป (ไม่ต้องเข้าสู่ระบบ)"]
+        direction TB
+        u1(["ดูรายการสาขา"])
+        u2(["ดูรายละเอียดสาขา"])
+        u3(["ดูข่าวของคณะ"])
+        u4(["ดูข้อมูลอาชีพ"])
+        u5(["ถาม AI"])
+        u6(["ค้นหาสาขาที่เหมาะกับตนเอง"])
+        u7(["เปรียบเทียบสาขา 2-4 สาขา"])
+
+        m1(["ค้นเอกสารด้วยเวกเตอร์"])
+        m2(["แนบที่มาอ้างอิง ชื่อไฟล์และเลขหน้า"])
+        m3(["ตอบจากแคชคำตอบ"])
+        m4(["คำนวณคะแนนความใกล้เคียง"])
+        m5(["อธิบายเหตุผลด้วย AI"])
+        m6(["ดึงค่าที่ตรวจรับแล้ว"])
+    end
+
+    subgraph T["การจัดการข้อมูลของระบบ (ต้องเข้าสู่ระบบ)"]
+        direction TB
+        a1(["เข้าสู่ระบบผู้ดูแล"])
+        a2(["จัดการหลักสูตร"])
+        a3(["จัดการข่าว"])
+        a4(["จัดการคลังความรู้"])
+        a5(["อัปโหลดรูป / เอกสาร"])
+        a6(["ตั้งค่าโมเดล AI"])
+        a7(["ตรวจรับข้อมูลหลักสูตร"])
+        a8(["เผยแพร่ข้อมูลหลักสูตร"])
+
+        s1(["ตรวจสิทธิ์และสถานะอนุมัติ"])
+        s2(["นำเข้าเอกสารเข้าคลังเวกเตอร์"])
+        s3(["ดูหลักฐานเลขหน้าจากเอกสารต้นฉบับ"])
+    end
+
+    admin["ผู้ดูแลระบบ"]
+    figA@{ img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='62' height='92' viewBox='0 0 62 92'%3E%3Cg fill='none' stroke='%23111111' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='31' cy='14' r='11'/%3E%3Cpath d='M31 25 L31 58 M12 36 L50 36 M31 58 L17 86 M31 58 L45 86'/%3E%3C/g%3E%3C/svg%3E", w: 62, h: 92, constraint: "on" }
+
+    figU ~~~ guest
+    guest --- u1
+    guest --- u2
+    guest --- u3
+    guest --- u4
+    guest --- u5
+    guest --- u6
+    guest --- u7
+
+    u5 -.->|"«include»"| m1
+    u5 -.->|"«include»"| m2
+    u5 -.->|"«extend»"| m3
+    u6 -.->|"«include»"| m4
+    u6 -.->|"«extend»"| m5
+    u7 -.->|"«include»"| m6
+
+    S ~~~ T
+
+    a1 --- admin
+    a2 --- admin
+    a3 --- admin
+    a4 --- admin
+    a5 --- admin
+    a6 --- admin
+    a7 --- admin
+    a8 --- admin
+    admin ~~~ figA
+
+    a2 -.->|"«include»"| s1
+    a5 -.->|"«extend»"| s2
+    a7 -.->|"«include»"| s3
+    a8 -.->|"«include»"| s3
+
+    classDef uc fill:#fff,stroke:#111,stroke-width:1.6px
+    classDef plain fill:none,stroke:none
+    class u1,u2,u3,u4,u5,u6,u7,m1,m2,m3,m4,m5,m6 uc
+    class a1,a2,a3,a4,a5,a6,a7,a8,s1,s2,s3 uc
+    class guest,admin uc
+    class figU,figA plain

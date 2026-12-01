@@ -1,0 +1,29 @@
+---
+title: แผนภาพบริบทของระบบ (Context Diagram)
+---
+flowchart LR
+
+    %% ผู้ใช้และระบบภายนอก — สี่เหลี่ยมธรรมดา
+    user["ผู้ใช้ทั่วไป"]
+    admin["ผู้ดูแลระบบ"]
+    gm["Google Gemini API"]
+    fac["เว็บไซต์คณะ"]
+
+    %% กระบวนการ — มีเส้นแบ่งช่องหมายเลข
+    sys@{ shape: div-rect, label: "0<br/>SCI Advisor" }
+
+    %% เส้นข้อมูล
+    user -->|"คำถาม · คำตอบแบบสอบถาม<br/>สาขาที่เลือกเทียบ<br/>คำขอดูหลักสูตร ข่าว อาชีพ"| sys
+    sys -->|"คำตอบพร้อมชื่อไฟล์และเลขหน้า<br/>อันดับสาขา · ตารางเทียบ<br/>หลักสูตร ข่าว อาชีพ"| user
+    admin -->|"อีเมลและรหัสผ่าน · เนื้อหา<br/>ไฟล์ที่อัปโหลด · ค่าตั้งโมเดล AI"| sys
+    sys -->|"ผลการเข้าสู่ระบบ<br/>ผลการบันทึก"| admin
+    sys -->|"คำถามที่เรียบเรียง · ชิ้นส่วนเอกสาร<br/>อันดับที่คำนวณแล้ว<br/>หลักฐานรายหัวข้อ"| gm
+    gm -->|"ข้อความคำตอบ · คำอธิบายเหตุผล<br/>ค่าที่สกัดได้และบทสรุป"| sys
+    sys -->|"คำขอหน้าข่าว"| fac
+    fac -->|"เนื้อหาข่าว"| sys
+
+    classDef ext fill:#fff,stroke:#111,stroke-width:2px
+    classDef proc fill:#fff,stroke:#111,stroke-width:2px
+    classDef store fill:#fff,stroke:#111,stroke-width:2px
+    class user,admin,gm,fac ext
+    class sys proc

@@ -1,0 +1,165 @@
+@startuml er-web
+' แก้ 1 พ.ย. 2569 รอบตรวจของ Codex
+'   ผลตรวจข้อ 7
+'   1. เพิ่มคอลัมน์ provider ที่ db/migrations/010_ai_settings_provider.sql เพิ่มไว้
+'      พร้อม constraint ai_settings_provider_known (gemini | ollama | null)
+'      และ model ที่ migration เดียวกัน drop not null ออกแล้ว
+'   2. กำกับตารางสำรองว่าไม่มี DDL ใน repo แทนที่จะแสดงเหมือนตารางปกติ
+' แก้ 1 พ.ย. 2569 รอบที่ 3 — หลังตรวจ production แบบอ่านอย่างเดียว
+'   ตรวจ production แล้วพบว่า schema web มี 7 ตาราง ไม่ใช่ 5 ตามที่ repo ประกาศ
+'   สองตารางที่เกินคือ news_image_url_backup_20261012 และ ai_settings_backup_switch
+'   ทั้งคู่เป็นตารางสำรอง ไม่มี DDL ใน repo
+'   ยืนยันด้วยว่า web.ai_settings.provider มีอยู่จริงบน production (varchar · null ได้)
+' จัด layout 1 พ.ย. 2569 — เปลี่ยนเฉพาะคำสั่งจัดวาง ไม่แตะป้ายหรือเส้นใด
+'   er-web เดิม 1481x358 สัดส่วน 4.14:1 เตี้ยและกว้างเพราะตารางเรียงเป็นแถวเดียว
+'   ตั้ง top to bottom direction ให้สองแพ็กเกจเรียงลงล่างแทนการเรียงข้าง
+' จัด layout รอบสอง 1 พ.ย. 2569 — ใช้เส้นซ่อนบังคับแถว ไม่แตะความสัมพันธ์ใด
+'   er-web เดิม 1600x358 สัดส่วน 4.47:1 เตี้ยและยาวเพราะ entity 6 ตัวของ schema web
+'   ถูกวางเรียงแถวเดียว · ตัด top to bottom direction ที่ไม่มีผลออก
+'   แล้วใช้เส้นซ่อนดัน ai_settings · external_news · ตารางสำรอง ลงไปแถวที่สอง
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+
+set separator none
+skinparam dpi 100
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBorderColor black
+skinparam sequenceGroupHeaderFontColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam titleBackgroundColor white
+skinparam legendBackgroundColor white
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam folder {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam usecase {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam participant {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam ranksep 55
+skinparam nodesep 30
+skinparam shadowing false
+skinparam defaultFontSize 13
+hide circle
+
+package "schema public (เฉพาะตารางที่ถูกอ้างถึง)" {
+  entity "public.users" as users {
+    id : uuid <<PK>>
+  }
+  entity "public.courses" as courses {
+    id : uuid <<PK>>
+  }
+}
+
+package "schema web" {
+  entity "site_courses" as sc {
+    id : uuid <<PK>>
+    --
+    course_id : uuid <<FK, null ได้>>
+    title, title_en, description
+    detail : jsonb
+    created_by : uuid <<FK, null ได้>>
+    updated_by : uuid <<FK, null ได้>>
+  }
+  entity "news" as news {
+    id : uuid <<PK>>
+    --
+    created_by : uuid <<FK, null ได้>>
+    updated_by : uuid <<FK, null ได้>>
+  }
+  entity "knowledge_articles" as kb {
+    id : uuid <<PK>>
+    --
+    created_by : uuid <<FK, null ได้>>
+    updated_by : uuid <<FK, null ได้>>
+  }
+  entity "ai_settings" as ai {
+    provider : varchar(16) <<null ได้>>
+    model : varchar(255) <<null ได้>>
+    id : smallint <<PK>>
+    --
+    model : text
+    updated_by : uuid <<FK, null ได้>>
+    updated_at : timestamptz
+  }
+  entity "external_news" as enews {
+    id : uuid <<PK>>
+    --
+    slug, published_at, synced_at
+  }
+  entity "ตารางสำรอง 2 ตาราง" as wbak {
+    news_image_url_backup_20261012
+    ai_settings_backup_switch
+    --
+    ไม่มี DDL ใน repo · ยืนยันว่ามีอยู่จริงบน production 1 พ.ย. 2569
+    (ไม่มี PK และไม่มี FK)
+  }
+}
+
+users |o--o{ sc
+users |o--o{ sc
+users |o--o{ news
+users |o--o{ news
+users |o--o{ kb
+users |o--o{ kb
+users |o--o{ ai
+courses |o--o{ sc
+
+' เส้นซ่อนสำหรับจัดแถวเท่านั้น ไม่ใช่ความสัมพันธ์ของข้อมูล
+sc -[hidden]-> ai
+news -[hidden]-> enews
+kb -[hidden]-> wbak
+@enduml

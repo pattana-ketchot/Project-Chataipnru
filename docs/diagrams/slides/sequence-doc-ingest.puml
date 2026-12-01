@@ -1,0 +1,146 @@
+@startuml sequence-doc-ingest
+' แก้ 1 พ.ย. 2569 รอบที่ 4 — ใช้ผลตรวจ production
+'   เติม SKIP LOCKED ที่ภาพเดิมตกไป — pipeline/crawl/approve.py:334
+'   ทำให้รัน worker พร้อมกันหลายตัวได้โดยไม่ยึดงานซ้ำ
+'   ตรวจแล้วว่าส่วนอื่นของภาพตรงกับโค้ด
+'     ขนาดชิ้น 1000 ตัวอักษร ซ้อน 150 — pipeline/chunker.py:30-31
+'     สัญญา embedding bge-m3 / 1024 — pipeline/crawl/approve.py:75-76
+'     ล็อกหลักสูตร FOR SHARE — approve.py:205-215
+'     already_ingested(sha256) — pipeline/ingest.py:80-99
+' ============================================================================
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+skinparam dpi 100
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBorderColor black
+skinparam sequenceGroupHeaderFontColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam titleBackgroundColor white
+skinparam legendBackgroundColor white
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam folder {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam usecase {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam participant {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam defaultFontSize 13
+
+actor "ผู้ดูแล" as admin
+actor "ผู้ดูแล\nเซิร์ฟเวอร์" as ops
+participant "backend" as be
+participant "worker" as w
+participant "ingest.py" as ing
+participant "Ollama" as ol
+database "PostgreSQL" as db
+participant "ดิสก์" as disk
+
+== 1. คนอนุมัติ ==
+
+admin -> be : เปิดหน้าตรวจรับ
+be -> db : อ่าน v_crawl_pending
+db --> be : รายการไฟล์ที่รออนุมัติ
+be --> admin : รายชื่อไฟล์ + sha256
+admin -> be : กดอนุมัติ
+be -> db : เขียน crawl_decisions\n(decision = approve)
+
+== 2. คนสั่งรัน worker ==
+
+ops -> w : docker compose run --rm ingest-worker
+
+w -> ol : ตรวจสัญญา embedding
+ol --> w : ชื่อโมเดลและขนาดเวกเตอร์
+
+break โมเดลไม่ใช่ bge-m3 หรือขนาดไม่ใช่ 1024
+  w --> ops : หยุดทันที ไม่ยึดงานใด
+end
+
+w -> db : ยึดงานด้วย SELECT ... FOR UPDATE OF d SKIP LOCKED\n(ข้ามงานที่ worker อื่นถืออยู่ · ถือ row lock ตลอดงาน)
+w -> disk : อ่านไฟล์จาก staging (อ่านอย่างเดียว)
+w -> w : เทียบ sha256 ของไฟล์จริง\nกับค่าที่บันทึกตอนอนุมัติ
+
+break sha256 ไม่ตรง
+  w --> ops : หยุด — ไม่ใช่ไฟล์ที่ถูกอนุมัติ
+end
+
+w -> db : ล็อกหลักสูตรที่มีอยู่ FOR SHARE
+w -> disk : คัดลอกไฟล์ไป documents/
+
+== 3. สายงานนำเข้าเดิม ==
+
+w -> ing : run()
+ing -> ing : ถอดข้อความทีละหน้า (เก็บเลขหน้า)
+ing -> db : already_ingested(sha256)?
+db --> ing : เคยนำเข้าหรือยัง
+
+alt ยังไม่เคยนำเข้า
+  opt มีหน้าที่เป็นภาพสแกน
+    ing -> ing : เติมข้อความจากผล OCR ที่เตรียมไว้ล่วงหน้า
+  end
+  ing -> ing : ทำความสะอาด แล้วตัดชิ้น 1,000 ตัวอักษร ซ้อนกัน 150
+  loop ทุกชิ้น
+    ing -> ol : embed(ข้อความของชิ้น)
+    ol --> ing : เวกเตอร์ 1024 มิติ
+  end
+  ing -> db : INSERT courses / course_documents / course_chunks\nหนึ่ง transaction ต่อเอกสาร (advisor_ingest)
+  db --> ing : สำเร็จ
+else เคยนำเข้าแล้ว (sha256 ตรงกับของเดิม)
+  ing -> ing : คืนค่าโดยไม่ embed ซ้ำ
+end
+
+ing --> w : จำนวนชิ้นที่เขียน
+
+w -> db : บันทึก ingest_finished_at แล้ว COMMIT\n(ปล่อย row lock ตรงนี้)
+w --> ops : รายงานผล · ออกด้วยรหัส 1 ถ้ามีงานล้ม
+@enduml

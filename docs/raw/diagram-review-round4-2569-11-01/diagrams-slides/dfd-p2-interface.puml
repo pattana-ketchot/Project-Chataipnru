@@ -1,0 +1,67 @@
+@startuml dfd-p2-interface
+' ===== ฉบับสำหรับสไลด์ =====================================================
+' สร้างจาก source/dfd-p2-interface.puml ของชุด SCI_ADVISOR_REPORT (31 ต.ค. 2569)
+' ต่างจากฉบับรูปเล่มที่จุดเดียว: ป้ายบนเส้นเป็น "ข้อความ" ไม่ใช่เลขอ้างตาราง
+' เพราะคนดูสไลด์ไม่มีตารางเลขอยู่ในมือ
+' ฉบับรูปเล่มยังเป็นต้นฉบับ — ถ้าแก้โครงภาพ ให้แก้ที่ชุด Downloads แล้วรันสคริปต์นี้ซ้ำ
+' แก้ 1 พ.ย. 2569 รอบตรวจของ Codex — ใช้ทะเบียนหมายเลขกลางชุดเดียว
+'   ทะเบียนอยู่ที่ DFD_REGISTER.md ในโฟลเดอร์เดียวกัน
+'   ก่อนแก้ หมายเลขขัดกันเอง เช่น level1 ใช้ P4 = เปรียบเทียบ แต่ level1a ใช้ P4 = บัญชี
+'   และ D1 เป็นคนละความหมายในสองภาพ
+'   เพิ่มเส้นผู้ใช้เข้า-ออก ซึ่งภาพเดิมไม่มีทั้งที่เป็นภาพ interface ของ P2
+'   เปลี่ยนชื่อ D6 จาก "ข้อมูลเผยแพร่" เป็นชื่อเดียวกับทะเบียนกลาง
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 14
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+left to right direction
+
+rectangle "E1 ผู้ใช้ทั่วไป" as u
+usecase "P2\nตอบคำถาม" as p
+rectangle "E3 Gemini API" as gm
+
+database "D2 คลังเอกสารและเวกเตอร์" as d2
+database "D3 บทสนทนา" as d3
+database "D4 แคชคำตอบ" as d4
+database "D6 ข้อมูลหลักสูตรที่เผยแพร่" as d6
+database "D8 ตัวนับการเรียกโมเดล" as d8
+
+u --> p : คำถามและประวัติ
+p --> u : คำตอบและที่มา
+d6 --> p : ค่าที่ตรวจรับแล้ว
+p --> d2 : เวกเตอร์ของคำถาม
+d2 --> p : ชิ้นข้อความ + เลขหน้า
+d4 --> p : คำตอบที่เคยตอบ
+p --> d4 : คีย์คำถาม + คำตอบใหม่
+p --> d3 : บทสนทนา
+p --> d8 : จำนวนการเรียก
+p --> gm : คำถาม + ชิ้นส่วนเอกสาร
+gm --> p : ข้อความคำตอบ
+
+caption ข้อมูลเข้าออกของ P2 — หมายเลขแหล่งข้อมูลตรงกับ DFD_REGISTER.md
+@enduml

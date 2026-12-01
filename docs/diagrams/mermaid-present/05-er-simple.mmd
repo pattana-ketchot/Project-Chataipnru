@@ -1,0 +1,34 @@
+---
+title: แผนภาพความสัมพันธ์ของข้อมูล — ส่วนบัญชีและบทสนทนา (ฉบับย่อ) · ER Diagram — Accounts and Conversations (Simplified)
+config:
+  flowchart:
+    wrappingWidth: 520
+    nodeSpacing: 40
+    rankSpacing: 130
+    padding: 12
+  themeVariables:
+    fontSize: 14px
+    fontFamily: "Tahoma, 'Leelawadee UI', sans-serif"
+---
+flowchart LR
+
+    users["<b>users</b><br/>id : uuid — PK<br/>email : citext — UNIQUE, NOT NULL<br/>password_hash : text — NOT NULL<br/>role : text — admin · editor · user — NOT NULL<br/>status : text — pending · approved · rejected — NOT NULL"]
+
+    sessions["<b>auth_sessions</b><br/>id : uuid — PK<br/>user_id : uuid → users — FK, NOT NULL<br/>token_hash : text — UNIQUE, NOT NULL<br/>expires_at : timestamptz — NOT NULL<br/>revoked_at : timestamptz — NULL"]
+
+    chats["<b>chat_sessions</b><br/>id : uuid — PK<br/>user_id : uuid → users — FK, NOT NULL<br/>started_at : timestamptz — NOT NULL<br/>ended_at : timestamptz — NULL"]
+
+    msgs["<b>chat_messages</b><br/>id : uuid — PK<br/>session_id : uuid → chat_sessions — FK, NOT NULL<br/>role : text — user · assistant · system — NOT NULL<br/>content : text — NOT NULL<br/>created_at : timestamptz — NOT NULL"]
+
+    courses["<b>courses</b><br/>id : uuid — PK<br/>code : text — UNIQUE, NULL<br/>title : text — NOT NULL<br/>is_active : boolean — NOT NULL"]
+
+    note["ตารางหลักสูตร — แสดงความสัมพันธ์กับเอกสารในอีกภาพ"]
+
+    users ---|"มีเซสชัน  1 : 0..N"| sessions
+    users ---|"เปิดบทสนทนา  1 : 0..N"| chats
+    chats ---|"มีข้อความ  1 : 0..N"| msgs
+
+    classDef er fill:#fff,stroke:#111,stroke-width:2px
+    classDef memo fill:#fff,stroke:#111,stroke-width:1.2px,stroke-dasharray:7 4
+    class users,sessions,chats,msgs,courses er
+    class note memo

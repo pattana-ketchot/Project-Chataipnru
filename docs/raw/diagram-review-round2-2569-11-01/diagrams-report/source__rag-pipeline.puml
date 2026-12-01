@@ -1,0 +1,63 @@
+@startuml rag-pipeline
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+start
+:รับคำถามและประวัติ;
+:ด่านตอบจากโค้ด / ข้อมูลตรวจรับ;
+if (ตอบได้?) then (ได้)
+:เตรียมคำตอบ;
+else (ไม่ได้)
+if (ใช้แคชได้และพบคำตอบ?) then (พบ)
+:เตรียมคำตอบจากแคช;
+else (ไม่พบ)
+:ด่านแนะนำ / ถามกลับ / ตรวจฐานรอบสอง;
+if (ยังต้องค้นเอกสาร?) then (ใช่)
+:สร้าง embedding ด้วย bge-m3;
+:ค้น ANN ผลไม่เกิน top_k=25;
+if (ต้องเรียบเรียง / แปล?) then (ใช่)
+:เรียบเรียง → embedding ใหม่ → ค้นซ้ำ;
+endif
+:grounding verdict;
+if (ตอบจากหลักฐานได้?) then (ได้)
+:เตรียมบริบทสำหรับโมเดล;
+else (ไม่ได้)
+:เตรียมคำตอบตามผลตัดสิน;
+endif
+else (ไม่)
+:เตรียมคำตอบจากด่าน;
+endif
+endif
+endif
+:ส่ง header จาก Prepared.source\nแยกจาก citations หลังตอบ;
+if (ต้องสร้างคำตอบใหม่?) then (ใช่)
+:Gemini สตรีมคำตอบ\nfallback Ollama ก่อน token แรกเท่านั้น;
+:ตรวจข้ออ้าง / คัดหน้ารองรับ\nต่อท้ายรายการที่มาเมื่อมี;
+else (ไม่)
+:ส่งคำตอบที่เตรียมไว้;
+endif
+:บันทึกผล / แคช / สถิติตามเงื่อนไข;
+stop
+@enduml

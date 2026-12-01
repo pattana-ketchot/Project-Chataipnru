@@ -1,0 +1,40 @@
+---
+title: แผนภาพกระแสข้อมูลระดับที่ 1 — ส่วนผู้ดูแล (DFD Level 1 — Administration)
+---
+flowchart LR
+
+    %% ผู้ใช้และระบบภายนอก — สี่เหลี่ยมธรรมดา
+    u["ผู้ดูแลระบบ"]
+    f["เว็บไซต์คณะ"]
+
+    %% กระบวนการ — มีเส้นแบ่งช่องหมายเลข
+    p5@{ shape: div-rect, label: "P5<br/>บัญชีและสิทธิ์" }
+    p6@{ shape: div-rect, label: "P6<br/>เนื้อหาและไฟล์" }
+    p7@{ shape: div-rect, label: "P7<br/>ดึงข่าวจากเว็บคณะ" }
+
+    %% แหล่งเก็บข้อมูล — กล่องปิด มีเส้นแบ่งช่องรหัส D
+    d1@{ shape: lin-rect, label: "D1  บัญชีและเซสชัน" }
+    d5@{ shape: lin-rect, label: "D5  เนื้อหาเว็บ" }
+    d7@{ shape: lin-rect, label: "D7  ไฟล์บนดิสก์" }
+    d10@{ shape: lin-rect, label: "D10  ข่าวภายนอก" }
+
+    %% เส้นข้อมูล
+    u -->|"อีเมลและรหัสผ่าน"| p5
+    p5 -->|"โทเคนและระดับสิทธิ์"| u
+    d1 -->|"บัญชี role และ status"| p5
+    p5 -->|"เซสชันและผลเข้าใช้"| d1
+    u -->|"เนื้อหา · ไฟล์<br/>ค่าตั้งโมเดล AI"| p6
+    p6 -->|"ผลการบันทึก"| u
+    p5 -->|"ระดับสิทธิ์ที่ตรวจแล้ว"| p6
+    p6 -->|"เนื้อหาที่แก้ไข"| d5
+    p6 -->|"ไฟล์ที่อัปโหลด"| d7
+    p7 -->|"คำขอหน้าข่าว"| f
+    f -->|"เนื้อหาข่าว"| p7
+    p7 -->|"ข่าวที่ดึงมา"| d10
+
+    classDef ext fill:#fff,stroke:#111,stroke-width:2px
+    classDef proc fill:#fff,stroke:#111,stroke-width:2px
+    classDef store fill:#fff,stroke:#111,stroke-width:2px
+    class u,f ext
+    class p5,p6,p7 proc
+    class d1,d5,d7,d10 store

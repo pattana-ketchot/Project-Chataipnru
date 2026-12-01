@@ -1,0 +1,46 @@
+@startuml dfd-level1
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+left to right direction
+rectangle "นักเรียน / ผู้สนใจ" as u
+usecase "P1\nข้อมูลหลักสูตรและข่าว" as p1
+usecase "P2\nตอบคำถาม AI\n" as p2
+usecase "P3\nแนะนำ / เปรียบเทียบ" as p3
+database "D5 เนื้อหาเว็บ" as d5
+database "D6 ข้อมูลเผยแพร่" as d6
+u --> p1 : 1
+p1 --> u : 2
+u --> p2 : 3
+p2 --> u : 4
+u --> p3 : 5
+p3 --> u : 6
+d5 --> p1 : 7
+d6 --> p1 : 8
+d6 --> p3 : 9
+@enduml

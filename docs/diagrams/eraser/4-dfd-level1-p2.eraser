@@ -1,0 +1,31 @@
+// DFD Level 1 — ส่วนตอบคำถามด้วย AI
+// วางใน eraser.io แล้วเลือกชนิด Flowchart
+// ที่มา: docs/diagrams/slides/dfd-level1-p2.puml
+// เป็นการตัดเฉพาะส่วนของภาพ Level 1 มาแสดง ไม่ใช่ Level 2
+
+ผู้ใช้ทั่วไป [shape: oval, icon: user, color: blue]
+
+P2 ตอบคำถาม [shape: oval, color: green]
+
+แหล่งข้อมูล [color: gray] {
+  ข้อมูลหลักสูตรที่เผยแพร่ [shape: cylinder, icon: database]
+  คลังเอกสารและเวกเตอร์ [shape: cylinder, icon: database]
+  แคชคำตอบ [shape: cylinder, icon: database]
+  บทสนทนา [shape: cylinder, icon: database]
+  ตัวนับการเรียกโมเดล [shape: cylinder, icon: database]
+}
+
+Google Gemini API [shape: oval, icon: cloud, color: orange]
+
+ผู้ใช้ทั่วไป > P2 ตอบคำถาม: คำถามและประวัติ
+P2 ตอบคำถาม > ผู้ใช้ทั่วไป: คำตอบ + ชื่อไฟล์และเลขหน้า
+
+ข้อมูลหลักสูตรที่เผยแพร่ > P2 ตอบคำถาม: ค่าที่ตรวจรับแล้ว (ตอบได้โดยไม่เรียกโมเดล)
+คลังเอกสารและเวกเตอร์ > P2 ตอบคำถาม: ชิ้นข้อความใกล้เคียง + เลขหน้า
+แคชคำตอบ > P2 ตอบคำถาม: คำตอบที่เคยตอบ
+P2 ตอบคำถาม > แคชคำตอบ: คีย์คำถาม + คำตอบใหม่
+P2 ตอบคำถาม > บทสนทนา: บทสนทนา
+P2 ตอบคำถาม > ตัวนับการเรียกโมเดล: จำนวนการเรียก
+
+P2 ตอบคำถาม > Google Gemini API: คำถาม + ชิ้นส่วนเอกสาร
+Google Gemini API > P2 ตอบคำถาม: ข้อความคำตอบ

@@ -1,0 +1,156 @@
+@startuml er
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+
+set separator none
+skinparam dpi 100
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBorderColor black
+skinparam sequenceGroupHeaderFontColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam titleBackgroundColor white
+skinparam legendBackgroundColor white
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam folder {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam usecase {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam participant {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam ranksep 55
+skinparam nodesep 30
+skinparam shadowing false
+skinparam defaultFontSize 13
+hide circle
+
+package "บัญชีผู้ใช้" {
+  entity "users" as users {
+    id : uuid <<PK>>
+    --
+    email : citext <<unique>>
+    password_hash : text
+    password_scheme : text
+    supabase_user_id : uuid
+    role : admin | editor | user
+    status : pending | approved | rejected
+    is_active : boolean
+    failed_login_count : int
+    locked_until : timestamptz
+  }
+  entity "user_profiles" as profiles {
+    user_id : uuid <<PK, FK>>
+    --
+    education_level, field_of_study
+    skills, interests
+  }
+  entity "user_requirements" as reqs {
+    id : uuid <<PK>>
+    --
+    user_id : uuid <<FK>>
+    req_type, req_value, priority
+  }
+  entity "auth_sessions" as sessions {
+    id : uuid <<PK>>
+    --
+    user_id : uuid <<FK>>
+    token_hash : text
+    user_agent, expires_at, revoked_at
+  }
+  entity "auth_tokens" as tokens {
+    id : uuid <<PK>>
+    --
+    user_id : uuid <<FK>>
+    purpose : password_reset | email_verify
+    token_hash, expires_at, used_at
+  }
+  entity "migration_007_user_backup" as bak {
+    user_id : uuid <<PK, FK>>
+  }
+}
+
+package "บทสนทนาและผลแนะนำ" {
+  entity "chat_sessions" as chats {
+    id : uuid <<PK>>
+    --
+    user_id : uuid <<FK>>
+  }
+  entity "chat_messages" as msgs {
+    id : uuid <<PK>>
+    --
+    session_id : uuid <<FK>>
+    role : user | assistant | system
+    content : text
+  }
+  entity "recommendations" as recos {
+    id : uuid <<PK>>
+    --
+    user_id : uuid <<FK>>
+    course_id : uuid <<FK>>
+    session_id : uuid <<FK, null ได้>>
+  }
+}
+
+users ||--o| profiles
+users ||--o{ reqs
+users ||--o{ sessions
+users ||--o{ tokens
+users ||--o{ chats
+users ||--o{ recos
+users ||--o| bak
+
+chats ||--o{ msgs
+chats |o--o{ recos
+@enduml

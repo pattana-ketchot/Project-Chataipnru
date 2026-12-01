@@ -1,0 +1,99 @@
+@startuml dfd-level1b
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+skinparam dpi 100
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBorderColor black
+skinparam sequenceGroupHeaderFontColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam titleBackgroundColor white
+skinparam legendBackgroundColor white
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam folder {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam usecase {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam participant {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam ranksep 55
+skinparam nodesep 30
+skinparam shadowing false
+skinparam ArrowFontSize 11
+skinparam defaultFontSize 13
+rectangle "ผู้ดูแล\n(เนื้อหา / ระบบ)" as staff
+rectangle "ผู้ดูแลเซิร์ฟเวอร์" as ops
+usecase "P7\nตรวจรับและอนุมัติ\nไฟล์ที่เตรียมไว้" as P7
+usecase "P8\nนำเข้าเอกสาร\nเข้าคลังเวกเตอร์" as P8
+usecase "P9\nสกัดข้อมูลหลักสูตร\nตรวจรับ และเผยแพร่" as P9
+database "D9 การอนุมัตินำเข้า" as D9
+database "D7 ไฟล์บนดิสก์" as D7
+database "D2 คลังเอกสารและเวกเตอร์" as D2
+database "D6 ข้อมูลหลักสูตรที่เผยแพร่" as D6
+staff --> P7 : 1
+P7 --> staff : 2
+D9 --> P7 : 3
+P7 --> D9 : 4
+ops --> P8 : 5
+P8 --> ops : 6
+D9 --> P8 : 7
+P8 --> D9 : 8
+D7 --> P8 : 9
+P8 --> D7 : 10
+P8 --> D2 : 11
+ops --> P9 : 12
+P9 --> ops : 13
+D2 --> P9 : 14
+P9 --> D6 : 15
+@enduml

@@ -1,0 +1,68 @@
+@startuml dfd-level1-p34
+' ===== DFD Level 1 ส่วนผู้ใช้งาน — ภาพย่อยสำหรับสไลด์ =====================
+' สร้าง 1 พ.ย. 2569 จาก dfd-level1.puml ซึ่งเป็นภาพรวมฉบับเต็ม
+' **ไม่ใช่ Level 2** เป็นการตัดเฉพาะส่วนของภาพ Level 1 เดียวกันมาแสดง
+' ชื่อกล่อง หมายเลข P และข้อความบนเส้น คัดลอกจากภาพรวมทุกตัวอักษร
+' ถ้าแก้ภาพรวม ต้องสร้างชุดนี้ใหม่ด้วย ไม่งั้นสองชุดจะไม่ตรงกัน
+' ส่วนที่แสดงในภาพนี้: ส่วนแนะนำและเปรียบเทียบสาขา
+' แก้การจัดวาง 1 พ.ย. 2569
+'   ครั้งแรก P4 ถูกดันไปคอลัมน์หลัง Gemini เพราะทั้งคู่ต่อกับ Gemini เป็นลูกโซ่
+'   ทำให้เส้นจากผู้ใช้ไป P4 ยาวข้ามภาพ · ใช้ together มัด P3 กับ P4 ให้อยู่คอลัมน์เดียวกัน
+'   Gemini จึงไปอยู่คอลัมน์ถัดไปเอง · ไม่แตะเส้นหรือข้อความใด
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 14
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 140
+skinparam nodesep 45
+left to right direction
+
+rectangle "ผู้ใช้ทั่วไป" as u
+
+together {
+  usecase "P3\nแนะนำสาขา" as p3
+  usecase "P4\nเปรียบเทียบสาขา" as p4
+}
+
+database "คลังเอกสารและเวกเตอร์" as d2
+database "ข้อมูลหลักสูตรที่เผยแพร่" as d6
+database "รายการหลักสูตรที่เปิดรับ\n(ไฟล์ในโค้ด)" as d11
+
+rectangle "Google Gemini API" as gm
+
+' จัดวาง: ผู้ใช้ซ้าย สองกระบวนการกลาง แหล่งข้อมูลและ Gemini ขวา
+u --> p3 : คำตอบแบบสอบถาม
+p3 --> u : อันดับสาขา + คะแนน + เหตุผล
+d2 --> p3 : เวกเตอร์และชื่อหลักสูตร
+d11 --> p3 : รายชื่อหลักสูตรที่คณะเปิดรับ
+p3 --> gm : อันดับและหลักฐานที่คำนวณแล้ว
+gm --> p3 : ข้อความอธิบายเหตุผล
+u --> p4 : สาขาที่เลือก 2-4 สาขา
+p4 --> u : ตารางเปรียบเทียบ
+d6 --> p4 : ค่าที่คนตรวจแล้ว (v_live_values)
+d2 --> p4 : ข้อความจากเอกสารของแต่ละสาขา
+p4 --> gm : หลักฐานรายหัวข้อ
+gm --> p4 : ค่าที่สกัดได้และบทสรุป
+@enduml

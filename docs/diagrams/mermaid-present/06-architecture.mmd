@@ -1,0 +1,52 @@
+---
+title: สถาปัตยกรรมระบบ (System Architecture)
+---
+flowchart TB
+
+    user["ผู้ใช้ทั่วไป"]
+    admin["ผู้ดูแลระบบ"]
+
+    subgraph SRV["เซิร์ฟเวอร์เดียว — Docker Compose"]
+        direction TB
+        caddy["caddy<br/>พอร์ต 80 / 443<br/>ทางเข้าเดียวจากภายนอก"]
+        web[/"หน้าเว็บ React + Vite<br/>build เป็นไฟล์ static<br/>mount เข้า caddy ที่ /srv/web"/]
+        be["backend<br/>FastAPI พอร์ต 8000"]
+        job["งานตามเวลา sync_sci_news<br/>(อยู่ในโค้ดของ backend)"]
+        webapi["webapi<br/>Node พอร์ต 3001 · 5 เส้นทาง"]
+        pg[("postgres<br/>pgvector pg16")]
+        ol["ollama<br/>bge-m3 · qwen2.5:3b<br/>รันบน CPU"]
+        oldfe["frontend (Next.js พอร์ต 3000)<br/>ของเดิม ยังรันอยู่<br/>เว็บปัจจุบันไม่ได้ใช้เส้นทางนี้"]
+        files[/"เอกสาร มคอ.2<br/>และไฟล์อัปโหลด"/]
+        adminer["db-viewer (adminer)<br/>ผูกไว้ที่ 127.0.0.1 เข้าผ่าน SSH tunnel"]
+        worker["ingest-worker<br/>profile worker · restart no<br/>สั่งรันเป็นครั้ง ๆ"]
+    end
+
+    gemini["Google Gemini API"]
+    faculty["เว็บไซต์คณะ"]
+
+    user --> caddy
+    admin --> caddy
+
+    caddy -->|"เส้นทางของเว็บปัจจุบัน<br/>/api/chat · /api/site/* · /api/* ที่เหลือ"| be
+    caddy -->|"เส้นทางของระบบเดิม<br/>/api/sci-connect-news* · /api/admin/*"| webapi
+    caddy -->|"เส้นทางของเว็บปัจจุบัน<br/>/assets/* และทุกเส้นทางที่เหลือ"| web
+
+    be --> pg
+    be -->|"bge-m3 — สร้างเวกเตอร์<br/>เฉพาะขั้นที่ต้องค้นด้วยความหมาย"| ol
+    be -->|"qwen2.5:3b — เขียนคำตอบแทน<br/>เมื่อ Gemini ล้มและอนุญาตให้ใช้ตัวสำรอง"| ol
+    be -->|"เขียนคำตอบ (ตัวหลัก)"| gemini
+    be --> files
+
+    job -->|"ดึงหน้าข่าว"| faculty
+    job -->|"เขียน web.external_news"| pg
+
+    webapi -->|"แปลงตัวตนผู้ใช้"| pg
+
+    worker --> pg
+    worker -->|"bge-m3 — สร้างเวกเตอร์ตอนนำเข้า"| ol
+    worker --> files
+    adminer --> pg
+
+    classDef n fill:#fff,stroke:#111,stroke-width:2px
+    class user,admin,caddy,web,be,job,webapi,pg,ol,oldfe,files,adminer,worker,gemini,faculty n
+    style SRV fill:#fff,stroke:#111,stroke-width:1.5px

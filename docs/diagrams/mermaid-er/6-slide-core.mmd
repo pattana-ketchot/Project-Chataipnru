@@ -1,0 +1,73 @@
+---
+title: แผนภาพความสัมพันธ์ของข้อมูล (ER Diagram) — ข้อมูลในระบบ SCI Advisor
+config:
+  theme: base
+  themeCSS: |
+    rect, line, path, polyline, polygon { stroke: #111111 !important; }
+    rect { fill: #ffffff !important; stroke-width: 1.8px !important; }
+    text, tspan { fill: #111111 !important; }
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#111111"
+    primaryTextColor: "#111111"
+    lineColor: "#111111"
+    textColor: "#111111"
+    attributeBackgroundColorOdd: "#ffffff"
+    attributeBackgroundColorEven: "#ffffff"
+---
+%% แสดงเฉพาะ 6 ตารางหลักที่เลือกมา รายละเอียดครบอยู่ในภาคผนวก
+%% ที่มา db/schema.sql และ db/migrations/007_web_auth.sql
+erDiagram
+
+    users {
+        uuid id PK "NOT NULL"
+        citext email UK "NOT NULL"
+        text role "NOT NULL · admin | editor | user"
+        text status "NOT NULL · pending | approved | rejected"
+        boolean is_active "NOT NULL"
+    }
+
+    chat_sessions {
+        uuid id PK "NOT NULL"
+        uuid user_id FK "NOT NULL"
+        timestamptz started_at "NOT NULL"
+        timestamptz ended_at "NULL"
+    }
+
+    chat_messages {
+        uuid id PK "NOT NULL"
+        uuid session_id FK "NOT NULL"
+        text role "NOT NULL · user | assistant | system"
+        text content "NOT NULL"
+        timestamptz created_at "NOT NULL"
+    }
+
+    courses {
+        uuid id PK "NOT NULL"
+        text code UK "NULL"
+        text title "NOT NULL"
+        boolean is_active "NOT NULL"
+    }
+
+    course_documents {
+        uuid id PK "NOT NULL"
+        uuid course_id FK "NOT NULL"
+        text original_filename "NOT NULL"
+        text file_sha256 "NOT NULL"
+        uuid uploaded_by FK "NULL"
+    }
+
+    course_chunks {
+        uuid id PK "NOT NULL"
+        uuid course_id FK "NOT NULL"
+        uuid document_id FK "NOT NULL"
+        integer chunk_index "NOT NULL"
+        vector embedding "NOT NULL · 1024 มิติ"
+    }
+
+    users ||--o{ chat_sessions : "เปิดบทสนทนา"
+    chat_sessions ||--o{ chat_messages : "มีข้อความ"
+    users |o--o{ course_documents : "อัปโหลดโดย"
+    courses ||--o{ course_documents : "มีเอกสาร"
+    courses ||--o{ course_chunks : "มีชิ้นข้อความ"
+    course_documents ||--o{ course_chunks : "ถูกตัดเป็นชิ้น"

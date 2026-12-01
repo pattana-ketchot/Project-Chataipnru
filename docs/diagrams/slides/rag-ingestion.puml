@@ -1,0 +1,47 @@
+@startuml rag-ingestion
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+start
+:คนอนุมัติ PDF และสั่ง worker\nรายละเอียดใน sequence-doc-ingest;
+:ตรวจ embedding contract และ sha256;
+if (ผ่าน?) then (ผ่าน)
+:ตรวจเอกสารซ้ำ;
+if (ยังไม่เคยนำเข้า?) then (ใหม่)
+:ถอดข้อความพร้อมเลขหน้า;
+:เติม OCR ที่เตรียมและตรวจไว้ ถ้ามี;
+:ทำความสะอาด;
+:ตัดชิ้น 1000 ตัวอักษร / overlap 150;
+:embedding bge-m3 / 1024 มิติ;
+:เขียนเอกสารและ chunks\ntransaction ต่อเอกสาร;
+else (ซ้ำ)
+:ไม่ embedding ซ้ำ;
+endif
+:worker บันทึกผลและจบงาน;
+else (ไม่ผ่าน)
+:หยุดและรายงานสาเหตุ;
+endif
+stop
+@enduml

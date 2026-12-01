@@ -1,0 +1,76 @@
+@startuml sequence-ai-chat
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+actor "ผู้ใช้" as u
+participant "หน้าเว็บ" as web
+participant "Backend" as b
+database "PostgreSQL" as db
+participant "Ollama" as ol
+participant "Gemini" as gm
+u -> web : ส่งคำถาม
+web -> b : /api/chat ผ่าน Caddy → /chat-web
+b -> b : prepare_answer()
+alt ด่านโค้ด / ข้อมูลตรวจรับตอบได้
+ b -> db : อ่านข้อมูลที่จำเป็น
+ db --> b : ข้อมูลหลักสูตร
+ b -> b : เตรียมคำตอบสำเร็จรูป
+else ด่านแรกตอบไม่ได้
+ opt ไม่มีประวัติ จึงใช้แคชได้
+ b -> db : question_key + corpus_version
+ db --> b : คำตอบแคช หรือไม่พบ
+ end
+ alt พบคำตอบจากแคช
+ b -> b : เตรียมคำตอบจากแคช
+ else ไม่พบ / ใช้แคชไม่ได้
+ b -> b : ด่านแนะนำ / ถามกลับ / ตรวจฐานรอบสอง
+ alt ด่านนี้ตอบได้
+ b -> b : เตรียมคำตอบ
+ else ต้องใช้ RAG
+ ref over b,gm : ค้นเอกสารและตรวจหลักฐาน
+ b -> b : เตรียมบริบทหรือคำตอบไม่มีข้อมูล
+ end
+ end
+end
+b --> web : HTTP header จาก Prepared.source\nแหล่งอ้างอิงแยกจากท้ายคำตอบ
+alt คำตอบเตรียมไว้แล้ว
+ b --> web : ส่งคำตอบก้อนเดียว
+else ต้องให้โมเดลเขียน
+ b -> gm : chat_stream()
+ alt สำเร็จ
+ gm --> b : ข้อความสตรีม
+ else ล้มก่อน token แรก
+ b -> ol : fallback qwen2.5:3b
+ ol --> b : ข้อความ หรือเหตุขัดข้อง
+ else ล้มหลังเริ่มสตรีม
+ b -> b : ไม่สลับโมเดลกลางสตรีม
+ end
+ b --> web : ข้อความ / แจ้งเหตุขัดข้อง
+ b -> b : ตรวจหลักฐานของคำตอบที่สร้าง\nเมื่อสร้างคำตอบสำเร็จ
+ b --> web : รายการที่มาท้ายคำตอบ
+end
+b -> db : บันทึกผลเมื่อเข้าเงื่อนไขการบันทึกและแคช
+web --> u : แสดงผล
+@enduml

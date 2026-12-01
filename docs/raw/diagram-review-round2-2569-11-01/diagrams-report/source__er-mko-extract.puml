@@ -1,0 +1,125 @@
+@startuml er-mko-extract
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+hide circle
+package "มาจาก schema public " {
+  entity "public.courses" as pcourses {
+    id : uuid <<PK>> · 24 แถว
+  }
+  entity "public.course_documents" as pdocs {
+    id : uuid <<PK>> · 31 แถว
+  }
+}
+
+
+package "ขั้นที่ 1 — เก็บเอกสารเป็นหน้า ๆ และรอบการสกัด" {
+  entity "extraction_runs" as runs {
+    id : uuid <<PK>>
+    document_id : uuid <<FK -> public.course_documents>>
+  }
+  entity "document_pages" as pages {
+    document_id : uuid <<PK, FK -> public.course_documents>>
+    page_number : int <<PK>>
+  }
+  entity "document_sections" as sections {
+    id : uuid <<PK>>
+    document_id <<FK -> public.course_documents>>
+    run_id <<FK -> extraction_runs>>
+  }
+}
+
+
+package "ขั้นที่ 2 — หลักฐาน (หัวใจของสายงานนี้)" {
+  entity "evidence" as evid {
+    id : uuid <<PK>>
+    --
+    (document_id, page_start) <<FK ผสมชุดที่ 1>>
+    (document_id, page_end)   <<FK ผสมชุดที่ 2>>
+    section_id <<FK -> document_sections, SET NULL>>
+    run_id     <<FK -> extraction_runs>>
+  }
+}
+
+
+package "ขั้นที่ 3 — ค่าที่สกัดได้ (ยังไม่เผยแพร่)" {
+  entity "curricula" as curr {
+    id : uuid <<PK>>
+    course_id <<FK -> public.courses>>
+    primary_document_id <<FK -> public.course_documents>>
+    program_id <<FK -> programs>> (NULL ทั้งหมด)
+  }
+  entity "field_values" as fv {
+    id : uuid <<PK>>
+    curriculum_id, document_id, evidence_id, run_id <<FK>>
+  }
+  entity "field_value_evidence" as fve {
+    field_value_id <<FK>>
+    evidence_id <<FK>>
+  }
+  entity "list_items" as li {
+    id : uuid <<PK>>
+    curriculum_id, document_id, evidence_id, run_id <<FK>>
+  }
+  entity "review_decisions" as rev {
+    id : uuid <<PK>>
+    document_id <<FK -> public.course_documents>>
+  }
+}
+
+
+package "ตารางที่ยังว่าง (0 แถว — โค้ดรองรับแล้วแต่ยังไม่ใช้)" {
+  entity "programs · subjects\ncredit_groups · learning_outcomes" as empty {
+    programs           0 แถว  (curricula.program_id จึง NULL ทั้งหมด)
+    subjects           0 แถว
+    credit_groups      0 แถว
+    learning_outcomes  0 แถว
+    ..
+    ทั้งสี่ตารางมี FK ไป curricula / evidence / extraction_runs ครบ
+  }
+}
+
+pdocs ||--o{ runs
+pdocs ||--o{ pages
+pdocs ||--o{ sections
+pdocs ||--o{ rev
+pcourses ||--o{ curr
+pdocs ||--o| curr
+runs ||--o{ sections
+runs ||--o{ evid
+pages ||--o{ evid
+sections |o--o{ evid
+curr ||--o{ fv
+curr ||--o{ li
+evid ||--o{ fv
+evid ||--o{ li
+fv ||--o{ fve
+evid ||--o{ fve
+curr ||--o{ empty
+evid ||--o{ empty
+@enduml

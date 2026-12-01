@@ -1,0 +1,52 @@
+@startuml dfd-level1-p1
+' ===== DFD Level 1 ส่วนผู้ใช้งาน — ภาพย่อยสำหรับสไลด์ =====================
+' สร้าง 1 พ.ย. 2569 จาก dfd-level1.puml ซึ่งเป็นภาพรวมฉบับเต็ม
+' **ไม่ใช่ Level 2** เป็นการตัดเฉพาะส่วนของภาพ Level 1 เดียวกันมาแสดง
+' ชื่อกล่อง หมายเลข P และข้อความบนเส้น คัดลอกจากภาพรวมทุกตัวอักษร
+' ถ้าแก้ภาพรวม ต้องสร้างชุดนี้ใหม่ด้วย ไม่งั้นสองชุดจะไม่ตรงกัน
+' ส่วนที่แสดงในภาพนี้: ส่วนแสดงหลักสูตร ข่าว และอาชีพ
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 14
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 140
+skinparam nodesep 45
+left to right direction
+
+rectangle "ผู้ใช้ทั่วไป" as u
+
+usecase "P1\nแสดงหลักสูตร ข่าว อาชีพ" as p1
+
+database "เนื้อหาเว็บ" as d5
+database "ข้อมูลหลักสูตรที่เผยแพร่" as d6
+database "ข่าวภายนอก" as d10
+
+' จัดวาง: ผู้ใช้ซ้าย กระบวนการกลาง แหล่งข้อมูลขวา
+u --> p1 : คำขอดูหลักสูตร ข่าว อาชีพ
+p1 --> u : รายการหลักสูตร ข่าว อาชีพ
+d5 --> p1 : เนื้อหาเว็บ
+d6 --> p1 : ข้อมูลหลักสูตรที่ตรวจรับแล้ว
+d10 --> p1 : เนื้อหาข่าว
+@enduml

@@ -1,0 +1,42 @@
+---
+title: แผนภาพงานปฏิบัติการ — การนำเข้าและเผยแพร่ (Operations — Ingestion and Publishing)
+---
+flowchart LR
+
+    %% ผู้ใช้และระบบภายนอก — สี่เหลี่ยมธรรมดา
+    staff["ผู้ดูแลระบบ"]
+    ops["ผู้ดูแลเซิร์ฟเวอร์"]
+
+    %% กระบวนการ — มีเส้นแบ่งช่องหมายเลข
+    op1@{ shape: div-rect, label: "OP1<br/>ตรวจรับและอนุมัติ<br/>ไฟล์ที่เตรียมไว้" }
+    op2@{ shape: div-rect, label: "OP2<br/>นำเข้าเอกสาร<br/>เข้าคลังเวกเตอร์" }
+    op3@{ shape: div-rect, label: "OP3<br/>สกัดข้อมูลหลักสูตร<br/>ตรวจรับ และเผยแพร่" }
+
+    %% แหล่งเก็บข้อมูล — กล่องปิด มีเส้นแบ่งช่องรหัส D
+    d9@{ shape: lin-rect, label: "D9  การอนุมัตินำเข้า" }
+    d7@{ shape: lin-rect, label: "D7  ไฟล์บนดิสก์" }
+    d2@{ shape: lin-rect, label: "D2  คลังเอกสารและเวกเตอร์" }
+    d6@{ shape: lin-rect, label: "D6  ข้อมูลหลักสูตรที่เผยแพร่" }
+
+    %% เส้นข้อมูล
+    staff -->|"คำสั่งอนุมัติไฟล์"| op1
+    op1 -->|"รายการไฟล์ที่รออนุมัติ<br/>+ ค่า sha256"| staff
+    d9 -->|"รายการไฟล์ที่<br/>crawler เตรียมไว้"| op1
+    op1 -->|"ระเบียนการอนุมัติ<br/>(decision = approve)"| d9
+    ops -->|"คำสั่งรันตัวนำเข้า"| op2
+    op2 -->|"จำนวนชิ้นที่เขียน<br/>รหัสออกเมื่อมีงานล้ม"| ops
+    d9 -->|"การอนุมัติที่ยังไม่ถูกถอน"| op2
+    op2 -->|"สำเนาไฟล์ที่นำเข้าแล้ว"| d7
+    d7 -->|"ไฟล์ PDF จาก staging"| op2
+    op2 -->|"ระเบียนเอกสาร + ชิ้นข้อความ<br/>+ เวกเตอร์ 1024 มิติ"| d2
+    ops -->|"คำสั่งสกัด / ตรวจรับ<br/>เผยแพร่"| op3
+    op3 -->|"ผลการตรวจรับ<br/>+ เลขการเผยแพร่"| ops
+    d2 -->|"ข้อความของเอกสารต้นฉบับ"| op3
+    op3 -->|"ค่าที่สกัดได้ + หลักฐานเลขหน้า<br/>+ การเผยแพร่"| d6
+
+    classDef ext fill:#fff,stroke:#111,stroke-width:2px
+    classDef proc fill:#fff,stroke:#111,stroke-width:2px
+    classDef store fill:#fff,stroke:#111,stroke-width:2px
+    class staff,ops ext
+    class op1,op2,op3 proc
+    class d9,d7,d2,d6 store

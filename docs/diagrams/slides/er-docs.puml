@@ -1,0 +1,174 @@
+@startuml er-docs
+' แก้ 1 พ.ย. 2569 รอบตรวจของ Codex
+'   ผลตรวจข้อ 6 — uploaded_by เป็น nullable (schema.sql ไม่มี NOT NULL)
+'   เส้นเดิม users ||--o{ docs บังคับเกินกว่าที่ DDL กำหนด
+' แก้ 1 พ.ย. 2569 — ตัดบรรทัด caption ออกจากภาพ
+'   ข้อความที่เคยอยู่ใต้ภาพย้ายไปที่ คำบรรยายใต้ภาพ.md ในโฟลเดอร์เดียวกัน
+'   เพื่อให้พิมพ์ลงสไลด์หรือเล่มรายงานเองได้ ไม่ติดมากับภาพ
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+
+set separator none
+skinparam dpi 100
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBorderColor black
+skinparam sequenceGroupHeaderFontColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam titleBackgroundColor white
+skinparam legendBackgroundColor white
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam folder {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam usecase {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam participant {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam ranksep 55
+skinparam nodesep 30
+skinparam shadowing false
+skinparam defaultFontSize 13
+hide circle
+
+package "บัญชีผู้ดูแลระบบ" {
+  entity "users" as users {
+    id : uuid <<PK>>
+    --
+    email : citext <<UNIQUE>>
+    password_hash : text
+    role : admin | editor | user
+    status : pending | approved | rejected
+    is_admin : boolean <<คำนวณจาก role>>
+  }
+}
+
+package "เอกสาร มคอ.2 และคลังเวกเตอร์" {
+  entity "courses" as courses {
+    id : uuid <<PK>>
+    --
+    code : text <<UNIQUE>>
+    title : text
+    is_active : boolean
+  }
+  entity "course_documents" as docs {
+    id : uuid <<PK>>
+    --
+    course_id : uuid <<FK -> courses>>
+    uploaded_by : uuid <<FK -> users, null ได้>>
+    original_filename, file_sha256
+    storage_path, page_count
+    extraction_status
+    --
+    <<UNIQUE (course_id, file_sha256)>>
+  }
+  entity "course_chunks" as chunks {
+    id : uuid <<PK>>
+    --
+    course_id : uuid <<FK -> courses>>
+    document_id : uuid <<FK -> course_documents>>
+    chunk_index : int
+    page_number : int
+    content : text
+    embedding : vector(1024)
+    --
+    <<UNIQUE (document_id, chunk_index)>>
+  }
+}
+
+package "บทสนทนาและผลแนะนำ" {
+  entity "chat_sessions" as sess {
+    id : uuid <<PK>>
+    --
+    user_id : uuid <<FK -> users>>
+  }
+  entity "recommendations" as recs {
+    id : uuid <<PK>>
+    --
+    user_id : uuid <<FK -> users>>
+    course_id : uuid <<FK -> courses>>
+    session_id : uuid <<FK -> chat_sessions, SET NULL>>
+    score : numeric
+    rationale : text
+    retrieved_chunk_ids : uuid[]
+  }
+}
+
+package "แคชและตัวนับ (ไม่มี FK)" {
+  entity "chat_answer_cache" as cache {
+    question_key : text <<PK>>
+    --
+    corpus_version, status
+    reply, citations
+    hits, created_at, last_used_at
+  }
+  entity "llm_usage_daily" as usage {
+    (day, event) <<PK ผสม>>
+    --
+    n : bigint
+    updated_at : timestamptz
+  }
+}
+
+courses ||--o{ docs
+courses ||--o{ chunks
+docs ||--o{ chunks
+users |o--o{ docs
+users ||--o{ sess
+users ||--o{ recs
+courses ||--o{ recs
+sess |o--o{ recs
+
+@enduml

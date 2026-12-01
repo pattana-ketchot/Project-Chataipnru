@@ -1,0 +1,71 @@
+@startuml dfd-level0
+' ===== ฉบับสำหรับสไลด์ =====================================================
+' สร้างจาก source/dfd-level0.puml ของชุด SCI_ADVISOR_REPORT (31 ต.ค. 2569)
+' ต่างจากฉบับรูปเล่มที่จุดเดียว: ป้ายบนเส้นเป็น "ข้อความ" ไม่ใช่เลขอ้างตาราง
+' เพราะคนดูสไลด์ไม่มีตารางเลขอยู่ในมือ
+' ฉบับรูปเล่มยังเป็นต้นฉบับ — ถ้าแก้โครงภาพ ให้แก้ที่ชุด Downloads แล้วรันสคริปต์นี้ซ้ำ
+' แก้ 1 พ.ย. 2569 — ให้ตรงกับระบบที่ deploy ใช้งานจริง
+'   ตัด actor "ผู้ดูแลเซิร์ฟเวอร์" ออก เพราะภาพนี้ไม่รวมงานปฏิบัติการ
+'   (การนำเข้าเอกสารและการเผยแพร่อยู่ในภาพ dfd-level1b)
+'   รวม "ผู้ดูแลเนื้อหา / ระบบ" เป็น "ผู้ดูแลระบบ" ให้ตรงกับ use-case-admin
+'   ไม่ใส่ฐานข้อมูลและ Ollama เพราะเป็นส่วนภายในระบบ ไม่ใช่ผู้กระทำภายนอก
+'   ไม่มี site-sync ในภาพนี้ เพราะยังไม่ deploy
+' แก้ 1 พ.ย. 2569 รอบตรวจของ Codex — ใช้ทะเบียนหมายเลขกลางชุดเดียว
+'   ทะเบียนอยู่ที่ DFD_REGISTER.md ในโฟลเดอร์เดียวกัน
+'   ก่อนแก้ หมายเลขขัดกันเอง เช่น level1 ใช้ P4 = เปรียบเทียบ แต่ level1a ใช้ P4 = บัญชี
+'   และ D1 เป็นคนละความหมายในสองภาพ
+'   เพิ่มรหัส E1-E4 ให้ผู้กระทำภายนอก และระบุใน caption ว่า dfd-level1b เป็นภาพ
+'   งานปฏิบัติการ ไม่ใช่การแตก process 0 จึงไม่ต้อง balance ผู้กระทำกับภาพนี้
+'   (Codex ข้อ 3 — ของเดิมตัดผู้ดูแลเซิร์ฟเวอร์ออกจาก context แต่ level1b ยังมี)
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 14
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+left to right direction
+
+rectangle "E1 ผู้ใช้ทั่วไป" as user
+rectangle "E2 ผู้ดูแลระบบ" as admin
+rectangle "E3 Google Gemini API" as gemini
+rectangle "E4 เว็บไซต์คณะ" as faculty
+
+usecase "0\nSCI Advisor" as sys
+
+user --> sys : คำถาม · คำตอบแบบสอบถาม\nสาขาที่เลือกเทียบ · คำขอดูหลักสูตร ข่าว อาชีพ
+sys --> user : คำตอบพร้อมชื่อไฟล์และเลขหน้า\nอันดับสาขา · ตารางเทียบ · หลักสูตร ข่าว อาชีพ
+
+admin --> sys : อีเมลและรหัสผ่าน\nเนื้อหา · ไฟล์ที่อัปโหลด · ค่าตั้งโมเดล AI
+sys --> admin : ผลการเข้าสู่ระบบ\nผลการบันทึก
+
+sys --> gemini : คำถามที่เรียบเรียง + ชิ้นส่วนเอกสาร
+gemini --> sys : ข้อความคำตอบ
+
+sys --> faculty : คำขอหน้าข่าว
+faculty --> sys : เนื้อหาข่าว
+
+caption Context Diagram ของระบบที่เปิดใช้งานจริง — แตกเป็น Level 1 สามภาพ (dfd-level1 · dfd-level1a) · งานนำเข้าและเผยแพร่เป็นงานปฏิบัติการ อยู่ใน dfd-level1b ซึ่งไม่ใช่การแตก process 0
+@enduml

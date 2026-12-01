@@ -1,0 +1,30 @@
+---
+title: แผนภาพกระแสข้อมูลระดับที่ 1 — ส่วนแนะนำสาขา (DFD Level 1 — Programme Recommendation)
+---
+flowchart LR
+
+    %% ผู้ใช้และระบบภายนอก — สี่เหลี่ยมธรรมดา
+    u["ผู้ใช้ทั่วไป"]
+    gm["Google Gemini API"]
+
+    %% กระบวนการ — มีเส้นแบ่งช่องหมายเลข
+    p3@{ shape: div-rect, label: "P3<br/>แนะนำสาขา" }
+
+    %% แหล่งเก็บข้อมูล — กล่องปิด มีเส้นแบ่งช่องรหัส D
+    d2@{ shape: lin-rect, label: "D2  คลังเอกสารและเวกเตอร์" }
+    d11@{ shape: lin-rect, label: "D11  รายการหลักสูตรที่เปิดรับ<br/>(ไฟล์ในโค้ด)" }
+
+    %% เส้นข้อมูล
+    u -->|"คำตอบแบบสอบถาม"| p3
+    p3 -->|"อันดับสาขา + คะแนน<br/>+ เหตุผล"| u
+    d2 -->|"เวกเตอร์และ<br/>ชื่อหลักสูตร"| p3
+    d11 -->|"รายชื่อหลักสูตร<br/>ที่คณะเปิดรับ"| p3
+    p3 -->|"อันดับและหลักฐาน<br/>ที่คำนวณแล้ว"| gm
+    gm -->|"ข้อความอธิบายเหตุผล"| p3
+
+    classDef ext fill:#fff,stroke:#111,stroke-width:2px
+    classDef proc fill:#fff,stroke:#111,stroke-width:2px
+    classDef store fill:#fff,stroke:#111,stroke-width:2px
+    class u,gm ext
+    class p3 proc
+    class d2,d11 store

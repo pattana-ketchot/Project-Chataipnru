@@ -1,0 +1,103 @@
+---
+title: แผนภาพยูสเคสภาพรวมระบบ (Use Case Diagram — System Overview)
+config:
+  theme: base
+  themeCSS: |
+    .edgePaths path, .edgePath path, g.edgePaths path, path.flowchart-link,
+    .flowchart-link, .edge-thickness-normal, .edge-thickness-thick,
+    line, polyline {
+      stroke: #111111 !important; stroke-width: 1.4px !important; }
+    text, tspan { fill: #111111 !important; }
+    .cluster rect { fill: #ffffff !important; stroke: #111111 !important;
+                    stroke-width: 1.4px !important; }
+    g[id^="flowchart-figU"] path, g[id^="flowchart-figU"] rect,
+    g[id^="flowchart-figA"] path, g[id^="flowchart-figA"] rect
+      { fill: none !important; stroke: none !important; }
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#111111"
+    primaryTextColor: "#111111"
+    lineColor: "#111111"
+    textColor: "#111111"
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 150
+    padding: 12
+---
+%% ที่มา docs/diagrams/slides/use-case.puml และ use-case-admin.puml
+%% ฉบับที่คุมผังได้เต็มที่คือ docs/diagrams/uml-svg/uml-1-usecase.png
+flowchart LR
+
+    figU@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MiIgaGVpZ2h0PSIxNTAiIHZpZXdCb3g9IjAgMCA2MiAxNTAiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjMxIiBjeT0iNzIiIHI9IjExIi8+PHBhdGggZD0iTTMxIDgzIEwzMSAxMTYgTTEyIDk0IEw1MCA5NCBNMzEgMTE2IEwxNyAxNDQgTTMxIDExNiBMNDUgMTQ0Ii8+PC9nPjwvc3ZnPg==", w: 62, h: 150, constraint: "on" }
+    guest["ผู้ใช้ทั่วไป"]
+    figA@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MiIgaGVpZ2h0PSIxNTAiIHZpZXdCb3g9IjAgMCA2MiAxNTAiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjMxIiBjeT0iNzIiIHI9IjExIi8+PHBhdGggZD0iTTMxIDgzIEwzMSAxMTYgTTEyIDk0IEw1MCA5NCBNMzEgMTE2IEwxNyAxNDQgTTMxIDExNiBMNDUgMTQ0Ii8+PC9nPjwvc3ZnPg==", w: 62, h: 150, constraint: "on" }
+    admin["ผู้ดูแลระบบ"]
+
+    subgraph S["ขอบเขตระบบ SCI Advisor"]
+        direction TB
+        u1(["ดูรายการสาขา"])
+        u2(["ดูรายละเอียดสาขา"])
+        u3(["ดูข่าวของคณะ"])
+        u4(["ดูข้อมูลอาชีพ"])
+        u5(["ถาม AI"])
+        u6(["ค้นหาสาขาที่เหมาะกับตนเอง"])
+        u7(["เปรียบเทียบสาขา 2-4 สาขา"])
+
+        m1(["ค้นเอกสารด้วยเวกเตอร์"])
+        m2(["แนบที่มาอ้างอิง ชื่อไฟล์และเลขหน้า"])
+        m3(["ตอบจากแคชคำตอบ"])
+        m4(["คำนวณคะแนนความใกล้เคียง"])
+        m5(["อธิบายเหตุผลด้วย AI"])
+        m6(["ดึงค่าที่ตรวจรับแล้ว"])
+
+        a1(["เข้าสู่ระบบผู้ดูแล"])
+        a2(["จัดการหลักสูตร"])
+        a3(["จัดการข่าว"])
+        a4(["จัดการคลังความรู้"])
+        a5(["อัปโหลดรูป / เอกสาร"])
+        a6(["ตั้งค่าโมเดล AI"])
+        a7(["ตรวจรับข้อมูลหลักสูตร"])
+        a8(["เผยแพร่ข้อมูลหลักสูตร"])
+
+        s1(["ตรวจสิทธิ์และสถานะอนุมัติ"])
+        s2(["นำเข้าเอกสารเข้าคลังเวกเตอร์"])
+        s3(["ดูหลักฐานเลขหน้าจากเอกสารต้นฉบับ"])
+    end
+
+    guest --- u1
+    guest --- u2
+    guest --- u3
+    guest --- u4
+    guest --- u5
+    guest --- u6
+    guest --- u7
+
+    u5 -.->|"«include»"| m1
+    u5 -.->|"«include»"| m2
+    u5 -.->|"«extend»"| m3
+    u6 -.->|"«include»"| m4
+    u6 -.->|"«extend»"| m5
+    u7 -.->|"«include»"| m6
+
+    a1 --- admin
+    a2 --- admin
+    a3 --- admin
+    a4 --- admin
+    a5 --- admin
+    a6 --- admin
+    a7 --- admin
+    a8 --- admin
+    admin ~~~ figA
+
+    a2 -.->|"«include»"| s1
+    a5 -.->|"«extend»"| s2
+    a7 -.->|"«include»"| s3
+    a8 -.->|"«include»"| s3
+
+    classDef uc fill:#fff,stroke:#111,stroke-width:1.6px
+    classDef plain fill:none,stroke:none
+    class u1,u2,u3,u4,u5,u6,u7,m1,m2,m3,m4,m5,m6 uc
+    class a1,a2,a3,a4,a5,a6,a7,a8,s1,s2,s3 uc
+    class guest,admin uc
+    class figU,figA plain
+    style S fill:#fff,stroke:#111,stroke-width:1.4px

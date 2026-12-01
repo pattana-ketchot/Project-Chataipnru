@@ -1,0 +1,98 @@
+---
+title: แผนภาพความสัมพันธ์ของข้อมูล (ER Diagram)
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#111111"
+    primaryTextColor: "#111111"
+    lineColor: "#111111"
+    textColor: "#111111"
+    attributeBackgroundColorOdd: "#ffffff"
+    attributeBackgroundColorEven: "#ffffff"
+    fontFamily: "Tahoma, 'Leelawadee UI', sans-serif"
+---
+%% หมายเหตุ Mermaid บังคับให้ทุกเส้นมีสัญลักษณ์ปลายเส้น
+%% ใช้ ||--|| ซึ่งเบาที่สุด ไม่มีวงกลมกับตีนกา
+%% ฉบับที่บอกหนึ่งต่อหนึ่ง / หนึ่งต่อหลาย ครบอยู่ใน docs/diagrams/slides/er.puml
+erDiagram
+
+    users {
+        uuid id PK
+        citext email UK
+        text password_hash
+        text password_scheme
+        uuid supabase_user_id "ยังไม่เติมค่า"
+        text role "admin | editor | user"
+        text status "pending | approved | rejected"
+        boolean is_active
+        int failed_login_count
+        timestamptz locked_until
+    }
+
+    user_profiles {
+        uuid user_id PK, FK
+        text education_level
+        text field_of_study
+        text skills
+        text interests
+    }
+
+    user_requirements {
+        uuid id PK
+        uuid user_id FK
+        text req_type
+        text req_value
+        int priority
+    }
+
+    auth_sessions {
+        uuid id PK
+        uuid user_id FK
+        text token_hash "sha256 ของ refresh token"
+        text user_agent
+        timestamptz expires_at
+        timestamptz revoked_at
+    }
+
+    auth_tokens {
+        uuid id PK
+        uuid user_id FK
+        text purpose "password_reset | email_verify"
+        text token_hash
+        timestamptz expires_at
+        timestamptz used_at
+    }
+
+    migration_007_user_backup {
+        uuid user_id PK, FK
+    }
+
+    chat_sessions {
+        uuid id PK
+        uuid user_id FK
+    }
+
+    chat_messages {
+        uuid id PK
+        uuid session_id FK
+        text role "user | assistant | system"
+        text content
+    }
+
+    recommendations {
+        uuid id PK
+        uuid user_id FK
+        uuid course_id FK
+        uuid session_id FK "null ได้"
+    }
+
+    users ||--|| user_profiles : "มีโปรไฟล์"
+    users ||--|| user_requirements : "ระบุความต้องการ"
+    users ||--|| auth_sessions : "มีเซสชัน"
+    users ||--|| auth_tokens : "ขอโทเคน"
+    users ||--|| chat_sessions : "เปิดบทสนทนา"
+    users ||--|| recommendations : "ได้รับผลแนะนำ"
+    users ||--|| migration_007_user_backup : "สำรองก่อนย้ายข้อมูล"
+    chat_sessions ||--|| chat_messages : "มีข้อความ"
+    chat_sessions ||--|| recommendations : "เกิดจากบทสนทนา"

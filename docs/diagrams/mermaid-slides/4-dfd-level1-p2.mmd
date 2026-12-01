@@ -1,0 +1,33 @@
+---
+title: แผนภาพกระแสข้อมูลระดับที่ 1 — ส่วนตอบคำถามด้วย AI
+---
+flowchart LR
+    USER["ผู้ใช้ทั่วไป"]
+    P2(("ตอบคำถาม"))
+    GEMINI["Google Gemini API"]
+
+    D6@{ shape: lin-rect, label: "ข้อมูลหลักสูตร<br/>ที่เผยแพร่" }
+    D2@{ shape: lin-rect, label: "คลังเอกสาร<br/>และเวกเตอร์" }
+    D4@{ shape: lin-rect, label: "แคชคำตอบ" }
+    D3@{ shape: lin-rect, label: "บทสนทนา" }
+    D8@{ shape: lin-rect, label: "ตัวนับ<br/>การเรียกโมเดล" }
+
+    USER -->|"คำถามและประวัติ"| P2
+    P2 -->|"คำตอบ + ชื่อไฟล์<br/>และเลขหน้า"| USER
+
+    D6 -->|"ค่าที่ตรวจรับแล้ว<br/>ตอบได้โดยไม่เรียกโมเดล"| P2
+    D2 -->|"ชิ้นข้อความใกล้เคียง<br/>+ เลขหน้า"| P2
+    D4 -->|"คำตอบที่เคยตอบ"| P2
+    P2 -->|"คีย์คำถาม<br/>+ คำตอบใหม่"| D4
+    P2 -->|"บทสนทนา"| D3
+    P2 -->|"จำนวนการเรียก"| D8
+
+    P2 -->|"คำถาม<br/>+ ชิ้นส่วนเอกสาร"| GEMINI
+    GEMINI -->|"ข้อความคำตอบ"| P2
+
+    classDef ext fill:#fff,stroke:#333,stroke-width:2px
+    classDef proc fill:#fff,stroke:#333,stroke-width:2px
+    classDef store fill:#fff,stroke:#333
+    class USER,GEMINI ext
+    class P2 proc
+    class D2,D3,D4,D6,D8 store

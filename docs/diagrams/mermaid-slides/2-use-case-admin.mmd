@@ -1,0 +1,28 @@
+%% กรณีใช้งานของผู้ดูแลระบบ — SCI Advisor
+%% ที่มา docs/diagrams/slides/use-case-admin.puml
+%% ภาพนี้สรุปเฉพาะบทบาทผู้ดูแลระบบ ไม่ได้แสดงรายละเอียดทุกระดับสิทธิ์
+%% ระบบจริงมีสองระดับ — backend/app/api/deps.py:57 require_staff · :69 require_admin_role
+flowchart LR
+    A["ผู้ดูแลระบบ"]
+    LOGIN(["เข้าสู่ระบบผู้ดูแล"])
+
+    subgraph MANAGE["การจัดการข้อมูลของระบบ"]
+        direction TB
+        M1(["จัดการหลักสูตร"])
+        M2(["จัดการข่าว"])
+        M3(["จัดการคลังความรู้"])
+        M4(["อัปโหลดรูป / เอกสาร"])
+        M5(["ตั้งค่าโมเดล AI"])
+    end
+
+    A --- LOGIN
+    A --- M1
+    A --- M2
+    A --- M3
+    A --- M4
+    A --- M5
+
+    classDef actor fill:#fff,stroke:#333,stroke-width:2px
+    classDef uc fill:#fff,stroke:#555
+    class A actor
+    class LOGIN,M1,M2,M3,M4,M5 uc

@@ -1,0 +1,72 @@
+%% ความสัมพันธ์ข้อมูล — คลังเอกสารและเวกเตอร์
+%% ที่มา docs/diagrams/slides/er-docs.puml · db/schema.sql · db/migrations/007,008
+%% users คือบัญชีของทีมผู้ดูแล ไม่ใช่สมาชิกนักเรียน — เว็บฝั่งผู้ใช้ไม่มีระบบสมัครสมาชิก
+%% uploaded_by เป็น null ได้ เอกสารจึงอาจไม่มีผู้อัปโหลดที่ระบุตัวได้
+erDiagram
+    users ||--o{ course_documents : "uploaded_by"
+    users ||--o{ chat_sessions : "user_id"
+    users ||--o{ recommendations : "user_id"
+    courses ||--o{ course_documents : "course_id"
+    courses ||--o{ course_chunks : "course_id"
+    courses ||--o{ recommendations : "course_id"
+    course_documents ||--o{ course_chunks : "document_id"
+    chat_sessions ||--o{ recommendations : "session_id"
+
+    users {
+        uuid id PK
+        citext email UK
+        text password_hash
+        text role "admin editor user"
+        text status "pending approved rejected"
+        boolean is_admin "คำนวณจาก role"
+    }
+    courses {
+        uuid id PK
+        text code UK
+        text title
+        boolean is_active
+    }
+    course_documents {
+        uuid id PK
+        uuid course_id FK
+        uuid uploaded_by FK "null ได้"
+        text original_filename
+        text file_sha256
+        text storage_path
+        int page_count
+        text extraction_status
+    }
+    course_chunks {
+        uuid id PK
+        uuid course_id FK
+        uuid document_id FK
+        int chunk_index
+        int page_number
+        text content
+        vector1024 embedding
+    }
+    chat_sessions {
+        uuid id PK
+        uuid user_id FK
+    }
+    recommendations {
+        uuid id PK
+        uuid user_id FK
+        uuid course_id FK
+        uuid session_id FK "null ได้"
+        numeric score
+        text rationale
+    }
+    chat_answer_cache {
+        text question_key PK
+        text corpus_version
+        text status
+        text reply
+        jsonb citations
+        int hits
+    }
+    llm_usage_daily {
+        date day PK
+        text event PK
+        bigint n
+    }

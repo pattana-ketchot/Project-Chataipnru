@@ -1,0 +1,60 @@
+%% สถาปัตยกรรมระบบบนเครื่องจริง — SCI Advisor
+%% ที่มา docs/diagrams/slides/architecture.puml
+%% ยืนยันกับ production 1 พ.ย. 2569 — docker ps 7 คอนเทนเนอร์
+%%   LLM_MODEL=qwen2.5:3b · EMBED_MODEL=bge-m3 · CHAT_TOP_K=25 · STRUCTURED_ANSWERS=on
+%% เส้นทึบ = เส้นทางที่เว็บปัจจุบันใช้ · เส้นประ = เส้นทางของระบบเดิม
+flowchart LR
+    USER["ผู้ใช้ทั่วไป"]
+    ADMIN["ผู้ดูแลระบบ"]
+
+    subgraph SRV["เซิร์ฟเวอร์เดียว — Docker Compose"]
+        direction TB
+        CADDY["caddy<br/>พอร์ต 80 / 443<br/>ทางเข้าเดียวจากภายนอก"]
+        WEB["หน้าเว็บ React + Vite<br/>ไฟล์ static ที่ /srv/web"]
+        BE["backend<br/>FastAPI พอร์ต 8000"]
+        JOB["งานตามเวลา sync_sci_news<br/>อยู่ในโค้ดของ backend"]
+        API["webapi<br/>Node พอร์ต 3001 · 5 เส้นทาง"]
+        PG[("postgres<br/>pgvector pg16")]
+        OL["ollama<br/>bge-m3 · qwen2.5:3b<br/>รันบน CPU"]
+        OLDFE["frontend Next.js พอร์ต 3000<br/>ของเดิม เว็บปัจจุบันไม่ใช้"]
+        FILES[("เอกสาร มคอ.2<br/>และไฟล์อัปโหลด")]
+        VIEW["db-viewer adminer<br/>ผูกที่ 127.0.0.1<br/>เข้าผ่าน SSH tunnel"]
+        WORKER["ingest-worker<br/>สั่งรันเป็นครั้ง ๆ"]
+    end
+
+    GEMINI["Google Gemini API"]
+    FACULTY["เว็บไซต์คณะ"]
+    SUPA["Supabase<br/>ระบบเดิม"]
+
+    USER -->|"HTTPS"| CADDY
+    ADMIN -->|"HTTPS"| CADDY
+
+    CADDY ==>|"/api/chat · /api/site/* · /api/*"| BE
+    CADDY ==>|"/assets/* และที่เหลือ"| WEB
+    CADDY -.->|"เส้นทางของระบบเดิม"| API
+
+    BE --> PG
+    BE -->|"bge-m3 สร้างเวกเตอร์<br/>เฉพาะขั้นที่ต้องค้นด้วยความหมาย"| OL
+    BE -->|"qwen2.5:3b เขียนคำตอบแทน<br/>เมื่อ Gemini ล้มและอนุญาต"| OL
+    BE -->|"เขียนคำตอบ ตัวหลัก"| GEMINI
+    BE --> FILES
+
+    JOB -->|"ดึงหน้าข่าว"| FACULTY
+    JOB -->|"เขียน web.external_news"| PG
+
+    API -->|"แปลงตัวตนผู้ใช้"| PG
+    API -.->|"อ่านข่าวของเดิม ตอบ 200 เมื่อเรียกจริง"| SUPA
+
+    WORKER --> PG
+    WORKER -->|"bge-m3 สร้างเวกเตอร์ตอนนำเข้า"| OL
+    WORKER --> FILES
+    VIEW --> PG
+
+    classDef ext fill:#fff,stroke:#333,stroke-width:2px
+    classDef svc fill:#fff,stroke:#555
+    classDef store fill:#f7f7f7,stroke:#777
+    classDef old fill:#f0f0f0,stroke:#999,stroke-dasharray:4 3
+    class USER,ADMIN,GEMINI,FACULTY ext
+    class CADDY,WEB,BE,JOB,API,OL,WORKER,VIEW svc
+    class PG,FILES store
+    class OLDFE,SUPA old

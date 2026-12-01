@@ -1,0 +1,86 @@
+@startuml use-case
+' แก้ 1 พ.ย. 2569 รอบตรวจของ Codex
+'   ผลตรวจข้อ 2 — หลักฐานฝั่งหน้าเว็บเปลี่ยนจาก frontend/app (Next.js ของเดิม)
+'   มาเป็น D:/workspace/LastProject/src ซึ่งเป็น React + Vite ที่ใช้งานจริง
+'   เส้นทางสาธารณะ 14 เส้นทาง ไม่มี /login หรือ /register มีแต่ /admin/*
+'   เพิ่ม "ดูข้อมูลอาชีพ" เพราะมีหน้า /careers เรียก /api/career-lists ภาพเดิมตกไป
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBorderColor black
+skinparam sequenceGroupHeaderFontColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam titleBackgroundColor white
+skinparam legendBackgroundColor white
+skinparam ranksep 50
+skinparam nodesep 25
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam usecase {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+
+left to right direction
+
+actor "ผู้ใช้ทั่วไป" as guest
+
+rectangle "ความสามารถของผู้ใช้ทั่วไป (ไม่ต้องเข้าสู่ระบบ)" {
+  usecase "ดูรายการสาขา" as UC1
+  usecase "ดูรายละเอียดสาขา" as UC2
+  usecase "ดูข่าวของคณะ" as UC3
+  usecase "ถาม AI" as UC4
+  usecase "เปรียบเทียบสาขา 2-4 สาขา" as UC5
+  usecase "ค้นหาสาขาที่เหมาะกับตนเอง" as UC6
+  usecase "ดูข้อมูลอาชีพ" as UC7
+}
+
+guest --> UC1
+guest --> UC2
+guest --> UC3
+guest --> UC4
+guest --> UC5
+guest --> UC6
+guest --> UC7
+@enduml

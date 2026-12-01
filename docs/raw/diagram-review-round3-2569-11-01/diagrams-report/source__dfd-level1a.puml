@@ -1,0 +1,51 @@
+@startuml dfd-level1a
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+left to right direction
+rectangle "ผู้ดูแล" as u
+usecase "P4\nบัญชีและสิทธิ์" as p4
+usecase "P5\nเนื้อหาและไฟล์" as p5
+usecase "P6\nดึงข่าว" as p6
+database "D1 บัญชี / เซสชัน" as d1
+database "D5 เนื้อหาเว็บ" as d5
+database "D7 ไฟล์" as d7
+rectangle "เว็บไซต์คณะ" as f
+u --> p4 : 1
+p4 --> u : 2
+d1 --> p4 : 3
+p4 --> d1 : 4
+u --> p5 : 5
+p5 --> u : 6
+p4 --> p5 : 7
+p5 --> d5 : 8
+p5 --> d7 : 9
+p6 --> f : 10
+f --> p6 : 11
+p6 --> d5 : 12
+@enduml

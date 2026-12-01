@@ -1,0 +1,55 @@
+---
+title: แผนภาพยูสเคส — ผู้ใช้ทั่วไป (Use Case Diagram — General User)
+config:
+  theme: base
+  themeCSS: |
+    .edgePaths path, .edgePath path, g.edgePaths path, path.flowchart-link,
+    .flowchart-link, .edge-thickness-normal, .edge-thickness-thick,
+    line, polyline {
+      stroke: #111111 !important; stroke-width: 1.4px !important; }
+    text, tspan { fill: #111111 !important; }
+    g[id^="flowchart-fig"] path,
+    g[id^="flowchart-fig"] rect,
+    g[id^="flowchart-fig"] polygon { fill: none !important; stroke: none !important; }
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#111111"
+    primaryTextColor: "#111111"
+    lineColor: "#111111"
+    textColor: "#111111"
+  flowchart:
+    nodeSpacing: 12
+    rankSpacing: 120
+    padding: 14
+---
+%% ที่มา docs/diagrams/slides/use-case.puml
+%% actor แยกเป็นสองโหนด — รูปคนไม่มีกรอบ ส่วนชื่ออยู่ในกรอบและเป็นจุดที่เส้นมาต่อ
+flowchart LR
+
+    fig@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MiIgaGVpZ2h0PSIyMTAiIHZpZXdCb3g9IjAgMCA2MiAyMTAiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjMxIiBjeT0iMTMwIiByPSIxMSIvPjxwYXRoIGQ9Ik0zMSAxNDEgTDMxIDE3NCBNMTIgMTUyIEw1MCAxNTIgTTMxIDE3NCBMMTcgMjA0IE0zMSAxNzQgTDQ1IDIwNCIvPjwvZz48L3N2Zz4=", w: 62, h: 210, constraint: "on" }
+    guest["ผู้ใช้ทั่วไป"]
+
+    subgraph S["ความสามารถของผู้ใช้ทั่วไป (ไม่ต้องเข้าสู่ระบบ)"]
+        direction TB
+        uc1(["ดูรายการสาขา"])
+        uc2(["ดูรายละเอียดสาขา"])
+        uc3(["ดูข่าวของคณะ"])
+        uc4(["ถาม AI"])
+        uc5(["เปรียบเทียบสาขา 2-4 สาขา"])
+        uc6(["ค้นหาสาขาที่เหมาะกับตนเอง"])
+        uc7(["ดูข้อมูลอาชีพ"])
+    end
+
+    guest --- uc1
+    guest --- uc2
+    guest --- uc3
+    guest --- uc4
+    guest --- uc5
+    guest --- uc6
+    guest --- uc7
+
+    classDef uc fill:#fff,stroke:#111,stroke-width:1.6px
+    classDef plain fill:none,stroke:none
+    class uc1,uc2,uc3,uc4,uc5,uc6,uc7,guest uc
+    class fig plain
+    style S fill:#fff,stroke:#111,stroke-width:1.4px

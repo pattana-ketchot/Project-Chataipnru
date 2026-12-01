@@ -1,0 +1,143 @@
+@startuml er-mko-publish
+' แก้ 1 พ.ย. 2569 รอบตรวจของ Codex
+'   ตัวเลขจำนวนแถวที่ไม่มีที่มายืนยันได้ ถูกตัดออก
+'   ตัวเลขที่เหลือ (24 · 31) ตรวจจากฐาน production เมื่อ 30 ต.ค. 2569 จึงกำกับวันที่ไว้
+'   รอบนี้ไม่ได้อ่านฐานใด ๆ ตัวเลขทั้งหมดจึงไม่ใช่สภาพ ณ วันที่ตรวจรอบนี้
+' แก้ 1 พ.ย. 2569 รอบที่ 4 — ใช้ผลตรวจ production
+'   เติม PK/FK จาก DDL ที่ดึงจาก production (schema/production__published_subjects.sql)
+'   สองตารางนี้ไม่มี CREATE TABLE ใน repository จึงต้องอ่านจากฐานจริง
+'     published_subjects
+'       PK (publication_id, course_id, code)
+'       FK publication_id -> mko.publications(id) CASCADE
+'          course_id      -> public.courses(id) CASCADE
+'          document_id    -> public.course_documents(id) SET NULL
+'       ดัชนี idx_published_subjects_lookup บน (course_id, code)
+'     published_subject_prerequisites
+'       PK (publication_id, course_id, subject_code, prerequisite_code)
+'       FK ชุดเดียวกันทั้งสามเส้น
+'   ทั้งสองตารางบังคับ source_filename · page_start · page_end · quote · reviewed_by
+'   เป็น NOT NULL — ทุกแถวที่เผยแพร่ต้องมีหลักฐานเลขหน้าและคนตรวจเสมอ
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+hide circle
+package "มาจาก schema public " {
+  entity "public.courses" as pcourses {
+    id : uuid <<PK>> · 24 แถว (30 ต.ค. 2569)
+  }
+  entity "public.course_documents" as pdocs {
+    id : uuid <<PK>> · 31 แถว (30 ต.ค. 2569)
+  }
+}
+
+
+package "ขั้นที่ 4 — การเผยแพร่ (ระบบถาม-ตอบอ่านจากตรงนี้)" {
+  entity "publications" as pubs {
+    id : uuid <<PK>>
+    published_at, published_by
+  }
+  entity "published_values" as pv {
+    (publication_id, course_id, field_key) <<PK ผสม>>
+    document_id <<FK>>
+  }
+  entity "published_list_items" as pli {
+    
+    publication_id, course_id, document_id <<FK>>
+  }
+  entity "published_subjects" as ps {
+    (publication_id, course_id, code) <<PK ผสม>>
+    --
+    publication_id <<FK -> publications, CASCADE>>
+    course_id <<FK -> public.courses, CASCADE>>
+    document_id <<FK -> public.course_documents, SET NULL>>
+    --
+    source_filename · page_start · page_end
+    quote · reviewed_by  <<NOT NULL ทั้งห้า>>
+    --
+    requirement : required | elective | choose_group
+  }
+  entity "published_subject_prerequisites" as psp {
+    publication_id, course_id, document_id <<FK>>
+  }
+  entity "วิว v_live_* (5 วิว)" as views {
+    <b>v_live_publication</b> — การเผยแพร่ครั้งล่าสุด
+    v_live_values · v_live_subjects
+    v_live_list_items · v_live_subject_prerequisites
+    ..
+    <b>ระบบถาม-ตอบอ่านจากตรงนี้</b>
+    ไม่ได้อ่านตาราง published_* โดยตรง
+  }
+  entity "วิวอื่น (5 วิว)" as views2 {
+    v_published_curricula
+    v_published_field_values
+    v_published_list_items
+    v_crawl_pending · v_crawl_queue
+  }
+}
+
+
+package "ขั้นเสริม — crawler และการวัดผล" {
+  entity "crawl_sources" as cs {
+    id : uuid <<PK>>
+    document_id <<FK, SET NULL>>
+    staging_path, status
+  }
+  entity "crawl_decisions" as cd {
+    id : uuid <<PK>>
+    crawl_source_id <<FK>>
+    document_id <<FK, SET NULL>>
+    decision, superseded_at
+    ingest_started_at, ingest_finished_at
+    <b>หลักฐานการอนุมัติการนำเข้าอยู่ที่ตารางนี้</b>
+  }
+  entity "shadow_answers" as sh {
+    id : uuid <<PK>>
+    publication_id <<FK, SET NULL>>
+    ไว้เทียบกับคำตอบจริง (โหมด shadow)
+  }
+  entity "schema_migrations" as sm {
+    version : text <<PK>>
+    applied_at
+  }
+}
+
+
+pubs ||--o{ pv
+pubs ||--o{ pli
+pubs ||--o{ ps
+pubs ||--o{ psp
+pubs |o--o{ sh
+pcourses ||--o{ pv
+pcourses ||--o{ pli
+pcourses ||--o{ ps
+pcourses ||--o{ psp
+cs ||--o{ cd
+pdocs |o--o{ cs
+pdocs |o--o{ cd
+@enduml

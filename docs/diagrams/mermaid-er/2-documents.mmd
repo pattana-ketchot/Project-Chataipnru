@@ -1,0 +1,93 @@
+---
+title: แผนภาพความสัมพันธ์ของข้อมูล 2 — หลักสูตรและคลังเอกสาร (ER Diagram 2 — Programmes and Document Store)
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#111111"
+    primaryTextColor: "#111111"
+    lineColor: "#111111"
+    textColor: "#111111"
+    attributeBackgroundColorOdd: "#ffffff"
+    attributeBackgroundColorEven: "#ffffff"
+    fontFamily: "Tahoma, 'Leelawadee UI', sans-serif"
+---
+%% ที่มา db/schema.sql · db/migrations/001_mko_structured.sql
+erDiagram
+
+    courses {
+        uuid id PK "NOT NULL"
+        text code UK "NULL"
+        text title "NOT NULL"
+        text provider "NULL"
+        text summary "NULL"
+        text mode "NULL"
+        numeric duration_weeks "NULL"
+        numeric price "NULL"
+        text currency "NULL"
+        jsonb tags "NOT NULL"
+        boolean is_active "NOT NULL"
+        timestamptz created_at "NOT NULL"
+        timestamptz updated_at "NOT NULL"
+    }
+
+    course_documents {
+        uuid id PK "NOT NULL"
+        uuid course_id FK "NOT NULL · CASCADE"
+        text original_filename "NOT NULL"
+        text file_sha256 "NOT NULL · UNIQUE(course_id, file_sha256)"
+        text storage_path "NOT NULL"
+        integer page_count "NULL"
+        text extraction_status "NOT NULL · pending|processing|done|failed"
+        text extraction_error "NULL"
+        uuid uploaded_by FK "NULL → public.users"
+        timestamptz uploaded_at "NOT NULL"
+    }
+
+    course_chunks {
+        uuid id PK "NOT NULL"
+        uuid course_id FK "NOT NULL · CASCADE"
+        uuid document_id FK "NOT NULL · CASCADE"
+        integer chunk_index "NOT NULL · UNIQUE(document_id, chunk_index)"
+        integer page_number "NULL"
+        text content "NOT NULL"
+        integer token_count "NULL"
+        vector embedding "NOT NULL · 1024 มิติ"
+        jsonb metadata "NOT NULL"
+        timestamptz created_at "NOT NULL"
+    }
+
+    mko_document_pages["mko.document_pages"] {
+        uuid document_id PK, FK "NOT NULL · CASCADE"
+        integer page_number PK "NOT NULL · CHECK >= 1"
+        text text_raw "NOT NULL"
+        text text_clean "NOT NULL"
+        text text_source "NOT NULL · text_layer|ocr|text_layer+ocr|plain_text"
+        boolean is_toc "NOT NULL"
+        boolean encoding_suspect "NOT NULL"
+        text text_sha256 "NOT NULL"
+        timestamptz created_at "NOT NULL"
+    }
+
+    chat_answer_cache {
+        text question_key PK "NOT NULL"
+        text corpus_version "NOT NULL"
+        text status "NOT NULL"
+        text reply "NOT NULL"
+        jsonb citations "NOT NULL"
+        integer hits "NOT NULL"
+        timestamptz created_at "NOT NULL"
+        timestamptz last_used_at "NOT NULL"
+    }
+
+    users {
+        uuid id PK "NOT NULL"
+        citext email UK "NOT NULL"
+        text _ "ตารางอ้างอิงย่อ — คอลัมน์ครบอยู่ในภาพที่ 1"
+    }
+
+    courses ||--o{ course_documents : "มีเอกสาร"
+    courses ||--o{ course_chunks : "มีชิ้นข้อความ"
+    course_documents ||--o{ course_chunks : "ถูกตัดเป็นชิ้น"
+    users |o--o{ course_documents : "อัปโหลดโดย"
+    course_documents ||--o{ mko_document_pages : "มีหน้าเอกสาร"

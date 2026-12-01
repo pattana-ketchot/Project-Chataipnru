@@ -1,0 +1,91 @@
+@startuml dfd-level2-p2
+' ===== ฉบับสำหรับสไลด์ =====================================================
+' สร้างจาก source/dfd-level2-p2.puml ของชุด SCI_ADVISOR_REPORT (31 ต.ค. 2569)
+' ต่างจากฉบับรูปเล่มที่จุดเดียว: ป้ายบนเส้นเป็น "ข้อความ" ไม่ใช่เลขอ้างตาราง
+' เพราะคนดูสไลด์ไม่มีตารางเลขอยู่ในมือ
+' ฉบับรูปเล่มยังเป็นต้นฉบับ — ถ้าแก้โครงภาพ ให้แก้ที่ชุด Downloads แล้วรันสคริปต์นี้ซ้ำ
+' แก้ 1 พ.ย. 2569 รอบตรวจของ Codex — ใช้ทะเบียนหมายเลขกลางชุดเดียว
+'   ทะเบียนอยู่ที่ DFD_REGISTER.md ในโฟลเดอร์เดียวกัน
+'   ก่อนแก้ หมายเลขขัดกันเอง เช่น level1 ใช้ P4 = เปรียบเทียบ แต่ level1a ใช้ P4 = บัญชี
+'   และ D1 เป็นคนละความหมายในสองภาพ
+'   แก้ตาม Codex ข้อ 3 ย่อหน้าสุดท้าย — ของเดิมเป็นเส้นลำดับอย่างเดียว ไม่มีทางส่งผล
+'   จาก fastpath และแคชกลับผู้ใช้ และไม่มีเส้นแหล่งข้อมูลของแต่ละขั้น
+'     เพิ่มทางออกสู่ผู้ใช้ 3 ทาง: P2.1 ตอบจากฐาน · P2.2 ตอบจากแคช · P2.3 ถามกลับ
+'     เพิ่มเส้นแหล่งข้อมูลครบทุกขั้น และยุบ P2.5 กับ P2.6 เดิมเป็นขั้นเดียว
+'     เพราะ _grounding_verdict กับการเขียนคำตอบอยู่ในรอบเดียวกันของโค้ด
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 14
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+left to right direction
+
+rectangle "E1 ผู้ใช้ทั่วไป" as u
+rectangle "E3 Gemini API" as gm
+
+usecase "P2.1\nตอบจากค่าที่ตรวจรับ" as a
+usecase "P2.2\nตรวจแคช" as b
+usecase "P2.3\nตีความ / ถามกลับ" as c
+usecase "P2.4\nค้นเอกสาร / ค้นซ้ำ" as d
+usecase "P2.5\nตรวจหลักฐานและสร้างคำตอบ" as e
+usecase "P2.6\nบันทึกผล" as g
+
+database "D2 คลังเอกสารและเวกเตอร์" as d2
+database "D3 บทสนทนา" as d3
+database "D4 แคชคำตอบ" as d4
+database "D6 ข้อมูลหลักสูตรที่เผยแพร่" as d6
+database "D8 ตัวนับการเรียกโมเดล" as d8
+
+u --> a : คำถามและประวัติ
+d6 --> a : ค่าที่ตรวจรับแล้ว
+a --> u : คำตอบจากฐาน (ไม่เรียกโมเดล)
+a --> b : คำถามที่ฐานตอบไม่ได้
+
+d4 --> b : คำตอบที่เคยตอบ
+b --> u : คำตอบจากแคช
+b --> c : คำถามที่ไม่มีแคช
+
+c --> gm : คำถามเดิม + ประวัติ
+gm --> c : คำถามที่ตีความแล้ว
+c --> u : คำถามกลับเมื่อข้อมูลไม่พอ
+c --> d : คำถามที่ต้องค้น
+
+d --> d2 : เวกเตอร์ของคำถาม
+d2 --> d : ชิ้นข้อความ + เลขหน้า
+d --> e : บริบทเอกสาร
+
+e --> gm : หลักฐาน + คำสั่งตรวจและเขียน
+gm --> e : ผลตัดสินและข้อความคำตอบ
+e --> u : คำตอบและที่มา · หรือข้อความว่ายังไม่พบในข้อมูลของระบบ
+e --> g : ผลที่บันทึกได้
+
+g --> d3 : บทสนทนา
+g --> d4 : คีย์คำถาม + คำตอบใหม่
+g --> d8 : จำนวนการเรียก
+
+caption DFD Level 2 ของ P2 — มีทางออกสู่ผู้ใช้สามทางก่อนถึงขั้นสร้างคำตอบ (ตอบจากฐาน · ตอบจากแคช · ถามกลับ) ไม่ใช่สายเดียวจากต้นถึงปลาย
+@enduml

@@ -1,0 +1,37 @@
+---
+title: แผนภาพกระแสข้อมูลระดับที่ 1 — ส่วนตอบคำถามด้วย AI (DFD Level 1 — AI Question Answering)
+---
+flowchart LR
+
+    %% ผู้ใช้และระบบภายนอก — สี่เหลี่ยมธรรมดา
+    u["ผู้ใช้ทั่วไป"]
+    gm["Google Gemini API"]
+
+    %% กระบวนการ — มีเส้นแบ่งช่องหมายเลข
+    p2@{ shape: div-rect, label: "P2<br/>ตอบคำถาม" }
+
+    %% แหล่งเก็บข้อมูล — กล่องปิด มีเส้นแบ่งช่องรหัส D
+    d6@{ shape: lin-rect, label: "D6  ข้อมูลหลักสูตรที่เผยแพร่" }
+    d2@{ shape: lin-rect, label: "D2  คลังเอกสารและเวกเตอร์" }
+    d4@{ shape: lin-rect, label: "D4  แคชคำตอบ" }
+    d3@{ shape: lin-rect, label: "D3  บทสนทนา" }
+    d8@{ shape: lin-rect, label: "D8  ตัวนับการเรียกโมเดล" }
+
+    %% เส้นข้อมูล
+    u -->|"คำถามและประวัติ"| p2
+    p2 -->|"คำตอบ + ชื่อไฟล์<br/>และเลขหน้า"| u
+    d6 -->|"ค่าที่ตรวจรับแล้ว<br/>ตอบได้โดยไม่เรียกโมเดล"| p2
+    d2 -->|"ชิ้นข้อความใกล้เคียง<br/>+ เลขหน้า"| p2
+    d4 -->|"คำตอบที่เคยตอบ"| p2
+    p2 -->|"คีย์คำถาม<br/>+ คำตอบใหม่"| d4
+    p2 -->|"บทสนทนา"| d3
+    p2 -->|"จำนวนการเรียก"| d8
+    p2 -->|"คำถาม<br/>+ ชิ้นส่วนเอกสาร"| gm
+    gm -->|"ข้อความคำตอบ"| p2
+
+    classDef ext fill:#fff,stroke:#111,stroke-width:2px
+    classDef proc fill:#fff,stroke:#111,stroke-width:2px
+    classDef store fill:#fff,stroke:#111,stroke-width:2px
+    class u,gm ext
+    class p2 proc
+    class d6,d2,d4,d3,d8 store

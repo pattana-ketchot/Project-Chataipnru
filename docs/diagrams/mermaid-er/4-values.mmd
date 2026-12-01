@@ -1,0 +1,158 @@
+---
+title: แผนภาพความสัมพันธ์ของข้อมูล 4 — ค่าที่สกัดได้จากหลักสูตร (ER Diagram 4 — Extracted Curriculum Values)
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#111111"
+    primaryTextColor: "#111111"
+    lineColor: "#111111"
+    textColor: "#111111"
+    attributeBackgroundColorOdd: "#ffffff"
+    attributeBackgroundColorEven: "#ffffff"
+    fontFamily: "Tahoma, 'Leelawadee UI', sans-serif"
+---
+%% ที่มา db/migrations/001_mko_structured.sql
+erDiagram
+
+    mko_curricula["mko.curricula"] {
+        uuid id PK "NOT NULL"
+        uuid course_id FK, UK "NOT NULL"
+        text _ "ตารางอ้างอิงย่อ — คอลัมน์ครบอยู่ในภาพที่ 3"
+    }
+
+    mko_extraction_runs["mko.extraction_runs"] {
+        uuid id PK "NOT NULL"
+        uuid document_id FK "NOT NULL"
+        text _ "ตารางอ้างอิงย่อ — คอลัมน์ครบอยู่ในภาพที่ 3"
+    }
+
+    mko_evidence["mko.evidence"] {
+        uuid id PK "NOT NULL"
+        text quote "NOT NULL"
+        text _ "ตารางอ้างอิงย่อ — คอลัมน์ครบอยู่ในภาพที่ 3"
+    }
+
+    course_documents {
+        uuid id PK "NOT NULL"
+        text _ "ตารางอ้างอิงย่อ — คอลัมน์ครบอยู่ในภาพที่ 2"
+    }
+
+    mko_field_values["mko.field_values"] {
+        uuid id PK "NOT NULL"
+        uuid curriculum_id FK "NOT NULL · CASCADE"
+        uuid run_id FK "NOT NULL · CASCADE"
+        uuid document_id FK "NOT NULL · CASCADE"
+        text field_key "NOT NULL"
+        text value_text "NULL"
+        integer value_int "NULL"
+        text status "NOT NULL · candidate|needs_review|verified|rejected|not_found|not_applicable"
+        text reason "NULL"
+        numeric confidence "NULL · (4,3) CHECK 0-1"
+        uuid evidence_id FK "NULL · CHECK ต้องมีเมื่อ status ไม่ใช่ not_found/not_applicable"
+        text reviewed_by "NULL · CHECK ต้องมีเมื่อ status = verified"
+        timestamptz reviewed_at "NULL"
+        timestamptz created_at "NOT NULL"
+    }
+
+    mko_field_value_evidence["mko.field_value_evidence"] {
+        uuid field_value_id PK, FK "NOT NULL · CASCADE"
+        uuid evidence_id PK, FK "NOT NULL · CASCADE"
+    }
+
+    mko_list_items["mko.list_items"] {
+        uuid id PK "NOT NULL"
+        uuid curriculum_id FK "NOT NULL · CASCADE"
+        uuid run_id FK "NOT NULL · CASCADE"
+        uuid document_id FK "NOT NULL · CASCADE"
+        text item_type "NOT NULL · philosophy|objective|career|admission"
+        smallint seq "NOT NULL · UNIQUE(run_id, item_type, seq)"
+        text text "NOT NULL · CHECK ไม่ว่าง"
+        text status "NOT NULL · candidate|needs_review|verified|rejected"
+        text reason "NULL"
+        uuid evidence_id FK "NOT NULL"
+        text reviewed_by "NULL"
+        timestamptz reviewed_at "NULL"
+        timestamptz created_at "NOT NULL"
+    }
+
+    mko_credit_groups["mko.credit_groups"] {
+        uuid id PK "NOT NULL"
+        uuid curriculum_id FK "NOT NULL · CASCADE"
+        uuid run_id FK "NOT NULL · CASCADE"
+        uuid parent_id FK "NULL · อ้างตัวเอง CASCADE"
+        smallint seq "NOT NULL"
+        text name_th "NOT NULL"
+        smallint min_credits "NULL"
+        text status "NOT NULL · candidate|needs_review|verified|rejected"
+        text reason "NULL"
+        uuid evidence_id FK "NOT NULL"
+        text reviewed_by "NULL"
+        timestamptz reviewed_at "NULL"
+    }
+
+    mko_subjects["mko.subjects"] {
+        uuid id PK "NOT NULL"
+        uuid curriculum_id FK "NOT NULL · CASCADE"
+        uuid run_id FK "NOT NULL · CASCADE"
+        text code "NOT NULL · UNIQUE(run_id, code)"
+        text name_th "NULL"
+        text name_en "NULL"
+        smallint credits "NULL"
+        text hours_pattern "NULL"
+        smallint lecture_hours "NULL"
+        smallint practice_hours "NULL"
+        smallint self_study_hours "NULL"
+        uuid credit_group_id FK "NULL · SET NULL"
+        text description_th "NULL"
+        text description_en "NULL"
+        text status "NOT NULL · candidate|needs_review|verified|rejected"
+        text reason "NULL"
+        uuid listing_evidence_id FK "NULL"
+        uuid description_evidence_id FK "NULL · CHECK ต้องมีอย่างน้อยหนึ่งใน 2 ช่อง"
+        text reviewed_by "NULL"
+        timestamptz reviewed_at "NULL"
+    }
+
+    mko_learning_outcomes["mko.learning_outcomes"] {
+        uuid id PK "NOT NULL"
+        uuid curriculum_id FK "NOT NULL · CASCADE"
+        uuid run_id FK "NOT NULL · CASCADE"
+        text framework "NOT NULL · PLO|SubPLO|YLO|TQF_domain"
+        text code "NULL"
+        uuid parent_id FK "NULL · อ้างตัวเอง CASCADE"
+        smallint seq "NOT NULL"
+        text text "NOT NULL"
+        text status "NOT NULL · candidate|needs_review|verified|rejected"
+        text reason "NULL"
+        uuid evidence_id FK "NOT NULL"
+        text reviewed_by "NULL"
+        timestamptz reviewed_at "NULL"
+    }
+
+    mko_curricula ||--o{ mko_field_values : "มีค่าที่สกัด"
+    mko_extraction_runs ||--o{ mko_field_values : "ได้จากรอบสกัด"
+    course_documents ||--o{ mko_field_values : "มาจากเอกสาร"
+    mko_evidence |o--o{ mko_field_values : "อ้างหลักฐานหลัก"
+    mko_field_values ||--o{ mko_field_value_evidence : "มีหลักฐานเพิ่ม"
+    mko_evidence ||--o{ mko_field_value_evidence : "ถูกอ้างโดย"
+
+    mko_curricula ||--o{ mko_list_items : "มีรายการ"
+    mko_extraction_runs ||--o{ mko_list_items : "ได้จากรอบสกัด"
+    course_documents ||--o{ mko_list_items : "มาจากเอกสาร"
+    mko_evidence ||--o{ mko_list_items : "อ้างหลักฐาน"
+
+    mko_curricula ||--o{ mko_credit_groups : "มีหมวดหน่วยกิต"
+    mko_extraction_runs ||--o{ mko_credit_groups : "ได้จากรอบสกัด"
+    mko_evidence ||--o{ mko_credit_groups : "อ้างหลักฐาน"
+    mko_credit_groups |o--o{ mko_credit_groups : "หมวดย่อยของ"
+
+    mko_curricula ||--o{ mko_subjects : "มีรายวิชา"
+    mko_extraction_runs ||--o{ mko_subjects : "ได้จากรอบสกัด"
+    mko_credit_groups |o--o{ mko_subjects : "อยู่ในหมวด"
+    mko_evidence |o--o{ mko_subjects : "หลักฐานรายการวิชาและคำอธิบาย"
+
+    mko_curricula ||--o{ mko_learning_outcomes : "มีผลลัพธ์การเรียนรู้"
+    mko_extraction_runs ||--o{ mko_learning_outcomes : "ได้จากรอบสกัด"
+    mko_evidence ||--o{ mko_learning_outcomes : "อ้างหลักฐาน"
+    mko_learning_outcomes |o--o{ mko_learning_outcomes : "ข้อย่อยของ"

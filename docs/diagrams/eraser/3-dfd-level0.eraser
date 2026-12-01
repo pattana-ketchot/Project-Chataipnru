@@ -1,0 +1,23 @@
+// แผนภาพบริบทของระบบ (Context Diagram) — SCI Advisor
+// วางใน eraser.io แล้วเลือกชนิด Flowchart
+// ที่มา: docs/diagrams/slides/dfd-level0.puml
+// ไม่แสดงฐานข้อมูลและ Ollama เพราะเป็นส่วนภายในระบบ ไม่ใช่ผู้กระทำภายนอก
+
+ผู้ใช้ทั่วไป [shape: oval, icon: user, color: blue]
+ผู้ดูแลระบบ [shape: oval, icon: shield, color: blue]
+Google Gemini API [shape: oval, icon: cloud, color: orange]
+เว็บไซต์คณะ [shape: oval, icon: globe, color: orange]
+
+SCI Advisor [label: "0 SCI Advisor", shape: oval, color: green]
+
+ผู้ใช้ทั่วไป > SCI Advisor: คำถาม · คำตอบแบบสอบถาม · สาขาที่เลือกเทียบ · คำขอดูหลักสูตร ข่าว อาชีพ
+SCI Advisor > ผู้ใช้ทั่วไป: คำตอบพร้อมชื่อไฟล์และเลขหน้า · อันดับสาขา · ตารางเทียบ · หลักสูตร ข่าว อาชีพ
+
+ผู้ดูแลระบบ > SCI Advisor: อีเมลและรหัสผ่าน · เนื้อหา · ไฟล์ที่อัปโหลด · ค่าตั้งโมเดล AI
+SCI Advisor > ผู้ดูแลระบบ: ผลการเข้าสู่ระบบ · ผลการบันทึก
+
+SCI Advisor > Google Gemini API: คำถามที่เรียบเรียง · ชิ้นส่วนเอกสาร · อันดับที่คำนวณแล้ว · หลักฐานรายหัวข้อ
+Google Gemini API > SCI Advisor: ข้อความคำตอบ · คำอธิบายเหตุผล · ค่าที่สกัดได้และบทสรุป
+
+SCI Advisor > เว็บไซต์คณะ: คำขอหน้าข่าว
+เว็บไซต์คณะ > SCI Advisor: เนื้อหาข่าว

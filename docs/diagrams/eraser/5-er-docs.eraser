@@ -1,0 +1,79 @@
+// ความสัมพันธ์ข้อมูล — คลังเอกสารและเวกเตอร์
+// วางใน eraser.io แล้วเลือกชนิด Entity Relationship Diagram
+// ที่มา: docs/diagrams/slides/er-docs.puml · db/schema.sql · db/migrations/007,008
+// users คือบัญชีของทีมผู้ดูแล ไม่ใช่สมาชิกนักเรียน — เว็บฝั่งผู้ใช้ไม่มีระบบสมัครสมาชิก
+
+users [icon: user, color: blue] {
+  id uuid pk
+  email citext
+  password_hash text
+  role text
+  status text
+  is_admin boolean
+}
+
+courses [icon: book, color: green] {
+  id uuid pk
+  code text
+  title text
+  is_active boolean
+}
+
+course_documents [icon: file-text, color: green] {
+  id uuid pk
+  course_id uuid
+  uploaded_by uuid
+  original_filename text
+  file_sha256 text
+  storage_path text
+  page_count int
+  extraction_status text
+}
+
+course_chunks [icon: layers, color: green] {
+  id uuid pk
+  course_id uuid
+  document_id uuid
+  chunk_index int
+  page_number int
+  content text
+  embedding vector1024
+}
+
+chat_sessions [icon: message-square, color: purple] {
+  id uuid pk
+  user_id uuid
+}
+
+recommendations [icon: star, color: purple] {
+  id uuid pk
+  user_id uuid
+  course_id uuid
+  session_id uuid
+  score numeric
+  rationale text
+}
+
+chat_answer_cache [icon: zap, color: gray] {
+  question_key text pk
+  corpus_version text
+  status text
+  reply text
+  citations jsonb
+  hits int
+}
+
+llm_usage_daily [icon: bar-chart, color: gray] {
+  day date pk
+  event text pk
+  n bigint
+}
+
+courses.id < course_documents.course_id
+courses.id < course_chunks.course_id
+course_documents.id < course_chunks.document_id
+users.id < course_documents.uploaded_by
+users.id < chat_sessions.user_id
+users.id < recommendations.user_id
+courses.id < recommendations.course_id
+chat_sessions.id < recommendations.session_id

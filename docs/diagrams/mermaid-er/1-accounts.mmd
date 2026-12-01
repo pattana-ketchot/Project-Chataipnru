@@ -1,0 +1,127 @@
+---
+title: แผนภาพความสัมพันธ์ของข้อมูล 1 — บัญชีและบทสนทนา (ER Diagram 1 — Accounts and Conversations)
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#111111"
+    primaryTextColor: "#111111"
+    lineColor: "#111111"
+    textColor: "#111111"
+    attributeBackgroundColorOdd: "#ffffff"
+    attributeBackgroundColorEven: "#ffffff"
+    fontFamily: "Tahoma, 'Leelawadee UI', sans-serif"
+---
+%% ทุกตารางอยู่ใน schema public
+%% ที่มา db/schema.sql · db/migrations/007_web_auth.sql
+erDiagram
+
+    users {
+        uuid id PK "NOT NULL"
+        citext email UK "NOT NULL"
+        text password_hash "NOT NULL"
+        text password_scheme "NOT NULL · bcrypt_sha256 | bcrypt"
+        text full_name "NULL"
+        text role "NOT NULL · admin | editor | user"
+        text status "NOT NULL · pending | approved | rejected"
+        boolean is_active "NOT NULL"
+        boolean is_admin "NOT NULL · ทริกเกอร์ตั้งจาก role"
+        timestamptz email_verified_at "NULL"
+        timestamptz last_login_at "NULL"
+        smallint failed_login_count "NOT NULL"
+        timestamptz locked_until "NULL"
+        timestamptz created_at "NOT NULL"
+        timestamptz updated_at "NOT NULL"
+    }
+
+    user_profiles {
+        uuid user_id PK, FK "NOT NULL · CASCADE"
+        text education_level "NULL"
+        text field_of_study "NULL"
+        text current_role "NULL · ต้องใส่ double quote ใน SQL"
+        text career_goal "NULL"
+        jsonb skills "NOT NULL"
+        jsonb interests "NOT NULL"
+        text language_preference "NULL"
+        jsonb metadata "NOT NULL"
+        timestamptz updated_at "NOT NULL"
+    }
+
+    user_requirements {
+        uuid id PK "NOT NULL"
+        uuid user_id FK "NOT NULL · CASCADE"
+        text req_type "NOT NULL"
+        text req_value "NOT NULL"
+        smallint priority "NOT NULL · CHECK 1-5"
+        timestamptz created_at "NOT NULL"
+    }
+
+    auth_sessions {
+        uuid id PK "NOT NULL"
+        uuid user_id FK "NOT NULL · CASCADE"
+        text token_hash UK "NOT NULL"
+        text user_agent "NULL"
+        timestamptz created_at "NOT NULL"
+        timestamptz expires_at "NOT NULL · CHECK > created_at"
+        timestamptz revoked_at "NULL"
+    }
+
+    auth_tokens {
+        uuid id PK "NOT NULL"
+        uuid user_id FK "NOT NULL · CASCADE"
+        text purpose "NOT NULL · password_reset | email_verify"
+        text token_hash UK "NOT NULL"
+        timestamptz created_at "NOT NULL"
+        timestamptz expires_at "NOT NULL · CHECK > created_at"
+        timestamptz used_at "NULL"
+    }
+
+    chat_sessions {
+        uuid id PK "NOT NULL"
+        uuid user_id FK "NOT NULL · CASCADE"
+        timestamptz started_at "NOT NULL"
+        timestamptz ended_at "NULL"
+    }
+
+    chat_messages {
+        uuid id PK "NOT NULL"
+        uuid session_id FK "NOT NULL · CASCADE"
+        text role "NOT NULL · user | assistant | system"
+        text content "NOT NULL"
+        timestamptz created_at "NOT NULL"
+    }
+
+    recommendations {
+        uuid id PK "NOT NULL"
+        uuid user_id FK "NOT NULL · CASCADE"
+        uuid course_id FK "NOT NULL · CASCADE"
+        uuid session_id FK "NULL · SET NULL"
+        numeric score "NOT NULL"
+        text rationale "NULL"
+        uuid[] retrieved_chunk_ids "NOT NULL"
+        text model_used "NULL"
+        timestamptz created_at "NOT NULL"
+    }
+
+    courses {
+        uuid id PK "NOT NULL"
+        text title "NOT NULL"
+        text _ "ตารางอ้างอิงย่อ — คอลัมน์ครบอยู่ในภาพที่ 2"
+    }
+
+    migration_007_user_backup {
+        uuid user_id PK, FK "NOT NULL · CASCADE"
+        boolean is_admin "NOT NULL"
+        timestamptz captured_at "NOT NULL"
+    }
+
+    users ||--o| user_profiles : "มีโปรไฟล์"
+    users ||--o{ user_requirements : "ระบุความต้องการ"
+    users ||--o{ auth_sessions : "มีเซสชัน"
+    users ||--o{ auth_tokens : "ขอโทเคน"
+    users ||--o{ chat_sessions : "เปิดบทสนทนา"
+    users ||--o{ recommendations : "ได้รับผลแนะนำ"
+    chat_sessions ||--o{ chat_messages : "มีข้อความ"
+    chat_sessions |o--o{ recommendations : "เกิดจากบทสนทนา"
+    courses ||--o{ recommendations : "ถูกแนะนำ"
+    users ||--o| migration_007_user_backup : "ภาคผนวก — สำรองก่อนย้ายระบบสิทธิ์"

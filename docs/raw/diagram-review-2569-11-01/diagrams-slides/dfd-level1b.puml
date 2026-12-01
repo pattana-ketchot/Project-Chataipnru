@@ -1,0 +1,121 @@
+@startuml dfd-level1b
+' ===== ฉบับสำหรับสไลด์ =====================================================
+' สร้างจาก source/dfd-level1b.puml ของชุด SCI_ADVISOR_REPORT (31 ต.ค. 2569)
+' ต่างจากฉบับรูปเล่มที่จุดเดียว: ป้ายบนเส้นเป็น "ข้อความ" ไม่ใช่เลขอ้างตาราง
+' เพราะคนดูสไลด์ไม่มีตารางเลขอยู่ในมือ
+' ฉบับรูปเล่มยังเป็นต้นฉบับ — ถ้าแก้โครงภาพ ให้แก้ที่ชุด Downloads แล้วรันสคริปต์นี้ซ้ำ
+' แก้ 1 พ.ย. 2569 รอบตรวจของ Codex — ใช้ทะเบียนหมายเลขกลางชุดเดียว
+'   ทะเบียนอยู่ที่ DFD_REGISTER.md ในโฟลเดอร์เดียวกัน
+'   ก่อนแก้ หมายเลขขัดกันเอง เช่น level1 ใช้ P4 = เปรียบเทียบ แต่ level1a ใช้ P4 = บัญชี
+'   และ D1 เป็นคนละความหมายในสองภาพ
+'   เปลี่ยน P7/P8/P9 เป็น OP1/OP2/OP3 และประกาศในคำกำกับว่าภาพนี้เป็นงานปฏิบัติการ
+'     ไม่ใช่การแตก process 0 (Codex ข้อ 3 เสนอทางเลือกนี้ไว้)
+'     จึงไม่ต้อง balance ผู้กระทำกับ Context Diagram ที่ไม่มีผู้ดูแลเซิร์ฟเวอร์
+'   แยกให้ชัดว่า crawler ในภาพนี้คือการเตรียมไฟล์ PDF ไม่ใช่ site-sync ที่ยังไม่ deploy
+'     (Codex ตารางสถานะกลุ่ม rag-ingestion / sequence-doc-ingest)
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 14
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+skinparam dpi 100
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBorderColor black
+skinparam sequenceGroupHeaderFontColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam titleBackgroundColor white
+skinparam legendBackgroundColor white
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam folder {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam usecase {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam participant {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam ranksep 55
+skinparam nodesep 30
+skinparam shadowing false
+skinparam ArrowFontSize 11
+skinparam defaultFontSize 13
+rectangle "E2 ผู้ดูแลระบบ" as staff
+rectangle "E5 ผู้ดูแลเซิร์ฟเวอร์" as ops
+
+usecase "OP1\nตรวจรับและอนุมัติ\nไฟล์ที่เตรียมไว้" as OP1
+usecase "OP2\nนำเข้าเอกสาร\nเข้าคลังเวกเตอร์" as OP2
+usecase "OP3\nสกัดข้อมูลหลักสูตร\nตรวจรับ และเผยแพร่" as OP3
+
+database "D2 คลังเอกสารและเวกเตอร์" as D2
+database "D6 ข้อมูลหลักสูตรที่เผยแพร่" as D6
+database "D7 ไฟล์บนดิสก์" as D7
+database "D9 การอนุมัตินำเข้า" as D9
+
+staff --> OP1 : คำสั่งอนุมัติไฟล์
+OP1 --> staff : รายการไฟล์ที่รออนุมัติ\n+ ค่า sha256
+D9 --> OP1 : รายการไฟล์ที่ crawler\nเตรียมไว้
+OP1 --> D9 : ระเบียนการอนุมัติ\n(decision = approve)
+
+ops --> OP2 : คำสั่งรันตัวนำเข้า
+OP2 --> ops : จำนวนชิ้นที่เขียน\nรหัสออกเมื่อมีงานล้ม
+D9 --> OP2 : การอนุมัติที่ยังไม่ถูกถอน
+OP2 --> D9 : เวลาเริ่มและเวลาจบ\nการนำเข้า
+D7 --> OP2 : ไฟล์ PDF จาก staging
+OP2 --> D7 : สำเนาไฟล์ที่นำเข้าแล้ว
+OP2 --> D2 : ระเบียนเอกสาร + ชิ้นข้อความ\n+ เวกเตอร์ 1024 มิติ
+
+ops --> OP3 : คำสั่งสกัด / ตรวจรับ / เผยแพร่
+OP3 --> ops : ผลการตรวจรับ\n+ เลขการเผยแพร่
+D2 --> OP3 : ข้อความของเอกสารต้นฉบับ
+OP3 --> D6 : ค่าที่สกัดได้ + หลักฐานเลขหน้า\n+ การเผยแพร่
+
+caption แผนภาพงานปฏิบัติการ — ไม่ใช่การแตก process 0 จึงใช้รหัส OP ไม่ใช่ P และมีผู้กระทำ E5 ที่ไม่ปรากฏใน Context Diagram · ส่วน crawler ในภาพนี้คือการเตรียมไฟล์ PDF ซึ่งคนละงานกับ site-sync ที่ยังไม่ deploy
+@enduml

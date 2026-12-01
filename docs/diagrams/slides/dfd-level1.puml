@@ -1,0 +1,137 @@
+@startuml dfd-level1
+' ===== ฉบับสำหรับสไลด์ =====================================================
+' สร้างจาก source/dfd-level1.puml ของชุด SCI_ADVISOR_REPORT (31 ต.ค. 2569)
+' ต่างจากฉบับรูปเล่มที่จุดเดียว: ป้ายบนเส้นเป็น "ข้อความ" ไม่ใช่เลขอ้างตาราง
+' เพราะคนดูสไลด์ไม่มีตารางเลขอยู่ในมือ
+' ฉบับรูปเล่มยังเป็นต้นฉบับ — ถ้าแก้โครงภาพ ให้แก้ที่ชุด Downloads แล้วรันสคริปต์นี้ซ้ำ
+' แก้ 1 พ.ย. 2569 — ให้ตรงกับเส้นทางในโค้ดที่ deploy จริง
+'   แยก "แนะนำ / เปรียบเทียบ" ที่เคยรวมเป็น P3 ออกเป็น P3 และ P4 เพราะคนละเส้นทาง
+'     P3 = POST /match   -> services/program_match.py
+'     P4 = POST /compare -> services/program_compare.py
+'   เพิ่ม Gemini เข้ามาในภาพ เพราะทั้ง P2 P3 P4 เรียกใช้จริง
+'   **คะแนนของ P3 ไม่ได้มาจาก Gemini** — program_match.score_all_programs() คำนวณ
+'   cosine distance ใน SQL เอง (บรรทัด 241-244) แล้วผสมกับเวกเตอร์ชื่อหลักสูตร
+'   Gemini ถูกเรียกที่บรรทัด 696 เพื่อ "เขียนเหตุผล" เท่านั้น เส้นในภาพจึงแยกสองทิศ
+'   ให้เห็นว่าอันดับคำนวณเสร็จก่อนแล้วจึงส่งให้โมเดลเขียนคำอธิบาย
+' แก้ 1 พ.ย. 2569 รอบตรวจของ Codex — ใช้ทะเบียนหมายเลขกลางชุดเดียว
+'   ทะเบียนอยู่ที่ DFD_REGISTER.md ในโฟลเดอร์เดียวกัน
+'   ก่อนแก้ หมายเลขขัดกันเอง เช่น level1 ใช้ P4 = เปรียบเทียบ แต่ level1a ใช้ P4 = บัญชี
+'   และ D1 เป็นคนละความหมายในสองภาพ
+'   เปลี่ยนหมายเลขแหล่งข้อมูลให้ตรงทะเบียนกลาง
+'     D1 ข้อมูลหลักสูตรที่เผยแพร่ -> D6 · D3 ข่าว -> D10
+'     แยก D4 แคชคำตอบ ออกจาก D3 บทสนทนา ที่เคยรวมเป็นกล่องเดียว
+'   เพิ่ม D5 เนื้อหาเว็บ และ D8 ตัวนับการเรียกโมเดล ซึ่งภาพเดิมไม่มี
+'   เพิ่มเส้น D6 -> P2 เพราะคำถามบางชนิดตอบจากค่าที่ตรวจรับแล้วโดยไม่เรียกโมเดล
+'     (services/chat.py บรรทัด 1158 served_source=SERVED_STRUCTURED, allow_fallback=False)
+'   เพิ่มเส้น D6 -> P4 ตาม services/program_compare.py บรรทัด 66 ที่ระบุว่าค่ามาจาก
+'     mko.v_live_values ที่คนตรวจแล้ว ไม่ได้สกัดผ่านโมเดลทุกช่อง (Codex ข้อ 4)
+'   เพิ่ม "อาชีพ" ใน P1 เพราะหน้าเว็บจริงมีหน้า /careers เรียก /api/career-lists
+' แก้ 1 พ.ย. 2569 รอบที่ 3 — หลังตรวจ production แบบอ่านอย่างเดียว
+'   แก้เส้นของ P3 ตามที่ผลตรวจทัก — ของเดิมเขียน "d6 --> p3 : ชื่อสาขาและสถานะเปิดรับ"
+'   ซึ่งผิดทั้งสองส่วน
+'     1. P3 ไม่ได้อ่าน mko/published เลย — services/program_match.py:236-266
+'        อ่านจาก course_chunks JOIN courses เท่านั้น (grep v_live/published ไม่พบในไฟล์)
+'        ชื่อหลักสูตรมาจาก public.courses.title ซึ่งอยู่ใน D2
+'     2. "สถานะเปิดรับ" ไม่ได้มาจากฐานข้อมูล — program_match.py:505 เรียก
+'        is_offered(s["title"]) ซึ่งอ่าน backend/app/data/programs_offered.json
+'        (undergraduate 12 รายการ · graduate 1 รายการ)
+'        ต่างจาก courses.is_active ที่แปลว่า "เปิดใช้งานระเบียน" คนละความหมายกับ
+'        "คณะยังเปิดรับสมัคร" — services/offered.py หัวไฟล์อธิบายไว้ว่าคลังมี 16
+'        หลักสูตรปริญญาตรี แต่เว็บคณะแสดง 12
+'   จึงเพิ่ม D11 เป็นแหล่งข้อมูลชนิดไฟล์ และตัดเส้น D6 -> P3 ออก
+' จัด layout 1 พ.ย. 2569 — เปลี่ยนเฉพาะคำสั่งจัดวาง ไม่แตะป้ายหรือเส้นใด
+'   dfd-level1 เดิม 1715x1928 เส้น 25 เส้นตัดกันมาก
+'     จัดกระบวนการ P1-P4 ไว้ด้วยกันด้วย together เพื่อให้อยู่คอลัมน์เดียวกัน
+'     ย้ายการประกาศ E3 ไปหลังกลุ่มกระบวนการ ให้ผู้ใช้อยู่ซ้าย กระบวนการกลาง Gemini ขวา
+'     เพิ่ม ranksep ลด nodesep เพื่อให้คอลัมน์ห่างกันแต่แถวชิดขึ้น
+' แก้ 1 พ.ย. 2569 — ตัดรหัส E และ D ออกจากป้าย
+'   เดิมป้ายเขียน "E1 ผู้ใช้ทั่วไป" และ "D6 ข้อมูลหลักสูตรที่เผยแพร่"
+'   รหัสพวกนี้ช่วยตอนตรวจ balancing แต่คนอ่านสไลด์ไม่ได้ใช้ และทำให้ป้ายยาวขึ้นเปล่า ๆ
+'   จึงเหลือแต่ชื่อ · หมายเลขกระบวนการ P / P2.x / OP ยังอยู่ เพราะเป็นธรรมเนียมของ DFD
+'   การจับคู่ชื่อแหล่งข้อมูลกับตารางจริงย้ายไปอยู่ใน DFD_REGISTER.md อย่างเดียว
+' แก้ 1 พ.ย. 2569 — ตัดบรรทัด caption ออกจากภาพ
+'   ข้อความที่เคยอยู่ใต้ภาพย้ายไปที่ คำบรรยายใต้ภาพ.md ในโฟลเดอร์เดียวกัน
+'   เพื่อให้พิมพ์ลงสไลด์หรือเล่มรายงานเองได้ ไม่ติดมากับภาพ
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 14
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 140
+skinparam nodesep 45
+
+left to right direction
+
+rectangle "ผู้ใช้ทั่วไป" as u
+
+together {
+  usecase "P1\nแสดงหลักสูตร ข่าว อาชีพ" as p1
+  usecase "P2\nตอบคำถาม" as p2
+  usecase "P3\nแนะนำสาขา" as p3
+  usecase "P4\nเปรียบเทียบสาขา" as p4
+}
+
+rectangle "Google Gemini API" as gm
+
+database "คลังเอกสารและเวกเตอร์" as d2
+database "บทสนทนา" as d3
+database "แคชคำตอบ" as d4
+database "เนื้อหาเว็บ" as d5
+database "ข้อมูลหลักสูตรที่เผยแพร่" as d6
+database "ตัวนับการเรียกโมเดล" as d8
+database "ข่าวภายนอก" as d10
+database "รายการหลักสูตรที่เปิดรับ\n(ไฟล์ในโค้ด)" as d11
+
+u --> p1 : คำขอดูหลักสูตร ข่าว อาชีพ
+p1 --> u : รายการหลักสูตร ข่าว อาชีพ
+d5 --> p1 : เนื้อหาเว็บ
+d6 --> p1 : ข้อมูลหลักสูตรที่ตรวจรับแล้ว
+d10 --> p1 : เนื้อหาข่าว
+
+u --> p2 : คำถามและประวัติ
+p2 --> u : คำตอบ + ชื่อไฟล์และเลขหน้า
+d6 --> p2 : ค่าที่ตรวจรับแล้ว (ตอบได้โดยไม่เรียกโมเดล)
+d2 --> p2 : ชิ้นข้อความใกล้เคียง + เลขหน้า
+p2 --> d4 : คีย์คำถาม + คำตอบใหม่
+d4 --> p2 : คำตอบที่เคยตอบ
+p2 --> d3 : บทสนทนา
+p2 --> d8 : จำนวนการเรียก
+p2 --> gm : คำถาม + ชิ้นส่วนเอกสาร
+gm --> p2 : ข้อความคำตอบ
+
+u --> p3 : คำตอบแบบสอบถาม
+p3 --> u : อันดับสาขา + คะแนน + เหตุผล
+d2 --> p3 : เวกเตอร์และชื่อหลักสูตร
+d11 --> p3 : รายชื่อหลักสูตรที่คณะเปิดรับ
+p3 --> gm : อันดับและหลักฐานที่คำนวณแล้ว
+gm --> p3 : ข้อความอธิบายเหตุผล
+
+u --> p4 : สาขาที่เลือก 2-4 สาขา
+p4 --> u : ตารางเปรียบเทียบ
+d6 --> p4 : ค่าที่คนตรวจแล้ว (v_live_values)
+d2 --> p4 : ข้อความจากเอกสารของแต่ละสาขา
+p4 --> gm : หลักฐานรายหัวข้อ
+gm --> p4 : ค่าที่สกัดได้และบทสรุป
+
+@enduml

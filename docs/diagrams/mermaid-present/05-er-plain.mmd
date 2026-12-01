@@ -1,0 +1,44 @@
+---
+title: แผนภาพความสัมพันธ์ของข้อมูล (ER Diagram)
+config:
+  flowchart:
+    wrappingWidth: 520
+    nodeSpacing: 30
+    rankSpacing: 95
+    padding: 12
+  themeVariables:
+    fontSize: 13px
+    fontFamily: "Tahoma, 'Leelawadee UI', sans-serif"
+---
+flowchart TB
+
+    users["<b>users</b><br/>id : uuid — PK<br/>email : citext — UK<br/>password_hash : text<br/>password_scheme : text<br/>supabase_user_id : uuid — ยังไม่เติมค่า<br/>role : text — admin · editor · user<br/>status : text — pending · approved · rejected<br/>is_active : boolean<br/>failed_login_count : int<br/>locked_until : timestamptz"]
+
+    profiles["<b>user_profiles</b><br/>user_id : uuid — PK, FK<br/>education_level : text<br/>field_of_study : text<br/>skills : text<br/>interests : text"]
+
+    reqs["<b>user_requirements</b><br/>id : uuid — PK<br/>user_id : uuid — FK<br/>req_type : text<br/>req_value : text<br/>priority : int"]
+
+    sessions["<b>auth_sessions</b><br/>id : uuid — PK<br/>user_id : uuid — FK<br/>token_hash : text — sha256 ของ refresh token<br/>user_agent : text<br/>expires_at : timestamptz<br/>revoked_at : timestamptz"]
+
+    tokens["<b>auth_tokens</b><br/>id : uuid — PK<br/>user_id : uuid — FK<br/>purpose : text — password_reset · email_verify<br/>token_hash : text<br/>expires_at : timestamptz<br/>used_at : timestamptz"]
+
+    bak["<b>migration_007_user_backup</b><br/>user_id : uuid — PK, FK"]
+
+    chats["<b>chat_sessions</b><br/>id : uuid — PK<br/>user_id : uuid — FK"]
+
+    msgs["<b>chat_messages</b><br/>id : uuid — PK<br/>session_id : uuid — FK<br/>role : text — user · assistant · system<br/>content : text"]
+
+    recos["<b>recommendations</b><br/>id : uuid — PK<br/>user_id : uuid — FK<br/>course_id : uuid — FK<br/>session_id : uuid — FK, null ได้"]
+
+    users ---|"มีโปรไฟล์"| profiles
+    users ---|"ระบุความต้องการ"| reqs
+    users ---|"มีเซสชัน"| sessions
+    users ---|"ขอโทเคน"| tokens
+    users ---|"สำรองก่อนย้ายข้อมูล"| bak
+    users ---|"เปิดบทสนทนา"| chats
+    users ---|"ได้รับผลแนะนำ"| recos
+    chats ---|"มีข้อความ"| msgs
+    chats ---|"เกิดจากบทสนทนา"| recos
+
+    classDef er fill:#fff,stroke:#111,stroke-width:2px
+    class users,profiles,reqs,sessions,tokens,bak,chats,msgs,recos er

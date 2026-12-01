@@ -1,0 +1,29 @@
+---
+title: แผนภาพกระแสข้อมูลระดับที่ 1 — ส่วนแสดงหลักสูตร ข่าว อาชีพ (DFD Level 1 — Catalog, News and Careers)
+---
+flowchart LR
+
+    %% ผู้ใช้และระบบภายนอก — สี่เหลี่ยมธรรมดา
+    u["ผู้ใช้ทั่วไป"]
+
+    %% กระบวนการ — มีเส้นแบ่งช่องหมายเลข
+    p1@{ shape: div-rect, label: "P1<br/>แสดงหลักสูตร<br/>ข่าว อาชีพ" }
+
+    %% แหล่งเก็บข้อมูล — กล่องปิด มีเส้นแบ่งช่องรหัส D
+    d5@{ shape: lin-rect, label: "D5  เนื้อหาเว็บ" }
+    d6@{ shape: lin-rect, label: "D6  ข้อมูลหลักสูตรที่เผยแพร่" }
+    d10@{ shape: lin-rect, label: "D10  ข่าวภายนอก" }
+
+    %% เส้นข้อมูล
+    u -->|"คำขอดูหลักสูตร<br/>ข่าว อาชีพ"| p1
+    p1 -->|"รายการหลักสูตร<br/>ข่าว อาชีพ"| u
+    d5 -->|"เนื้อหาเว็บ"| p1
+    d6 -->|"ข้อมูลหลักสูตร<br/>ที่ตรวจรับแล้ว"| p1
+    d10 -->|"เนื้อหาข่าว"| p1
+
+    classDef ext fill:#fff,stroke:#111,stroke-width:2px
+    classDef proc fill:#fff,stroke:#111,stroke-width:2px
+    classDef store fill:#fff,stroke:#111,stroke-width:2px
+    class u ext
+    class p1 proc
+    class d5,d6,d10 store

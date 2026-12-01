@@ -1,0 +1,113 @@
+@startuml sequence-admin-login
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+skinparam dpi 100
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBorderColor black
+skinparam sequenceGroupHeaderFontColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam titleBackgroundColor white
+skinparam legendBackgroundColor white
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam folder {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam usecase {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam participant {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+
+actor "ผู้ดูแล\n(editor / admin)" as staff
+participant "หน้าเว็บ SPA\nAdmin/Login.jsx\nlib/apiAuth.js" as spa
+participant "Caddy" as caddy
+participant "backend\nroutes/auth.py" as be
+participant "auth_service.py\ncore/security.py" as svc
+database "PostgreSQL\npublic.users\npublic.auth_sessions" as db
+
+staff -> spa : กรอกอีเมลและรหัสผ่าน
+spa -> caddy : POST /api/auth/login\n{email, password}
+caddy -> be : ตัด /api ออก -> POST /auth/login
+
+alt เกินเพดานความถี่ของ IP
+  be --> spa : <b>429</b> Too Many Requests + Retry-After
+else ยังไม่เกิน
+  be -> db : SELECT ... FROM users WHERE email = :email
+  db --> be : แถวผู้ใช้ หรือไม่พบ
+
+  be -> svc : verify_password(รหัสที่กรอก, hash, scheme)
+  svc --> be : ผ่าน / ไม่ผ่าน
+
+  alt บัญชีถูกล็อกชั่วคราว
+    be --> spa : <b>429</b> "บัญชีถูกล็อกชั่วคราว ลองใหม่ในอีก N นาที"
+  else รหัสผิด หรือไม่พบบัญชี หรือบัญชีถูกปิด
+    be -> db : record_login_failure() เพิ่ม failed_login_count\nและตั้ง locked_until เมื่อถึงเกณฑ์
+    be --> spa : <b>401</b> ข้อความเดียวกันทุกกรณี\n(ไม่บอกว่าอีเมลผิดหรือรหัสผิด)
+  else ผ่าน
+    opt รหัสผ่านยังเก็บแบบเดิมของ Supabase
+      be -> svc : hash_password() ด้วยรูปแบบของระบบนี้
+      be -> db : อัปเกรด password_hash และ password_scheme
+    end
+    be -> db : record_login_success() ล้างตัวนับและปลดล็อก
+    be -> svc : create_access_token(user_id, {role, status})\ncreate_refresh_token(user_id)
+    svc --> be : access token + refresh token
+    be -> db : INSERT public.auth_sessions\n(user_id, <b>sha256 ของ refresh token</b>, user_agent, expires_at)
+    be --> spa : <b>200</b> {access_token, refresh_token, user: {role, status, ...}}
+    spa -> spa : เก็บ token · แจ้งทุกหน้าว่าสถานะเปลี่ยน\nตรวจว่า role/status เข้าส่วนผู้ดูแลได้ไหม (lib/adminAuth.js)
+    alt role/status อนุญาตเข้าหน้าผู้ดูแล
+    spa --> staff : เข้าหน้า /admin/dashboard
+    else ไม่ผ่าน
+    spa --> staff : ปฏิเสธการเข้าหน้าผู้ดูแล
+    end
+  end
+end
+@enduml

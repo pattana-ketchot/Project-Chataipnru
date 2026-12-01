@@ -1,0 +1,29 @@
+%% กรณีใช้งานของผู้ใช้ทั่วไป — SCI Advisor
+%% ที่มา docs/diagrams/slides/use-case.puml
+%% หลักฐาน LastProject/src/App.jsx — เส้นทางสาธารณะ 14 เส้นทาง ไม่มีหน้าสมัครหรือเข้าสู่ระบบ
+flowchart LR
+    U["ผู้ใช้ทั่วไป"]
+
+    subgraph PUB["ความสามารถที่ใช้ได้โดยไม่ต้องเข้าสู่ระบบ"]
+        direction TB
+        UC1(["ดูรายการสาขา"])
+        UC2(["ดูรายละเอียดสาขา"])
+        UC3(["ดูข่าวของคณะ"])
+        UC4(["ดูข้อมูลอาชีพ"])
+        UC5(["ถาม AI"])
+        UC6(["เปรียบเทียบสาขา 2-4 สาขา"])
+        UC7(["ค้นหาสาขาที่เหมาะกับตนเอง"])
+    end
+
+    U --- UC1
+    U --- UC2
+    U --- UC3
+    U --- UC4
+    U --- UC5
+    U --- UC6
+    U --- UC7
+
+    classDef actor fill:#fff,stroke:#333,stroke-width:2px
+    classDef uc fill:#fff,stroke:#555
+    class U actor
+    class UC1,UC2,UC3,UC4,UC5,UC6,UC7 uc

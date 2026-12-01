@@ -1,0 +1,164 @@
+@startuml architecture
+' ===== ฉบับสำหรับสไลด์ =====================================================
+' สร้างจาก source/architecture.puml ของชุด SCI_ADVISOR_REPORT (31 ต.ค. 2569)
+' ต่างจากฉบับรูปเล่มที่จุดเดียว: ป้ายบนเส้นเป็น "ข้อความ" ไม่ใช่เลขอ้างตาราง
+' เพราะคนดูสไลด์ไม่มีตารางเลขอยู่ในมือ
+' ฉบับรูปเล่มยังเป็นต้นฉบับ — ถ้าแก้โครงภาพ ให้แก้ที่ชุด Downloads แล้วรันสคริปต์นี้ซ้ำ
+' แก้ 1 พ.ย. 2569 — ตรวจกับ Caddyfile · docker-compose.prod.yml · docker-compose.worker.yml
+'   หน้าเว็บจริงเป็นไฟล์ static ที่ caddy เสิร์ฟจาก /srv/web (mount จาก ./web ซึ่ง
+'     .gitignore ตัดออกเพราะเป็นผลลัพธ์ build) ไม่ใช่ Next.js
+'     Caddyfile: handle { root * /srv/web ; try_files {path} /index.html } = SPA
+'   คอนเทนเนอร์ frontend (Next.js:3000) ยังรันอยู่ แต่ผูกกับบล็อก ":80" ที่ไม่มีชื่อโดเมน
+'     คำขอที่เข้าชื่อเว็บจริงไม่ผ่านเส้นทางนี้ — วาดไว้แต่กำกับว่าของเดิม
+'   แยกบทบาทโมเดล: bge-m3 ใช้ทุกคำขอและเปลี่ยนไม่ได้ (เวกเตอร์ในฐานเป็น 1024 มิติ)
+'     qwen2.5 เป็นตัวสำรองตอน Gemini ล้ม · Gemini เป็นตัวหลักของการเขียนคำตอบ
+'     ที่มา: services/llm_client.py หัวไฟล์ และ services/ai_settings.py
+'   ingest-worker: profiles ["worker"] และ restart "no" = สั่งรันเป็นครั้ง ๆ ไม่รันค้าง
+'   db-viewer ไม่ได้อยู่ใน compose ของ repo นี้ ตั้งไว้บนเซิร์ฟเวอร์ต่างหาก
+'   ลบเลขลำดับ 1-7 หน้าชื่อคอนเทนเนอร์ออก เพราะเลขไม่ได้สื่ออะไรและชวนให้นับผิด
+' แก้ 1 พ.ย. 2569 รอบตรวจของ Codex
+'   แก้ตามผลตรวจข้อ 5
+'   1. ตัวดึงข่าวไม่ใช่ webapi — backend/app/jobs/sync_sci_news.py บรรทัด 28-33
+'      โหลดหน้าข่าวแล้ว insert into web.external_news เอง
+'      ส่วน webapi/api/sci-connect-news.js เป็นตัวเสิร์ฟ และอ่านจาก Supabase
+'      (บรรทัด 5 import createClient · บรรทัด 28 .from('external_news'))
+'      หน้าเว็บปัจจุบันเรียก /api/site/external-news ของ backend ไม่ได้เรียกเส้นทางนี้
+'      ตรวจจาก D:/workspace/LastProject/src — ไม่มีการเรียก /api/sci-connect-news เลย
+'   2. caddy เปลี่ยนจาก "ตัวเดียวที่ออกอินเทอร์เน็ต" เป็น "ทางเข้าเดียวจากภายนอก"
+'      เพราะ backend ต่อออกไป Gemini และงานข่าวต่อออกไปเว็บคณะ
+'   3. bge-m3 เปลี่ยนจาก "ใช้ทุกคำขอ" เป็น "เฉพาะขั้นที่ต้องค้นด้วยความหมาย"
+'      คำตอบจากค่าที่ตรวจรับแล้วและจากแคชไม่ได้สร้างเวกเตอร์
+'   4. ตัวสำรองเปลี่ยนจาก "เฉพาะตอน Gemini ล้ม" เป็น "เมื่อ Gemini ล้มและอนุญาต"
+'      เพราะ services/chat.py บรรทัด 1834 ตั้ง allow_fallback = status != 'answered'
+'   5. หน้าเว็บ React + Vite อยู่คนละ repo (D:/workspace/LastProject)
+'   6. caption ระบุว่าจำนวนคอนเทนเนอร์ รุ่นโมเดล และ db-viewer ยังไม่ได้ตรวจ runtime
+' แก้ 1 พ.ย. 2569 รอบที่ 3 — หลังตรวจ production แบบอ่านอย่างเดียว
+'   ตรวจ production แบบอ่านอย่างเดียวเมื่อ 1 พ.ย. 2569
+'     docker ps  -> 7 คอนเทนเนอร์: backend(credits-verified-2569-10-30) · webapi ·
+'                   frontend(2fdc6f2) · db-viewer(adminer) · caddy · postgres · ollama
+'                   caddy เป็นตัวเดียวที่ผูก 0.0.0.0:80 และ :443 · db-viewer ผูก 127.0.0.1:18081
+'                   ไม่มี ingest-worker รันอยู่ ตรงกับ profiles/restart ใน compose
+'     อิมเมจ webapi ที่รันอยู่มีไฟล์ที่อ้าง supabase 7 ไฟล์ และตัวแปร
+'     VITE_SUPABASE_URL กับ VITE_SUPABASE_ANON_KEY มีค่าอยู่จริง
+'     บันทึกตอนเริ่มของ webapi ประกาศ /api/sci-connect-news (PUBLIC) และ
+'     /api/sci-connect-news-detail (PUBLIC) รวม 5 เส้นทาง
+'     เรียกเส้นทางนั้นหนึ่งครั้งจากในคอนเทนเนอร์ -> HTTP 200 และได้ข้อมูลข่าวกลับมา
+'     จึง **ไม่ใช่โค้ดเก่าที่ตายแล้ว** แต่เป็นเส้นทางที่ยังทำงานได้
+'     caddy ไม่ได้ตั้ง log ของคำขอไว้ จึงพิสูจน์จากบันทึกไม่ได้ว่ามีใครเรียกจริงหรือไม่
+' แก้ 1 พ.ย. 2569 รอบที่ 4 — ใช้ผลตรวจ production
+'   1. แยกเส้นทางของเว็บปัจจุบันออกจากเส้นทางของระบบเดิมด้วยตัวหนาและคำกำกับ
+'      ไม่ได้ลบหรือปิดบริการใด — webapi ยังรับ 5 เส้นทางตามบันทึกตอนเริ่ม
+'        /api/sci-connect-news · /api/sci-connect-news-detail  (PUBLIC)
+'        /api/admin/extract-file · /api/admin/ingest · /api/admin/sync-sci-news  (EDITOR)
+'   2. ใส่รุ่นโมเดลกลับเข้าไปได้แล้ว เพราะยืนยันกับ production แล้ว
+'        LLM_MODEL=qwen2.5:3b · EMBED_MODEL=bge-m3 · GEMINI_MODEL=gemini-3.5-flash-lite
+'        LLM_PROVIDER=gemini · STRUCTURED_ANSWERS=on · CHAT_TOP_K=25
+'      (.env.example ที่เขียน qwen2.5:7b เป็นแม่แบบ ไม่ใช่ค่าที่ใช้จริง)
+' แก้ 1 พ.ย. 2569 — ตัดบรรทัด caption ออกจากภาพ
+'   ข้อความที่เคยอยู่ใต้ภาพย้ายไปที่ คำบรรยายใต้ภาพ.md ในโฟลเดอร์เดียวกัน
+'   เพื่อให้พิมพ์ลงสไลด์หรือเล่มรายงานเองได้ ไม่ติดมากับภาพ
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 14
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+set separator none
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam packageBackgroundColor white
+skinparam packageBorderColor black
+skinparam noteBackgroundColor white
+skinparam noteBorderColor black
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam folder {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam ranksep 70
+skinparam nodesep 35
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ArrowFontSize 11
+
+actor "ผู้ใช้ทั่วไป" as user
+actor "ผู้ดูแลระบบ" as admin
+
+rectangle "เซิร์ฟเวอร์เดียว — Docker Compose" {
+  rectangle "caddy\nพอร์ต 80 / 443\nทางเข้าเดียวจากภายนอก" as caddy
+  folder "หน้าเว็บ React + Vite\nbuild เป็นไฟล์ static\nmount เข้า caddy ที่ /srv/web" as web
+  rectangle "backend\nFastAPI พอร์ต 8000" as be
+  rectangle "งานตามเวลา\nsync_sci_news\n(อยู่ในโค้ดของ backend)" as job
+  rectangle "webapi\nNode พอร์ต 3001\n5 เส้นทาง" as webapi
+  database "postgres\npgvector pg16" as pg
+  rectangle "ollama\nbge-m3 · qwen2.5:3b\nรันบน CPU" as ol
+  rectangle "frontend (Next.js พอร์ต 3000)\nของเดิม ยังรันอยู่\nเว็บปัจจุบันไม่ได้ใช้เส้นทางนี้" as oldfe
+  folder "เอกสาร มคอ.2\nและไฟล์อัปโหลด" as files
+  rectangle "db-viewer (adminer)\nผูกไว้ที่ 127.0.0.1 เข้าผ่าน SSH tunnel\nไม่ได้อยู่ใน compose ของ repo" as adminer
+  rectangle "ingest-worker\nprofile worker · restart no\nสั่งรันเป็นครั้ง ๆ" as worker
+}
+
+rectangle "Google Gemini API" as gemini
+rectangle "เว็บไซต์คณะ" as faculty
+rectangle "Supabase (ระบบเดิม)" as supa
+
+user --> caddy : HTTPS
+admin --> caddy : HTTPS
+
+caddy --> be : <b>เส้นทางของเว็บปัจจุบัน</b>\n/api/chat · /api/site/* · /api/* ที่เหลือ
+caddy --> webapi : <b>เส้นทางของระบบเดิม</b>\n/api/sci-connect-news*  2 เส้นทาง\n/api/admin/*  3 เส้นทาง
+caddy --> web : <b>เส้นทางของเว็บปัจจุบัน</b>\n/assets/* และทุกเส้นทางที่เหลือ
+
+be --> pg
+be --> ol : bge-m3 — สร้างเวกเตอร์\nเฉพาะขั้นที่ต้องค้นด้วยความหมาย
+be --> ol : qwen2.5:3b — เขียนคำตอบแทน\nเมื่อ Gemini ล้มและอนุญาตให้ใช้ตัวสำรอง
+be --> gemini : เขียนคำตอบ (ตัวหลัก)
+be --> files
+
+job --> faculty : ดึงหน้าข่าว
+job --> pg : เขียน web.external_news
+
+webapi --> pg : แปลงตัวตนผู้ใช้
+webapi --> supa : <b>ของระบบเดิม</b> อ่านข่าว\nตอบ 200 เมื่อเรียกจริง
+
+worker --> pg
+worker --> ol : bge-m3 — สร้างเวกเตอร์ตอนนำเข้า
+worker --> files
+adminer --> pg
+
+@enduml

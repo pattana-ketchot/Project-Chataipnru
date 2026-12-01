@@ -1,0 +1,111 @@
+---
+title: แผนภาพความสัมพันธ์ของข้อมูล 3 — การสกัดข้อมูลจากเอกสาร (ER Diagram 3 — Document Extraction)
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#111111"
+    primaryTextColor: "#111111"
+    lineColor: "#111111"
+    textColor: "#111111"
+    attributeBackgroundColorOdd: "#ffffff"
+    attributeBackgroundColorEven: "#ffffff"
+    fontFamily: "Tahoma, 'Leelawadee UI', sans-serif"
+---
+%% ที่มา db/migrations/001_mko_structured.sql
+erDiagram
+
+    course_documents {
+        uuid id PK "NOT NULL"
+        text original_filename "NOT NULL"
+        text _ "ตารางอ้างอิงย่อ — คอลัมน์ครบอยู่ในภาพที่ 2"
+    }
+
+    courses {
+        uuid id PK "NOT NULL"
+        text title "NOT NULL"
+        text _ "ตารางอ้างอิงย่อ — คอลัมน์ครบอยู่ในภาพที่ 2"
+    }
+
+    mko_document_pages["mko.document_pages"] {
+        uuid document_id PK, FK "NOT NULL"
+        integer page_number PK "NOT NULL"
+        text _ "ตารางอ้างอิงย่อ — คอลัมน์ครบอยู่ในภาพที่ 2"
+    }
+
+    mko_extraction_runs["mko.extraction_runs"] {
+        uuid id PK "NOT NULL"
+        uuid document_id FK "NOT NULL · CASCADE"
+        text parser_version "NOT NULL"
+        text template_type "NOT NULL · tqf2|std2565|brief|web_page|unknown"
+        text status "NOT NULL · running|done|failed"
+        jsonb summary "NOT NULL"
+        text error "NULL"
+        timestamptz started_at "NOT NULL"
+        timestamptz finished_at "NULL"
+    }
+
+    mko_document_sections["mko.document_sections"] {
+        uuid id PK "NOT NULL"
+        uuid run_id FK "NOT NULL · CASCADE"
+        uuid document_id FK "NOT NULL · CASCADE"
+        text section_key "NOT NULL"
+        text heading_text "NULL"
+        integer page_start "NOT NULL"
+        integer page_end "NOT NULL · CHECK >= page_start"
+        boolean is_appendix "NOT NULL"
+    }
+
+    mko_evidence["mko.evidence"] {
+        uuid id PK "NOT NULL"
+        uuid run_id FK "NOT NULL · CASCADE"
+        uuid document_id FK "NOT NULL · คู่กับ page_start และ page_end"
+        integer page_start FK "NOT NULL"
+        integer page_end FK "NOT NULL · CHECK >= page_start"
+        uuid section_id FK "NULL · SET NULL"
+        text quote "NOT NULL · CHECK ไม่ว่าง"
+        text method "NOT NULL · regex|table_parser|list_parser|llm_span|manual"
+        timestamptz created_at "NOT NULL"
+    }
+
+    mko_programs["mko.programs"] {
+        uuid id PK "NOT NULL"
+        text name_th "NOT NULL · UNIQUE(name_th, degree_level)"
+        text name_en "NULL"
+        text degree_level "NOT NULL · bachelor|master|doctoral"
+        timestamptz created_at "NOT NULL"
+    }
+
+    mko_curricula["mko.curricula"] {
+        uuid id PK "NOT NULL"
+        uuid course_id FK, UK "NOT NULL · CASCADE"
+        uuid program_id FK "NULL · UNIQUE(program_id, edition_year_be)"
+        smallint edition_year_be "NULL · CHECK 2500-2700"
+        text revision_type "NULL · new|revised"
+        text template_type "NULL"
+        uuid primary_document_id FK "NULL"
+        text program_name_th "NULL"
+        text program_name_en "NULL"
+        text degree_name_th "NULL"
+        text degree_name_en "NULL"
+        text degree_abbr_th "NULL"
+        text degree_abbr_en "NULL"
+        text degree_level "NULL · bachelor|master|doctoral"
+        smallint total_credits "NULL · CHECK 1-400"
+        numeric study_years "NULL · (3,1)"
+        text language "NULL"
+        text status "NOT NULL · draft|in_review|published"
+        timestamptz published_at "NULL"
+        timestamptz created_at "NOT NULL"
+        timestamptz updated_at "NOT NULL"
+    }
+
+    course_documents ||--o{ mko_extraction_runs : "ถูกสกัดในรอบ"
+    mko_extraction_runs ||--o{ mko_document_sections : "แบ่งเป็นหัวข้อ"
+    course_documents ||--o{ mko_document_sections : "หัวข้อของเอกสาร"
+    mko_extraction_runs ||--o{ mko_evidence : "ได้หลักฐาน"
+    mko_document_sections |o--o{ mko_evidence : "อยู่ในหัวข้อ"
+    mko_document_pages ||--o{ mko_evidence : "อ้างหน้าเริ่มและหน้าจบ"
+    courses ||--o| mko_curricula : "มีข้อมูลหลักสูตร"
+    mko_programs |o--o{ mko_curricula : "เป็นรุ่นของหลักสูตร"
+    course_documents |o--o{ mko_curricula : "เอกสารหลัก"

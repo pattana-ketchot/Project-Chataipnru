@@ -1,0 +1,30 @@
+---
+title: แผนภาพกระแสข้อมูลระดับที่ 1 — ส่วนเปรียบเทียบสาขา (DFD Level 1 — Programme Comparison)
+---
+flowchart LR
+
+    %% ผู้ใช้และระบบภายนอก — สี่เหลี่ยมธรรมดา
+    u["ผู้ใช้ทั่วไป"]
+    gm["Google Gemini API"]
+
+    %% กระบวนการ — มีเส้นแบ่งช่องหมายเลข
+    p4@{ shape: div-rect, label: "P4<br/>เปรียบเทียบสาขา" }
+
+    %% แหล่งเก็บข้อมูล — กล่องปิด มีเส้นแบ่งช่องรหัส D
+    d6@{ shape: lin-rect, label: "D6  ข้อมูลหลักสูตรที่เผยแพร่" }
+    d2@{ shape: lin-rect, label: "D2  คลังเอกสารและเวกเตอร์" }
+
+    %% เส้นข้อมูล
+    u -->|"สาขาที่เลือก 2-4 สาขา"| p4
+    p4 -->|"ตารางเปรียบเทียบ"| u
+    d6 -->|"ค่าที่คนตรวจแล้ว<br/>(v_live_values)"| p4
+    d2 -->|"ข้อความจากเอกสาร<br/>ของแต่ละสาขา"| p4
+    p4 -->|"หลักฐานรายหัวข้อ"| gm
+    gm -->|"ค่าที่สกัดได้และบทสรุป"| p4
+
+    classDef ext fill:#fff,stroke:#111,stroke-width:2px
+    classDef proc fill:#fff,stroke:#111,stroke-width:2px
+    classDef store fill:#fff,stroke:#111,stroke-width:2px
+    class u,gm ext
+    class p4 proc
+    class d6,d2 store

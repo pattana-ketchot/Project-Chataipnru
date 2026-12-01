@@ -1,0 +1,47 @@
+@startuml dfd-p2-interface
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+left to right direction
+usecase "P2\nตอบคำถาม AI" as p
+database "D6 ข้อมูลเผยแพร่" as d6
+database "D2 เอกสารและเวกเตอร์" as d2
+database "D4 แคชคำตอบ" as d4
+database "D3 บทสนทนา" as d3
+database "D8 สถิติโมเดล" as d8
+rectangle "Gemini API" as gm
+d6 --> p : 1
+p --> d2 : 2
+d2 --> p : 3
+p --> d4 : 4
+d4 --> p : 5
+p --> d3 : 6
+p --> d8 : 7
+p --> gm : 8
+gm --> p : 9
+@enduml

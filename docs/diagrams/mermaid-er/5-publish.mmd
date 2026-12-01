@@ -1,0 +1,107 @@
+---
+title: แผนภาพความสัมพันธ์ของข้อมูล 5 — การตรวจรับและเผยแพร่ (ER Diagram 5 — Review and Publication)
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#111111"
+    primaryTextColor: "#111111"
+    lineColor: "#111111"
+    textColor: "#111111"
+    attributeBackgroundColorOdd: "#ffffff"
+    attributeBackgroundColorEven: "#ffffff"
+    fontFamily: "Tahoma, 'Leelawadee UI', sans-serif"
+---
+%% ที่มา db/migrations/002_mko_review_publish.sql
+erDiagram
+
+    course_documents {
+        uuid id PK "NOT NULL"
+        text _ "ตารางอ้างอิงย่อ — คอลัมน์ครบอยู่ในภาพที่ 2"
+    }
+
+    courses {
+        uuid id PK "NOT NULL"
+        text _ "ตารางอ้างอิงย่อ — คอลัมน์ครบอยู่ในภาพที่ 2"
+    }
+
+    mko_review_decisions["mko.review_decisions"] {
+        uuid id PK "NOT NULL"
+        uuid document_id FK "NOT NULL · CASCADE"
+        text document_sha256 "NOT NULL"
+        text field_key "NOT NULL"
+        text value_key "NOT NULL"
+        text shown_value "NULL"
+        text decision "NOT NULL · verified|rejected"
+        text reviewer "NOT NULL · CHECK ไม่ว่าง"
+        text note "NULL"
+        timestamptz decided_at "NOT NULL"
+        timestamptz superseded_at "NULL"
+    }
+
+    mko_publications["mko.publications"] {
+        uuid id PK "NOT NULL"
+        timestamptz published_at "NOT NULL"
+        text published_by "NOT NULL · CHECK ไม่ว่าง"
+        text policy "NOT NULL · verified_any|verified_human_only"
+        text parser_version "NOT NULL"
+        jsonb summary "NOT NULL"
+    }
+
+    mko_published_values["mko.published_values"] {
+        uuid publication_id PK, FK "NOT NULL · CASCADE"
+        uuid course_id PK, FK "NOT NULL · CASCADE"
+        text field_key PK "NOT NULL"
+        text value_text "NULL"
+        integer value_int "NULL · CHECK ต้องมีอย่างน้อยหนึ่งใน 2 ช่อง"
+        uuid document_id FK "NOT NULL · CASCADE"
+        text source_filename "NOT NULL"
+        integer page_start "NOT NULL"
+        integer page_end "NOT NULL · CHECK >= page_start"
+        text quote "NOT NULL · CHECK ไม่ว่าง"
+        text reviewed_by "NOT NULL"
+    }
+
+    mko_published_list_items["mko.published_list_items"] {
+        uuid publication_id PK, FK "NOT NULL · CASCADE"
+        uuid course_id PK, FK "NOT NULL · CASCADE"
+        text item_type PK "NOT NULL · objective|career|admission"
+        smallint seq PK "NOT NULL · CHECK >= 1"
+        text text "NOT NULL · CHECK ไม่ว่าง"
+        uuid document_id FK "NOT NULL · CASCADE"
+        text source_filename "NOT NULL"
+        integer page_start "NOT NULL"
+        integer page_end "NOT NULL · CHECK >= page_start"
+        text reviewed_by "NOT NULL"
+    }
+
+    mko_shadow_answers["mko.shadow_answers"] {
+        uuid id PK "NOT NULL"
+        timestamptz created_at "NOT NULL"
+        text mode "NOT NULL · shadow|replay"
+        text question "NOT NULL"
+        text interpreted_question "NULL"
+        boolean has_history "NOT NULL"
+        text intent_field "NULL"
+        text route "NOT NULL · structured|rag"
+        text route_reason "NOT NULL"
+        uuid[] course_ids "NOT NULL"
+        text structured_status "NOT NULL · answered|no_data|not_applicable"
+        text structured_answer "NULL"
+        jsonb facts "NOT NULL"
+        uuid publication_id FK "NULL · SET NULL"
+        text served_status "NULL"
+        text served_reply "NULL"
+        text comparison "NOT NULL · agree|partial|disagree|served_no_answer|unclear|not_compared"
+        jsonb comparison_detail "NOT NULL"
+        integer latency_ms "NULL"
+    }
+
+    course_documents ||--o{ mko_review_decisions : "ถูกตรวจรับ"
+    mko_publications ||--o{ mko_published_values : "เผยแพร่ค่า"
+    courses ||--o{ mko_published_values : "ค่าของหลักสูตร"
+    course_documents ||--o{ mko_published_values : "อ้างเอกสาร"
+    mko_publications ||--o{ mko_published_list_items : "เผยแพร่รายการ"
+    courses ||--o{ mko_published_list_items : "รายการของหลักสูตร"
+    course_documents ||--o{ mko_published_list_items : "อ้างเอกสาร"
+    mko_publications |o--o{ mko_shadow_answers : "ตอบด้วยการเผยแพร่รุ่นนี้"

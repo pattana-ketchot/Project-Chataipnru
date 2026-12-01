@@ -1,0 +1,61 @@
+@startuml dfd-level1-p2
+' ===== DFD Level 1 ส่วนผู้ใช้งาน — ภาพย่อยสำหรับสไลด์ =====================
+' สร้าง 1 พ.ย. 2569 จาก dfd-level1.puml ซึ่งเป็นภาพรวมฉบับเต็ม
+' **ไม่ใช่ Level 2** เป็นการตัดเฉพาะส่วนของภาพ Level 1 เดียวกันมาแสดง
+' ชื่อกล่อง หมายเลข P และข้อความบนเส้น คัดลอกจากภาพรวมทุกตัวอักษร
+' ถ้าแก้ภาพรวม ต้องสร้างชุดนี้ใหม่ด้วย ไม่งั้นสองชุดจะไม่ตรงกัน
+' ส่วนที่แสดงในภาพนี้: ส่วนตอบคำถามด้วย AI
+' ============================================================================
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 14
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 140
+skinparam nodesep 45
+left to right direction
+
+rectangle "ผู้ใช้ทั่วไป" as u
+
+usecase "P2\nตอบคำถาม" as p2
+
+database "คลังเอกสารและเวกเตอร์" as d2
+database "บทสนทนา" as d3
+database "แคชคำตอบ" as d4
+database "ข้อมูลหลักสูตรที่เผยแพร่" as d6
+database "ตัวนับการเรียกโมเดล" as d8
+
+rectangle "Google Gemini API" as gm
+
+' จัดวาง: ผู้ใช้ซ้าย กระบวนการกลาง แหล่งข้อมูลและ Gemini ขวา
+u --> p2 : คำถามและประวัติ
+p2 --> u : คำตอบ + ชื่อไฟล์และเลขหน้า
+d6 --> p2 : ค่าที่ตรวจรับแล้ว (ตอบได้โดยไม่เรียกโมเดล)
+d2 --> p2 : ชิ้นข้อความใกล้เคียง + เลขหน้า
+p2 --> d4 : คีย์คำถาม + คำตอบใหม่
+d4 --> p2 : คำตอบที่เคยตอบ
+p2 --> d3 : บทสนทนา
+p2 --> d8 : จำนวนการเรียก
+p2 --> gm : คำถาม + ชิ้นส่วนเอกสาร
+gm --> p2 : ข้อความคำตอบ
+@enduml

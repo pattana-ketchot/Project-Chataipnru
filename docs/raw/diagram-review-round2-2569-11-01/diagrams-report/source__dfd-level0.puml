@@ -1,0 +1,47 @@
+@startuml dfd-level0
+skinparam linetype ortho
+skinparam ranksep 110
+skinparam nodesep 90
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+left to right direction
+rectangle "นักเรียน / ผู้สนใจ" as student
+rectangle "ผู้ดูแลเนื้อหา / ระบบ" as staff
+rectangle "ผู้ดูแลเซิร์ฟเวอร์" as ops
+usecase "0\nSCI Advisor" as sys
+rectangle "Google Gemini API" as gm
+rectangle "เว็บไซต์คณะ" as faculty
+student --> sys : 1
+sys --> student : 2
+staff --> sys : 3
+sys --> staff : 4
+ops --> sys : 5
+sys --> ops : 6
+sys --> gm : 7
+gm --> sys : 10
+sys --> faculty : 8
+faculty --> sys : 9
+@enduml

@@ -1,0 +1,54 @@
+---
+title: แผนภาพยูสเคส — ผู้ดูแลระบบ (Use Case Diagram — Administrator)
+config:
+  theme: base
+  themeCSS: |
+    .edgePaths path, .edgePath path, g.edgePaths path, path.flowchart-link,
+    .flowchart-link, .edge-thickness-normal, .edge-thickness-thick,
+    line, polyline {
+      stroke: #111111 !important; stroke-width: 1.4px !important; }
+    text, tspan { fill: #111111 !important; }
+    g[id^="flowchart-fig"] path,
+    g[id^="flowchart-fig"] rect,
+    g[id^="flowchart-fig"] polygon { fill: none !important; stroke: none !important; }
+  themeVariables:
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#111111"
+    primaryTextColor: "#111111"
+    lineColor: "#111111"
+    textColor: "#111111"
+  flowchart:
+    nodeSpacing: 12
+    rankSpacing: 120
+    padding: 14
+---
+%% ที่มา docs/diagrams/slides/use-case-admin.puml
+%% ยูสเคสเข้าสู่ระบบอยู่นอกกรอบขอบเขตตามต้นฉบับ
+flowchart LR
+
+    fig@{ img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MiIgaGVpZ2h0PSIyMTAiIHZpZXdCb3g9IjAgMCA2MiAyMTAiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxjaXJjbGUgY3g9IjMxIiBjeT0iMTMwIiByPSIxMSIvPjxwYXRoIGQ9Ik0zMSAxNDEgTDMxIDE3NCBNMTIgMTUyIEw1MCAxNTIgTTMxIDE3NCBMMTcgMjA0IE0zMSAxNzQgTDQ1IDIwNCIvPjwvZz48L3N2Zz4=", w: 62, h: 210, constraint: "on" }
+    admin["ผู้ดูแลระบบ"]
+
+    uc0(["เข้าสู่ระบบผู้ดูแล"])
+
+    subgraph S["การจัดการข้อมูลของระบบ"]
+        direction TB
+        uc1(["จัดการหลักสูตร"])
+        uc2(["จัดการข่าว"])
+        uc3(["จัดการคลังความรู้"])
+        uc4(["อัปโหลดรูป / เอกสาร"])
+        uc5(["ตั้งค่าโมเดล AI"])
+    end
+
+    admin --- uc0
+    admin --- uc1
+    admin --- uc2
+    admin --- uc3
+    admin --- uc4
+    admin --- uc5
+
+    classDef uc fill:#fff,stroke:#111,stroke-width:1.6px
+    classDef plain fill:none,stroke:none
+    class uc0,uc1,uc2,uc3,uc4,uc5,admin uc
+    class fig plain
+    style S fill:#fff,stroke:#111,stroke-width:1.4px

@@ -1,0 +1,58 @@
+@startuml sequence-ai-rag
+' แก้ 1 พ.ย. 2569 รอบที่ 4 — ใช้ผลตรวจ production
+'   1. เติมขั้น expand_query() ที่ภาพเดิมตกไป — services/chat.py:322
+'      connector.embed(expand_query(question)) · ตาราง 76 รายการใน query_expansion.py
+'   2. top_k=25 ไม่ใช่ค่าในโค้ด — chat.py:157 TOP_K_CHUNKS = os.getenv("CHAT_TOP_K", "8")
+'      ยืนยันกับ production แล้วว่าตั้ง CHAT_TOP_K=25 จึงเขียนที่มากำกับไว้
+' ============================================================================
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Tahoma
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 13
+skinparam packageBackgroundColor white
+skinparam classBackgroundColor white
+skinparam rectangleBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam sequenceGroupBodyBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor white
+skinparam sequenceGroupHeaderBackgroundColor #FFFFFF
+skinparam sequenceReferenceBackgroundColor white
+skinparam sequenceActorBackgroundColor white
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceBoxBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam ranksep 100
+skinparam nodesep 65
+
+participant "Backend" as b
+participant "Ollama bge-m3" as ol
+database "course_chunks" as db
+participant "Gemini" as gm
+b -> b : expand_query() ขยายคำย่อ 76 รายการ
+b -> ol : embed คำถามที่ขยายแล้ว
+ol --> b : เวกเตอร์ 1024 มิติ
+b -> db : ค้นแบบ ANN / top_k=25
+db --> b : ผลค้นไม่เกิน 25 ชิ้น
+opt มีประวัติ / ต้องแปลคำถาม
+b -> gm : เรียบเรียงคำถามใหม่
+gm --> b : คำถามใหม่
+b -> ol : embed คำถามใหม่
+ol --> b : เวกเตอร์ใหม่
+b -> db : ค้นซ้ำ
+db --> b : ผลค้นใหม่
+end
+b -> gm : grounding verdict
+gm --> b : เหตุผลและผลตัดสิน
+alt มีหลักฐานตอบได้
+b -> b : เตรียมบริบทสำหรับสร้างคำตอบ
+else ไม่มีข้อมูล / ปฏิเสธ
+b -> b : เตรียมคำตอบตามผลตัดสิน
+end
+caption top_k มาจาก CHAT_TOP_K ซึ่ง production ตั้งเป็น 25 (ค่าตั้งต้นในโค้ดคือ 8) · ยืนยัน 1 พ.ย. 2569
+@enduml
