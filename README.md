@@ -1,5 +1,8 @@
 # Course Advisor System / Course Compass
 
+> **เอกสารนี้เขียนช่วง ส.ค. 2569 และไม่ตรงกับระบบปัจจุบันแล้ว** ระบบรุ่นที่ส่ง (`v1.1-defense`) ใช้หน้าเว็บ React + Vite เขียนคำตอบด้วย Gemini และค้นเอกสารด้วย `bge-m3` เวกเตอร์ 1,024 มิติ ไม่ใช่ `nomic-embed-text` 768 มิติ และ `qwen2.5:7b` ตามที่เขียนไว้ด้านล่าง
+> ภาพรวมล่าสุดอยู่ที่ `docs/PROJECT_OVERVIEW.md` ของ tag `v1.1-defense`
+
 ระบบแนะนำหลักสูตร (course) ให้ผู้ใช้ โดยอ่านข้อมูลจาก PDF หลักสูตร, จับคู่กับ Profile/Requirement
 ของผู้ใช้ ผ่าน Vector Search + Local LLM (Qwen/Llama รันผ่าน [Ollama](https://ollama.com))
 
