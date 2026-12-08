@@ -4,7 +4,8 @@
 
 | ไฟล์ | หน้าที่ |
 |---|---|
-| `compose.yml` | backend + webapi + Caddy ต่อเข้ากับ postgres/ollama ของโปรเจกต์ `course-advisor-system` |
+| `compose.yml` | ฐานข้อมูล (service `db` volume `aida-local_pgdata`) + backend + webapi + Caddy ใช้ ollama ของโปรเจกต์ `course-advisor-system` ฐานข้อมูลแยกจากฐานพัฒนาตั้งแต่ 3 ธ.ค. 2569 |
+| `backup.ps1` | สำรองฐานด้วย `pg_dump -Fc` ลง `backupsuto` เก็บ 14 ไฟล์ `start.ps1` เรียกทุกครั้งที่เปิดระบบ |
 | `Caddyfile` | เส้นทางเดียวกับ production ฟังที่พอร์ต 80 แบบ http |
 | `start.ps1` | เปิดทุกอย่างและเปิด Cloudflare quick tunnel แล้วพิมพ์ลิงก์สาธารณะ |
 | `ollama-no-host-port.yml` | ซ้อนตอนเปิด ollama ไม่ให้เปิดพอร์ต 11434 ที่เครื่อง เพราะชนกับแอป Ollama ของ Windows แล้วคอนเทนเนอร์เปิดไม่ขึ้น |
@@ -16,12 +17,12 @@
 - Docker Desktop และ `cloudflared`
 - โฟลเดอร์ข้างเคียง: `../cas-missed-questions` (ซอร์ส backend), `../course-advisor-system/samples` (ไฟล์ PDF)
 - `./web` = ผล build ของหน้าเว็บ (`dist/`) และ `./webapi-build` = `webapi/` ของคลังนี้ + โฟลเดอร์ `api/_lib`, `api/admin`, `api/sci-connect-news*.js` จากคลังหน้าเว็บ
-- ฐานข้อมูล `aida_local` ใน postgres ของโปรเจกต์ `course-advisor-system`
+- ฐานข้อมูล `aida_local` ในคอนเทนเนอร์ `aida-local-db-1` ของชุดนี้เอง (เครื่องใหม่ต้องกู้จากไฟล์สำรองด้วย `pg_restore` ก่อน)
 
 ## ค่าใน `.env` ที่ต้องตั้งเอง
 
-`ADVISOR_API_PASSWORD`, `ADVISOR_WEB_PASSWORD`, `JWT_SECRET`, `GEMINI_API_KEY`, `LLM_PROVIDER`, `GEMINI_MODEL`,
-`LLM_MODEL`, `STRUCTURED_ANSWERS`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+`POSTGRES_PASSWORD`, `ADVISOR_API_PASSWORD`, `ADVISOR_WEB_PASSWORD`, `JWT_SECRET`, `GEMINI_API_KEY`, `LLM_PROVIDER`, `GEMINI_MODEL`,
+`LLM_MODEL`, `STRUCTURED_ANSWERS`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `WEB_SOURCES`, `PUBLIC_BASE_URL`
 
 ## ข้อจำกัดที่วัดได้บนเครื่องนี้ (RTX 5050, VRAM 8 GB)
 

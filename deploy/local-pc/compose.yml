@@ -1,9 +1,12 @@
 # ระบบ A.I.D.A. PNRU ที่รันบนคอมเครื่องนี้ (แทนเครื่อง Oracle ที่ถูกหยุด)
 #
-# ใช้ฐานข้อมูลและโมเดลในเครื่องที่มีอยู่แล้ว (คอนเทนเนอร์ของโปรเจกต์ course-advisor-system)
-# จึงต้องให้สองตัวนั้นรันอยู่ก่อน:
+# ฐานข้อมูลเป็นของระบบนี้เอง (service db, volume aida-local_pgdata) — แยกจากฐานที่ใช้พัฒนา
+# ตั้งแต่ 3 ธ.ค. 2569 เพื่อให้ docker compose down -v ในโฟลเดอร์ course-advisor-system
+# ไม่ลบข้อมูลของระบบจริง
+#
+# โมเดลในเครื่องยังใช้คอนเทนเนอร์ ollama ของโปรเจกต์ course-advisor-system จึงต้องให้ตัวนั้นรันอยู่ก่อน:
 #   cd D:\workspace\course-advisor-system
-#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d postgres ollama
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d ollama
 #
 # เปิดระบบ:   cd D:\workspace\aida-local  แล้ว  docker compose up -d
 # ปิดระบบ:    docker compose down
@@ -11,14 +14,32 @@
 name: aida-local
 
 services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?ต้องตั้งค่าใน .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # ไม่เปิดพอร์ตออกมาที่เครื่อง และไม่อยู่ในเครือข่าย cas — ชื่อ postgres ในเครือข่ายนั้นเป็นของฐานพัฒนา
+    networks: [default]
+
   backend:
     image: aida-backend:handover-2569-12-01
     build:
       context: ../cas-missed-questions
       dockerfile: backend/Dockerfile
     restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+psycopg://advisor_api:${ADVISOR_API_PASSWORD}@postgres:5432/aida_local
+      DATABASE_URL: postgresql+psycopg://advisor_api:${ADVISOR_API_PASSWORD}@db:5432/aida_local
       OLLAMA_BASE_URL: http://ollama:11434
       LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
@@ -36,23 +57,26 @@ services:
     volumes:
       - ../course-advisor-system/samples:/srv/documents:ro
       - ./uploads:/srv/uploads
-    networks: [cas]
+    networks: [default, cas]
 
   webapi:
     image: aida-webapi:local
     build:
       context: ./webapi-build
     restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
       VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
       VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY}
       GOOGLE_GENERATIVE_AI_API_KEY: ${GOOGLE_GENERATIVE_AI_API_KEY:-}
-      WEBAPI_DB_HOST: postgres
+      WEBAPI_DB_HOST: db
       WEBAPI_DB_PORT: "5432"
       WEBAPI_DB_NAME: aida_local
       WEBAPI_DB_USER: advisor_web
       ADVISOR_WEB_PASSWORD: ${ADVISOR_WEB_PASSWORD:?ต้องตั้งค่าใน .env}
-    networks: [cas]
+    networks: [default, cas]
 
   caddy:
     image: caddy:2-alpine
@@ -65,6 +89,9 @@ services:
       # ผูกกับเครื่องนี้เท่านั้น คนนอกเข้าผ่านอุโมงค์ ไม่ใช่ผ่านพอร์ตนี้ตรง ๆ
       - "127.0.0.1:8088:80"
     networks: [cas]
+
+volumes:
+  pgdata:
 
 networks:
   cas:

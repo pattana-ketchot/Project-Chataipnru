@@ -9,18 +9,21 @@ $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $cloudflared = "C:\Program Files (x86)\cloudflared\cloudflared.exe"
 
-Write-Host "1/5 เปิดฐานข้อมูลและโมเดลในเครื่อง"
+Write-Host "1/5 เปิดโมเดลในเครื่อง"
 Push-Location "D:\workspace\course-advisor-system"
 # ไฟล์ที่สามปิดการเปิดพอร์ต 11434 ที่เครื่อง ซึ่งชนกับแอป Ollama ของ Windows (ดูเหตุผลในไฟล์นั้น)
-docker compose -f docker-compose.yml -f docker-compose.gpu.yml -f (Join-Path $here "ollama-no-host-port.yml") up -d postgres ollama
+# --no-deps: ฐานข้อมูลของระบบนี้อยู่ใน compose.yml ของโฟลเดอร์นี้แล้ว ไม่ต้องเปิดฐานพัฒนา
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml -f (Join-Path $here "ollama-no-host-port.yml") up -d --no-deps ollama
 $infraOk = ($LASTEXITCODE -eq 0)
 Pop-Location
-if (-not $infraOk) { throw "เปิดฐานข้อมูลหรือโมเดลไม่สำเร็จ ดูข้อความด้านบน (ถ้าโมเดลไม่ขึ้น แชตจะค้นเอกสารไม่ได้)" }
+if (-not $infraOk) { throw "เปิดโมเดลไม่สำเร็จ ดูข้อความด้านบน (ถ้าโมเดลไม่ขึ้น แชตจะค้นเอกสารไม่ได้)" }
 
-Write-Host "2/5 เปิด backend หน้าเว็บ และตัวกลางรับคำขอ"
+Write-Host "2/5 เปิดฐานข้อมูล backend หน้าเว็บ และตัวกลางรับคำขอ"
 Push-Location $here
 docker compose up -d
+$appOk = ($LASTEXITCODE -eq 0)
 Pop-Location
+if (-not $appOk) { throw "เปิดฐานข้อมูลหรือ backend ไม่สำเร็จ ดูข้อความด้านบน" }
 
 Write-Host "3/5 สำรองฐานข้อมูล"
 try { & (Join-Path $here "backup.ps1") } catch { Write-Host "สำรองไม่สำเร็จ: $_ (ระบบยังเปิดต่อ)" }

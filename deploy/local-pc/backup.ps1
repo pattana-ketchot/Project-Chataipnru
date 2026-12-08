@@ -4,13 +4,13 @@
 #       .\backup.ps1 -Dest E:\aida-backup    สำรองลงโฟลเดอร์อื่น (แนะนำให้เป็นอีกไดรฟ์)
 #
 # ได้ไฟล์ aida_local_YYYYMMDD-HHmm.dump (รูปแบบ custom ของ pg_dump) และเก็บไว้ล่าสุด 14 ไฟล์
-# กู้คืน:  Get-Content <ไฟล์> -AsByteStream | docker exec -i course-advisor-system-postgres-1 pg_restore -U postgres -d <ฐานเปล่า>
+# กู้คืน:  docker cp <ไฟล์> aida-local-db-1:/tmp/x.dump  แล้ว  docker exec aida-local-db-1 pg_restore -U postgres -d <ฐานเปล่า> /tmp/x.dump
 param(
   [string]$Dest = (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "backups\auto"),
   [int]$Keep = 14
 )
 $ErrorActionPreference = "Stop"
-$container = "course-advisor-system-postgres-1"
+$container = "aida-local-db-1"
 $db = "aida_local"
 
 New-Item -ItemType Directory -Force $Dest | Out-Null
