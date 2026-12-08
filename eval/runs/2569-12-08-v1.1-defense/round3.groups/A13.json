@@ -1,0 +1,47 @@
+[
+  {
+    "group": "A13",
+    "question": "คณะมีสาขาอะไรบ้าง",
+    "expect": "answered",
+    "got": "answered",
+    "score": 0.0,
+    "seconds": 0.0,
+    "reply": "คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพระนคร เปิดสอนหลักสูตรระดับปริญญาตรี 12 สาขา ดังนี้\n\n- การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (Bachelor of Science Program in Environmental and Natural Resource Management)\n- การจัดการเทคโนโลยีการเกษตรสมัยใหม่ (Bachelor of Science Program in Modern Agricultural Technology Management)\n- การประกอบอาหารและการบริการอาหาร (Bachelor of Arts Program in Culinary Arts and Service)\n- การแพทย์แผนไทยประยุกต์ (Bachelor of Applied Thai Traditional Medicine Program)\n- คณิตศาสตร์ (Bachelor of Science Program in Mathematics)\n- คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (Bachelor of Science Program in Computer Animation and Multimedia)\n- วิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science)\n- วิทยาศาสตร์เครื่องสำอาง (Bachelor of Science Program in Cosmetic Science)\n- สาธารณสุขศาสตร์ (Bachelor of Public Health Program in Public Health)\n- เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (Bachelor of Science Program in Biological Product Technology and Entrepreneurship)\n- เทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology)\n- เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (Bachelor of Science Program in Food Technology and Modern Entrepreneurship)\n\nและมีหลักสูตรระดับบัณฑิตศึกษาอีก 2 หลักสูตร\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาเอก)\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาโท)\n\nถามรายละเอียดของสาขาไหนต่อได้เลยครับ เช่น เรียนกี่หน่วยกิต เรียนอะไรบ้าง หรือจบแล้วทำงานอะไรได้"
+  },
+  {
+    "group": "A13",
+    "question": "คณะวิทยาศาสตร์และเทคโนโลยีเปิดสอนหลักสูตรอะไรบ้าง",
+    "expect": "answered",
+    "got": "answered",
+    "score": 0.0,
+    "seconds": 0.0,
+    "reply": "คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพระนคร เปิดสอนหลักสูตรระดับปริญญาตรี 12 สาขา ดังนี้\n\n- การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (Bachelor of Science Program in Environmental and Natural Resource Management)\n- การจัดการเทคโนโลยีการเกษตรสมัยใหม่ (Bachelor of Science Program in Modern Agricultural Technology Management)\n- การประกอบอาหารและการบริการอาหาร (Bachelor of Arts Program in Culinary Arts and Service)\n- การแพทย์แผนไทยประยุกต์ (Bachelor of Applied Thai Traditional Medicine Program)\n- คณิตศาสตร์ (Bachelor of Science Program in Mathematics)\n- คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (Bachelor of Science Program in Computer Animation and Multimedia)\n- วิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science)\n- วิทยาศาสตร์เครื่องสำอาง (Bachelor of Science Program in Cosmetic Science)\n- สาธารณสุขศาสตร์ (Bachelor of Public Health Program in Public Health)\n- เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (Bachelor of Science Program in Biological Product Technology and Entrepreneurship)\n- เทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology)\n- เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (Bachelor of Science Program in Food Technology and Modern Entrepreneurship)\n\nและมีหลักสูตรระดับบัณฑิตศึกษาอีก 2 หลักสูตร\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาเอก)\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาโท)\n\nถามรายละเอียดของสาขาไหนต่อได้เลยครับ เช่น เรียนกี่หน่วยกิต เรียนอะไรบ้าง หรือจบแล้วทำงานอะไรได้"
+  },
+  {
+    "group": "A13",
+    "question": "อยากรู้รายชื่อสาขาที่เปิดสอนทั้งหมด",
+    "expect": "answered",
+    "got": "answered",
+    "score": 0.0,
+    "seconds": 0.0,
+    "reply": "คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพระนคร เปิดสอนหลักสูตรระดับปริญญาตรี 12 สาขา ดังนี้\n\n- การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (Bachelor of Science Program in Environmental and Natural Resource Management)\n- การจัดการเทคโนโลยีการเกษตรสมัยใหม่ (Bachelor of Science Program in Modern Agricultural Technology Management)\n- การประกอบอาหารและการบริการอาหาร (Bachelor of Arts Program in Culinary Arts and Service)\n- การแพทย์แผนไทยประยุกต์ (Bachelor of Applied Thai Traditional Medicine Program)\n- คณิตศาสตร์ (Bachelor of Science Program in Mathematics)\n- คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (Bachelor of Science Program in Computer Animation and Multimedia)\n- วิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science)\n- วิทยาศาสตร์เครื่องสำอาง (Bachelor of Science Program in Cosmetic Science)\n- สาธารณสุขศาสตร์ (Bachelor of Public Health Program in Public Health)\n- เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (Bachelor of Science Program in Biological Product Technology and Entrepreneurship)\n- เทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology)\n- เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (Bachelor of Science Program in Food Technology and Modern Entrepreneurship)\n\nและมีหลักสูตรระดับบัณฑิตศึกษาอีก 2 หลักสูตร\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาเอก)\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาโท)\n\nถามรายละเอียดของสาขาไหนต่อได้เลยครับ เช่น เรียนกี่หน่วยกิต เรียนอะไรบ้าง หรือจบแล้วทำงานอะไรได้"
+  },
+  {
+    "group": "A13",
+    "question": "คณะเปิดสอนกี่สาขา",
+    "expect": "answered",
+    "got": "answered",
+    "score": 0.0,
+    "seconds": 0.0,
+    "reply": "คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพระนคร เปิดสอนหลักสูตรระดับปริญญาตรี 12 สาขา ดังนี้\n\n- การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (Bachelor of Science Program in Environmental and Natural Resource Management)\n- การจัดการเทคโนโลยีการเกษตรสมัยใหม่ (Bachelor of Science Program in Modern Agricultural Technology Management)\n- การประกอบอาหารและการบริการอาหาร (Bachelor of Arts Program in Culinary Arts and Service)\n- การแพทย์แผนไทยประยุกต์ (Bachelor of Applied Thai Traditional Medicine Program)\n- คณิตศาสตร์ (Bachelor of Science Program in Mathematics)\n- คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (Bachelor of Science Program in Computer Animation and Multimedia)\n- วิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science)\n- วิทยาศาสตร์เครื่องสำอาง (Bachelor of Science Program in Cosmetic Science)\n- สาธารณสุขศาสตร์ (Bachelor of Public Health Program in Public Health)\n- เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (Bachelor of Science Program in Biological Product Technology and Entrepreneurship)\n- เทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology)\n- เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (Bachelor of Science Program in Food Technology and Modern Entrepreneurship)\n\nและมีหลักสูตรระดับบัณฑิตศึกษาอีก 2 หลักสูตร\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาเอก)\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาโท)\n\nถามรายละเอียดของสาขาไหนต่อได้เลยครับ เช่น เรียนกี่หน่วยกิต เรียนอะไรบ้าง หรือจบแล้วทำงานอะไรได้"
+  },
+  {
+    "group": "A13",
+    "question": "มีหลักสูตรไหนบ้างที่เลือกเรียนได้",
+    "expect": "answered",
+    "got": "answered",
+    "score": 0.0,
+    "seconds": 0.0,
+    "reply": "คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏพระนคร เปิดสอนหลักสูตรระดับปริญญาตรี 12 สาขา ดังนี้\n\n- การจัดการสิ่งแวดล้อมและทรัพยากรธรรมชาติ (Bachelor of Science Program in Environmental and Natural Resource Management)\n- การจัดการเทคโนโลยีการเกษตรสมัยใหม่ (Bachelor of Science Program in Modern Agricultural Technology Management)\n- การประกอบอาหารและการบริการอาหาร (Bachelor of Arts Program in Culinary Arts and Service)\n- การแพทย์แผนไทยประยุกต์ (Bachelor of Applied Thai Traditional Medicine Program)\n- คณิตศาสตร์ (Bachelor of Science Program in Mathematics)\n- คอมพิวเตอร์แอนิเมชันและมัลติมีเดีย (Bachelor of Science Program in Computer Animation and Multimedia)\n- วิทยาการคอมพิวเตอร์ (Bachelor of Science Program in Computer Science)\n- วิทยาศาสตร์เครื่องสำอาง (Bachelor of Science Program in Cosmetic Science)\n- สาธารณสุขศาสตร์ (Bachelor of Public Health Program in Public Health)\n- เทคโนโลยีผลิตภัณฑ์ชีวภาพกับการประกอบธุรกิจ (Bachelor of Science Program in Biological Product Technology and Entrepreneurship)\n- เทคโนโลยีสารสนเทศ (Bachelor of Science Program in Information Technology)\n- เทคโนโลยีอาหารและความเป็นผู้ประกอบการสมัยใหม่ (Bachelor of Science Program in Food Technology and Modern Entrepreneurship)\n\nและมีหลักสูตรระดับบัณฑิตศึกษาอีก 2 หลักสูตร\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาเอก)\n- การจัดการเทคโนโลยีการเกษตรและบริหารทรัพยากรชุมชน (ปริญญาโท)\n\nถามรายละเอียดของสาขาไหนต่อได้เลยครับ เช่น เรียนกี่หน่วยกิต เรียนอะไรบ้าง หรือจบแล้วทำงานอะไรได้"
+  }
+]

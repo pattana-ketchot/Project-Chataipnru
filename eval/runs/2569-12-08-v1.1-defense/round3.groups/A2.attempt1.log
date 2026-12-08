@@ -1,0 +1,10 @@
+จะทดสอบ 1 คำถาม จาก 1 กลุ่ม
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/evalsrc/eval/chat_eval.py", line 210, in <module>
+    main()
+  File "/evalsrc/eval/chat_eval.py", line 153, in main
+    token = c.post("/auth/login", json={"email": email, "password": "password123"}).json()["access_token"]
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'access_token'
